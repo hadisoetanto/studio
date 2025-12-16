@@ -19,14 +19,13 @@ export default function CategoriesPage() {
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
-      <header className="flex items-center justify-between">
+      <header className="flex flex-col items-start space-y-4">
         <Link href="/" passHref>
           <Button variant="ghost" size="icon">
             <ChevronLeft className="h-6 w-6" />
           </Button>
         </Link>
         <h1 className="font-serif text-2xl font-bold">Categories</h1>
-        <div className="w-10"></div>
       </header>
 
       <div className="space-y-4">
