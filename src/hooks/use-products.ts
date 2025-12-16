@@ -7,7 +7,7 @@ import { INITIAL_PRODUCTS } from '@/lib/data';
 const PRODUCTS_STORAGE_KEY = 'furniShopProducts';
 
 export function useProducts() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -16,12 +16,11 @@ export function useProducts() {
       if (storedProducts) {
         setProducts(JSON.parse(storedProducts));
       } else {
-        setProducts(INITIAL_PRODUCTS);
         localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(INITIAL_PRODUCTS));
       }
     } catch (error) {
       console.error("Failed to load products from localStorage", error);
-      setProducts(INITIAL_PRODUCTS);
+      // State is already initialized with INITIAL_PRODUCTS
     } finally {
       setLoading(false);
     }

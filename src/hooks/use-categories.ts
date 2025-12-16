@@ -13,7 +13,7 @@ const INITIAL_CATEGORIES: Category[] = [
 ];
 
 export function useCategories() {
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>(INITIAL_CATEGORIES);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -22,12 +22,11 @@ export function useCategories() {
       if (storedCategories) {
         setCategories(JSON.parse(storedCategories));
       } else {
-        setCategories(INITIAL_CATEGORIES);
         localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(INITIAL_CATEGORIES));
       }
     } catch (error) {
       console.error("Failed to load categories from localStorage", error);
-      setCategories(INITIAL_CATEGORIES);
+      // State is already initialized with INITIAL_CATEGORIES
     } finally {
       setLoading(false);
     }
