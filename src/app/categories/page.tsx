@@ -176,7 +176,7 @@ export default function CategoriesPage() {
             </div>
             <DialogFooter>
                 <Button type="button" variant="secondary" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
-              <Button type="submit" onClick={handleAddCategory}>Save changes</Button>
+              <Button type="submit" onClick={handleAddCategory}>Save</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
