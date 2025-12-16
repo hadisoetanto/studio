@@ -60,7 +60,7 @@ export default function Home() {
             variant="ghost"
             onClick={() => setSelectedCategory(name)}
             className={cn(
-              "flex flex-col items-center justify-center h-16 w-16 rounded-xl transition-colors duration-300",
+              "flex items-center justify-center h-16 w-16 rounded-xl transition-colors duration-300",
               selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
             )}
           >
