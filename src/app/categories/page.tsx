@@ -171,14 +171,16 @@ export default function CategoriesPage() {
                   <SelectValue placeholder="Select an icon" />
                 </SelectTrigger>
                 <SelectContent>
-                  {iconList.map((iconName) => {
-                    const IconComponent = iconMap[iconName];
-                    return (
-                      <SelectItem key={iconName} value={iconName}>
-                        <IconComponent className="h-5 w-5" />
-                      </SelectItem>
-                    );
-                  })}
+                  <div className="grid grid-cols-5 gap-2 p-2">
+                    {iconList.map((iconName) => {
+                      const IconComponent = iconMap[iconName];
+                      return (
+                        <SelectItem key={iconName} value={iconName} className="p-2 justify-center">
+                          <IconComponent className="h-5 w-5" />
+                        </SelectItem>
+                      );
+                    })}
+                  </div>
                 </SelectContent>
               </Select>
             </div>
