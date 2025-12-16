@@ -50,6 +50,13 @@ export function useProducts() {
     saveProducts(newProducts);
   }, [products]);
 
+  const updateCategory = useCallback((oldCategoryName: string, newCategoryName: string) => {
+    const newProducts = products.map(p =>
+      p.category === oldCategoryName ? { ...p, category: newCategoryName } : p
+    );
+    saveProducts(newProducts);
+  }, [products]);
+
   const featuredProducts = products.filter(p => p.featured);
 
   return {
@@ -58,5 +65,6 @@ export function useProducts() {
     loading,
     toggleFavorite,
     deleteCategory,
+    updateCategory,
   };
 }

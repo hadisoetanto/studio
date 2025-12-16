@@ -58,9 +58,17 @@ export function useCategories() {
     saveCategories(newCategories);
   }, [categories]);
 
+  const updateCategory = useCallback((oldName: string, newName: string) => {
+    const newCategories = categories.map(c => 
+      c.name === oldName ? { ...c, name: newName } : c
+    );
+    saveCategories(newCategories);
+  }, [categories]);
+
   return {
     categories,
     loading,
     deleteCategory,
+    updateCategory,
   };
 }

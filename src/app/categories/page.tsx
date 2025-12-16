@@ -16,13 +16,25 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import React from 'react';
+import React, { useState } from 'react';
 import { useCategories } from '@/hooks/use-categories';
 import { type Category } from '@/lib/types';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogClose,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function CategoriesPage() {
-  const { products, deleteCategory: deleteProductCategory } = useProducts();
-  const { categories, deleteCategory } = useCategories();
+  const { products, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
+  const { categories, deleteCategory, updateCategory } = useCategories();
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
+  const [newCategoryName, setNewCategoryName] = useState('');
 
   const getProductCountForCategory = (categoryName: string) => {
     if (categoryName === 'All') {
@@ -37,6 +49,20 @@ export default function CategoriesPage() {
   const handleDelete = (category: Category) => {
     deleteProductCategory(category.name);
     deleteCategory(category.name);
+  };
+
+  const handleEditClick = (category: Category) => {
+    setEditingCategory(category);
+    setNewCategoryName(category.name);
+  };
+
+  const handleSaveChanges = () => {
+    if (editingCategory && newCategoryName && newCategoryName !== editingCategory.name) {
+      updateProductCategory(editingCategory.name, newCategoryName);
+      updateCategory(editingCategory.name, newCategoryName);
+    }
+    setEditingCategory(null);
+    setNewCategoryName('');
   };
 
   const sortedCategories = React.useMemo(() => {
@@ -69,7 +95,7 @@ export default function CategoriesPage() {
             </div>
             {category.name !== 'All' && category.name !== 'Uncategorized' && (
               <div className="flex items-center space-x-2">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" onClick={() => handleEditClick(category)}>
                   <Pencil className="h-5 w-5 text-gray-400" />
                 </Button>
                 <AlertDialog>
@@ -96,6 +122,33 @@ export default function CategoriesPage() {
           </Card>
         ))}
       </div>
+
+      <Dialog open={!!editingCategory} onOpenChange={(isOpen) => !isOpen && setEditingCategory(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Category</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="name" className="text-right">
+                Name
+              </Label>
+              <Input
+                id="name"
+                value={newCategoryName}
+                onChange={(e) => setNewCategoryName(e.target.value)}
+                className="col-span-3"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+                <Button type="button" variant="secondary">Cancel</Button>
+            </DialogClose>
+            <Button type="submit" onClick={handleSaveChanges}>Save changes</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
