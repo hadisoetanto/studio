@@ -90,12 +90,12 @@ export default function Home() {
           </PopoverTrigger>
           <PopoverContent align="end" className="w-40 p-2 bg-black text-white border-black">
             <Link href="/categories" passHref>
-              <Button variant="ghost" className="w-full justify-start text-white hover:bg-gray-800 hover:text-white">
+              <Button variant="ghost" className="w-full justify-start text-white hover:bg-gray-800 hover:text-white font-bold">
                 Categories
               </Button>
             </Link>
             <Link href="/recipes/new" passHref>
-              <Button variant="ghost" className="w-full justify-start text-white hover:bg-gray-800 hover:text-white">
+              <Button variant="ghost" className="w-full justify-start text-white hover:bg-gray-800 hover:text-white font-bold">
                 Recipes
               </Button>
             </Link>
@@ -128,7 +128,11 @@ export default function Home() {
                       : 'bg-white text-gray-400'
                   )}
                 >
-                  <Icon className="h-6 w-6" />
+                  <Icon
+                    className="h-6 w-6"
+                    strokeWidth={selectedCategory === name ? 3 : undefined}
+                    color={selectedCategory === name ? 'black' : undefined}
+                  />
                 </div>
               </CarouselItem>
             ))}
