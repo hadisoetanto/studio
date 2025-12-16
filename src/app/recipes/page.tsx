@@ -9,6 +9,14 @@ import { type Product } from '@/lib/types';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Loader } from '@/components/ui/loader';
+import { useMemo, useState } from 'react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 function ProductCard({
   product,
@@ -71,6 +79,20 @@ function ProductCard({
 
 export default function RecipesPage() {
   const { products, loading, toggleFavorite } = useProducts();
+  const [sortBy, setSortBy] = useState('name');
+
+  const sortedProducts = useMemo(() => {
+    if (!products) return [];
+    return [...products].sort((a, b) => {
+      if (sortBy === 'name') {
+        return a.name.localeCompare(b.name);
+      }
+      if (sortBy === 'category') {
+        return (a.category || '').localeCompare(b.category || '');
+      }
+      return 0;
+    });
+  }, [products, sortBy]);
 
   if (loading) {
     return (
@@ -98,8 +120,20 @@ export default function RecipesPage() {
         </Link>
       </header>
 
+      <div className="flex justify-end">
+        <Select value={sortBy} onValueChange={setSortBy}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Sort by" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="name">Name</SelectItem>
+            <SelectItem value="category">Category</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
       <div className="grid grid-cols-2 gap-4">
-        {products.map((product) => (
+        {sortedProducts.map((product) => (
           <ProductCard key={product.id} product={product} onToggleFavorite={toggleFavorite} />
         ))}
       </div>
