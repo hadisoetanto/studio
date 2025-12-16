@@ -15,32 +15,18 @@ import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import Link from 'next/link';
-import { useCategories } from '@/hooks/use-categories';
-import * as LucideIcons from 'lucide-react';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
-// A type guard to check if a key is a valid Lucide icon name
-function isLucideIcon(key: string): key is keyof typeof LucideIcons {
-  return key in LucideIcons;
-}
+const categoryIcons = [
+    { name: 'All', icon: List },
+    { name: 'Chair', icon: Armchair },
+    { name: 'Lamp', icon: Lamp },
+];
 
 export default function Home() {
   const { products, featuredProducts } = useProducts();
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const { categories } = useCategories();
-
-  const categoryIcons = [
-    { name: 'All', icon: List },
-    ...categories.slice(0, 2).map(cat => {
-      const Icon = cat.icon && isLucideIcon(cat.icon) ? LucideIcons[cat.icon] : Armchair;
-      return {
-        name: cat.name,
-        icon: Icon
-      }
-    })
-  ];
 
   const filteredProducts = selectedCategory === 'All' 
     ? products 
@@ -79,14 +65,6 @@ export default function Home() {
             <Icon className="h-6 w-6" />
           </Button>
         ))}
-        <Link href="/categories">
-          <Button
-            variant="ghost"
-            className="flex items-center justify-center h-16 w-16 rounded-xl transition-colors duration-300 bg-white text-gray-400"
-          >
-            <Plus className="h-6 w-6" />
-          </Button>
-        </Link>
       </section>
 
       <section>
