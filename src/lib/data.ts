@@ -18,6 +18,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     imageUrl: findImage('product-1').imageUrl,
     imageHint: findImage('product-1').imageHint,
     featured: false,
+    category: 'Chair',
   },
   {
     id: '2',
@@ -27,6 +28,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     imageUrl: findImage('product-2').imageUrl,
     imageHint: findImage('product-2').imageHint,
     featured: false,
+    category: 'Chair',
   },
   {
     id: '3',
@@ -36,6 +38,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     imageUrl: findImage('product-3').imageUrl,
     imageHint: findImage('product-3').imageHint,
     featured: true,
+    category: 'Chair',
   },
   {
     id: '4',
@@ -45,5 +48,16 @@ export const INITIAL_PRODUCTS: Product[] = [
     imageUrl: findImage('product-4').imageUrl,
     imageHint: findImage('product-4').imageHint,
     featured: true,
+    category: 'Chair',
+  },
+  {
+    id: '5',
+    name: 'Stylish Lamp',
+    brand: 'Flos',
+    price: 80.00,
+    imageUrl: findImage('product-5')?.imageUrl || 'https://picsum.photos/seed/product-5/400/400',
+    imageHint: findImage('product-5')?.imageHint || 'lamp',
+    featured: false,
+    category: 'Lamp',
   },
 ];

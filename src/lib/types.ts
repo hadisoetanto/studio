@@ -6,6 +6,7 @@ export type Product = {
   imageUrl: string;
   imageHint: string;
   featured: boolean;
+  category?: string;
 };
 
 // Deprecated types from recipe app

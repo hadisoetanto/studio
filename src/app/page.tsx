@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Heart, Plus, Search, Sofa, Lamp, Armchair, Table } from 'lucide-react';
+import { Heart, Plus, Search, Lamp, Armchair, List } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -16,23 +16,21 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const WardrobeIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M4 21V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v15"/><path d="M10 21v-5"/><path d="M14 21v-5"/><path d="M12 6V4"/><path d="M12 12h.01"/></svg>
-)
-
 const categoryIcons = [
-  { name: 'Sofa', icon: Sofa },
-  { name: 'Lamp', icon: Lamp },
+  { name: 'All', icon: List },
   { name: 'Chair', icon: Armchair },
-  { name: 'Table', icon: Table },
-  { name: 'Wardrobe', icon: WardrobeIcon }, 
+  { name: 'Lamp', icon: Lamp },
 ];
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
 export default function Home() {
   const { products, featuredProducts } = useProducts();
-  const [selectedCategory, setSelectedCategory] = useState('Chair');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const filteredProducts = selectedCategory === 'All' 
+    ? products 
+    : products.filter(p => p.category?.toLowerCase() === selectedCategory.toLowerCase());
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8">
@@ -53,7 +51,7 @@ export default function Home() {
         </h1>
       </section>
 
-      <section className="flex items-center justify-between">
+      <section className="flex items-center justify-start gap-4">
         {categoryIcons.map(({ name, icon: Icon }) => (
           <Button
             key={name}
@@ -72,7 +70,7 @@ export default function Home() {
       <section>
         <Carousel opts={{ align: "start", loop: false }} className="w-full">
           <CarouselContent className="-ml-4">
-            {products.map((product) => (
+            {filteredProducts.map((product) => (
               <CarouselItem key={product.id} className="basis-1/2 pl-4">
                 <ProductCard product={product} />
               </CarouselItem>
@@ -111,11 +109,11 @@ function ProductCard({ product }: { product: Product }) {
           size="icon" 
           className={cn(
             "absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors",
-            isFavorite ? 'bg-red-500 text-white' : 'bg-white/80 text-gray-400 backdrop-blur-sm'
+            isFavorite ? 'bg-red-500 text-white' : 'bg-white text-gray-400'
           )}
           onClick={() => setIsFavorite(!isFavorite)}
         >
-          <Heart className={cn("h-4 w-4", isFavorite && "fill-current")} />
+          <Heart className={cn("h-4 w-4", isFavorite && "fill-current text-white")} />
         </Button>
       </div>
       <div className="flex-grow flex flex-col">

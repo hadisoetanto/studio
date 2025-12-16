@@ -25,6 +25,12 @@
       "imageHint": "minimalist chair"
     },
     {
+      "id": "product-5",
+      "description": "Stylish Lamp",
+      "imageUrl": "https://images.unsplash.com/photo-1509764986935-841accffc894?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHlsaXNoJTIwbGFtcHxlbnwwfHx8fDE3NjU4ODMxODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stylish lamp"
+    },
+    {
       "id": "user-avatar",
       "description": "User Avatar",
       "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjU4NjUxMjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
