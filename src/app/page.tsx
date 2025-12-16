@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, Plus, Search } from 'lucide-react';
+import { Heart, Plus } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -10,7 +10,12 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-} from "@/components/ui/carousel";
+} from '@/components/ui/carousel';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
@@ -23,16 +28,17 @@ import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { Loader } from '@/components/ui/loader';
 import { useDataSeeder } from '@/hooks/use-data-seeder';
 
-const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
 
 export default function Home() {
-  const { products, featuredProducts, toggleFavorite, loading: productsLoading } = useProducts();
+  const { products, featuredProducts, toggleFavorite, loading: productsLoading } =
+    useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
-  
+
   useDataSeeder();
 
   useEffect(() => {
@@ -43,11 +49,11 @@ export default function Home() {
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories
-      .map(c => ({
+      .map((c) => ({
         ...c,
-        icon: iconMap[c.icon] || iconMap.Archive
+        icon: iconMap[c.icon] || iconMap.Archive,
       }))
-      .filter(c => c.name !== 'Uncategorized');
+      .filter((c) => c.name !== 'Uncategorized');
   }, [categories]);
 
   if (productsLoading || categoriesLoading || isUserLoading) {
@@ -58,9 +64,12 @@ export default function Home() {
     );
   }
 
-  const filteredProducts = selectedCategory === 'All' 
-    ? products 
-    : products.filter(p => p.category?.toLowerCase() === selectedCategory.toLowerCase());
+  const filteredProducts =
+    selectedCategory === 'All'
+      ? products
+      : products.filter(
+          (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
+        );
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8">
@@ -69,38 +78,64 @@ export default function Home() {
           <AvatarImage src={userAvatar?.imageUrl} alt="User" />
           <AvatarFallback>U</AvatarFallback>
         </Avatar>
-        <Button variant="ghost" size="icon" className="bg-white rounded-full shadow-sm">
-          <Search className="h-5 w-5 text-gray-500" />
-        </Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="bg-white rounded-full shadow-sm"
+            >
+              <Plus className="h-5 w-5 text-gray-500" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-48 p-2">
+            <Link href="/recipes/new" passHref>
+              <Button variant="ghost" className="w-full justify-start">
+                Add New Recipes
+              </Button>
+            </Link>
+            <Link href="/categories" passHref>
+              <Button variant="ghost" className="w-full justify-start">
+                Add New Categories
+              </Button>
+            </Link>
+          </PopoverContent>
+        </Popover>
       </header>
 
       <section>
         <h1 className="font-serif text-4xl text-foreground/90">
-          Find the<br />
+          Find the
+          <br />
           <span className="font-bold">Best Recipes.</span>
         </h1>
       </section>
 
       <section>
-        <Carousel opts={{ align: "start", loop: false, dragFree: true }} className="w-full no-scrollbar">
+        <Carousel
+          opts={{ align: 'start', loop: false, dragFree: true }}
+          className="w-full no-scrollbar"
+        >
           <CarouselContent className="-ml-2">
             {displayCategories.map(({ name, icon: Icon }) => (
               <CarouselItem key={name} className="basis-1/4 pl-2">
                 <div
-                    onClick={() => setSelectedCategory(name)}
-                    className={cn(
-                        "flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer",
-                        selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
-                    )}
+                  onClick={() => setSelectedCategory(name)}
+                  className={cn(
+                    'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
+                    selectedCategory === name
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-white text-gray-400'
+                  )}
                 >
-                    <Icon className="h-6 w-6" />
+                  <Icon className="h-6 w-6" />
                 </div>
               </CarouselItem>
             ))}
             <CarouselItem className="basis-1/4 pl-2">
               <Link href="/categories" className="w-full">
                 <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
-                    <Plus className="h-6 w-6" />
+                  <Plus className="h-6 w-6" />
                 </div>
               </Link>
             </CarouselItem>
@@ -110,7 +145,10 @@ export default function Home() {
 
       <section>
         <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
-        <Carousel opts={{ align: "start", loop: false }} className="w-full">
+        <Carousel
+          opts={{ align: 'start', loop: false }}
+          className="w-full"
+        >
           <CarouselContent className="-ml-4">
             {filteredProducts.map((product) => (
               <CarouselItem key={product.id} className="basis-1/2 pl-4">
@@ -133,8 +171,13 @@ export default function Home() {
   );
 }
 
-function ProductCard({ product, onToggleFavorite }: { product: Product, onToggleFavorite: (id: string) => void }) {
-  
+function ProductCard({
+  product,
+  onToggleFavorite,
+}: {
+  product: Product;
+  onToggleFavorite: (id: string) => void;
+}) {
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -151,28 +194,36 @@ function ProductCard({ product, onToggleFavorite }: { product: Product, onToggle
           className="object-cover rounded-xl"
           data-ai-hint={product.imageHint}
         />
-        <Button 
-          variant="ghost" 
-          size="icon" 
+        <Button
+          variant="ghost"
+          size="icon"
           className={cn(
-            "absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors",
+            'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors',
             product.featured ? 'bg-red-500' : 'bg-white'
           )}
           onClick={handleFavoriteClick}
         >
-          <Heart className={cn("h-4 w-4", product.featured ? 'fill-white text-white' : 'text-gray-400')} />
+          <Heart
+            className={cn(
+              'h-4 w-4',
+              product.featured ? 'fill-white text-white' : 'text-gray-400'
+            )}
+          />
         </Button>
       </div>
       <div className="flex-grow flex flex-col h-20">
         <div className="h-14">
-            <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
-            <p className="text-xs text-gray-500 truncate">{product.source}</p>
+          <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
+          <p className="text-xs text-gray-500 truncate">{product.source}</p>
         </div>
         <div className="flex items-center justify-between mt-auto">
-            <p className="font-bold">${product.price.toFixed(2)}</p>
-            <Button size="icon" className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md">
+          <p className="font-bold">${product.price.toFixed(2)}</p>
+          <Button
+            size="icon"
+            className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md"
+          >
             <Plus className="h-5 w-5" />
-            </Button>
+          </Button>
         </div>
       </div>
     </Card>
@@ -180,25 +231,28 @@ function ProductCard({ product, onToggleFavorite }: { product: Product, onToggle
 }
 
 function FeaturedProductCard({ product }: { product: Product }) {
-    return (
-        <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
-            <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square">
-                <Image
-                    src={product.imageUrl}
-                    alt={product.name}
-                    fill
-                    className="object-cover rounded-xl"
-                    data-ai-hint={product.imageHint}
-                />
-            </div>
-            <div className="flex-grow h-[4.5rem]">
-                <h3 className="font-bold text-sm truncate">{product.name}</h3>
-                <p className="text-xs text-gray-500 truncate">{product.source}</p>
-                <p className="font-bold mt-1">${product.price.toFixed(2)}</p>
-            </div>
-            <Button size="icon" className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0">
-                <Plus className="h-5 w-5" />
-            </Button>
-        </Card>
-    );
+  return (
+    <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
+      <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square">
+        <Image
+          src={product.imageUrl}
+          alt={product.name}
+          fill
+          className="object-cover rounded-xl"
+          data-ai-hint={product.imageHint}
+        />
+      </div>
+      <div className="flex-grow h-[4.5rem]">
+        <h3 className="font-bold text-sm truncate">{product.name}</h3>
+        <p className="text-xs text-gray-500 truncate">{product.source}</p>
+        <p className="font-bold mt-1">${product.price.toFixed(2)}</p>
+      </div>
+      <Button
+        size="icon"
+        className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0"
+      >
+        <Plus className="h-5 w-5" />
+      </Button>
+    </Card>
+  );
 }
