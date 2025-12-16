@@ -146,7 +146,7 @@ export default function CategoriesPage() {
       </div>
 
       <Dialog open={!!editingCategory} onOpenChange={(isOpen) => !isOpen && setEditingCategory(null)}>
-        <DialogContent>
+        <DialogContent hideCloseButton>
           <DialogHeader>
             <DialogTitle>Edit Category</DialogTitle>
           </DialogHeader>
