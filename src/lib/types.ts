@@ -3,7 +3,7 @@ import { type LucideIcon } from 'lucide-react';
 export type Product = {
   id: string;
   name: string;
-  brand: string;
+  source: string;
   price: number;
   imageUrl: string;
   imageHint: string;

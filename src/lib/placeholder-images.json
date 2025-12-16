@@ -2,33 +2,33 @@
   "placeholderImages": [
     {
       "id": "product-1",
-      "description": "Astra Mordan Chair",
-      "imageUrl": "https://images.unsplash.com/photo-1762788256464-58c5ce026245?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb2Rlcm4lMjBjaGFpcnxlbnwwfHx8fDE3NjU4ODA1NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "modern chair"
+      "description": "Chocolate Lava Cake",
+      "imageUrl": "https://images.unsplash.com/photo-1542826438-c2e283c7a696?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaG9jb2xhdGUlMjBjYWtlfGVufDB8fHx8MTc2NzE1NzQxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate cake"
     },
     {
       "id": "product-2",
-      "description": "Luxury Mordan Chair",
-      "imageUrl": "https://images.unsplash.com/photo-1717435234552-78ece1f8722a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxncmVlbiUyMGNoYWlyfGVufDB8fHx8MTc2NTg4MTE4NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "green chair"
+      "description": "Strawberry Cheesecake",
+      "imageUrl": "https://images.unsplash.com/photo-1565791538833-3134ea4342a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHJhd2JlcnJ5JTIwY2hlZXNlY2FrZXxlbnwwfHx8fDE3NjcxNTc0NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "strawberry cheesecake"
     },
     {
       "id": "product-3",
-      "description": "Modern Chair",
-      "imageUrl": "https://images.unsplash.com/photo-1626788570274-9cfa21b90e73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhcm1jaGFpciUyMGdyZWVufGVufDB8fHx8MTc2NTg4MTE4NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "armchair green"
+      "description": "Grilled Salmon",
+      "imageUrl": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmlsbGVkJTIwc2FsbW9ufGVufDB8fHx8MTc2NzE1NzQ4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grilled salmon"
     },
     {
       "id": "product-4",
-      "description": "Minimalist Chair",
-      "imageUrl": "https://images.unsplash.com/photo-1592885331172-bf57d2281135?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwY2hhaXJ8ZW58MHx8fHwxNzY1ODI4NDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "minimalist chair"
+      "description": "Spaghetti Carbonara",
+      "imageUrl": "https://images.unsplash.com/photo-1629576405789-285d43a695b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzcGFnaGV0dGklMjBjYXJib25hcmF8ZW58MHx8fHwxNzY3MTU3NTA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spaghetti carbonara"
     },
     {
       "id": "product-5",
-      "description": "Stylish Lamp",
-      "imageUrl": "https://images.unsplash.com/photo-1509764986935-841accffc894?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHlsaXNoJTIwbGFtcHxlbnwwfHx8fDE3NjU4ODMxODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "stylish lamp"
+      "description": "Tiramisu",
+      "imageUrl": "https://images.unsplash.com/photo-1571680322279-a2685b39493f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0aXJhbWlzdXxlbnwwfHx8fDE3NjcxNTc1MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tiramisu"
     },
     {
       "id": "user-avatar",

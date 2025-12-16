@@ -58,7 +58,7 @@ export default function Home() {
       <section>
         <h1 className="font-serif text-4xl text-foreground/90">
           Find the<br />
-          <span className="font-bold">Best Furniture.</span>
+          <span className="font-bold">Best Recipes.</span>
         </h1>
       </section>
 
@@ -147,7 +147,7 @@ function ProductCard({ product, onToggleFavorite }: { product: Product, onToggle
       <div className="flex-grow flex flex-col h-20">
         <div className="h-14">
             <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
-            <p className="text-xs text-gray-500 truncate">{product.brand}</p>
+            <p className="text-xs text-gray-500 truncate">{product.source}</p>
         </div>
         <div className="flex items-center justify-between mt-auto">
             <p className="font-bold">${product.price.toFixed(2)}</p>
@@ -174,7 +174,7 @@ function FeaturedProductCard({ product }: { product: Product }) {
             </div>
             <div className="flex-grow h-[4.5rem]">
                 <h3 className="font-bold text-sm truncate">{product.name}</h3>
-                <p className="text-xs text-gray-500 truncate">{product.brand}</p>
+                <p className="text-xs text-gray-500 truncate">{product.source}</p>
                 <p className="font-bold mt-1">${product.price.toFixed(2)}</p>
             </div>
             <Button size="icon" className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0">

@@ -14,8 +14,8 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'FurniShop',
-  description: 'Find the Best Furniture.',
+  title: 'RecipeApp',
+  description: 'Find the Best Recipes.',
   viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
 };
 
