@@ -72,7 +72,7 @@ export default function Home() {
               </CarouselItem>
             ))}
             <CarouselItem className="basis-1/4 pl-2">
-              <Link href="/categories" className="flex-shrink-0">
+              <Link href="/categories" className="flex-shrink-0 w-full">
                 <Button variant="ghost" className="w-full aspect-square rounded-xl bg-white text-gray-400 flex flex-col items-center justify-center">
                     <Plus className="h-6 w-6" />
                 </Button>
