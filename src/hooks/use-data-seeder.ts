@@ -13,27 +13,19 @@ export function useDataSeeder() {
 
   useEffect(() => {
     const seedData = async () => {
+      // We still need the user to be authenticated to interact with Firestore,
+      // even if the rules are public. Anonymous auth handles this.
       if (!user || isSeeding) return;
 
       setIsSeeding(true);
 
       try {
-        const recipesCollection = collection(
-          firestore,
-          'users',
-          user.uid,
-          'recipes'
-        );
-        const categoriesCollection = collection(
-          firestore,
-          'users',
-          user.uid,
-          'categories'
-        );
+        const recipesCollection = collection(firestore, 'recipes');
+        const categoriesCollection = collection(firestore, 'categories');
 
         const recipesSnapshot = await getDocs(recipesCollection);
         if (recipesSnapshot.empty) {
-          console.log('Seeding recipes for new user...');
+          console.log('Seeding recipes...');
           for (const product of INITIAL_PRODUCTS) {
             addDocumentNonBlocking(recipesCollection, product);
           }
@@ -41,7 +33,7 @@ export function useDataSeeder() {
 
         const categoriesSnapshot = await getDocs(categoriesCollection);
         if (categoriesSnapshot.empty) {
-          console.log('Seeding categories for new user...');
+          console.log('Seeding categories...');
           for (const category of INITIAL_CATEGORIES) {
             addDocumentNonBlocking(categoriesCollection, category);
           }

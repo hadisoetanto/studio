@@ -4,7 +4,6 @@ import { useMemo } from 'react';
 import { type Category } from '@/lib/types';
 import {
   useCollection,
-  useUser,
   useFirestore,
   useMemoFirebase,
   addDocumentNonBlocking,
@@ -14,13 +13,11 @@ import {
 import { collection, doc, where, query, getDocs } from 'firebase/firestore';
 
 export function useCategories() {
-  const { user } = useUser();
   const firestore = useFirestore();
 
   const categoriesCollection = useMemoFirebase(() => {
-    if (!user) return null;
-    return collection(firestore, 'users', user.uid, 'categories');
-  }, [firestore, user]);
+    return collection(firestore, 'categories');
+  }, [firestore]);
 
   const {
     data: categoriesData,

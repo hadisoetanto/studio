@@ -84,18 +84,14 @@
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}/recipes/{recipeId}",
+        "path": "/recipes/{recipeId}",
         "definition": {
           "entityName": "Recipe",
           "schema": {
             "$ref": "#/backend/entities/Recipe"
           },
-          "description": "Stores recipes created by a specific user.",
+          "description": "Stores all recipes for the application, accessible by anyone.",
           "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user who created the recipe."
-            },
             {
               "name": "recipeId",
               "description": "The unique identifier for the recipe."
@@ -104,18 +100,14 @@
         }
       },
       {
-        "path": "/users/{userId}/categories/{categoryId}",
+        "path": "/categories/{categoryId}",
         "definition": {
           "entityName": "Category",
           "schema": {
             "$ref": "#/backend/entities/Category"
           },
-          "description": "Stores custom categories created by a specific user.",
+          "description": "Stores all categories for the application, accessible by anyone.",
           "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user who created the category."
-            },
             {
               "name": "categoryId",
               "description": "The unique identifier for the category."

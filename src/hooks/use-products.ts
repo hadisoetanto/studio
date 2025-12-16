@@ -16,9 +16,8 @@ export function useProducts() {
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {
-    if (!user) return null;
-    return collection(firestore, 'users', user.uid, 'recipes');
-  }, [firestore, user]);
+    return collection(firestore, 'recipes');
+  }, [firestore]);
 
   const {
     data: products,
@@ -27,29 +26,28 @@ export function useProducts() {
   } = useCollection<Product>(recipesCollection);
 
   const toggleFavorite = (id: string) => {
-    if (!user) return;
     const product = products?.find((p) => p.id === id);
     if (!product) return;
 
-    const recipeRef = doc(firestore, 'users', user.uid, 'recipes', id);
+    const recipeRef = doc(firestore, 'recipes', id);
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
 
   const deleteCategory = (categoryName: string) => {
-    if (!user || !products) return;
+    if (!products) return;
     products.forEach((p) => {
       if (p.category === categoryName) {
-        const recipeRef = doc(firestore, 'users', user.uid, 'recipes', p.id);
+        const recipeRef = doc(firestore, 'recipes', p.id);
         updateDocumentNonBlocking(recipeRef, { category: 'Uncategorized' });
       }
     });
   };
 
   const updateCategory = (oldCategoryName: string, newCategoryName: string) => {
-    if (!user || !products) return;
+    if (!products) return;
     products.forEach((p) => {
       if (p.category === oldCategoryName) {
-        const recipeRef = doc(firestore, 'users', user.uid, 'recipes', p.id);
+        const recipeRef = doc(firestore, 'recipes', p.id);
         updateDocumentNonBlocking(recipeRef, { category: newCategoryName });
       }
     });
