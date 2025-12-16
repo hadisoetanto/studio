@@ -25,7 +25,7 @@ const categoryIcons = [
 ];
 
 export default function Home() {
-  const { products, featuredProducts } = useProducts();
+  const { products, featuredProducts, toggleFavorite } = useProducts();
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const filteredProducts = selectedCategory === 'All' 
@@ -72,7 +72,7 @@ export default function Home() {
           <CarouselContent className="-ml-4">
             {filteredProducts.map((product) => (
               <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                <ProductCard product={product} />
+                <ProductCard product={product} onToggleFavorite={toggleFavorite} />
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -91,9 +91,7 @@ export default function Home() {
   );
 }
 
-function ProductCard({ product }: { product: Product }) {
-  const [isFavorite, setIsFavorite] = useState(false);
-
+function ProductCard({ product, onToggleFavorite }: { product: Product, onToggleFavorite: (id: string) => void }) {
   return (
     <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
       <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative">
@@ -109,11 +107,11 @@ function ProductCard({ product }: { product: Product }) {
           size="icon" 
           className={cn(
             "absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors",
-            isFavorite ? 'bg-red-500' : 'bg-white'
+            product.featured ? 'bg-red-500' : 'bg-white'
           )}
-          onClick={() => setIsFavorite(!isFavorite)}
+          onClick={() => onToggleFavorite(product.id)}
         >
-          <Heart className={cn("h-4 w-4", isFavorite ? 'fill-white text-white' : 'text-gray-400')} />
+          <Heart className={cn("h-4 w-4", product.featured ? 'fill-white text-white' : 'text-gray-400')} />
         </Button>
       </div>
       <div className="flex-grow flex flex-col">
