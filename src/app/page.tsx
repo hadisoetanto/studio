@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Heart, Plus, Search, Sofa, Lamp, Armchair, Table, ShowerHead } from 'lucide-react';
+import { Heart, Plus, Search, Sofa, Lamp, Armchair, Table } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -14,14 +14,21 @@ import {
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+const WardrobeIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M4 21V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v15"/><path d="M10 21v-5"/><path d="M14 21v-5"/><path d="M12 6V4"/><path d="M12 12h.01"/></svg>
+)
 
 const categoryIcons = [
   { name: 'Sofa', icon: Sofa },
   { name: 'Lamp', icon: Lamp },
   { name: 'Chair', icon: Armchair },
   { name: 'Table', icon: Table },
-  { name: 'Wardrobe', icon: ShowerHead }, // Using ShowerHead as a placeholder for Wardrobe
+  { name: 'Wardrobe', icon: WardrobeIcon }, 
 ];
+
+const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
 export default function Home() {
   const { products, featuredProducts } = useProducts();
@@ -31,7 +38,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen p-6 space-y-8">
       <header className="flex items-center justify-between">
         <Avatar>
-          <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User" />
+          <AvatarImage src={userAvatar?.imageUrl} alt="User" />
           <AvatarFallback>U</AvatarFallback>
         </Avatar>
         <Button variant="ghost" size="icon" className="bg-white rounded-full shadow-sm">
@@ -40,7 +47,7 @@ export default function Home() {
       </header>
 
       <section>
-        <h1 className="font-serif text-4xl text-gray-800">
+        <h1 className="font-serif text-4xl text-foreground/90">
           Find the<br />
           <span className="font-bold">Best Furniture.</span>
         </h1>
@@ -89,7 +96,7 @@ export default function Home() {
 function ProductCard({ product }: { product: Product }) {
   return (
     <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible">
-      <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-white/50 backdrop-blur-sm rounded-full text-red-500 hover:text-red-600 z-10">
+       <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-white/50 backdrop-blur-sm rounded-full text-red-400 hover:text-red-500 z-10">
         <Heart className="h-5 w-5 fill-current" />
       </Button>
       <div className="bg-gray-100 rounded-xl mb-3 aspect-[4/5] flex items-center justify-center">
