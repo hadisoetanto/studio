@@ -4,9 +4,10 @@ import { PlaceHolderImages } from './placeholder-images';
 const findImage = (id: string) => {
     const image = PlaceHolderImages.find(img => img.id === id);
     if (!image) {
+        // Provide a default placeholder if an image is not found
         return { imageUrl: "https://picsum.photos/seed/default/400/500", imageHint: "furniture placeholder" };
     }
-    return image;
+    return { imageUrl: image.imageUrl, imageHint: image.imageHint };
 };
 
 export const INITIAL_PRODUCTS: Product[] = [
@@ -55,8 +56,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Stylish Lamp',
     brand: 'Flos',
     price: 80.00,
-    imageUrl: findImage('product-5')?.imageUrl || 'https://picsum.photos/seed/product-5/400/400',
-    imageHint: findImage('product-5')?.imageHint || 'lamp',
+    imageUrl: findImage('product-5').imageUrl,
+    imageHint: findImage('product-5').imageHint,
     featured: false,
     category: 'Lamp',
   },

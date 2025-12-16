@@ -7,10 +7,7 @@ type ImagePlaceholderData = {
   imageHint: string;
 };
 
-type PlaceholderData = {
-    placeholderImages: ImagePlaceholderData[];
-}
-
-const typedData: PlaceholderData = data;
+// The JSON file has a root key 'placeholderImages' which is an array
+const typedData: { placeholderImages: ImagePlaceholderData[] } = data;
 
 export const PlaceHolderImages: ImagePlaceholderData[] = typedData.placeholderImages;

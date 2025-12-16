@@ -109,11 +109,11 @@ function ProductCard({ product }: { product: Product }) {
           size="icon" 
           className={cn(
             "absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors",
-            isFavorite ? 'bg-red-500 text-white' : 'bg-white text-gray-400'
+            isFavorite ? 'bg-red-500' : 'bg-white'
           )}
           onClick={() => setIsFavorite(!isFavorite)}
         >
-          <Heart className={cn("h-4 w-4", isFavorite && "fill-current text-white")} />
+          <Heart className={cn("h-4 w-4", isFavorite ? 'fill-white text-white' : 'text-gray-400')} />
         </Button>
       </div>
       <div className="flex-grow flex flex-col">
