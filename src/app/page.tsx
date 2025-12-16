@@ -130,8 +130,6 @@ export default function Home() {
                 >
                   <Icon
                     className="h-6 w-6"
-                    strokeWidth={selectedCategory === name ? 3 : undefined}
-                    color={selectedCategory === name ? 'black' : undefined}
                   />
                 </div>
               </CarouselItem>
