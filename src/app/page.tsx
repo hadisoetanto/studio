@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Heart, Plus, Search, Lamp, Armchair, List } from 'lucide-react';
+import { Heart, Plus, Search, Lamp, Armchair, List, PlusCircle } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -15,18 +15,23 @@ import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const categoryIcons = [
-  { name: 'All', icon: List },
-  { name: 'Chair', icon: Armchair },
-  { name: 'Lamp', icon: Lamp },
-];
+import Link from 'next/link';
+import { useCategories } from '@/hooks/use-categories';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
 export default function Home() {
   const { products, featuredProducts } = useProducts();
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const { categories } = useCategories();
+
+  const categoryIcons = [
+    { name: 'All', icon: List },
+    ...categories.slice(0, 2).map(cat => ({
+      name: cat.name,
+      icon: cat.name === 'Chair' ? Armchair : cat.name === 'Lamp' ? Lamp : List
+    }))
+  ];
 
   const filteredProducts = selectedCategory === 'All' 
     ? products 
@@ -65,6 +70,14 @@ export default function Home() {
             <Icon className="h-6 w-6" />
           </Button>
         ))}
+        <Link href="/categories">
+          <Button
+            variant="ghost"
+            className="flex items-center justify-center h-16 w-16 rounded-xl transition-colors duration-300 bg-white text-gray-400"
+          >
+            <Plus className="h-6 w-6" />
+          </Button>
+        </Link>
       </section>
 
       <section>

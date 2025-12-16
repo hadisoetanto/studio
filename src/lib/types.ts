@@ -9,6 +9,12 @@ export type Product = {
   category?: string;
 };
 
+export type Category = {
+  id: string;
+  name: string;
+};
+
+
 // Deprecated types from recipe app
 export type Ingredient = {
   id: string;
