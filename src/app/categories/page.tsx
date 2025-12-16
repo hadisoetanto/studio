@@ -17,6 +17,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import React from 'react';
 
 export default function CategoriesPage() {
   const { products } = useProducts();
@@ -27,6 +28,13 @@ export default function CategoriesPage() {
     }
     return products.filter(p => p.category === categoryName).length;
   };
+
+  const sortedCategories = React.useMemo(() => {
+    const allCategory = categoryIcons.find(c => c.name === 'All');
+    const otherCategories = categoryIcons.filter(c => c.name !== 'All');
+    otherCategories.sort((a, b) => a.name.localeCompare(b.name));
+    return allCategory ? [allCategory, ...otherCategories] : otherCategories;
+  }, []);
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
@@ -40,7 +48,7 @@ export default function CategoriesPage() {
       </header>
 
       <div className="space-y-4">
-        {categoryIcons.map(({ name, icon: Icon }) => (
+        {sortedCategories.map(({ name, icon: Icon }) => (
           <Card key={name} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
             <div className="flex items-center">
               <Icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
