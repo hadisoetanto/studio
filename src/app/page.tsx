@@ -55,26 +55,31 @@ export default function Home() {
       </section>
 
       <section>
-        <div className="flex items-center space-x-4 overflow-x-auto pb-2 -mx-6 px-6 no-scrollbar">
+        <Carousel opts={{ align: "start", loop: false, dragFree: true }} className="w-full">
+          <CarouselContent className="-ml-2">
             {displayCategories.map(({ name, icon: Icon }) => (
-            <Button
-                key={name}
-                variant="ghost"
-                onClick={() => setSelectedCategory(name)}
-                className={cn(
-                "flex-shrink-0 flex items-center justify-center h-20 w-20 rounded-xl transition-colors duration-300",
-                selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
-                )}
-            >
-                <Icon className="h-6 w-6" />
-            </Button>
+              <CarouselItem key={name} className="basis-1/4 pl-2">
+                <Button
+                    variant="ghost"
+                    onClick={() => setSelectedCategory(name)}
+                    className={cn(
+                    "flex-shrink-0 flex flex-col items-center justify-center w-full h-20 rounded-xl transition-colors duration-300",
+                    selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
+                    )}
+                >
+                    <Icon className="h-6 w-6" />
+                </Button>
+              </CarouselItem>
             ))}
-            <Link href="/categories" className="flex-shrink-0">
-              <Button variant="ghost" className="h-20 w-20 rounded-xl bg-white text-gray-400 flex items-center justify-center">
-                  <Plus className="h-6 w-6" />
-              </Button>
-            </Link>
-        </div>
+            <CarouselItem className="basis-1/4 pl-2">
+              <Link href="/categories" className="flex-shrink-0">
+                <Button variant="ghost" className="h-20 w-full rounded-xl bg-white text-gray-400 flex flex-col items-center justify-center">
+                    <Plus className="h-6 w-6" />
+                </Button>
+              </Link>
+            </CarouselItem>
+          </CarouselContent>
+        </Carousel>
       </section>
 
       <section>
