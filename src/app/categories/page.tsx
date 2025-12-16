@@ -33,9 +33,7 @@ export default function CategoriesPage() {
         {categoryIcons.map(({ name, icon: Icon }) => (
           <Card key={name} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
             <div className="flex items-center">
-              <div className="bg-gray-100 p-3 rounded-lg mr-4">
-                <Icon className="h-6 w-6 text-primary" />
-              </div>
+              <Icon className="h-8 w-8 text-primary mr-4" />
               <div>
                 <h2 className="font-semibold text-lg">{name}</h2>
                 <p className="text-sm text-gray-500">{getProductCountForCategory(name)} items</p>
