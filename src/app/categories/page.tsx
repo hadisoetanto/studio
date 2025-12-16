@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Pencil, Trash2 } from 'lucide-react';
+import { ChevronLeft, Pencil, Trash2, Plus } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
@@ -96,13 +96,18 @@ export default function CategoriesPage() {
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
-      <header className="flex items-center space-x-4">
-        <Link href="/" passHref>
-          <Button variant="ghost" size="icon">
-            <ChevronLeft className="h-6 w-6" />
-          </Button>
-        </Link>
-        <h1 className="font-serif text-2xl font-bold">Categories</h1>
+      <header className="flex items-center justify-between">
+        <div className="flex items-center space-x-4">
+          <Link href="/" passHref>
+            <Button variant="ghost" size="icon">
+              <ChevronLeft className="h-6 w-6" />
+            </Button>
+          </Link>
+          <h1 className="font-serif text-2xl font-bold">Categories</h1>
+        </div>
+        <Button variant="ghost" size="icon">
+          <Plus className="h-6 w-6" />
+        </Button>
       </header>
 
       <div className="space-y-4">
