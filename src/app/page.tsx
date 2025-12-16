@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Heart, Plus, Search, Lamp, Armchair, List } from 'lucide-react';
+import { Heart, Plus, Search } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -15,14 +15,10 @@ import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Link from 'next/link';
+import { categoryIcons } from '@/lib/categories';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
-
-const categoryIcons = [
-    { name: 'All', icon: List },
-    { name: 'Chair', icon: Armchair },
-    { name: 'Lamp', icon: Lamp },
-];
 
 export default function Home() {
   const { products, featuredProducts, toggleFavorite, loading } = useProducts();
@@ -70,9 +66,11 @@ export default function Home() {
                 <Icon className="h-6 w-6" />
             </Button>
             ))}
-            <Button variant="ghost" className="h-16 w-16 rounded-xl bg-white text-gray-400">
-                <Plus className="h-6 w-6" />
-            </Button>
+            <Link href="/categories">
+              <Button variant="ghost" className="h-16 w-16 rounded-xl bg-white text-gray-400">
+                  <Plus className="h-6 w-6" />
+              </Button>
+            </Link>
         </div>
       </section>
 
@@ -101,11 +99,9 @@ export default function Home() {
 }
 
 function ProductCard({ product, onToggleFavorite }: { product: Product, onToggleFavorite: (id: string) => void }) {
-  const [isFavorite, setIsFavorite] = useState(product.featured);
-
+  
   const handleFavoriteClick = () => {
     onToggleFavorite(product.id);
-    setIsFavorite(!isFavorite);
   };
 
   return (
@@ -123,16 +119,16 @@ function ProductCard({ product, onToggleFavorite }: { product: Product, onToggle
           size="icon" 
           className={cn(
             "absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors",
-            isFavorite ? 'bg-red-500' : 'bg-white'
+            product.featured ? 'bg-red-500' : 'bg-white'
           )}
           onClick={handleFavoriteClick}
         >
-          <Heart className={cn("h-4 w-4", isFavorite ? 'fill-white text-white' : 'text-gray-400')} />
+          <Heart className={cn("h-4 w-4", product.featured ? 'fill-white text-white' : 'text-gray-400')} />
         </Button>
       </div>
-      <div className="flex-grow flex flex-col">
+      <div className="flex-grow flex flex-col h-20">
         <div className="h-14">
-            <h3 className="font-bold text-sm truncate">{product.name}</h3>
+            <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
             <p className="text-xs text-gray-500 truncate">{product.brand}</p>
         </div>
         <div className="flex items-center justify-between mt-auto">
