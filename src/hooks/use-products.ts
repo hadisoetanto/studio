@@ -27,19 +27,28 @@ export function useProducts() {
     }
   }, []);
 
+  const saveProducts = (newProducts: Product[]) => {
+    setProducts(newProducts);
+    try {
+      localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(newProducts));
+    } catch (error) {
+      console.error("Failed to save to localStorage", error);
+    }
+  };
+
   const toggleFavorite = useCallback((id: string) => {
-    setProducts(prevProducts => {
-      const newProducts = prevProducts.map(p => 
-        p.id === id ? { ...p, featured: !p.featured } : p
-      );
-      try {
-        localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(newProducts));
-      } catch (error) {
-        console.error("Failed to save to localStorage", error);
-      }
-      return newProducts;
-    });
-  }, []);
+    const newProducts = products.map(p => 
+      p.id === id ? { ...p, featured: !p.featured } : p
+    );
+    saveProducts(newProducts);
+  }, [products]);
+
+  const deleteCategory = useCallback((categoryName: string) => {
+    const newProducts = products.map(p =>
+      p.category === categoryName ? { ...p, category: 'Uncategorized' } : p
+    );
+    saveProducts(newProducts);
+  }, [products]);
 
   const featuredProducts = products.filter(p => p.featured);
 
@@ -48,5 +57,6 @@ export function useProducts() {
     featuredProducts,
     loading,
     toggleFavorite,
+    deleteCategory,
   };
 }

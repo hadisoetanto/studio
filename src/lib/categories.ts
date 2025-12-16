@@ -1,7 +1,9 @@
-import { List, Armchair, Lamp } from 'lucide-react';
+import { List, Armchair, Lamp, Archive } from 'lucide-react';
+import { type Category } from './types';
 
-export const categoryIcons = [
+export const INITIAL_CATEGORIES: Category[] = [
     { name: 'All', icon: List },
     { name: 'Chair', icon: Armchair },
     { name: 'Lamp', icon: Lamp },
+    { name: 'Uncategorized', icon: Archive },
 ];

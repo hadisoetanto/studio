@@ -16,21 +16,24 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
-import { categoryIcons } from '@/lib/categories';
+import { useCategories } from '@/hooks/use-categories';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
 export default function Home() {
-  const { products, featuredProducts, toggleFavorite, loading } = useProducts();
+  const { products, featuredProducts, toggleFavorite, loading: productsLoading } = useProducts();
+  const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  if (loading) {
+  if (productsLoading || categoriesLoading) {
     return <div>Loading...</div>;
   }
 
   const filteredProducts = selectedCategory === 'All' 
     ? products 
     : products.filter(p => p.category?.toLowerCase() === selectedCategory.toLowerCase());
+
+  const displayCategories = categories.filter(c => c.name !== 'Uncategorized');
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8">
@@ -53,7 +56,7 @@ export default function Home() {
 
       <section className="flex items-center justify-between">
         <div className="flex items-center justify-start gap-4">
-            {categoryIcons.map(({ name, icon: Icon }) => (
+            {displayCategories.map(({ name, icon: Icon }) => (
             <Button
                 key={name}
                 variant="ghost"

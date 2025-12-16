@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { ChevronLeft, Pencil, Trash2 } from 'lucide-react';
-import { categoryIcons } from '@/lib/categories';
 import { Card } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
@@ -18,23 +17,34 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import React from 'react';
+import { useCategories } from '@/hooks/use-categories';
+import { type Category } from '@/lib/types';
 
 export default function CategoriesPage() {
-  const { products } = useProducts();
+  const { products, deleteCategory: deleteProductCategory } = useProducts();
+  const { categories, deleteCategory } = useCategories();
 
   const getProductCountForCategory = (categoryName: string) => {
     if (categoryName === 'All') {
       return products.length;
     }
+    if (categoryName === 'Uncategorized') {
+        return products.filter(p => p.category === 'Uncategorized' || !p.category).length;
+    }
     return products.filter(p => p.category === categoryName).length;
   };
 
+  const handleDelete = (category: Category) => {
+    deleteProductCategory(category.name);
+    deleteCategory(category.name);
+  };
+
   const sortedCategories = React.useMemo(() => {
-    const allCategory = categoryIcons.find(c => c.name === 'All');
-    const otherCategories = categoryIcons.filter(c => c.name !== 'All');
+    const allCategory = categories.find(c => c.name === 'All');
+    const otherCategories = categories.filter(c => c.name !== 'All');
     otherCategories.sort((a, b) => a.name.localeCompare(b.name));
     return allCategory ? [allCategory, ...otherCategories] : otherCategories;
-  }, []);
+  }, [categories]);
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
@@ -48,16 +58,16 @@ export default function CategoriesPage() {
       </header>
 
       <div className="space-y-4">
-        {sortedCategories.map(({ name, icon: Icon }) => (
-          <Card key={name} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
+        {sortedCategories.map((category) => (
+          <Card key={category.name} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
             <div className="flex items-center">
-              <Icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
+              <category.icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
               <div>
-                <h2 className="font-semibold text-lg">{name}</h2>
-                <p className="text-sm text-gray-500">{getProductCountForCategory(name)} items</p>
+                <h2 className="font-semibold text-lg">{category.name}</h2>
+                <p className="text-sm text-gray-500">{getProductCountForCategory(category.name)} items</p>
               </div>
             </div>
-            {name !== 'All' && (
+            {category.name !== 'All' && category.name !== 'Uncategorized' && (
               <div className="flex items-center space-x-2">
                 <Button variant="ghost" size="icon">
                   <Pencil className="h-5 w-5 text-gray-400" />
@@ -77,7 +87,7 @@ export default function CategoriesPage() {
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                       <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
+                      <AlertDialogAction onClick={() => handleDelete(category)} className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
