@@ -35,6 +35,7 @@ export default function Home() {
     useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
@@ -78,14 +79,14 @@ export default function Home() {
           <AvatarImage src={userAvatar?.imageUrl} alt="User" />
           <AvatarFallback>U</AvatarFallback>
         </Avatar>
-        <Popover>
+        <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
           <PopoverTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
               className="bg-white rounded-full shadow-sm"
             >
-              <Plus className="h-5 w-5 text-gray-500" />
+              <Plus className={cn("h-5 w-5", isPopoverOpen ? "text-black stroke-[3]" : "text-gray-500")} />
             </Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-40 p-2 bg-black text-white border-black">
