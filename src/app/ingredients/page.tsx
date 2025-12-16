@@ -57,6 +57,22 @@ export default function IngredientsPage() {
     currency: 'Rp',
   });
 
+  const formatNumber = (num: number | undefined | null) => {
+    if (num === null || num === undefined) return '';
+    return num.toLocaleString('en-US');
+  };
+
+  const parseNumber = (str: string) => {
+    const parsed = parseFloat(str.replace(/,/g, ''));
+    return isNaN(parsed) ? undefined : parsed;
+  };
+
+  const handleNumericChange = (setter: React.Dispatch<React.SetStateAction<Partial<Ingredient>>>, field: keyof Ingredient) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    const numericValue = parseNumber(value);
+    setter(d => ({ ...d, [field]: numericValue }));
+  };
+
   const displayIngredients: DisplayIngredient[] = useMemo(() => {
     return ingredients.map(i => ({
       ...i,
@@ -117,10 +133,10 @@ export default function IngredientsPage() {
   const renderIngredientDetails = (ingredient: DisplayIngredient) => {
     const details = [];
     if (ingredient.weight && ingredient.unit) {
-      details.push(`${ingredient.weight} ${ingredient.unit}`);
+      details.push(`${formatNumber(ingredient.weight)} ${ingredient.unit}`);
     }
     if (ingredient.price && ingredient.currency) {
-      details.push(`${ingredient.currency} ${ingredient.price.toFixed(2)}`);
+      details.push(`${ingredient.currency} ${formatNumber(ingredient.price)}`);
     }
     return details.join(' - ');
   }
@@ -158,20 +174,20 @@ export default function IngredientsPage() {
                   <SelectContent><div className="grid grid-cols-4 gap-2 p-2">{iconList.map((iconName) => { const IconComponent = iconMap[iconName]; return (<SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"><IconComponent className="h-5 w-5" /></SelectItem>); })}</div></SelectContent>
                 </Select>
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
+              <div className="grid grid-cols-5 items-center gap-4">
                 <Label htmlFor="add-weight" className="text-right">Weight</Label>
-                <div className="grid grid-cols-5 col-span-3 gap-2">
-                  <Input id="add-weight" type="number" value={newIngredientData.weight || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, weight: e.target.valueAsNumber }))} className="col-span-3 no-spinner" placeholder="e.g. 100" />
+                <div className="grid grid-cols-5 col-span-4 gap-2">
+                  <Input id="add-weight" type="text" value={formatNumber(newIngredientData.weight)} onChange={handleNumericChange(setNewIngredientData, 'weight')} className="col-span-3 no-spinner" placeholder="e.g. 100" />
                   <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
                     <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
                     <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
+              <div className="grid grid-cols-5 items-center gap-4">
                 <Label htmlFor="add-price" className="text-right">Price</Label>
-                <div className="grid grid-cols-5 col-span-3 gap-2">
-                  <Input id="add-price" type="number" value={newIngredientData.price || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, price: e.target.valueAsNumber }))} className="col-span-3 no-spinner" placeholder="e.g. 10.99" />
+                <div className="grid grid-cols-5 col-span-4 gap-2">
+                   <Input id="add-price" type="text" value={formatNumber(newIngredientData.price)} onChange={handleNumericChange(setNewIngredientData, 'price')} className="col-span-3 no-spinner" placeholder="e.g. 10.99" />
                   <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
                     <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
                     <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
@@ -242,20 +258,20 @@ export default function IngredientsPage() {
                 <SelectContent><div className="grid grid-cols-4 gap-2 p-2">{iconList.map((iconName) => { const IconComponent = iconMap[iconName]; return (<SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"><IconComponent className="h-5 w-5" /></SelectItem>); })}</div></SelectContent>
               </Select>
             </div>
-            <div className="grid grid-cols-4 items-center gap-4">
+            <div className="grid grid-cols-5 items-center gap-4">
               <Label htmlFor="edit-weight" className="text-right">Weight</Label>
-              <div className="grid grid-cols-5 col-span-3 gap-2">
-                <Input id="edit-weight" type="number" value={editIngredientData.weight || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, weight: e.target.valueAsNumber }))} className="col-span-3 no-spinner" />
+              <div className="grid grid-cols-5 col-span-4 gap-2">
+                <Input id="edit-weight" type="text" value={formatNumber(editIngredientData.weight)} onChange={handleNumericChange(setEditIngredientData, 'weight')} className="col-span-3 no-spinner" />
                 <Select value={editIngredientData.unit} onValueChange={(v) => setEditIngredientData(d => ({...d, unit: v as any}))}>
                   <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
                   <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-4 items-center gap-4">
+            <div className="grid grid-cols-5 items-center gap-4">
               <Label htmlFor="edit-price" className="text-right">Price</Label>
-              <div className="grid grid-cols-5 col-span-3 gap-2">
-                <Input id="edit-price" type="number" value={editIngredientData.price || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, price: e.target.valueAsNumber }))} className="col-span-3 no-spinner" />
+              <div className="grid grid-cols-5 col-span-4 gap-2">
+                <Input id="edit-price" type="text" value={formatNumber(editIngredientData.price)} onChange={handleNumericChange(setEditIngredientData, 'price')} className="col-span-3 no-spinner" />
                 <Select value={editIngredientData.currency} onValueChange={(v) => setEditIngredientData(d => ({ ...d, currency: v as any}))}>
                   <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
                   <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
