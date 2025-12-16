@@ -86,7 +86,7 @@ export default function Home() {
               size="icon"
               className="bg-white rounded-full shadow-sm"
             >
-              <Plus className={cn("h-5 w-5", isPopoverOpen ? "text-black stroke-[3]" : "text-gray-500")} />
+              <Plus className={cn("h-5 w-5 transition-transform duration-300", isPopoverOpen ? "rotate-45 text-black stroke-[3]" : "text-gray-500")} />
             </Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-40 p-2 bg-black text-white border-black">
