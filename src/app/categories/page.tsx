@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, Pencil, Trash2 } from 'lucide-react';
 import { categoryIcons } from '@/lib/categories';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -38,7 +38,14 @@ export default function CategoriesPage() {
                 <p className="text-sm text-gray-500">{getProductCountForCategory(name)} items</p>
               </div>
             </div>
-            <ChevronRight className="h-6 w-6 text-gray-400" />
+            <div className="flex items-center space-x-2">
+              <Button variant="ghost" size="icon">
+                <Pencil className="h-5 w-5 text-gray-400" />
+              </Button>
+              <Button variant="ghost" size="icon">
+                <Trash2 className="h-5 w-5 text-red-500" />
+              </Button>
+            </div>
           </Card>
         ))}
       </div>
