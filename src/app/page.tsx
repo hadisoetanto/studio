@@ -96,9 +96,6 @@ export default function Home() {
 function ProductCard({ product }: { product: Product }) {
   return (
     <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible">
-       <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-white/50 backdrop-blur-sm rounded-full text-red-400 hover:text-red-500 z-10">
-        <Heart className="h-5 w-5 fill-current" />
-      </Button>
       <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative">
         <Image
           src={product.imageUrl}
@@ -107,6 +104,9 @@ function ProductCard({ product }: { product: Product }) {
           className="object-cover rounded-xl"
           data-ai-hint={product.imageHint}
         />
+        <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-white/50 backdrop-blur-sm rounded-full text-red-400 hover:text-red-500 z-10">
+          <Heart className="h-5 w-5 fill-current" />
+        </Button>
       </div>
       <h3 className="font-bold text-sm">{product.name}</h3>
       <p className="text-xs text-gray-500">{product.brand}</p>
@@ -123,7 +123,7 @@ function ProductCard({ product }: { product: Product }) {
 function FeaturedProductCard({ product }: { product: Product }) {
     return (
         <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
-            <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative">
+            <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square">
                 <Image
                     src={product.imageUrl}
                     alt={product.name}
