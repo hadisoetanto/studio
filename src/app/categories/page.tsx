@@ -25,7 +25,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-  DialogClose,
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -148,7 +147,7 @@ export default function CategoriesPage() {
               <Plus className="h-6 w-6" />
             </Button>
           </DialogTrigger>
-          <DialogContent hideCloseButton>
+          <DialogContent>
             <DialogHeader className="text-center">
               <DialogTitle>Add New Category</DialogTitle>
             </DialogHeader>
@@ -189,7 +188,7 @@ export default function CategoriesPage() {
               </div>
             </div>
             <DialogFooter>
-                <Button type="button" variant="secondary" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
+              <Button type="button" variant="secondary" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
               <Button type="submit" onClick={handleAddCategory}>Save</Button>
             </DialogFooter>
           </DialogContent>
@@ -237,7 +236,7 @@ export default function CategoriesPage() {
       </div>
 
       <Dialog open={!!editingCategory} onOpenChange={(isOpen) => !isOpen && setEditingCategory(null)}>
-        <DialogContent hideCloseButton>
+        <DialogContent>
           <DialogHeader className="text-center">
             <DialogTitle>Edit Category</DialogTitle>
           </DialogHeader>
