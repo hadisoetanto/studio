@@ -99,7 +99,7 @@ function ProductCard({ product }: { product: Product }) {
        <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-white/50 backdrop-blur-sm rounded-full text-red-400 hover:text-red-500 z-10">
         <Heart className="h-5 w-5 fill-current" />
       </Button>
-      <div className="bg-gray-100 rounded-xl mb-3 aspect-[4/5] relative">
+      <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative">
         <Image
           src={product.imageUrl}
           alt={product.name}
