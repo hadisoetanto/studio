@@ -115,7 +115,7 @@ function ProductCard({ product }: { product: Product }) {
           )}
           onClick={() => setIsFavorite(!isFavorite)}
         >
-          <Heart className={cn("h-5 w-5", isFavorite && "fill-current")} />
+          <Heart className={cn("h-4 w-4", isFavorite && "fill-current")} />
         </Button>
       </div>
       <h3 className="font-bold text-sm">{product.name}</h3>
