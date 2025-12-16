@@ -97,7 +97,7 @@ function ProductCard({ product }: { product: Product }) {
   const [isFavorite, setIsFavorite] = useState(false);
 
   return (
-    <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible">
+    <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
       <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative">
         <Image
           src={product.imageUrl}
@@ -111,20 +111,24 @@ function ProductCard({ product }: { product: Product }) {
           size="icon" 
           className={cn(
             "absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors",
-            isFavorite ? 'bg-red-500 text-white' : 'bg-white text-gray-400'
+            isFavorite ? 'bg-red-500 text-white' : 'bg-white/80 text-gray-400 backdrop-blur-sm'
           )}
           onClick={() => setIsFavorite(!isFavorite)}
         >
           <Heart className={cn("h-4 w-4", isFavorite && "fill-current")} />
         </Button>
       </div>
-      <h3 className="font-bold text-sm">{product.name}</h3>
-      <p className="text-xs text-gray-500">{product.brand}</p>
-      <div className="flex items-center justify-between mt-2">
-        <p className="font-bold">${product.price.toFixed(2)}</p>
-        <Button size="icon" className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md">
-          <Plus className="h-5 w-5" />
-        </Button>
+      <div className="flex-grow flex flex-col">
+        <div className="h-14">
+            <h3 className="font-bold text-sm truncate">{product.name}</h3>
+            <p className="text-xs text-gray-500 truncate">{product.brand}</p>
+        </div>
+        <div className="flex items-center justify-between mt-auto">
+            <p className="font-bold">${product.price.toFixed(2)}</p>
+            <Button size="icon" className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md">
+            <Plus className="h-5 w-5" />
+            </Button>
+        </div>
       </div>
     </Card>
   );
@@ -142,9 +146,9 @@ function FeaturedProductCard({ product }: { product: Product }) {
                     data-ai-hint={product.imageHint}
                 />
             </div>
-            <div className="flex-grow">
-                <h3 className="font-bold text-sm">{product.name}</h3>
-                <p className="text-xs text-gray-500">{product.brand}</p>
+            <div className="flex-grow h-[4.5rem]">
+                <h3 className="font-bold text-sm truncate">{product.name}</h3>
+                <p className="text-xs text-gray-500 truncate">{product.brand}</p>
                 <p className="font-bold mt-1">${product.price.toFixed(2)}</p>
             </div>
             <Button size="icon" className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0">
