@@ -19,7 +19,7 @@ export default function CategoriesPage() {
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
-      <header className="flex flex-col items-start space-y-4">
+      <header className="flex items-center space-x-4">
         <Link href="/" passHref>
           <Button variant="ghost" size="icon">
             <ChevronLeft className="h-6 w-6" />
@@ -32,7 +32,7 @@ export default function CategoriesPage() {
         {categoryIcons.map(({ name, icon: Icon }) => (
           <Card key={name} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
             <div className="flex items-center">
-              <Icon className="h-6 w-6 text-[hsl(var(--app-blue))] mr-4" />
+              <Icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
               <div>
                 <h2 className="font-semibold text-lg">{name}</h2>
                 <p className="text-sm text-gray-500">{getProductCountForCategory(name)} items</p>
