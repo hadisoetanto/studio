@@ -6,6 +6,16 @@ import { categoryIcons } from '@/lib/categories';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 export default function CategoriesPage() {
   const { products } = useProducts();
@@ -42,9 +52,25 @@ export default function CategoriesPage() {
               <Button variant="ghost" size="icon">
                 <Pencil className="h-5 w-5 text-gray-400" />
               </Button>
-              <Button variant="ghost" size="icon">
-                <Trash2 className="h-5 w-5 text-red-500" />
-              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Trash2 className="h-5 w-5 text-red-500" />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This action cannot be undone. This will permanently delete the category and all associated products.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction>Continue</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
           </Card>
         ))}
