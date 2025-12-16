@@ -62,18 +62,16 @@ export default function Home() {
                 variant="ghost"
                 onClick={() => setSelectedCategory(name)}
                 className={cn(
-                "flex-shrink-0 flex flex-col items-center justify-center h-20 w-20 rounded-xl transition-colors duration-300 space-y-1",
+                "flex-shrink-0 flex items-center justify-center h-20 w-20 rounded-xl transition-colors duration-300",
                 selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
                 )}
             >
                 <Icon className="h-6 w-6" />
-                <span className="text-xs font-medium">{name}</span>
             </Button>
             ))}
             <Link href="/categories" className="flex-shrink-0">
-              <Button variant="ghost" className="h-20 w-20 rounded-xl bg-white text-gray-400 flex flex-col items-center justify-center space-y-1">
+              <Button variant="ghost" className="h-20 w-20 rounded-xl bg-white text-gray-400 flex items-center justify-center">
                   <Plus className="h-6 w-6" />
-                  <span className="text-xs font-medium">More</span>
               </Button>
             </Link>
         </div>
