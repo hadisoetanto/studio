@@ -8,6 +8,7 @@ import {
   useFirestore,
   useMemoFirebase,
   updateDocumentNonBlocking,
+  addDocumentNonBlocking,
 } from '@/firebase';
 import { collection, doc, query, where, getDocs } from 'firebase/firestore';
 
@@ -32,6 +33,22 @@ export function useProducts() {
     const recipeRef = doc(firestore, 'recipes', id);
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
+  
+  const addProduct = (newProductData: Omit<Product, 'id'>) => {
+    if (!recipesCollection) return;
+
+    const fullProductData = {
+        ...newProductData,
+        id: '', // Firestore will generate this
+        featured: false,
+        price: 0,
+        source: 'User',
+        imageHint: newProductData.name,
+    };
+
+    addDocumentNonBlocking(recipesCollection, fullProductData);
+  };
+
 
   const deleteCategory = (categoryName: string) => {
     if (!products) return;
@@ -64,5 +81,6 @@ export function useProducts() {
     toggleFavorite,
     deleteCategory,
     updateCategory,
+    addProduct,
   };
 }

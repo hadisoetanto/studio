@@ -9,6 +9,8 @@ export type Product = {
   imageHint: string;
   featured: boolean;
   category?: string;
+  ingredients?: string;
+  instructions?: string;
 };
 
 export type Category = {

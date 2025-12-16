@@ -38,6 +38,14 @@
         "category": {
           "type": "string",
           "description": "Category of the recipe."
+        },
+        "ingredients": {
+          "type": "string",
+          "description": "A list of ingredients for the recipe."
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Step-by-step instructions for preparing the recipe."
         }
       },
       "required": [
@@ -47,7 +55,9 @@
         "price",
         "imageUrl",
         "imageHint",
-        "featured"
+        "featured",
+        "ingredients",
+        "instructions"
       ]
     },
     "Category": {
