@@ -70,8 +70,8 @@ export default function Home() {
       </section>
 
       <section>
-        <Carousel opts={{ align: "start", loop: false }} className="w-full -ml-4">
-          <CarouselContent>
+        <Carousel opts={{ align: "start", loop: false }} className="w-full">
+          <CarouselContent className="-ml-4">
             {products.map((product) => (
               <CarouselItem key={product.id} className="basis-1/2 pl-4">
                 <ProductCard product={product} />
