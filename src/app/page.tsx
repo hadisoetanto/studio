@@ -21,6 +21,7 @@ import { iconMap } from '@/lib/icons';
 import { useAuth, useUser } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { Loader } from '@/components/ui/loader';
+import { useDataSeeder } from '@/hooks/use-data-seeder';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
@@ -31,6 +32,8 @@ export default function Home() {
 
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
+  
+  useDataSeeder();
 
   useEffect(() => {
     if (!isUserLoading && !user) {
