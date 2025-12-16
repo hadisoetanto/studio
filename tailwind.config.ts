@@ -9,9 +9,7 @@ export default {
   ],
   theme: {
     extend: {
-      spacing: {
-        '30': '7.5rem',
-      },
+      spacing: {},
       fontFamily: {
         body: ['var(--font-manrope)', 'sans-serif'],
         serif: ['var(--font-playfair-display)', 'serif'],

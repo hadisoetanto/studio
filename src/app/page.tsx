@@ -64,7 +64,7 @@ export default function Home() {
               selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
             )}
           >
-            <Icon className="h-30 w-30" />
+            <Icon className="h-8 w-8" />
           </Button>
         ))}
       </section>
