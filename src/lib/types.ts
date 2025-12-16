@@ -12,11 +12,13 @@ export type Product = {
 };
 
 export type Category = {
+    id: string;
     name: string;
     icon: string; // Icon name as string
 };
 
 export type DisplayCategory = {
+    id: string;
     name: string;
     icon: LucideIcon;
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import { Heart, Plus, Search } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
@@ -18,6 +18,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { useCategories } from '@/hooks/use-categories';
 import { iconMap } from '@/lib/icons';
+import { useAuth, useUser } from '@/firebase';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
@@ -25,6 +27,15 @@ export default function Home() {
   const { products, featuredProducts, toggleFavorite, loading: productsLoading } = useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      initiateAnonymousSignIn(auth);
+    }
+  }, [isUserLoading, user, auth]);
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories
@@ -35,7 +46,7 @@ export default function Home() {
       .filter(c => c.name !== 'Uncategorized');
   }, [categories]);
 
-  if (productsLoading || categoriesLoading) {
+  if (productsLoading || categoriesLoading || isUserLoading) {
     return <div>Loading...</div>;
   }
 

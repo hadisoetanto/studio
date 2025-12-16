@@ -1,120 +1,13 @@
-/**
- * Core Philosophy: This ruleset enforces a strict user-ownership model where all data,
- * including recipes and their associated ingredients, is stored in a private data tree
- * under a specific user's ID. Access to any document is granted only to the authenticated
- * user who is the owner of that data tree.
- *
- * Data Structure: The data is organized hierarchically. A top-level 'users' collection
- * serves as a container for user-specific data. Each user document, identified by their
- * UID (`/users/{userId}`), contains a 'recipes' subcollection. Each recipe document
- * (`/recipes/{recipeId}`) in turn contains an 'ingredients' subcollection.
- *
- * Key Security Decisions:
- * - Strict Ownership: A user can only read or write data located under their own
- *   `/users/{userId}` path. There is no concept of public or shared data.
- * - No User Listing: The rules do not allow querying the top-level 'users' collection,
- *   preventing any possibility of listing all application users.
- * - Path-Based Security: Authorization is based entirely on the document's path,
- *   specifically the `{userId}` wildcard. This avoids costly `get()` calls to other
- *   documents for authorization checks, making the rules highly performant.
- * - Relational Integrity: On document creation, rules validate that internal ID fields
- *   (e.g., `recipeId`) match the corresponding document ID in the path. On updates, these
- *   IDs are enforced as immutable to prevent re-associating documents.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ------------------------------------------------------------------------
-    // Helper Functions
-    // ------------------------------------------------------------------------
-
-    /**
-     * Returns true if the user is authenticated.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * Returns true if the authenticated user's UID matches the provided userId.
-     * This is the core of the ownership-based security model.
-     */
     function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
+      return request.auth != null && request.auth.uid == userId;
     }
 
-    /**
-     * Returns true if a document exists and the current user is the owner.
-     * Used for safe update and delete operations.
-     */
-    function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
-    }
-
-    /**
-     * Validates that a new Recipe document contains an 'id' field
-     * that matches the document ID from the path.
-     */
-    function isValidNewRecipe(recipeId) {
-      return request.resource.data.id == recipeId;
-    }
-
-    /**
-     * Enforces immutability of the Recipe's 'id' field during updates.
-     */
-    function isImmutableRecipe() {
-      return request.resource.data.id == resource.data.id;
-    }
-
-    /**
-     * Validates that a new Ingredient document contains 'id' and 'recipeId' fields
-     * that match the document IDs from the path.
-     */
-    function isValidNewIngredient(recipeId, ingredientId) {
-      return request.resource.data.id == ingredientId && request.resource.data.recipeId == recipeId;
-    }
-
-    /**
-     * Enforces immutability of the Ingredient's 'id' and 'recipeId' fields
-     * during updates.
-     */
-    function isImmutableIngredient() {
-      return request.resource.data.id == resource.data.id && request.resource.data.recipeId == resource.data.recipeId;
-    }
-
-    // ------------------------------------------------------------------------
-    // Collection Rules
-    // ------------------------------------------------------------------------
-
-    /**
-     * @description Rules for a user's private collection of recipes.
-     * @path        /users/{userId}/recipes/{recipeId}
-     * @allow       (create) A signed-in user creates a recipe in their own data tree.
-     * @deny        (get) A user tries to read a recipe belonging to another user.
-     * @principle   Restricts access to a user's own data tree.
-     */
-    match /users/{userId}/recipes/{recipeId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && isValidNewRecipe(recipeId);
-      allow update: if isExistingOwner(userId) && isImmutableRecipe();
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Rules for ingredients, which are sub-documents of a recipe.
-     * @path        /users/{userId}/recipes/{recipeId}/ingredients/{ingredientId}
-     * @allow       (update) The owner of the parent recipe updates an ingredient.
-     * @deny        (create) A user attempts to add an ingredient to another user's recipe.
-     * @principle   Inherits ownership from the parent document path.
-     */
-    match /users/{userId}/recipes/{recipeId}/ingredients/{ingredientId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && isValidNewIngredient(recipeId, ingredientId);
-      allow update: if isExistingOwner(userId) && isImmutableIngredient();
-      allow delete: if isExistingOwner(userId);
+    match /users/{userId}/{document=**} {
+      allow read, write: if isOwner(userId);
     }
   }
 }

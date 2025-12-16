@@ -1,8 +1,7 @@
 import { type Category } from './types';
 
-export const INITIAL_CATEGORIES: Category[] = [
-    { name: 'All', icon: 'List' },
+// This data is now used to seed the database for new users, but is not the primary source of truth.
+export const INITIAL_CATEGORIES: Omit<Category, 'id'>[] = [
     { name: 'Dessert', icon: 'Cake' },
     { name: 'Main Course', icon: 'Utensils' },
-    { name: 'Uncategorized', icon: 'Archive' },
 ];

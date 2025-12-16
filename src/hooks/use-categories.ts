@@ -1,85 +1,81 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useMemo } from 'react';
 import { type Category } from '@/lib/types';
-import { INITIAL_CATEGORIES } from '@/lib/categories';
-
-const CATEGORIES_STORAGE_KEY = 'furniShopCategories';
+import {
+  useCollection,
+  useUser,
+  useFirestore,
+  useMemoFirebase,
+  addDocumentNonBlocking,
+  deleteDocumentNonBlocking,
+  updateDocumentNonBlocking,
+} from '@/firebase';
+import { collection, doc, where, query, getDocs } from 'firebase/firestore';
 
 export function useCategories() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { user } = useUser();
+  const firestore = useFirestore();
 
-  useEffect(() => {
-    try {
-      const storedCategories = localStorage.getItem(CATEGORIES_STORAGE_KEY);
-      let loadedCategories: Category[];
-      if (storedCategories) {
-        loadedCategories = JSON.parse(storedCategories);
-      } else {
-        loadedCategories = INITIAL_CATEGORIES.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
-        localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(loadedCategories));
-      }
+  const categoriesCollection = useMemoFirebase(() => {
+    if (!user) return null;
+    return collection(firestore, 'users', user.uid, 'categories');
+  }, [firestore, user]);
 
-      // Ensure 'All' and 'Uncategorized' are always present and at the start/end.
-      const specialCategories = INITIAL_CATEGORIES.filter(c => c.name === 'All' || c.name === 'Uncategorized');
-      const userCategories = loadedCategories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
-      
-      const finalCategories = [
-        specialCategories.find(c => c.name === 'All')!,
-        ...userCategories,
-        specialCategories.find(c => c.name === 'Uncategorized')!,
-      ];
+  const {
+    data: categoriesData,
+    isLoading: loading,
+    error,
+  } = useCollection<Category>(categoriesCollection);
 
-      setCategories(finalCategories);
+  const categories = useMemo(() => {
+    const userCategories = categoriesData || [];
+    const specialCategories: Category[] = [
+      { id: 'all', name: 'All', icon: 'List' },
+      { id: 'uncategorized', name: 'Uncategorized', icon: 'Archive' },
+    ];
+    return [...specialCategories, ...userCategories];
+  }, [categoriesData]);
 
-    } catch (error) {
-      console.error("Failed to access localStorage", error);
-      setCategories(INITIAL_CATEGORIES);
-    } finally {
-      setLoading(false);
+  const addCategory = (name: string, icon: string) => {
+    if (!categoriesCollection) return;
+    // Don't add if it already exists
+    if (categories.find((c) => c.name.toLowerCase() === name.toLowerCase())) {
+      return;
     }
-  }, []);
-
-  const saveCategories = (newCategories: Category[]) => {
-    setCategories(newCategories);
-    try {
-        const storableCategories = newCategories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
-        localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(storableCategories));
-    } catch (error) {
-        console.error("Failed to save to localStorage", error);
-    }
+    addDocumentNonBlocking(categoriesCollection, { name, icon });
   };
 
-  const addCategory = useCallback((name: string, icon: string) => {
-    const uncategorizedIndex = categories.findIndex(c => c.name === 'Uncategorized');
-    const newCategory = { name, icon };
-    const newCategories = [
-        ...categories.slice(0, uncategorizedIndex),
-        newCategory,
-        ...categories.slice(uncategorizedIndex)
-    ];
-    saveCategories(newCategories);
-  }, [categories]);
-  
-  const deleteCategory = useCallback((name: string) => {
-    const newCategories = categories.filter(c => c.name !== name);
-    saveCategories(newCategories);
-  }, [categories]);
-
-  const updateCategory = useCallback((oldName: string, newName: string, newIcon?: string) => {
-    const newCategories = categories.map(c => {
-      if (c.name === oldName) {
-        return { ...c, name: newName, icon: newIcon || c.icon };
-      }
-      return c;
+  const deleteCategory = async (name: string) => {
+    if (!categoriesCollection) return;
+    const q = query(categoriesCollection, where('name', '==', name));
+    const querySnapshot = await getDocs(q);
+    querySnapshot.forEach((doc) => {
+      deleteDocumentNonBlocking(doc.ref);
     });
-    saveCategories(newCategories);
-  }, [categories]);
+  };
+
+  const updateCategory = async (
+    oldName: string,
+    newName: string,
+    newIcon?: string
+  ) => {
+    if (!categoriesCollection) return;
+    const q = query(categoriesCollection, where('name', '==', oldName));
+    const querySnapshot = await getDocs(q);
+    querySnapshot.forEach((document) => {
+      const updateData: { name: string; icon?: string } = { name: newName };
+      if (newIcon) {
+        updateData.icon = newIcon;
+      }
+      updateDocumentNonBlocking(document.ref, updateData);
+    });
+  };
 
   return {
     categories,
     loading,
+    error,
     addCategory,
     deleteCategory,
     updateCategory,

@@ -10,9 +10,9 @@ const findImage = (id: string) => {
     return { imageUrl: image.imageUrl, imageHint: image.imageHint };
 };
 
-export const INITIAL_PRODUCTS: Product[] = [
+// This data is now used to seed the database for new users, but is not the primary source of truth.
+export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
   {
-    id: '1',
     name: 'Chocolate Lava Cake',
     source: 'Gourmet Magazine',
     price: 15.99,
@@ -22,7 +22,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     category: 'Dessert',
   },
   {
-    id: '2',
     name: 'Strawberry Cheesecake',
     source: 'Bon Appétit',
     price: 12.50,
@@ -32,7 +31,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     category: 'Dessert',
   },
   {
-    id: '3',
     name: 'Grilled Salmon',
     source: 'Food & Wine',
     price: 25.00,
@@ -42,7 +40,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     category: 'Main Course',
   },
   {
-    id: '4',
     name: 'Spaghetti Carbonara',
     source: 'Saveur',
     price: 18.00,
@@ -52,7 +49,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     category: 'Main Course',
   },
   {
-    id: '5',
     name: 'Tiramisu',
     source: 'Epicurious',
     price: 10.00,

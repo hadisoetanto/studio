@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { Manrope, Playfair_Display } from 'next/font/google';
+import { FirebaseClientProvider } from '@/firebase';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -27,12 +28,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${manrope.variable} ${playfairDisplay.variable} font-body antialiased`}>
-        <div className="bg-background">
-            <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-hidden bg-transparent">
-              {children}
-            </main>
-        </div>
-        <Toaster />
+        <FirebaseClientProvider>
+          <div className="bg-background">
+              <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-hidden bg-transparent">
+                {children}
+              </main>
+          </div>
+          <Toaster />
+        </FirebaseClientProvider>
       </body>
     </html>
   );

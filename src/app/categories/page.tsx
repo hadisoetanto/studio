@@ -122,7 +122,7 @@ export default function CategoriesPage() {
     
     otherCategories.sort((a, b) => a.name.localeCompare(b.name));
     
-    const result = [];
+    const result: DisplayCategory[] = [];
     if (allCategory) result.push(allCategory);
     result.push(...otherCategories);
     if (uncategorizedCategory) result.push(uncategorizedCategory);

@@ -14,68 +14,70 @@
           "type": "string",
           "description": "Name of the recipe."
         },
-        "description": {
+        "source": {
           "type": "string",
-          "description": "A brief description of the recipe."
+          "description": "The source of the recipe (e.g., magazine, website)."
         },
-        "instructions": {
-          "type": "string",
-          "description": "Step-by-step instructions for preparing the recipe."
+        "price": {
+          "type": "number",
+          "description": "Estimated price of the recipe."
         },
-        "imageUri": {
+        "imageUrl": {
           "type": "string",
           "description": "URI of the recipe image.",
           "format": "uri"
         },
-        "ingredientIds": {
-          "type": "array",
-          "description": "References to Ingredients. (Relationship: Recipe 1:N Ingredient)",
-          "items": {
-            "type": "string"
-          }
+        "imageHint": {
+          "type": "string",
+          "description": "Hint for AI image generation."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the recipe is featured."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the recipe."
         }
       },
       "required": [
         "id",
         "name",
-        "description",
-        "instructions"
+        "source",
+        "price",
+        "imageUrl",
+        "imageHint",
+        "featured"
       ]
     },
-    "Ingredient": {
+    "Category": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Ingredient",
+      "title": "Category",
       "type": "object",
-      "description": "Represents an ingredient used in a recipe.",
+      "description": "Represents a recipe category.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the Ingredient entity."
+          "description": "Unique identifier for the Category entity."
         },
         "name": {
           "type": "string",
-          "description": "Name of the ingredient."
+          "description": "Name of the category."
         },
-        "quantity": {
+        "icon": {
           "type": "string",
-          "description": "Quantity of the ingredient (e.g., '1 cup', '2 tbsp')."
-        },
-        "recipeId": {
-          "type": "string",
-          "description": "Reference to Recipe. (Relationship: Recipe 1:N Ingredient)"
+          "description": "Name of the lucide-react icon for the category."
         }
       },
       "required": [
         "id",
         "name",
-        "quantity",
-        "recipeId"
+        "icon"
       ]
     }
   },
   "auth": {
     "providers": [
-      "password",
       "anonymous"
     ]
   },
@@ -88,7 +90,7 @@
           "schema": {
             "$ref": "#/backend/entities/Recipe"
           },
-          "description": "Stores recipes created by a specific user. Uses path-based ownership for simplified security rules.",
+          "description": "Stores recipes created by a specific user.",
           "params": [
             {
               "name": "userId",
@@ -102,30 +104,25 @@
         }
       },
       {
-        "path": "/users/{userId}/recipes/{recipeId}/ingredients/{ingredientId}",
+        "path": "/users/{userId}/categories/{categoryId}",
         "definition": {
-          "entityName": "Ingredient",
+          "entityName": "Category",
           "schema": {
-            "$ref": "#/backend/entities/Ingredient"
+            "$ref": "#/backend/entities/Category"
           },
-          "description": "Stores ingredients associated with a specific recipe. Nested under the recipe for hierarchical organization and ownership.",
+          "description": "Stores custom categories created by a specific user.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user who owns the recipe."
+              "description": "The unique identifier of the user who created the category."
             },
             {
-              "name": "recipeId",
-              "description": "The unique identifier for the recipe to which the ingredient belongs."
-            },
-            {
-              "name": "ingredientId",
-              "description": "The unique identifier for the ingredient."
+              "name": "categoryId",
+              "description": "The unique identifier for the category."
             }
           ]
         }
       }
-    ],
-    "reasoning": "The Firestore structure is designed to provide a secure, scalable, and manageable data model for the ChefSync application. It leverages path-based ownership for user-specific data and includes denormalization strategies to ensure authorization independence, which is crucial for robust security rules and atomic operations. The structure facilitates simple security rules that are easy to debug and maintain.  Specifically, user-created recipes and ingredients are stored under the `/users/{userId}` collection.  This approach adheres to the principle of path-based ownership, simplifying security rules. Because Ingredients are owned by Recipes, they are nested under each Recipe.  This structure supports the core features of the application, including recipe management, ingredient details, and the option to save data to Google Drive.\n\nAuthorization Independence is achieved by storing all data within user-specific subcollections, eliminating the need for `get()` calls to parent documents for authorization. Data Segregation ensures that documents with different access needs are stored in separate collections, further simplifying security rules and improving query performance. The structure inherently supports QAPs, as listing operations are scoped to user-owned data, ensuring that users can only access their own recipes and ingredients."
+    ]
   }
 }
