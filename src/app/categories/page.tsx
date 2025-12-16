@@ -38,10 +38,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from '@/hooks/use-toast';
+import { Loader } from '@/components/ui/loader';
 
 export default function CategoriesPage() {
-  const { products, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
-  const { categories, addCategory, deleteCategory, updateCategory } = useCategories();
+  const { products, loading: productsLoading, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
+  const { categories, loading: categoriesLoading, addCategory, deleteCategory, updateCategory } = useCategories();
   const { toast } = useToast();
   
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
@@ -129,6 +130,14 @@ export default function CategoriesPage() {
 
     return result;
   }, [displayCategories]);
+
+  if (productsLoading || categoriesLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
