@@ -39,17 +39,22 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { useIngredients } from '@/hooks/use-ingredients';
 
+const units = ['g', 'kg', 'ml', 'L', 'oz'];
+const currencies = ['Rp', '$'];
+
 export default function IngredientsPage() {
   const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient } = useIngredients();
   const { toast } = useToast();
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
-  const [editIngredientName, setEditIngredientName] = useState('');
-  const [editIngredientIcon, setEditIngredientIcon] = useState('');
+  const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [newIngredientName, setNewIngredientName] = useState('');
-  const [newIngredientIcon, setNewIngredientIcon] = useState(iconList[0]);
+  const [newIngredientData, setNewIngredientData] = useState<Partial<Ingredient>>({
+    icon: iconList[0],
+    unit: 'g',
+    currency: 'Rp',
+  });
 
   const displayIngredients: DisplayIngredient[] = useMemo(() => {
     return ingredients.map(i => ({
@@ -68,36 +73,30 @@ export default function IngredientsPage() {
 
   const handleEditClick = (ingredient: Ingredient) => {
     setEditingIngredient(ingredient);
-    setEditIngredientName(ingredient.name);
-    setEditIngredientIcon(ingredient.icon);
+    setEditIngredientData(ingredient);
   };
 
   const handleEditSaveChanges = () => {
-    if (editingIngredient) {
-      const finalNewName = editIngredientName.trim();
-      if (finalNewName && (finalNewName !== editingIngredient.name || editIngredientIcon !== editingIngredient.icon)) {
-        updateIngredient(editingIngredient.name, finalNewName, editIngredientIcon);
-        toast({
-            title: "Ingredient Updated",
-            description: `The ingredient "${editingIngredient.name}" has been updated.`,
-        });
-      }
+    if (editingIngredient && editIngredientData.name) {
+      updateIngredient(editingIngredient.name, editIngredientData);
+      toast({
+          title: "Ingredient Updated",
+          description: `The ingredient "${editingIngredient.name}" has been updated.`,
+      });
     }
     setEditingIngredient(null);
-    setEditIngredientName('');
-    setEditIngredientIcon('');
+    setEditIngredientData({});
   };
-
+  
   const handleAddIngredient = () => {
-    const finalNewName = newIngredientName.trim();
-    if (finalNewName && !ingredients.find(i => i.name.toLowerCase() === finalNewName.toLowerCase())) {
-        addIngredient(finalNewName, newIngredientIcon);
+    const { name, icon, weight, unit, price, currency } = newIngredientData;
+    if (name && icon && !ingredients.find(i => i.name.toLowerCase() === name.toLowerCase())) {
+        addIngredient({ name, icon, weight, unit, price, currency });
         toast({
             title: "Ingredient Added",
-            description: `The ingredient "${finalNewName}" has been created.`,
+            description: `The ingredient "${name}" has been created.`,
         });
-        setNewIngredientName('');
-        setNewIngredientIcon(iconList[0]);
+        setNewIngredientData({ icon: iconList[0], unit: 'g', currency: 'Rp' });
         setIsAddDialogOpen(false);
     }
   }
@@ -112,6 +111,17 @@ export default function IngredientsPage() {
         <Loader />
       </div>
     );
+  }
+
+  const renderIngredientDetails = (ingredient: DisplayIngredient) => {
+    const details = [];
+    if (ingredient.weight && ingredient.unit) {
+      details.push(`${ingredient.weight} ${ingredient.unit}`);
+    }
+    if (ingredient.price && ingredient.currency) {
+      details.push(`${ingredient.currency} ${ingredient.price.toFixed(2)}`);
+    }
+    return details.join(' - ');
   }
 
   return (
@@ -137,37 +147,30 @@ export default function IngredientsPage() {
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="add-name" className="text-right">
-                  Name
-                </Label>
-                <Input
-                  id="add-name"
-                  value={newIngredientName}
-                  onChange={(e) => setNewIngredientName(e.target.value)}
-                  className="col-span-3"
-                  placeholder="Ingredient name"
-                />
+                <Label htmlFor="add-name" className="text-right">Name</Label>
+                <Input id="add-name" value={newIngredientData.name || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, name: e.target.value }))} className="col-span-3" placeholder="Ingredient name" />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="add-icon" className="text-right">
-                  Icon
-                </Label>
-                <Select value={newIngredientIcon} onValueChange={setNewIngredientIcon}>
-                  <SelectTrigger className="col-span-3">
-                    <SelectValue placeholder="Select an icon" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <div className="grid grid-cols-4 gap-2 p-2">
-                      {iconList.map((iconName) => {
-                        const IconComponent = iconMap[iconName];
-                        return (
-                          <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
-                            <IconComponent className="h-5 w-5" />
-                          </SelectItem>
-                        );
-                      })}
-                    </div>
-                  </SelectContent>
+                <Label htmlFor="add-icon" className="text-right">Icon</Label>
+                <Select value={newIngredientData.icon} onValueChange={(v) => setNewIngredientData(d => ({ ...d, icon: v }))}>
+                  <SelectTrigger className="col-span-3"><SelectValue placeholder="Select an icon" /></SelectTrigger>
+                  <SelectContent><div className="grid grid-cols-4 gap-2 p-2">{iconList.map((iconName) => { const IconComponent = iconMap[iconName]; return (<SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"><IconComponent className="h-5 w-5" /></SelectItem>); })}</div></SelectContent>
+                </Select>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="add-weight" className="text-right">Weight</Label>
+                <Input id="add-weight" type="number" value={newIngredientData.weight || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, weight: e.target.valueAsNumber }))} className="col-span-2" placeholder="e.g. 100" />
+                <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
+                  <SelectTrigger className="col-span-1"><SelectValue /></SelectTrigger>
+                  <SelectContent>{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="add-price" className="text-right">Price</Label>
+                <Input id="add-price" type="number" value={newIngredientData.price || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, price: e.target.valueAsNumber }))} className="col-span-2" placeholder="e.g. 10.99" />
+                <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
+                  <SelectTrigger className="col-span-1"><SelectValue /></SelectTrigger>
+                  <SelectContent>{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
             </div>
@@ -186,6 +189,7 @@ export default function IngredientsPage() {
               <ingredient.icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
               <div>
                 <h2 className="font-semibold text-lg">{ingredient.name}</h2>
+                <p className="text-sm text-gray-500">{renderIngredientDetails(ingredient)}</p>
               </div>
             </div>
             <div className="flex items-center space-x-2">
@@ -223,36 +227,30 @@ export default function IngredientsPage() {
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="name" className="text-right">
-                Name
-              </Label>
-              <Input
-                id="name"
-                value={editIngredientName}
-                onChange={(e) => setEditIngredientName(e.target.value)}
-                className="col-span-3"
-              />
+              <Label htmlFor="edit-name" className="text-right">Name</Label>
+              <Input id="edit-name" value={editIngredientData.name || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, name: e.target.value }))} className="col-span-3" />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="icon" className="text-right">
-                Icon
-              </Label>
-              <Select value={editIngredientIcon} onValueChange={setEditIngredientIcon}>
-                <SelectTrigger className="col-span-3">
-                  <SelectValue placeholder="Select an icon" />
-                </SelectTrigger>
-                <SelectContent>
-                  <div className="grid grid-cols-4 gap-2 p-2">
-                    {iconList.map((iconName) => {
-                      const IconComponent = iconMap[iconName];
-                      return (
-                        <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
-                          <IconComponent className="h-5 w-5" />
-                        </SelectItem>
-                      );
-                    })}
-                  </div>
-                </SelectContent>
+              <Label htmlFor="edit-icon" className="text-right">Icon</Label>
+              <Select value={editIngredientData.icon} onValueChange={(v) => setEditIngredientData(d => ({ ...d, icon: v }))}>
+                <SelectTrigger className="col-span-3"><SelectValue placeholder="Select an icon" /></SelectTrigger>
+                <SelectContent><div className="grid grid-cols-4 gap-2 p-2">{iconList.map((iconName) => { const IconComponent = iconMap[iconName]; return (<SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"><IconComponent className="h-5 w-5" /></SelectItem>); })}</div></SelectContent>
+              </Select>
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="edit-weight" className="text-right">Weight</Label>
+              <Input id="edit-weight" type="number" value={editIngredientData.weight || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, weight: e.target.valueAsNumber }))} className="col-span-2" />
+              <Select value={editIngredientData.unit} onValueChange={(v) => setEditIngredientData(d => ({...d, unit: v as any}))}>
+                <SelectTrigger className="col-span-1"><SelectValue /></SelectTrigger>
+                <SelectContent>{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="edit-price" className="text-right">Price</Label>
+              <Input id="edit-price" type="number" value={editIngredientData.price || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, price: e.target.valueAsNumber }))} className="col-span-2" />
+              <Select value={editIngredientData.currency} onValueChange={(v) => setEditIngredientData(d => ({ ...d, currency: v as any}))}>
+                <SelectTrigger className="col-span-1"><SelectValue /></SelectTrigger>
+                <SelectContent>{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
               </Select>
             </div>
           </div>

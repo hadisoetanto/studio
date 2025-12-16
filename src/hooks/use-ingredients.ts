@@ -29,13 +29,13 @@ export function useIngredients() {
     return ingredientsData || [];
   }, [ingredientsData]);
 
-  const addIngredient = (name: string, icon: string) => {
+  const addIngredient = (ingredientData: Omit<Ingredient, 'id'>) => {
     if (!ingredientsCollection) return;
     // Don't add if it already exists
-    if (ingredients.find((i) => i.name.toLowerCase() === name.toLowerCase())) {
+    if (ingredients.find((i) => i.name.toLowerCase() === ingredientData.name.toLowerCase())) {
       return;
     }
-    addDocumentNonBlocking(ingredientsCollection, { name, icon });
+    addDocumentNonBlocking(ingredientsCollection, ingredientData);
   };
 
   const deleteIngredient = async (name: string) => {
@@ -49,18 +49,13 @@ export function useIngredients() {
 
   const updateIngredient = async (
     oldName: string,
-    newName: string,
-    newIcon?: string
+    ingredientData: Partial<Omit<Ingredient, 'id'>>
   ) => {
     if (!ingredientsCollection) return;
     const q = query(ingredientsCollection, where('name', '==', oldName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {
-      const updateData: { name: string; icon?: string } = { name: newName };
-      if (newIcon) {
-        updateData.icon = newIcon;
-      }
-      updateDocumentNonBlocking(document.ref, updateData);
+      updateDocumentNonBlocking(document.ref, ingredientData);
     });
   };
 

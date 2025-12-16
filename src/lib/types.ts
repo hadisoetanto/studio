@@ -29,10 +29,18 @@ export type Ingredient = {
     id: string;
     name: string;
     icon: string; // Icon name as string
+    weight?: number;
+    unit?: 'g' | 'kg' | 'ml' | 'L' | 'oz';
+    price?: number;
+    currency?: 'Rp' | '$';
 };
 
 export type DisplayIngredient = {
     id: string;
     name: string;
     icon: LucideIcon;
+    weight?: number;
+    unit?: 'g' | 'kg' | 'ml' | 'L' | 'oz';
+    price?: number;
+    currency?: 'Rp' | '$';
 };

@@ -102,6 +102,33 @@
         "icon": {
           "type": "string",
           "description": "Name of the lucide-react icon for the ingredient."
+        },
+        "weight": {
+          "type": "number",
+          "description": "Weight of the ingredient."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of measurement for the weight.",
+          "enum": [
+            "g",
+            "kg",
+            "ml",
+            "L",
+            "oz"
+          ]
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the ingredient."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency for the price.",
+          "enum": [
+            "Rp",
+            "$"
+          ]
         }
       },
       "required": [
