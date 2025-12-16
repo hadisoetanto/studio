@@ -13,5 +13,10 @@ export type Product = {
 
 export type Category = {
     name: string;
+    icon: string; // Icon name as string
+};
+
+export type DisplayCategory = {
+    name: string;
     icon: LucideIcon;
 };

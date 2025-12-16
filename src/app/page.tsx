@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { Heart, Plus, Search } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
-import { type Product } from '@/lib/types';
+import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import {
   Carousel,
@@ -17,6 +17,7 @@ import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { useCategories } from '@/hooks/use-categories';
+import { iconMap } from '@/lib/icons';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
@@ -25,6 +26,15 @@ export default function Home() {
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
 
+  const displayCategories: DisplayCategory[] = useMemo(() => {
+    return categories
+      .map(c => ({
+        ...c,
+        icon: iconMap[c.icon] || iconMap.Archive
+      }))
+      .filter(c => c.name !== 'Uncategorized');
+  }, [categories]);
+
   if (productsLoading || categoriesLoading) {
     return <div>Loading...</div>;
   }
@@ -32,8 +42,6 @@ export default function Home() {
   const filteredProducts = selectedCategory === 'All' 
     ? products 
     : products.filter(p => p.category?.toLowerCase() === selectedCategory.toLowerCase());
-
-  const displayCategories = categories.filter(c => c.name !== 'Uncategorized');
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8">
