@@ -24,3 +24,15 @@ export type DisplayCategory = {
     name: string;
     icon: LucideIcon;
 };
+
+export type Ingredient = {
+    id: string;
+    name: string;
+    icon: string; // Icon name as string
+};
+
+export type DisplayIngredient = {
+    id: string;
+    name: string;
+    icon: LucideIcon;
+};

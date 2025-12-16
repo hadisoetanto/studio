@@ -84,6 +84,31 @@
         "name",
         "icon"
       ]
+    },
+    "Ingredient": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Ingredient",
+      "type": "object",
+      "description": "Represents a recipe ingredient.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Ingredient entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the ingredient."
+        },
+        "icon": {
+          "type": "string",
+          "description": "Name of the lucide-react icon for the ingredient."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "icon"
+      ]
     }
   },
   "auth": {
@@ -121,6 +146,22 @@
             {
               "name": "categoryId",
               "description": "The unique identifier for the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/ingredients/{ingredientId}",
+        "definition": {
+          "entityName": "Ingredient",
+          "schema": {
+            "$ref": "#/backend/entities/Ingredient"
+          },
+          "description": "Stores all ingredients for the application, accessible by anyone.",
+          "params": [
+            {
+              "name": "ingredientId",
+              "description": "The unique identifier for the ingredient."
             }
           ]
         }

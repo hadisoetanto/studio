@@ -100,9 +100,11 @@ export default function Home() {
                 Recipes
               </Button>
             </Link>
-            <Button variant="ghost" className="justify-start text-white font-bold">
-              Ingredients
-            </Button>
+            <Link href="/ingredients" passHref>
+              <Button variant="ghost" className="justify-start text-white font-bold">
+                Ingredients
+              </Button>
+            </Link>
           </PopoverContent>
         </Popover>
       </header>
