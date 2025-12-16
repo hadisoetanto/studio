@@ -1,52 +1,34 @@
 {
   "placeholderImages": [
     {
-      "id": "recipe-1",
-      "description": "Spaghetti Carbonara",
-      "imageUrl": "https://images.unsplash.com/photo-1685791178848-1006343c45a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwYXN0YSUyMGZvb2R8ZW58MHx8fHwxNzY1ODA1ODYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pasta food"
+      "id": "product-1",
+      "description": "Astra Mordan Chair",
+      "imageUrl": "https://images.unsplash.com/photo-1762788256464-58c5ce026245?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb2Rlcm4lMjBjaGFpcnxlbnwwfHx8fDE3NjU4ODA1NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern chair"
     },
     {
-      "id": "recipe-2",
-      "description": "Chicken Curry",
-      "imageUrl": "https://images.unsplash.com/photo-1723208841184-3d91ba244c60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjdXJyeSUyMGZvb2R8ZW58MHx8fHwxNzY1Nzk2ODE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "curry food"
+      "id": "product-2",
+      "description": "Luxury Mordan Chair",
+      "imageUrl": "https://images.unsplash.com/photo-1717435234552-78ece1f8722a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxncmVlbiUyMGNoYWlyfGVufDB8fHx8MTc2NTg4MTE4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green chair"
     },
     {
-      "id": "recipe-3",
-      "description": "Chocolate Cake",
-      "imageUrl": "https://images.unsplash.com/photo-1642588355539-1fa4ebb910c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYWtlJTIwZGVzc2VydHxlbnwwfHx8fDE3NjU4NTg0OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cake dessert"
+      "id": "product-3",
+      "description": "Modern Chair",
+      "imageUrl": "https://images.unsplash.com/photo-1626788570274-9cfa21b90e73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhcm1jaGFpciUyMGdyZWVufGVufDB8fHx8MTc2NTg4MTE4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "armchair green"
     },
     {
-      "id": "recipe-4",
-      "description": "Avocado Toast",
-      "imageUrl": "https://images.unsplash.com/photo-1559057754-8fce8154da67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dG9hc3QlMjBicmVha2Zhc3R8ZW58MHx8fHwxNzY1ODgxMDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "toast breakfast"
+      "id": "product-4",
+      "description": "Minimalist Chair",
+      "imageUrl": "https://images.unsplash.com/photo-1592885331172-bf57d2281135?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwY2hhaXJ8ZW58MHx8fHwxNzY1ODI4NDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimalist chair"
     },
     {
-      "id": "recipe-5",
-      "description": "Beef Steak",
-      "imageUrl": "https://images.unsplash.com/photo-1738010710731-51432d151804?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzdGVhayUyMG1lYXR8ZW58MHx8fHwxNzY1ODgxMDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "steak meat"
-    },
-    {
-      "id": "recipe-6",
-      "description": "Caesar Salad",
-      "imageUrl": "https://images.unsplash.com/photo-1692194741267-3df1119973ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzYWxhZCUyMGhlYWx0aHl8ZW58MHx8fHwxNzY1ODI1NDgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "salad healthy"
-    },
-    {
-      "id": "recipe-7",
-      "description": "Pancakes",
-      "imageUrl": "https://images.unsplash.com/photo-1627876680112-4071fd0e50f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwYW5jYWtlcyUyMGJyZWFrZmFzdHxlbnwwfHx8fDE3NjU4NzEyNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pancakes breakfast"
-    },
-    {
-      "id": "recipe-8",
-      "description": "Salmon Fillet",
-      "imageUrl": "https://images.unsplash.com/photo-1691200513469-ba51b64907dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzYWxtb24lMjBzZWFmb29kfGVufDB8fHx8MTc2NTg4MTAxMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "salmon seafood"
+      "id": "user-avatar",
+      "description": "User Avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjU4NjUxMjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
     }
   ]
 }

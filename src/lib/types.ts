@@ -1,3 +1,14 @@
+export type Product = {
+  id: string;
+  name: string;
+  brand: string;
+  price: number;
+  imageUrl: string;
+  imageHint: string;
+  featured: boolean;
+};
+
+// Deprecated types from recipe app
 export type Ingredient = {
   id: string;
   name: string;
