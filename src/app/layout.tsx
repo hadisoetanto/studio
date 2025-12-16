@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${manrope.variable} ${playfairDisplay.variable} font-body antialiased`}>
-        <div className="bg-gradient-to-br from-green-50 via-white to-white">
+        <div className="bg-background">
             <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-hidden bg-transparent">
               {children}
             </main>
