@@ -54,30 +54,33 @@ export default function Home() {
         </h1>
       </section>
 
-      <section className="flex items-center justify-between">
-        <div className="flex items-center justify-start gap-4">
+      <section>
+        <div className="flex items-center space-x-4 overflow-x-auto pb-2 -mx-6 px-6">
             {displayCategories.map(({ name, icon: Icon }) => (
             <Button
                 key={name}
                 variant="ghost"
                 onClick={() => setSelectedCategory(name)}
                 className={cn(
-                "flex items-center justify-center h-16 w-16 rounded-xl transition-colors duration-300",
+                "flex-shrink-0 flex flex-col items-center justify-center h-20 w-20 rounded-xl transition-colors duration-300 space-y-1",
                 selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
                 )}
             >
                 <Icon className="h-6 w-6" />
+                <span className="text-xs font-medium">{name}</span>
             </Button>
             ))}
-            <Link href="/categories">
-              <Button variant="ghost" className="h-16 w-16 rounded-xl bg-white text-gray-400">
+            <Link href="/categories" className="flex-shrink-0">
+              <Button variant="ghost" className="h-20 w-20 rounded-xl bg-white text-gray-400 flex flex-col items-center justify-center space-y-1">
                   <Plus className="h-6 w-6" />
+                  <span className="text-xs font-medium">More</span>
               </Button>
             </Link>
         </div>
       </section>
 
       <section>
+        <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
         <Carousel opts={{ align: "start", loop: false }} className="w-full">
           <CarouselContent className="-ml-4">
             {filteredProducts.map((product) => (
@@ -103,7 +106,9 @@ export default function Home() {
 
 function ProductCard({ product, onToggleFavorite }: { product: Product, onToggleFavorite: (id: string) => void }) {
   
-  const handleFavoriteClick = () => {
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     onToggleFavorite(product.id);
   };
 
