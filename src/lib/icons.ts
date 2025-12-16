@@ -55,6 +55,7 @@ import {
   Circle,
   Triangle,
   Pentagon,
+  Wine,
 } from 'lucide-react';
 
 export const iconMap: { [key: string]: LucideIcon } = {
@@ -113,6 +114,7 @@ export const iconMap: { [key: string]: LucideIcon } = {
   Circle,
   Triangle,
   Pentagon,
+  Wine,
 };
 
 export const iconList = Object.keys(iconMap).sort();
