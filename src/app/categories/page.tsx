@@ -38,6 +38,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from '@/lib/utils';
 
 export default function CategoriesPage() {
   const { products, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
@@ -164,7 +165,7 @@ export default function CategoriesPage() {
                       {iconList.map((iconName) => {
                         const IconComponent = iconMap[iconName];
                         return (
-                          <SelectItem key={iconName} value={iconName} className="p-2 justify-center">
+                          <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
                             <IconComponent className="h-5 w-5" />
                           </SelectItem>
                         );
@@ -252,7 +253,7 @@ export default function CategoriesPage() {
                     {iconList.map((iconName) => {
                       const IconComponent = iconMap[iconName];
                       return (
-                        <SelectItem key={iconName} value={iconName} className="p-2 justify-center">
+                        <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
                           <IconComponent className="h-5 w-5" />
                         </SelectItem>
                       );
