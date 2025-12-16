@@ -135,7 +135,7 @@ export default function CategoriesPage() {
             </Button>
           </DialogTrigger>
           <DialogContent hideCloseButton>
-            <DialogHeader>
+            <DialogHeader className="text-center">
               <DialogTitle>Add New Category</DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
@@ -224,7 +224,7 @@ export default function CategoriesPage() {
 
       <Dialog open={!!editingCategory} onOpenChange={(isOpen) => !isOpen && setEditingCategory(null)}>
         <DialogContent hideCloseButton>
-          <DialogHeader>
+          <DialogHeader className="text-center">
             <DialogTitle>Edit Category</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
