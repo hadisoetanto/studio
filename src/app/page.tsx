@@ -91,12 +91,12 @@ export default function Home() {
           </PopoverTrigger>
           <PopoverContent align="end" className="w-40 p-2 bg-black text-white border-black">
             <Link href="/categories" passHref>
-              <Button variant="ghost" className="w-full justify-start text-white hover:bg-gray-800 hover:text-white font-bold">
+              <Button variant="ghost" className="w-full justify-start text-white font-bold">
                 Categories
               </Button>
             </Link>
             <Link href="/recipes" passHref>
-              <Button variant="ghost" className="w-full justify-start text-white hover:bg-gray-800 hover:text-white font-bold">
+              <Button variant="ghost" className="w-full justify-start text-white font-bold">
                 Recipes
               </Button>
             </Link>
