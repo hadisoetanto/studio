@@ -22,7 +22,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 92%;
     --input: 0 0% 92%;
-    --ring: 0 0% 65%;
+    --ring: 221 83% 53%;
     --radius: 0.8rem;
     --app-blue: 221 83% 53%;
   }
@@ -45,7 +45,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --ring: 221 83% 53%;
     --app-blue: 221 83% 53%;
   }
 }
