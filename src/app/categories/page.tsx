@@ -40,10 +40,10 @@ export default function CategoriesPage() {
             </div>
             <div className="flex items-center space-x-2">
               <Button variant="ghost" size="icon">
-                <Pencil className="h-5 w-5 text-gray-400" />
+                <Pencil className="h-4 w-4 text-gray-400" />
               </Button>
               <Button variant="ghost" size="icon">
-                <Trash2 className="h-5 w-5 text-red-500" />
+                <Trash2 className="h-4 w-4 text-red-500" />
               </Button>
             </div>
           </Card>
