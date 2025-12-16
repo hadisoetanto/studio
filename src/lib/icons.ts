@@ -51,6 +51,10 @@ import {
   Archive,
   Armchair,
   Lamp,
+  Square,
+  Circle,
+  Triangle,
+  Pentagon,
 } from 'lucide-react';
 
 export const iconMap: { [key: string]: LucideIcon } = {
@@ -105,6 +109,10 @@ export const iconMap: { [key: string]: LucideIcon } = {
   Archive,
   Armchair,
   Lamp,
+  Square,
+  Circle,
+  Triangle,
+  Pentagon,
 };
 
 export const iconList = Object.keys(iconMap).sort();
