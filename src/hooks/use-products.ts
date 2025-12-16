@@ -9,7 +9,7 @@ import {
   useMemoFirebase,
   updateDocumentNonBlocking,
 } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
+import { collection, doc, query, where, getDocs } from 'firebase/firestore';
 
 export function useProducts() {
   const { user } = useUser();
@@ -43,13 +43,12 @@ export function useProducts() {
     });
   };
 
-  const updateCategory = (oldCategoryName: string, newCategoryName: string) => {
-    if (!products) return;
-    products.forEach((p) => {
-      if (p.category === oldCategoryName) {
-        const recipeRef = doc(firestore, 'recipes', p.id);
-        updateDocumentNonBlocking(recipeRef, { category: newCategoryName });
-      }
+  const updateCategory = async (oldCategoryName: string, newCategoryName: string) => {
+    if (!recipesCollection) return;
+    const q = query(recipesCollection, where('category', '==', oldCategoryName));
+    const querySnapshot = await getDocs(q);
+    querySnapshot.forEach((document) => {
+      updateDocumentNonBlocking(document.ref, { category: newCategoryName });
     });
   };
 
