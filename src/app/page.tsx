@@ -20,6 +20,7 @@ import { useCategories } from '@/hooks/use-categories';
 import { iconMap } from '@/lib/icons';
 import { useAuth, useUser } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
+import { Loader } from '@/components/ui/loader';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
@@ -47,7 +48,11 @@ export default function Home() {
   }, [categories]);
 
   if (productsLoading || categoriesLoading || isUserLoading) {
-    return <div>Loading...</div>;
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader />
+      </div>
+    );
   }
 
   const filteredProducts = selectedCategory === 'All' 
