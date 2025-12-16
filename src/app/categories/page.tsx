@@ -38,11 +38,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export default function CategoriesPage() {
   const { products, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
   const { categories, addCategory, deleteCategory, updateCategory } = useCategories();
+  const { toast } = useToast();
   
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [editCategoryName, setEditCategoryName] = useState('');
@@ -72,6 +73,10 @@ export default function CategoriesPage() {
   const handleDelete = (category: Category) => {
     deleteProductCategory(category.name);
     deleteCategory(category.name);
+    toast({
+        title: "Category Deleted",
+        description: `The category "${category.name}" has been deleted.`,
+    });
   };
 
   const handleEditClick = (category: Category) => {
@@ -86,6 +91,10 @@ export default function CategoriesPage() {
       if (finalNewName && (finalNewName !== editingCategory.name || editCategoryIcon !== editingCategory.icon)) {
         updateProductCategory(editingCategory.name, finalNewName);
         updateCategory(editingCategory.name, finalNewName, editCategoryIcon);
+        toast({
+            title: "Category Updated",
+            description: `The category "${editingCategory.name}" has been updated.`,
+        });
       }
     }
     setEditingCategory(null);
@@ -97,6 +106,10 @@ export default function CategoriesPage() {
     const finalNewName = newCategoryName.trim();
     if (finalNewName && !categories.find(c => c.name.toLowerCase() === finalNewName.toLowerCase())) {
         addCategory(finalNewName, newCategoryIcon);
+        toast({
+            title: "Category Added",
+            description: `The category "${finalNewName}" has been created.`,
+        });
         setNewCategoryName('');
         setNewCategoryIcon(iconList[0]);
         setIsAddDialogOpen(false);
