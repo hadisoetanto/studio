@@ -55,7 +55,7 @@ export default function Home() {
       </section>
 
       <section>
-        <div className="flex items-center space-x-4 overflow-x-auto pb-2 -mx-6 px-6">
+        <div className="flex items-center space-x-4 overflow-x-auto pb-2 -mx-6 px-6 no-scrollbar">
             {displayCategories.map(({ name, icon: Icon }) => (
             <Button
                 key={name}
