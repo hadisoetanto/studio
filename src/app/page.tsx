@@ -89,7 +89,7 @@ export default function Home() {
               <Plus className={cn("h-5 w-5 transition-transform duration-300", isPopoverOpen ? "rotate-45 text-black stroke-[3]" : "text-gray-500")} />
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-40 p-2 bg-black text-white border-black">
+          <PopoverContent align="end" className="w-auto p-2 bg-black text-white border-black">
             <Link href="/categories" passHref>
               <Button variant="ghost" className="w-full justify-start text-white font-bold">
                 Categories
@@ -100,6 +100,9 @@ export default function Home() {
                 Recipes
               </Button>
             </Link>
+            <Button variant="ghost" className="w-full justify-start text-white font-bold">
+              Ingredients
+            </Button>
           </PopoverContent>
         </Popover>
       </header>
