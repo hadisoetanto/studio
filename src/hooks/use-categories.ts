@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { type Category } from '@/lib/types';
 import { INITIAL_CATEGORIES } from '@/lib/categories';
+import { List } from 'lucide-react';
 
 const CATEGORIES_STORAGE_KEY = 'furniShopCategories';
 
@@ -13,17 +14,25 @@ export function useCategories() {
   useEffect(() => {
     try {
       const storedCategories = localStorage.getItem(CATEGORIES_STORAGE_KEY);
+      let loadedCategories: Category[];
       if (storedCategories) {
-        // We need to re-assign icons as they are not stored in JSON
-        const parsedCategories = JSON.parse(storedCategories).map((c: { name: string }) => {
+        const parsedCategories: { name: string }[] = JSON.parse(storedCategories);
+        
+        loadedCategories = parsedCategories.map((c) => {
             const initialCategory = INITIAL_CATEGORIES.find(ic => ic.name === c.name);
             return { ...c, icon: initialCategory ? initialCategory.icon : INITIAL_CATEGORIES.find(ic => ic.name === 'Uncategorized')!.icon };
         });
-        setCategories(parsedCategories);
+
+        // Ensure "All" category is always present
+        if (!loadedCategories.find(c => c.name === 'All')) {
+          loadedCategories.unshift({ name: 'All', icon: List });
+        }
+
       } else {
-        setCategories(INITIAL_CATEGORIES);
+        loadedCategories = INITIAL_CATEGORIES;
         localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(INITIAL_CATEGORIES.map(({ name }) => ({ name }))));
       }
+      setCategories(loadedCategories);
     } catch (error) {
       console.error("Failed to access localStorage", error);
       setCategories(INITIAL_CATEGORIES);
@@ -36,7 +45,9 @@ export function useCategories() {
     setCategories(newCategories);
     try {
         // Only store the name, as the icon is a function and can't be serialized
-        localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(newCategories.map(({ name }) => ({ name }))));
+        // Also, don't store "All" category to prevent duplicates on load
+        const storableCategories = newCategories.filter(c => c.name !== 'All').map(({ name }) => ({ name }));
+        localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(storableCategories));
     } catch (error) {
         console.error("Failed to save to localStorage", error);
     }
