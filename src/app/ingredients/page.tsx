@@ -159,7 +159,7 @@ export default function IngredientsPage() {
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="add-weight" className="text-right">Weight</Label>
-                <Input id="add-weight" type="number" value={newIngredientData.weight || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, weight: e.target.valueAsNumber }))} className="col-span-2" placeholder="e.g. 100" />
+                <Input id="add-weight" type="number" value={newIngredientData.weight || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, weight: e.target.valueAsNumber }))} className="col-span-2 no-spinner" placeholder="e.g. 100" />
                 <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
                   <SelectTrigger className="col-span-1"><SelectValue /></SelectTrigger>
                   <SelectContent>{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
@@ -167,7 +167,7 @@ export default function IngredientsPage() {
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="add-price" className="text-right">Price</Label>
-                <Input id="add-price" type="number" value={newIngredientData.price || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, price: e.target.valueAsNumber }))} className="col-span-2" placeholder="e.g. 10.99" />
+                <Input id="add-price" type="number" value={newIngredientData.price || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, price: e.target.valueAsNumber }))} className="col-span-2 no-spinner" placeholder="e.g. 10.99" />
                 <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
                   <SelectTrigger className="col-span-1"><SelectValue /></SelectTrigger>
                   <SelectContent>{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
@@ -239,7 +239,7 @@ export default function IngredientsPage() {
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="edit-weight" className="text-right">Weight</Label>
-              <Input id="edit-weight" type="number" value={editIngredientData.weight || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, weight: e.target.valueAsNumber }))} className="col-span-2" />
+              <Input id="edit-weight" type="number" value={editIngredientData.weight || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, weight: e.target.valueAsNumber }))} className="col-span-2 no-spinner" />
               <Select value={editIngredientData.unit} onValueChange={(v) => setEditIngredientData(d => ({...d, unit: v as any}))}>
                 <SelectTrigger className="col-span-1"><SelectValue /></SelectTrigger>
                 <SelectContent>{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
@@ -247,7 +247,7 @@ export default function IngredientsPage() {
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="edit-price" className="text-right">Price</Label>
-              <Input id="edit-price" type="number" value={editIngredientData.price || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, price: e.target.valueAsNumber }))} className="col-span-2" />
+              <Input id="edit-price" type="number" value={editIngredientData.price || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, price: e.target.valueAsNumber }))} className="col-span-2 no-spinner" />
               <Select value={editIngredientData.currency} onValueChange={(v) => setEditIngredientData(d => ({ ...d, currency: v as any}))}>
                 <SelectTrigger className="col-span-1"><SelectValue /></SelectTrigger>
                 <SelectContent>{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
