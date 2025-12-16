@@ -26,6 +26,7 @@ import {
   DialogTitle,
   DialogFooter,
   DialogClose,
+  DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -40,11 +41,15 @@ import {
 
 export default function CategoriesPage() {
   const { products, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
-  const { categories, deleteCategory, updateCategory } = useCategories();
+  const { categories, addCategory, deleteCategory, updateCategory } = useCategories();
   
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
+  const [editCategoryName, setEditCategoryName] = useState('');
+  const [editCategoryIcon, setEditCategoryIcon] = useState('');
+
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
-  const [newCategoryIcon, setNewCategoryIcon] = useState('');
+  const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories.map(c => ({
@@ -70,28 +75,46 @@ export default function CategoriesPage() {
 
   const handleEditClick = (category: Category) => {
     setEditingCategory(category);
-    setNewCategoryName(category.name);
-    setNewCategoryIcon(category.icon);
+    setEditCategoryName(category.name);
+    setEditCategoryIcon(category.icon);
   };
 
-  const handleSaveChanges = () => {
+  const handleEditSaveChanges = () => {
     if (editingCategory) {
-      const finalNewName = newCategoryName.trim();
-      if (finalNewName && (finalNewName !== editingCategory.name || newCategoryIcon !== editingCategory.icon)) {
+      const finalNewName = editCategoryName.trim();
+      if (finalNewName && (finalNewName !== editingCategory.name || editCategoryIcon !== editingCategory.icon)) {
         updateProductCategory(editingCategory.name, finalNewName);
-        updateCategory(editingCategory.name, finalNewName, newCategoryIcon);
+        updateCategory(editingCategory.name, finalNewName, editCategoryIcon);
       }
     }
     setEditingCategory(null);
-    setNewCategoryName('');
-    setNewCategoryIcon('');
+    setEditCategoryName('');
+    setEditCategoryIcon('');
   };
+
+  const handleAddCategory = () => {
+    const finalNewName = newCategoryName.trim();
+    if (finalNewName && !categories.find(c => c.name.toLowerCase() === finalNewName.toLowerCase())) {
+        addCategory(finalNewName, newCategoryIcon);
+        setNewCategoryName('');
+        setNewCategoryIcon(iconList[0]);
+        setIsAddDialogOpen(false);
+    }
+  }
 
   const sortedCategories = React.useMemo(() => {
     const allCategory = displayCategories.find(c => c.name === 'All');
-    const otherCategories = displayCategories.filter(c => c.name !== 'All');
+    const uncategorizedCategory = displayCategories.find(c => c.name === 'Uncategorized');
+    const otherCategories = displayCategories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
+    
     otherCategories.sort((a, b) => a.name.localeCompare(b.name));
-    return allCategory ? [allCategory, ...otherCategories] : otherCategories;
+    
+    const result = [];
+    if (allCategory) result.push(allCategory);
+    result.push(...otherCategories);
+    if (uncategorizedCategory) result.push(uncategorizedCategory);
+
+    return result;
   }, [displayCategories]);
 
   return (
@@ -105,9 +128,58 @@ export default function CategoriesPage() {
           </Link>
           <h1 className="font-serif text-2xl font-bold">Categories</h1>
         </div>
-        <Button variant="ghost" size="icon">
-          <Plus className="h-6 w-6" />
-        </Button>
+        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+          <DialogTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Plus className="h-6 w-6" />
+            </Button>
+          </DialogTrigger>
+          <DialogContent hideCloseButton>
+            <DialogHeader>
+              <DialogTitle>Add New Category</DialogTitle>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="add-name" className="text-right">
+                  Name
+                </Label>
+                <Input
+                  id="add-name"
+                  value={newCategoryName}
+                  onChange={(e) => setNewCategoryName(e.target.value)}
+                  className="col-span-3"
+                  placeholder="Category name"
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="add-icon" className="text-right">
+                  Icon
+                </Label>
+                <Select value={newCategoryIcon} onValueChange={setNewCategoryIcon}>
+                  <SelectTrigger className="col-span-3">
+                    <SelectValue placeholder="Select an icon" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <div className="grid grid-cols-5 gap-2 p-2">
+                      {iconList.map((iconName) => {
+                        const IconComponent = iconMap[iconName];
+                        return (
+                          <SelectItem key={iconName} value={iconName} className="p-2 justify-center">
+                            <IconComponent className="h-5 w-5" />
+                          </SelectItem>
+                        );
+                      })}
+                    </div>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <DialogFooter>
+                <Button type="button" variant="secondary" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
+              <Button type="submit" onClick={handleAddCategory}>Save changes</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </header>
 
       <div className="space-y-4">
@@ -162,8 +234,8 @@ export default function CategoriesPage() {
               </Label>
               <Input
                 id="name"
-                value={newCategoryName}
-                onChange={(e) => setNewCategoryName(e.target.value)}
+                value={editCategoryName}
+                onChange={(e) => setEditCategoryName(e.target.value)}
                 className="col-span-3"
               />
             </div>
@@ -171,7 +243,7 @@ export default function CategoriesPage() {
               <Label htmlFor="icon" className="text-right">
                 Icon
               </Label>
-              <Select value={newCategoryIcon} onValueChange={setNewCategoryIcon}>
+              <Select value={editCategoryIcon} onValueChange={setEditCategoryIcon}>
                 <SelectTrigger className="col-span-3">
                   <SelectValue placeholder="Select an icon" />
                 </SelectTrigger>
@@ -194,7 +266,7 @@ export default function CategoriesPage() {
             <DialogClose asChild>
                 <Button type="button" variant="secondary">Cancel</Button>
             </DialogClose>
-            <Button type="submit" onClick={handleSaveChanges}>Save changes</Button>
+            <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

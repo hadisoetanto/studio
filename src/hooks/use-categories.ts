@@ -16,14 +16,23 @@ export function useCategories() {
       let loadedCategories: Category[];
       if (storedCategories) {
         loadedCategories = JSON.parse(storedCategories);
-        if (!loadedCategories.find(c => c.name === 'All')) {
-          loadedCategories.unshift({ name: 'All', icon: 'List' });
-        }
       } else {
-        loadedCategories = INITIAL_CATEGORIES;
-        localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(INITIAL_CATEGORIES));
+        loadedCategories = INITIAL_CATEGORIES.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
+        localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(loadedCategories));
       }
-      setCategories(loadedCategories);
+
+      // Ensure 'All' and 'Uncategorized' are always present and at the start/end.
+      const specialCategories = INITIAL_CATEGORIES.filter(c => c.name === 'All' || c.name === 'Uncategorized');
+      const userCategories = loadedCategories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
+      
+      const finalCategories = [
+        specialCategories.find(c => c.name === 'All')!,
+        ...userCategories,
+        specialCategories.find(c => c.name === 'Uncategorized')!,
+      ];
+
+      setCategories(finalCategories);
+
     } catch (error) {
       console.error("Failed to access localStorage", error);
       setCategories(INITIAL_CATEGORIES);
@@ -35,12 +44,23 @@ export function useCategories() {
   const saveCategories = (newCategories: Category[]) => {
     setCategories(newCategories);
     try {
-        const storableCategories = newCategories.filter(c => c.name !== 'All');
+        const storableCategories = newCategories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
         localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(storableCategories));
     } catch (error) {
         console.error("Failed to save to localStorage", error);
     }
   };
+
+  const addCategory = useCallback((name: string, icon: string) => {
+    const uncategorizedIndex = categories.findIndex(c => c.name === 'Uncategorized');
+    const newCategory = { name, icon };
+    const newCategories = [
+        ...categories.slice(0, uncategorizedIndex),
+        newCategory,
+        ...categories.slice(uncategorizedIndex)
+    ];
+    saveCategories(newCategories);
+  }, [categories]);
   
   const deleteCategory = useCallback((name: string) => {
     const newCategories = categories.filter(c => c.name !== name);
@@ -60,6 +80,7 @@ export function useCategories() {
   return {
     categories,
     loading,
+    addCategory,
     deleteCategory,
     updateCategory,
   };
