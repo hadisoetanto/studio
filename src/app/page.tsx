@@ -63,7 +63,7 @@ export default function Home() {
                     variant="ghost"
                     onClick={() => setSelectedCategory(name)}
                     className={cn(
-                    "flex-shrink-0 flex flex-col items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300",
+                    "flex-shrink-0 w-full aspect-square rounded-xl transition-colors duration-300",
                     selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
                     )}
                 >
@@ -73,7 +73,7 @@ export default function Home() {
             ))}
             <CarouselItem className="basis-1/4 pl-2">
               <Link href="/categories" className="flex-shrink-0 w-full">
-                <Button variant="ghost" className="w-full aspect-square rounded-xl bg-white text-gray-400 flex flex-col items-center justify-center">
+                <Button variant="ghost" className="w-full aspect-square rounded-xl bg-white text-gray-400">
                     <Plus className="h-6 w-6" />
                 </Button>
               </Link>
