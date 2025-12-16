@@ -70,10 +70,10 @@ export default function Home() {
                 <Icon className="h-6 w-6" />
             </Button>
             ))}
+            <Button variant="ghost" className="h-16 w-16 rounded-xl bg-white text-gray-400">
+                <Plus className="h-6 w-6" />
+            </Button>
         </div>
-        <Button variant="ghost" className="h-16 w-16 rounded-xl bg-white text-gray-400">
-            <Plus className="h-6 w-6" />
-        </Button>
       </section>
 
       <section>
