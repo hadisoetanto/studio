@@ -147,7 +147,7 @@ export default function CategoriesPage() {
               <Plus className="h-6 w-6" />
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent hideCloseButton>
             <DialogHeader className="text-center">
               <DialogTitle>Add New Category</DialogTitle>
             </DialogHeader>
@@ -224,7 +224,7 @@ export default function CategoriesPage() {
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogCancel className="mt-2 sm:mt-0">Cancel</AlertDialogCancel>
                       <AlertDialogAction onClick={() => handleDelete(category)} className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
@@ -236,7 +236,7 @@ export default function CategoriesPage() {
       </div>
 
       <Dialog open={!!editingCategory} onOpenChange={(isOpen) => !isOpen && setEditingCategory(null)}>
-        <DialogContent>
+        <DialogContent hideCloseButton>
           <DialogHeader className="text-center">
             <DialogTitle>Edit Category</DialogTitle>
           </DialogHeader>
