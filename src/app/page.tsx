@@ -95,7 +95,7 @@ export default function Home() {
                 Categories
               </Button>
             </Link>
-            <Link href="/recipes/new" passHref>
+            <Link href="/recipes" passHref>
               <Button variant="ghost" className="w-full justify-start text-white hover:bg-gray-800 hover:text-white font-bold">
                 Recipes
               </Button>
