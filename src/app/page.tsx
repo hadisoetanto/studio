@@ -59,23 +59,22 @@ export default function Home() {
           <CarouselContent className="-ml-2">
             {displayCategories.map(({ name, icon: Icon }) => (
               <CarouselItem key={name} className="basis-1/4 pl-2">
-                <Button
-                    variant="ghost"
+                <div
                     onClick={() => setSelectedCategory(name)}
                     className={cn(
-                    "flex-shrink-0 w-full aspect-square rounded-xl transition-colors duration-300",
-                    selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
+                        "flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer",
+                        selectedCategory === name ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-400'
                     )}
                 >
                     <Icon className="h-6 w-6" />
-                </Button>
+                </div>
               </CarouselItem>
             ))}
             <CarouselItem className="basis-1/4 pl-2">
-              <Link href="/categories" className="flex-shrink-0 w-full">
-                <Button variant="ghost" className="w-full aspect-square rounded-xl bg-white text-gray-400">
+              <Link href="/categories" className="w-full">
+                <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
                     <Plus className="h-6 w-6" />
-                </Button>
+                </div>
               </Link>
             </CarouselItem>
           </CarouselContent>
