@@ -160,7 +160,7 @@ export default function CategoriesPage() {
                     <SelectValue placeholder="Select an icon" />
                   </SelectTrigger>
                   <SelectContent>
-                    <div className="grid grid-cols-5 gap-2 p-2">
+                    <div className="grid grid-cols-4 gap-2 p-2">
                       {iconList.map((iconName) => {
                         const IconComponent = iconMap[iconName];
                         return (
@@ -248,7 +248,7 @@ export default function CategoriesPage() {
                   <SelectValue placeholder="Select an icon" />
                 </SelectTrigger>
                 <SelectContent>
-                  <div className="grid grid-cols-5 gap-2 p-2">
+                  <div className="grid grid-cols-4 gap-2 p-2">
                     {iconList.map((iconName) => {
                       const IconComponent = iconMap[iconName];
                       return (
