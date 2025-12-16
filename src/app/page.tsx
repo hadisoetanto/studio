@@ -94,6 +94,8 @@ export default function Home() {
 }
 
 function ProductCard({ product }: { product: Product }) {
+  const [isFavorite, setIsFavorite] = useState(false);
+
   return (
     <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible">
       <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative">
@@ -104,8 +106,16 @@ function ProductCard({ product }: { product: Product }) {
           className="object-cover rounded-xl"
           data-ai-hint={product.imageHint}
         />
-        <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 bg-white/50 backdrop-blur-sm rounded-full text-red-400 hover:text-red-500 z-10">
-          <Heart className="h-5 w-5 fill-current" />
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className={cn(
+            "absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors",
+            isFavorite ? 'bg-red-500 text-white' : 'bg-white text-gray-400'
+          )}
+          onClick={() => setIsFavorite(!isFavorite)}
+        >
+          <Heart className={cn("h-5 w-5", isFavorite && "fill-current")} />
         </Button>
       </div>
       <h3 className="font-bold text-sm">{product.name}</h3>
