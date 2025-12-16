@@ -6,10 +6,10 @@ import { type Category } from '@/lib/types';
 const CATEGORIES_STORAGE_KEY = 'furniShopCategories';
 
 const INITIAL_CATEGORIES: Category[] = [
-  { id: '1', name: 'Chair' },
-  { id: '2', name: 'Lamp' },
-  { id: '3', name: 'Table' },
-  { id: '4', name: 'Sofa' },
+  { id: '1', name: 'Chair', icon: 'Armchair' },
+  { id: '2', name: 'Lamp', icon: 'Lamp' },
+  { id: '3', name: 'Table', icon: 'Table' },
+  { id: '4', name: 'Sofa', icon: 'Sofa' },
 ];
 
 export function useCategories() {
@@ -38,16 +38,17 @@ export function useCategories() {
     localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(newCategories));
   };
 
-  const addCategory = (name: string) => {
+  const addCategory = (name: string, icon: string) => {
     const newCategory: Category = {
       id: new Date().getTime().toString(),
       name,
+      icon,
     };
     updateCategories([...categories, newCategory]);
   };
 
-  const editCategory = (id: string, name: string) => {
-    const newCategories = categories.map(c => (c.id === id ? { ...c, name } : c));
+  const editCategory = (id: string, name: string, icon: string) => {
+    const newCategories = categories.map(c => (c.id === id ? { ...c, name, icon } : c));
     updateCategories(newCategories);
   };
 

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Heart, Plus, Search, Lamp, Armchair, List, PlusCircle } from 'lucide-react';
+import { Heart, Plus, Search, Lamp, Armchair, List } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -17,8 +17,14 @@ import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { useCategories } from '@/hooks/use-categories';
+import * as LucideIcons from 'lucide-react';
 
 const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+
+// A type guard to check if a key is a valid Lucide icon name
+function isLucideIcon(key: string): key is keyof typeof LucideIcons {
+  return key in LucideIcons;
+}
 
 export default function Home() {
   const { products, featuredProducts } = useProducts();
@@ -27,10 +33,13 @@ export default function Home() {
 
   const categoryIcons = [
     { name: 'All', icon: List },
-    ...categories.slice(0, 2).map(cat => ({
-      name: cat.name,
-      icon: cat.name === 'Chair' ? Armchair : cat.name === 'Lamp' ? Lamp : List
-    }))
+    ...categories.slice(0, 2).map(cat => {
+      const Icon = cat.icon && isLucideIcon(cat.icon) ? LucideIcons[cat.icon] : Armchair;
+      return {
+        name: cat.name,
+        icon: Icon
+      }
+    })
   ];
 
   const filteredProducts = selectedCategory === 'All' 
