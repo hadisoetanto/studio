@@ -175,10 +175,7 @@ export default function CategoriesPage() {
                     const IconComponent = iconMap[iconName];
                     return (
                       <SelectItem key={iconName} value={iconName}>
-                        <div className="flex items-center gap-2">
-                          <IconComponent className="h-5 w-5" />
-                          <span>{iconName}</span>
-                        </div>
+                        <IconComponent className="h-5 w-5" />
                       </SelectItem>
                     );
                   })}
