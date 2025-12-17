@@ -14,6 +14,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useUser } from '@/firebase';
 
 const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
 
@@ -25,6 +26,7 @@ interface HeaderProps {
 
 export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
   const pathname = usePathname();
+  const { user } = useUser();
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showBackButton, setShowBackButton] = useState(pathname !== '/');
@@ -114,16 +116,8 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
   return (
     <header className="flex items-center justify-between">
       <div className="flex items-center space-x-4">
-        <div className="relative h-10 w-10">
-          {!showBackButton && (
-            <div className={'absolute inset-0'}>
-              <Avatar>
-                <AvatarImage src={userAvatar?.imageUrl} alt="User" />
-                <AvatarFallback>U</AvatarFallback>
-              </Avatar>
-            </div>
-          )}
-          {showBackButton && (
+        {showBackButton ? (
+           <div className="relative h-10 w-10">
             <Link href="/" passHref>
               <Button
                 variant="ghost"
@@ -136,8 +130,19 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
                 <ChevronLeft className="h-6 w-6" />
               </Button>
             </Link>
-          )}
-        </div>
+          </div>
+        ) : (
+            <div className={'flex items-center gap-2'}>
+              <Avatar>
+                <AvatarImage src={userAvatar?.imageUrl} alt="User" />
+                <AvatarFallback>U</AvatarFallback>
+              </Avatar>
+              <div className='flex flex-col'>
+                <p className='text-sm text-gray-500'>Hello,</p>
+                <p className='font-bold text-base'>{user?.displayName || 'User'}</p>
+              </div>
+            </div>
+        )}
         {title && (
             <h1 className="font-serif text-2xl font-bold">{title}</h1>
         )}
