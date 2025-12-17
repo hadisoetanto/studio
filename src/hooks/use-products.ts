@@ -13,7 +13,7 @@ import {
   setDocumentNonBlocking,
   useFirebase
 } from '@/firebase';
-import { collection, doc, query, where, getDocs, addDoc } from 'firebase/firestore';
+import { collection, doc, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
 const capitalizeWords = (str: string) => {
