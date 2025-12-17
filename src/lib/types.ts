@@ -28,7 +28,6 @@ export type DisplayCategory = {
 export type Ingredient = {
     id: string;
     name: string;
-    icon: string; // Icon name as string
     weight?: number;
     unit?: 'g' | 'kg' | 'ml' | 'L' | 'oz' | 'pcs';
     price?: number;
@@ -39,12 +38,9 @@ export type Ingredient = {
 export type DisplayIngredient = {
     id: string;
     name: string;
-    icon: LucideIcon;
     weight?: number;
     unit?: 'g' | 'kg' | 'ml' | 'L' | 'oz' | 'pcs';
     price?: number;
     currency?: 'Rp' | '$';
     stock?: number;
 };
-
-    

@@ -27,7 +27,6 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { iconMap, iconList } from '@/lib/icons';
 import {
   Select,
   SelectContent,
@@ -71,7 +70,6 @@ export default function IngredientsPage() {
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newIngredientData, setNewIngredientData] = useState<Partial<Ingredient>>({
-    icon: iconList[0],
     unit: 'g',
     currency: 'Rp',
     stock: 0,
@@ -160,7 +158,6 @@ export default function IngredientsPage() {
   const displayIngredients: DisplayIngredient[] = useMemo(() => {
     return ingredients.map(i => ({
       ...i,
-      icon: iconMap[i.icon] || iconMap.Carrot
     }));
   }, [ingredients]);
 
@@ -191,15 +188,15 @@ export default function IngredientsPage() {
   };
   
   const handleAddIngredient = () => {
-    const { name, icon, weight, unit, price, currency, stock } = newIngredientData;
+    const { name, weight, unit, price, currency, stock } = newIngredientData;
     const finalNewName = name?.trim();
-    if (finalNewName && icon && !ingredients.find(i => i.name.toLowerCase() === finalNewName.toLowerCase())) {
-        addIngredient({ name: finalNewName, icon, weight, unit, price, currency, stock });
+    if (finalNewName && !ingredients.find(i => i.name.toLowerCase() === finalNewName.toLowerCase())) {
+        addIngredient({ name: finalNewName, weight, unit, price, currency, stock });
         toast({
             title: "Ingredient Added",
             description: `The ingredient "${finalNewName}" has been created.`,
         });
-        setNewIngredientData({ icon: iconList[0], unit: 'g', currency: 'Rp', stock: 0 });
+        setNewIngredientData({ unit: 'g', currency: 'Rp', stock: 0 });
         setIsAddDialogOpen(false);
     }
   }
@@ -271,13 +268,6 @@ export default function IngredientsPage() {
                 <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="add-icon" className="text-right">Icon</Label>
-                <Select value={newIngredientData.icon} onValueChange={(v) => setNewIngredientData(d => ({ ...d, icon: v }))}>
-                  <SelectTrigger className="col-span-3"><SelectValue placeholder="Select an icon" /></SelectTrigger>
-                  <SelectContent><div className="grid grid-cols-4 gap-2 p-2">{iconList.map((iconName) => { const IconComponent = iconMap[iconName]; return (<SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"><IconComponent className="h-5 w-5" /></SelectItem>); })}</div></SelectContent>
-                </Select>
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="add-weight" className="text-right">Weight</Label>
                 <div className="grid grid-cols-5 col-span-3 gap-2">
                   <Input id="add-weight" type="text" value={formatNumber(newIngredientData.weight)} onChange={handleNumericChange(setNewIngredientData, 'weight')} className="col-span-3 no-spinner" placeholder="e.g. 100" />
@@ -313,7 +303,7 @@ export default function IngredientsPage() {
                 </div>
               </div>
             </div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center pt-4">
               <div className="border rounded-md p-2 flex-1 mr-2">
                 <p className="text-xs text-muted-foreground">Price per unit</p>
                 <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
@@ -323,7 +313,7 @@ export default function IngredientsPage() {
                 <p className="font-bold text-[13px]">{newTotalStockValue || '-'}</p>
               </div>
             </div>
-            <DialogFooter>
+            <DialogFooter className="pt-4">
               <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
               <Button type="submit" onClick={handleAddIngredient}>Save</Button>
             </DialogFooter>
@@ -377,7 +367,6 @@ export default function IngredientsPage() {
         {sortedIngredients.map((ingredient) => (
           <Card key={ingredient.id} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
             <div className="flex items-center">
-              <ingredient.icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
               <div className="flex-grow">
                 <h2 className="font-semibold text-base">{ingredient.name}</h2>
                 <p className="text-sm text-gray-500">{renderIngredientDetails(ingredient)}</p>
@@ -427,13 +416,6 @@ export default function IngredientsPage() {
               <Input id="edit-name" value={editIngredientData.name || ''} onChange={handleNameChange(setEditIngredientData)} className="col-span-3" />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-icon" className="text-right">Icon</Label>
-              <Select value={editIngredientData.icon} onValueChange={(v) => setEditIngredientData(d => ({ ...d, icon: v }))}>
-                <SelectTrigger className="col-span-3"><SelectValue placeholder="Select an icon" /></SelectTrigger>
-                <SelectContent><div className="grid grid-cols-4 gap-2 p-2">{iconList.map((iconName) => { const IconComponent = iconMap[iconName]; return (<SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"><IconComponent className="h-5 w-5" /></SelectItem>); })}</div></SelectContent>
-              </Select>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="edit-weight" className="text-right">Weight</Label>
               <div className="grid grid-cols-5 col-span-3 gap-2">
                 <Input id="edit-weight" type="text" value={formatNumber(editIngredientData.weight)} onChange={handleNumericChange(setEditIngredientData, 'weight')} className="col-span-3 no-spinner" />
@@ -469,7 +451,7 @@ export default function IngredientsPage() {
               </div>
             </div>
           </div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center pt-4">
               <div className="border rounded-md p-2 flex-1 mr-2">
                 <p className="text-xs text-muted-foreground">Price per unit</p>
                 <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
@@ -479,7 +461,7 @@ export default function IngredientsPage() {
                 <p className="font-bold text-[13px]">{editTotalStockValue || '-'}</p>
               </div>
             </div>
-          <DialogFooter>
+          <DialogFooter className="pt-4">
             <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
             <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
           </DialogFooter>
@@ -488,5 +470,3 @@ export default function IngredientsPage() {
     </div>
   );
 }
-
-    

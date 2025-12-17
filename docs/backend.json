@@ -99,10 +99,6 @@
           "type": "string",
           "description": "Name of the ingredient."
         },
-        "icon": {
-          "type": "string",
-          "description": "Name of the lucide-react icon for the ingredient."
-        },
         "weight": {
           "type": "number",
           "description": "Weight of the ingredient."
@@ -137,8 +133,7 @@
       },
       "required": [
         "id",
-        "name",
-        "icon"
+        "name"
       ]
     }
   },
