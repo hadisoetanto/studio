@@ -71,16 +71,38 @@ export default function IngredientsPage() {
     const value = e.target.value;
     const numericValue = parseNumber(value);
     
-    // Allow empty input or valid number
     if (value === '' || (numericValue !== undefined && !isNaN(numericValue))) {
-        // For display, format it back
-        const displayValue = value === '' ? '' : formatNumber(numericValue);
-        // We set the raw numeric value to state, but what if user is typing?
-        // Let's just set the numeric value, and let the `value` prop in Input handle formatting
         setter(d => ({ ...d, [field]: numericValue }));
     }
   };
 
+  const calculatePricePerUnit = (data: Partial<Ingredient>): string | null => {
+    if (data.price && data.weight && data.unit && data.currency) {
+      const { price, weight, unit, currency } = data;
+      let baseWeight = weight;
+      let baseUnit = unit;
+
+      if (unit === 'kg') {
+        baseWeight *= 1000;
+        baseUnit = 'g';
+      } else if (unit === 'L') {
+        baseWeight *= 1000;
+        baseUnit = 'ml';
+      } else if (unit === 'oz') {
+        baseWeight *= 28.35; // Approximation
+        baseUnit = 'g';
+      }
+
+      if (baseWeight > 0) {
+        const pricePerBaseUnit = price / baseWeight;
+        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ${baseUnit}`;
+      }
+    }
+    return null;
+  };
+
+  const editPricePerUnit = useMemo(() => calculatePricePerUnit(editIngredientData), [editIngredientData]);
+  const newPricePerUnit = useMemo(() => calculatePricePerUnit(newIngredientData), [newIngredientData]);
 
   const displayIngredients: DisplayIngredient[] = useMemo(() => {
     return ingredients.map(i => ({
@@ -203,6 +225,12 @@ export default function IngredientsPage() {
                   </Select>
                 </div>
               </div>
+              {newPricePerUnit && (
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <div />
+                  <p className="col-span-3 text-sm text-muted-foreground">{newPricePerUnit}</p>
+                </div>
+              )}
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
@@ -287,6 +315,12 @@ export default function IngredientsPage() {
                 </Select>
               </div>
             </div>
+             {editPricePerUnit && (
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <div />
+                  <p className="col-span-3 text-sm text-muted-foreground">{editPricePerUnit}</p>
+                </div>
+              )}
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
