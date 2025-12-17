@@ -249,7 +249,7 @@ export default function NewRecipePage() {
       </div>
 
       <div className="mt-auto flex items-center gap-4">
-        <Link href="/" passHref className="flex-1">
+        <Link href="/recipes" passHref className="flex-1">
           <Button variant="outline" className="w-full">
             Cancel
           </Button>
