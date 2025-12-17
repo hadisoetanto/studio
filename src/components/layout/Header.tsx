@@ -133,7 +133,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
                 size="icon"
                 className={cn(
                   'absolute inset-0',
-                  !isAnimating && 'animate-fade-in'
+                  !isAnimating && 'animate-fade-in-rotate'
                 )}
               >
                 <ChevronLeft className="h-6 w-6" />
