@@ -117,7 +117,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
             <div
               className={cn(
                 'absolute inset-0',
-                isAnimating && 'animate-fade-out-scale-down'
+                isAnimating && 'animate-fade-out'
               )}
             >
               <Avatar>
@@ -133,7 +133,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
                 size="icon"
                 className={cn(
                   'absolute inset-0',
-                  !isAnimating && 'animate-fade-in-scale-rotate'
+                  !isAnimating && 'animate-fade-in'
                 )}
               >
                 <ChevronLeft className="h-6 w-6" />
