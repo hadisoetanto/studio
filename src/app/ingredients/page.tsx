@@ -319,8 +319,7 @@ export default function IngredientsPage() {
               </div>
               {(newPricePerUnit || newTotalStockValue) && (
                 <div className="grid grid-cols-4 items-start gap-4">
-                  <div />
-                  <div className="col-span-3 flex justify-between items-start">
+                  <div className="col-start-2 col-span-3 flex justify-between items-start">
                     <div className="text-left">
                       <p className="text-xs text-muted-foreground">Price per unit</p>
                       <p className="text-sm font-bold">{newPricePerUnit}</p>
@@ -487,8 +486,7 @@ export default function IngredientsPage() {
             </div>
              {(editPricePerUnit || editTotalStockValue) && (
                 <div className="grid grid-cols-4 items-start gap-4">
-                  <div />
-                  <div className="col-span-3 flex justify-between items-start">
+                  <div className="col-start-2 col-span-3 flex justify-between items-start">
                     <div className="text-left">
                       <p className="text-xs text-muted-foreground">Price per unit</p>
                       <p className="text-sm font-bold">{editPricePerUnit}</p>
