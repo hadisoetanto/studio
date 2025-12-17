@@ -22,8 +22,7 @@ export function useProducts() {
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {
-    // This collection hook now correctly depends on `firestore` only.
-    // The query itself will be conditional on the user later if needed.
+    if (!firestore) return null;
     return collection(firestore, 'recipes');
   }, [firestore]);
 
@@ -42,7 +41,6 @@ export function useProducts() {
   };
   
   const addProduct = (newProductData: Partial<Omit<Product, 'id' | 'featured'>>) => {
-    // Guard against undefined collection
     if (!recipesCollection) return;
 
     const fullProductData: Omit<Product, 'id'> = {
@@ -61,7 +59,6 @@ export function useProducts() {
   };
   
   const updateProduct = (id: string, updatedData: Partial<Product>) => {
-    // Guard against missing firestore instance
     if (!firestore) return;
     const recipeRef = doc(firestore, 'recipes', id);
     updateDocumentNonBlocking(recipeRef, updatedData);
