@@ -312,11 +312,11 @@ export default function IngredientsPage() {
             <div className="flex justify-between items-center pt-4">
               <div className="border rounded-md p-2 flex-1 mr-2">
                 <p className="text-xs text-muted-foreground">Price per unit</p>
-                <p className="font-semibold text-sm">{newPricePerUnit || '-'}</p>
+                <p className="font-medium text-sm">{newPricePerUnit || '-'}</p>
               </div>
               <div className="border rounded-md p-2 flex-1 ml-2 text-right">
                 <p className="text-xs text-muted-foreground">Stock Value</p>
-                <p className="font-semibold text-sm">{newTotalStockValue || '-'}</p>
+                <p className="font-medium text-sm">{newTotalStockValue || '-'}</p>
               </div>
             </div>
             <DialogFooter>
@@ -475,11 +475,11 @@ export default function IngredientsPage() {
           <div className="flex justify-between items-center pt-4">
             <div className="border rounded-md p-2 flex-1 mr-2">
               <p className="text-xs text-muted-foreground">Price per unit</p>
-              <p className="font-semibold text-sm">{editPricePerUnit || '-'}</p>
+              <p className="font-medium text-sm">{editPricePerUnit || '-'}</p>
             </div>
             <div className="border rounded-md p-2 flex-1 ml-2 text-right">
               <p className="text-xs text-muted-foreground">Stock Value</p>
-              <p className="font-semibold text-sm">{editTotalStockValue || '-'}</p>
+              <p className="font-medium text-sm">{editTotalStockValue || '-'}</p>
             </div>
           </div>
           <DialogFooter>
