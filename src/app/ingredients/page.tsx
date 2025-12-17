@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search } from 'lucide-react';
+import { ChevronLeft, Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search, Minus } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -64,11 +64,11 @@ const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
 };
 
-type SortKey = 'name' | 'price';
+type SortKey = 'name' | 'price' | 'stock';
 type SortDirection = 'asc' | 'desc';
 
 export default function IngredientsPage() {
-  const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient } = useIngredients();
+  const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient, updateStock } = useIngredients();
   const { toast } = useToast();
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
@@ -82,6 +82,7 @@ export default function IngredientsPage() {
     icon: iconList[0],
     unit: 'g',
     currency: 'Rp',
+    stock: 0,
   });
 
   const handleSort = (key: SortKey) => {
@@ -142,6 +143,15 @@ export default function IngredientsPage() {
     return null;
   };
 
+  const calculateTotalStockValue = (ingredient: Ingredient) => {
+    if (ingredient.price && ingredient.weight && ingredient.stock) {
+      const pricePerWeight = ingredient.price / ingredient.weight;
+      const totalValue = pricePerWeight * ingredient.stock;
+       return `${ingredient.currency || ''} ${formatNumber(totalValue)}`;
+    }
+    return null;
+  };
+
   const editPricePerUnit = useMemo(() => calculatePricePerUnit(editIngredientData), [editIngredientData]);
   const newPricePerUnit = useMemo(() => calculatePricePerUnit(newIngredientData), [newIngredientData]);
 
@@ -179,15 +189,15 @@ export default function IngredientsPage() {
   };
   
   const handleAddIngredient = () => {
-    const { name, icon, weight, unit, price, currency } = newIngredientData;
+    const { name, icon, weight, unit, price, currency, stock } = newIngredientData;
     const finalNewName = name?.trim();
     if (finalNewName && icon && !ingredients.find(i => i.name.toLowerCase() === finalNewName.toLowerCase())) {
-        addIngredient({ name: finalNewName, icon, weight, unit, price, currency });
+        addIngredient({ name: finalNewName, icon, weight, unit, price, currency, stock });
         toast({
             title: "Ingredient Added",
             description: `The ingredient "${finalNewName}" has been created.`,
         });
-        setNewIngredientData({ icon: iconList[0], unit: 'g', currency: 'Rp' });
+        setNewIngredientData({ icon: iconList[0], unit: 'g', currency: 'Rp', stock: 0 });
         setIsAddDialogOpen(false);
     }
   }
@@ -204,6 +214,9 @@ export default function IngredientsPage() {
         }
         if (sortKey === 'price') {
           return ((a.price ?? 0) - (b.price ?? 0)) * dir;
+        }
+        if (sortKey === 'stock') {
+            return ((a.stock ?? 0) - (b.stock ?? 0)) * dir;
         }
         return 0;
       });
@@ -282,6 +295,10 @@ export default function IngredientsPage() {
                   </Select>
                 </div>
               </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="add-stock" className="text-right">Stock</Label>
+                <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="col-span-3 no-spinner" placeholder="e.g. 10" />
+              </div>
               {newPricePerUnit && (
                 <div className="grid grid-cols-4 items-center gap-4">
                   <div />
@@ -328,43 +345,62 @@ export default function IngredientsPage() {
               ) : <div className="w-6 mr-2" />}
               Price
             </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => handleSort('stock')} className={cn(sortKey === 'stock' && 'font-bold text-primary')}>
+              {sortKey === 'stock' ? (
+                  sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+              ) : <div className="w-6 mr-2" />}
+              Stock
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
 
       <div className="space-y-4">
         {sortedIngredients.map((ingredient) => (
-          <Card key={ingredient.name} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
+          <Card key={ingredient.id} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
             <div className="flex items-center">
               <ingredient.icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
-              <div>
+              <div className="flex-grow">
                 <h2 className="font-semibold text-base">{ingredient.name}</h2>
                 <p className="text-sm text-gray-500">{renderIngredientDetails(ingredient)}</p>
+                 {ingredient.stock !== undefined && (
+                  <p className="text-sm text-gray-800 font-bold">
+                    Stock: {formatNumber(ingredient.stock)}
+                    {calculateTotalStockValue(ingredient) && ` (${calculateTotalStockValue(ingredient)})`}
+                  </p>
+                )}
               </div>
             </div>
-            <div className="flex items-center space-x-2">
-              <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.name === ingredient.name)!)}>
-                <Pencil className="h-5 w-5 text-gray-400" />
-              </Button>
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    <Trash2 className="h-5 w-5 text-red-500" />
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This will permanently delete this ingredient.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel className="mt-2 sm:mt-0">Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => handleDelete(ingredient)} className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
+            <div className="flex items-center space-x-0.5">
+                <Button variant="ghost" size="icon" onClick={() => updateStock(ingredient.id, 1)}>
+                  <Plus className="h-4 w-4" />
+                </Button>
+                <Button variant="ghost" size="icon" onClick={() => updateStock(ingredient.id, -1)} disabled={(ingredient.stock || 0) <= 0}>
+                  <Minus className="h-4 w-4" />
+                </Button>
+                <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
+                  <Pencil className="h-4 w-4 text-gray-400" />
+                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                      <Trash2 className="h-4 w-4 text-red-500" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This will permanently delete this ingredient.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel className="mt-2 sm:mt-0">Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => handleDelete(ingredient)} className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
             </div>
           </Card>
         ))}
@@ -406,6 +442,10 @@ export default function IngredientsPage() {
                   <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-stock" className="text-right">Stock</Label>
+                <Input id="edit-stock" type="text" value={formatNumber(editIngredientData.stock)} onChange={handleNumericChange(setEditIngredientData, 'stock')} className="col-span-3 no-spinner" />
             </div>
              {editPricePerUnit && (
                 <div className="grid grid-cols-4 items-center gap-4">

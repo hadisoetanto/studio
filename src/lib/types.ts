@@ -33,6 +33,7 @@ export type Ingredient = {
     unit?: 'g' | 'kg' | 'ml' | 'L' | 'oz';
     price?: number;
     currency?: 'Rp' | '$';
+    stock?: number;
 };
 
 export type DisplayIngredient = {
@@ -43,4 +44,5 @@ export type DisplayIngredient = {
     unit?: 'g' | 'kg' | 'ml' | 'L' | 'oz';
     price?: number;
     currency?: 'Rp' | '$';
+    stock?: number;
 };

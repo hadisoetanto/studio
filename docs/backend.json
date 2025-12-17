@@ -129,6 +129,10 @@
             "Rp",
             "$"
           ]
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available stock of the ingredient."
         }
       },
       "required": [

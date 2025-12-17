@@ -10,7 +10,7 @@ import {
   deleteDocumentNonBlocking,
   updateDocumentNonBlocking,
 } from '@/firebase';
-import { collection, query, where, getDocs } from 'firebase/firestore';
+import { collection, query, where, getDocs, doc, runTransaction } from 'firebase/firestore';
 
 export function useIngredients() {
   const firestore = useFirestore();
@@ -59,6 +59,25 @@ export function useIngredients() {
     });
   };
 
+  const updateStock = async (ingredientId: string, amount: number) => {
+    if (!firestore) return;
+    const ingredientRef = doc(firestore, 'ingredients', ingredientId);
+
+    try {
+      await runTransaction(firestore, async (transaction) => {
+        const ingredientDoc = await transaction.get(ingredientRef);
+        if (!ingredientDoc.exists()) {
+          throw "Document does not exist!";
+        }
+        const currentStock = ingredientDoc.data().stock || 0;
+        const newStock = Math.max(0, currentStock + amount);
+        transaction.update(ingredientRef, { stock: newStock });
+      });
+    } catch (e) {
+      console.error("Transaction failed: ", e);
+    }
+  };
+
   return {
     ingredients,
     loading,
@@ -66,5 +85,6 @@ export function useIngredients() {
     addIngredient,
     deleteIngredient,
     updateIngredient,
+    updateStock,
   };
 }
