@@ -1,7 +1,6 @@
 'use client';
 
-import Link from 'next/link';
-import { ChevronLeft, Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search, Minus, Home } from 'lucide-react';
+import { Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search, Minus, Home } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -46,6 +45,8 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
+import Link from 'next/link';
+import { Header } from '@/components/layout/Header';
 
 const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
 const currencies = ['Rp', '$'];
@@ -230,230 +231,227 @@ export default function IngredientsPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
-      <header className="flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <Link href="/" passHref>
-            <Button variant="ghost" size="icon">
-              <ChevronLeft className="h-6 w-6" />
-            </Button>
-          </Link>
-          <h1 className="font-serif text-2xl font-bold">Ingredients</h1>
-        </div>
-        <div className="flex items-center space-x-2">
-            <Link href="/" passHref>
-              <Button variant="ghost" size="icon">
-                <Home className="h-6 w-6" />
-              </Button>
-            </Link>
-            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-              <DialogTrigger asChild>
+    <div data-page="ingredients">
+      <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
+        <Header 
+          title="Ingredients"
+          rightAction={
+            <div className="flex items-center space-x-2">
+              <Link href="/" passHref>
                 <Button variant="ghost" size="icon">
-                  <Plus className="h-6 w-6" />
+                  <Home className="h-6 w-6" />
                 </Button>
-              </DialogTrigger>
-              <DialogContent hideCloseButton>
-                <DialogHeader className="text-center">
-                  <DialogTitle>Add New Ingredient</DialogTitle>
-                </DialogHeader>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="add-name" className="text-right">Name</Label>
-                    <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
-                  </div>
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="add-weight" className="text-right">Weight</Label>
-                    <div className="grid grid-cols-5 col-span-3 gap-2">
-                      <Input id="add-weight" type="text" value={formatNumber(newIngredientData.weight)} onChange={handleNumericChange(setNewIngredientData, 'weight')} className="col-span-3 no-spinner" placeholder="e.g. 100" />
-                      <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
-                        <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
-                        <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
-                      </Select>
+              </Link>
+              <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Plus className="h-6 w-6" />
+                  </Button>
+                </DialogTrigger>
+                <DialogContent hideCloseButton>
+                  <DialogHeader className="text-center">
+                    <DialogTitle>Add New Ingredient</DialogTitle>
+                  </DialogHeader>
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="add-name" className="text-right">Name</Label>
+                      <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
                     </div>
-                  </div>
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="add-price" className="text-right">Price</Label>
-                    <div className="grid grid-cols-5 col-span-3 gap-2">
-                       <Input id="add-price" type="text" value={formatNumber(newIngredientData.price)} onChange={handleNumericChange(setNewIngredientData, 'price')} className="col-span-3 no-spinner" placeholder="e.g. 10.99" />
-                      <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
-                        <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
-                        <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="add-stock" className="text-right">Stock</Label>
-                    <div className="col-span-3 flex items-center justify-between gap-2">
-                      <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, -1)}>
-                          <Minus className="h-4 w-4" />
-                      </Button>
-                      <div className="relative flex-grow-0 w-20">
-                        <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" />
-                        {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="add-weight" className="text-right">Weight</Label>
+                      <div className="grid grid-cols-5 col-span-3 gap-2">
+                        <Input id="add-weight" type="text" value={formatNumber(newIngredientData.weight)} onChange={handleNumericChange(setNewIngredientData, 'weight')} className="col-span-3 no-spinner" placeholder="e.g. 100" />
+                        <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
+                          <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
+                          <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
+                        </Select>
                       </div>
-                      <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, 1)}>
-                          <Plus className="h-4 w-4" />
-                      </Button>
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="add-price" className="text-right">Price</Label>
+                      <div className="grid grid-cols-5 col-span-3 gap-2">
+                         <Input id="add-price" type="text" value={formatNumber(newIngredientData.price)} onChange={handleNumericChange(setNewIngredientData, 'price')} className="col-span-3 no-spinner" placeholder="e.g. 10.99" />
+                        <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
+                          <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
+                          <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="add-stock" className="text-right">Stock</Label>
+                      <div className="col-span-3 flex items-center justify-between gap-2">
+                        <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, -1)}>
+                            <Minus className="h-4 w-4" />
+                        </Button>
+                        <div className="relative flex-grow-0 w-20">
+                          <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" />
+                          {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
+                        </div>
+                        <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, 1)}>
+                            <Plus className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <div className="border rounded-md p-2 flex-1 mr-2">
+                        <p className="text-xs text-muted-foreground">Price per unit</p>
+                        <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
+                      </div>
                     </div>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <div className="border rounded-md p-2 flex-1 mr-2">
-                      <p className="text-xs text-muted-foreground">Price per unit</p>
-                      <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
-                    </div>
-                  </div>
-                </div>
-                <DialogFooter>
-                  <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
-                  <Button type="submit" onClick={handleAddIngredient}>Save</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-        </div>
-      </header>
+                  <DialogFooter>
+                    <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
+                    <Button type="submit" onClick={handleAddIngredient}>Save</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+            </div>
+          }
+        />
 
-      <div className="flex items-center gap-2 -mt-4">
-        <div className="relative flex-grow flex items-center bg-white rounded-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-          <Input 
-            placeholder="Search ingredients..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
-          />
-        </div>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon">
-              <ArrowUpDown className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-            <DropdownMenuItem onSelect={() => handleSort('name')} className={cn(sortKey === 'name' && 'font-bold text-primary')}>
-              {sortKey === 'name' ? (
-                  sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
-              ) : <div className="w-6 mr-2" />}
-              Name
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => handleSort('price')} className={cn(sortKey === 'price' && 'font-bold text-primary')}>
-              {sortKey === 'price' ? (
-                  sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
-              ) : <div className="w-6 mr-2" />}
-              Price
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => handleSort('stock')} className={cn(sortKey === 'stock' && 'font-bold text-primary')}>
-              {sortKey === 'stock' ? (
-                  sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
-              ) : <div className="w-6 mr-2" />}
-              Stock
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-
-      <div className="space-y-4">
-        {sortedIngredients.map((ingredient) => (
-          <Card key={ingredient.id} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
-            <div className="flex items-center">
-              <div className="flex-grow">
-                <h2 className="font-semibold text-base">{ingredient.name}</h2>
-                <p className="text-sm text-gray-500">{renderIngredientDetails(ingredient)}</p>
-                 {ingredient.stock !== undefined && (
-                  <p className="text-sm text-gray-800 font-bold">
-                    Stock: {formatNumber(ingredient.stock)} {ingredient.unit}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="flex items-center space-x-0.5">
-                <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
-                  <Pencil className="h-4 w-4 text-gray-400" />
-                </Button>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                      <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        This will permanently delete this ingredient.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel className="mt-2 sm:mt-0">Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={() => handleDelete(ingredient)} className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-            </div>
-          </Card>
-        ))}
-      </div>
-
-      <Dialog open={!!editingIngredient} onOpenChange={(isOpen) => !isOpen && setEditingIngredient(null)}>
-        <DialogContent hideCloseButton>
-          <DialogHeader className="text-center">
-            <DialogTitle>Edit Ingredient</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-name" className="text-right">Name</Label>
-              <Input id="edit-name" value={editIngredientData.name || ''} onChange={handleNameChange(setEditIngredientData)} className="col-span-3" />
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-weight" className="text-right">Weight</Label>
-              <div className="grid grid-cols-5 col-span-3 gap-2">
-                <Input id="edit-weight" type="text" value={formatNumber(editIngredientData.weight)} onChange={handleNumericChange(setEditIngredientData, 'weight')} className="col-span-3 no-spinner" />
-                <Select value={editIngredientData.unit} onValueChange={(v) => setEditIngredientData(d => ({...d, unit: v as any}))}>
-                  <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
-                  <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
-                </Select>
-              </div>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-price" className="text-right">Price</Label>
-              <div className="grid grid-cols-5 col-span-3 gap-2">
-                <Input id="edit-price" type="text" value={formatNumber(editIngredientData.price)} onChange={handleNumericChange(setEditIngredientData, 'price')} className="col-span-3 no-spinner" />
-                <Select value={editIngredientData.currency} onValueChange={(v) => setEditIngredientData(d => ({ ...d, currency: v as any}))}>
-                  <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
-                  <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
-                </Select>
-              </div>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-stock" className="text-right">Stock</Label>
-              <div className="col-span-3 flex items-center justify-between gap-2">
-                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setEditIngredientData, -1)}>
-                      <Minus className="h-4 w-4" />
-                  </Button>
-                  <div className="relative flex-grow-0 w-20">
-                    <Input id="edit-stock" type="text" value={formatNumber(editIngredientData.stock)} onChange={handleNumericChange(setEditIngredientData, 'stock')} className="no-spinner text-center w-full" />
-                    {editIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{editIngredientData.unit}</span>}
-                  </div>
-                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setEditIngredientData, 1)}>
-                      <Plus className="h-4 w-4" />
-                  </Button>
-              </div>
-            </div>
-            <div className="flex justify-between items-center">
-              <div className="border rounded-md p-2 flex-1 mr-2">
-                <p className="text-xs text-muted-foreground">Price per unit</p>
-                <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
-              </div>
-            </div>
+        <div className="flex items-center gap-2 -mt-4">
+          <div className="relative flex-grow flex items-center bg-white rounded-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+            <Input 
+              placeholder="Search ingredients..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
+            />
           </div>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
-            <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <ArrowUpDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuItem onSelect={() => handleSort('name')} className={cn(sortKey === 'name' && 'font-bold text-primary')}>
+                {sortKey === 'name' ? (
+                    sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+                ) : <div className="w-6 mr-2" />}
+                Name
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => handleSort('price')} className={cn(sortKey === 'price' && 'font-bold text-primary')}>
+                {sortKey === 'price' ? (
+                    sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+                ) : <div className="w-6 mr-2" />}
+                Price
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => handleSort('stock')} className={cn(sortKey === 'stock' && 'font-bold text-primary')}>
+                {sortKey === 'stock' ? (
+                    sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+                ) : <div className="w-6 mr-2" />}
+                Stock
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+
+        <div className="space-y-4">
+          {sortedIngredients.map((ingredient) => (
+            <Card key={ingredient.id} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
+              <div className="flex items-center">
+                <div className="flex-grow">
+                  <h2 className="font-semibold text-base">{ingredient.name}</h2>
+                  <p className="text-sm text-gray-500">{renderIngredientDetails(ingredient)}</p>
+                   {ingredient.stock !== undefined && (
+                    <p className="text-sm text-gray-800 font-bold">
+                      Stock: {formatNumber(ingredient.stock)} {ingredient.unit}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="flex items-center space-x-0.5">
+                  <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
+                    <Pencil className="h-4 w-4 text-gray-400" />
+                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="ghost" size="icon">
+                        <Trash2 className="h-4 w-4 text-red-500" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          This will permanently delete this ingredient.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel className="mt-2 sm:mt-0">Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleDelete(ingredient)} className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+              </div>
+            </Card>
+          ))}
+        </div>
+
+        <Dialog open={!!editingIngredient} onOpenChange={(isOpen) => !isOpen && setEditingIngredient(null)}>
+          <DialogContent hideCloseButton>
+            <DialogHeader className="text-center">
+              <DialogTitle>Edit Ingredient</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-name" className="text-right">Name</Label>
+                <Input id="edit-name" value={editIngredientData.name || ''} onChange={handleNameChange(setEditIngredientData)} className="col-span-3" />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-weight" className="text-right">Weight</Label>
+                <div className="grid grid-cols-5 col-span-3 gap-2">
+                  <Input id="edit-weight" type="text" value={formatNumber(editIngredientData.weight)} onChange={handleNumericChange(setEditIngredientData, 'weight')} className="col-span-3 no-spinner" />
+                  <Select value={editIngredientData.unit} onValueChange={(v) => setEditIngredientData(d => ({...d, unit: v as any}))}>
+                    <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
+                    <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-price" className="text-right">Price</Label>
+                <div className="grid grid-cols-5 col-span-3 gap-2">
+                  <Input id="edit-price" type="text" value={formatNumber(editIngredientData.price)} onChange={handleNumericChange(setEditIngredientData, 'price')} className="col-span-3 no-spinner" />
+                  <Select value={editIngredientData.currency} onValueChange={(v) => setEditIngredientData(d => ({ ...d, currency: v as any}))}>
+                    <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
+                    <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-stock" className="text-right">Stock</Label>
+                <div className="col-span-3 flex items-center justify-between gap-2">
+                    <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setEditIngredientData, -1)}>
+                        <Minus className="h-4 w-4" />
+                    </Button>
+                    <div className="relative flex-grow-0 w-20">
+                      <Input id="edit-stock" type="text" value={formatNumber(editIngredientData.stock)} onChange={handleNumericChange(setEditIngredientData, 'stock')} className="no-spinner text-center w-full" />
+                      {editIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{editIngredientData.unit}</span>}
+                    </div>
+                    <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setEditIngredientData, 1)}>
+                        <Plus className="h-4 w-4" />
+                    </Button>
+                </div>
+              </div>
+              <div className="flex justify-between items-center">
+                <div className="border rounded-md p-2 flex-1 mr-2">
+                  <p className="text-xs text-muted-foreground">Price per unit</p>
+                  <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
+                </div>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
+              <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </div>
     </div>
   );
 }

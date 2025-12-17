@@ -77,3 +77,35 @@
     -moz-appearance: textfield;
   }
 }
+
+@layer utilities {
+  @keyframes fade-out-scale-down {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+
+  @keyframes fade-in-scale-rotate {
+    from {
+      opacity: 0;
+      transform: scale(0.5) rotate(-180deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  .animate-fade-out-scale-down {
+    animation: fade-out-scale-down 0.3s ease-out forwards;
+  }
+
+  .animate-fade-in-scale-rotate {
+    animation: fade-in-scale-rotate 0.3s ease-out forwards;
+  }
+}

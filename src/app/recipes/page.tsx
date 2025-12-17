@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Plus, Heart, ArrowUpDown, ArrowUp, ArrowDown, Search } from 'lucide-react';
+import { Heart, ArrowUpDown, ArrowUp, ArrowDown, Search, Plus } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
@@ -19,6 +19,8 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import { Header } from '@/components/layout/Header';
+
 
 function ProductCard({
   product,
@@ -124,62 +126,50 @@ export default function RecipesPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
-      <header className="flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <Link href="/" passHref>
-            <Button variant="ghost" size="icon">
-              <ChevronLeft className="h-6 w-6" />
-            </Button>
-          </Link>
-          <h1 className="font-serif text-2xl font-bold">Recipes</h1>
-        </div>
-        <Link href="/recipes/new" passHref>
-            <Button variant="ghost" size="icon">
-              <Plus className="h-6 w-6" />
-            </Button>
-        </Link>
-      </header>
+    <div data-page="recipes">
+      <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
+        <Header title="Recipes" rightActionHref="/recipes/new" />
 
-      <div className="flex items-center gap-2 -mt-4">
-        <div className="relative flex-grow flex items-center bg-white rounded-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-          <Input 
-            placeholder="Search recipes..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
-          />
+        <div className="flex items-center gap-2 -mt-4">
+          <div className="relative flex-grow flex items-center bg-white rounded-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+            <Input 
+              placeholder="Search recipes..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
+            />
+          </div>
+          <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <ArrowUpDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+                <DropdownMenuItem onSelect={() => handleSort('name')} className={cn(sortKey === 'name' && 'font-bold text-primary')}>
+                  {sortKey === 'name' ? (
+                      sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+                  ) : <div className="w-6 mr-2" />}
+                  Name
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => handleSort('category')} className={cn(sortKey === 'category' && 'font-bold text-primary')}>
+                  {sortKey === 'category' ? (
+                      sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+                  ) : <div className="w-6 mr-2" />}
+                  Category
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
         </div>
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <ArrowUpDown className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-              <DropdownMenuItem onSelect={() => handleSort('name')} className={cn(sortKey === 'name' && 'font-bold text-primary')}>
-                {sortKey === 'name' ? (
-                    sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
-                ) : <div className="w-6 mr-2" />}
-                Name
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={() => handleSort('category')} className={cn(sortKey === 'category' && 'font-bold text-primary')}>
-                {sortKey === 'category' ? (
-                    sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
-                ) : <div className="w-6 mr-2" />}
-                Category
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-      </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        {sortedProducts.map((product) => (
-          <ProductCard key={product.id} product={product} onToggleFavorite={toggleFavorite} />
-        ))}
+        <div className="grid grid-cols-2 gap-4">
+          {sortedProducts.map((product) => (
+            <ProductCard key={product.id} product={product} onToggleFavorite={toggleFavorite} />
+          ))}
+        </div>
       </div>
     </div>
   );

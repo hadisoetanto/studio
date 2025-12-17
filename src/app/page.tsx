@@ -17,7 +17,6 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
@@ -28,16 +27,14 @@ import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { Loader } from '@/components/ui/loader';
 import { useDataSeeder } from '@/hooks/use-data-seeder';
 import { Separator } from '@/components/ui/separator';
-
-const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+import { Header } from '@/components/layout/Header';
 
 export default function Home() {
   const { products, featuredProducts, toggleFavorite, loading: productsLoading } =
     useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
-
+  
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
 
@@ -74,116 +71,77 @@ export default function Home() {
         );
 
   return (
-    <div className="flex flex-col min-h-screen p-6 space-y-8">
-      <header className="flex items-center justify-between">
-        <Avatar>
-          <AvatarImage src={userAvatar?.imageUrl} alt="User" />
-          <AvatarFallback>U</AvatarFallback>
-        </Avatar>
-        <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
-          <PopoverTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="bg-white rounded-full shadow-sm relative h-9 w-9"
-            >
-              <Plus
-                className={cn(
-                  "h-5 w-5 transition-all duration-300",
-                  isPopoverOpen ? "text-black [transform:rotate(133deg)]" : "text-gray-500"
-                )}
-                strokeWidth={isPopoverOpen ? 3 : 2}
-              />
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="w-32 p-0 bg-black text-white border-black flex flex-col">
-            <Link href="/categories" passHref>
-              <Button variant="ghost" className="justify-start text-white font-bold w-full rounded-none px-4 py-2">
-                Categories
-              </Button>
-            </Link>
-            <Separator className="bg-gray-700" />
-            <Link href="/recipes" passHref>
-              <Button variant="ghost" className="justify-start text-white font-bold w-full rounded-none px-4 py-2">
-                Recipes
-              </Button>
-            </Link>
-            <Separator className="bg-gray-700" />
-            <Link href="/ingredients" passHref>
-              <Button variant="ghost" className="justify-start text-white font-bold w-full rounded-none px-4 py-2">
-                Ingredients
-              </Button>
-            </Link>
-          </PopoverContent>
-        </Popover>
-      </header>
+    <div data-page="home">
+      <div className="flex flex-col min-h-screen p-6 space-y-8">
+        <Header />
 
-      <section>
-        <h1 className="font-serif text-4xl text-foreground/90">
-          Find the
-          <br />
-          <span className="font-bold">Best Recipes.</span>
-        </h1>
-      </section>
+        <section>
+          <h1 className="font-serif text-4xl text-foreground/90">
+            Find the
+            <br />
+            <span className="font-bold">Best Recipes.</span>
+          </h1>
+        </section>
 
-      <section>
-        <Carousel
-          opts={{ align: 'start', loop: false, dragFree: true }}
-          className="w-full no-scrollbar"
-        >
-          <CarouselContent className="-ml-2">
-            {displayCategories.map(({ name, icon: Icon }) => (
-              <CarouselItem key={name} className="basis-1/4 pl-2">
-                <div
-                  onClick={() => setSelectedCategory(name)}
-                  className={cn(
-                    'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
-                    selectedCategory === name
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-white text-gray-400'
-                  )}
-                >
-                  <Icon
-                    className="h-6 w-6"
-                  />
-                </div>
+        <section>
+          <Carousel
+            opts={{ align: 'start', loop: false, dragFree: true }}
+            className="w-full no-scrollbar"
+          >
+            <CarouselContent className="-ml-2">
+              {displayCategories.map(({ name, icon: Icon }) => (
+                <CarouselItem key={name} className="basis-1/4 pl-2">
+                  <div
+                    onClick={() => setSelectedCategory(name)}
+                    className={cn(
+                      'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
+                      selectedCategory === name
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-white text-gray-400'
+                    )}
+                  >
+                    <Icon
+                      className="h-6 w-6"
+                    />
+                  </div>
+                </CarouselItem>
+              ))}
+              <CarouselItem className="basis-1/4 pl-2">
+                <Link href="/categories" className="w-full">
+                  <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
+                    <Plus className="h-6 w-6" />
+                  </div>
+                </Link>
               </CarouselItem>
-            ))}
-            <CarouselItem className="basis-1/4 pl-2">
-              <Link href="/categories" className="w-full">
-                <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
-                  <Plus className="h-6 w-6" />
-                </div>
-              </Link>
-            </CarouselItem>
-          </CarouselContent>
-        </Carousel>
-      </section>
+            </CarouselContent>
+          </Carousel>
+        </section>
 
-      <section>
-        <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
-        <Carousel
-          opts={{ align: 'start', loop: false }}
-          className="w-full"
-        >
-          <CarouselContent className="-ml-4">
-            {filteredProducts.map((product) => (
-              <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                <ProductCard product={product} onToggleFavorite={toggleFavorite} />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
-      </section>
+        <section>
+          <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
+          <Carousel
+            opts={{ align: 'start', loop: false }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {filteredProducts.map((product) => (
+                <CarouselItem key={product.id} className="basis-1/2 pl-4">
+                  <ProductCard product={product} onToggleFavorite={toggleFavorite} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+        </section>
 
-      <section>
-        <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
-        <div className="space-y-4">
-          {featuredProducts.map((product) => (
-            <FeaturedProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+        <section>
+          <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
+          <div className="space-y-4">
+            {featuredProducts.map((product) => (
+              <FeaturedProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
