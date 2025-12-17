@@ -189,10 +189,9 @@ function ProductCard({
       <div className="flex-grow flex flex-col h-20">
         <div className="h-14">
           <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
-          <p className="text-xs text-gray-500 truncate">{product.source}</p>
+          <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="font-bold"></p>
+        <div className="flex items-center justify-end mt-auto">
           <Link href={`/recipes/${product.id}/edit`} passHref>
             <Button
               size="icon"
@@ -221,8 +220,7 @@ function FeaturedProductCard({ product }: { product: Product }) {
       </div>
       <div className="flex-grow h-[4.5rem]">
         <h3 className="font-bold text-sm truncate">{product.name}</h3>
-        <p className="text-xs text-gray-500 truncate">{product.source}</p>
-        
+        <p className="text-xs text-gray-500 truncate">{product.category}</p>
       </div>
       <Link href={`/recipes/${product.id}/edit`} passHref>
         <Button
