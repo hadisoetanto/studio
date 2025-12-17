@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${manrope.variable} ${playfairDisplay.variable} font-body antialiased`}>
         <FirebaseClientProvider>
           <div className="bg-background">
