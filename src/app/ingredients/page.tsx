@@ -51,14 +51,6 @@ import {
 const units = ['g', 'kg', 'ml', 'L', 'oz'];
 const currencies = ['Rp', '$'];
 
-const unitFullNameMap: { [key: string]: string } = {
-  g: 'gram',
-  kg: 'kilogram',
-  ml: 'milliliter',
-  L: 'liter',
-  oz: 'ounce',
-};
-
 const capitalizeWords = (str: string) => {
   if (!str) return '';
   return str.replace(/\b\w/g, char => char.toUpperCase());
@@ -140,8 +132,7 @@ export default function IngredientsPage() {
 
       if (baseWeight > 0) {
         const pricePerBaseUnit = price / baseWeight;
-        const fullUnitName = unitFullNameMap[baseUnit] || baseUnit;
-        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ${fullUnitName}`;
+        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ${baseUnit}`;
       }
     }
     return null;
@@ -321,11 +312,11 @@ export default function IngredientsPage() {
             <div className="flex justify-between items-center pt-4">
               <div className="border rounded-md p-2 flex-1 mr-2">
                 <p className="text-xs text-muted-foreground">Price per unit</p>
-                <p className="font-semibold">{newPricePerUnit || '-'}</p>
+                <p className="font-semibold text-sm">{newPricePerUnit || '-'}</p>
               </div>
               <div className="border rounded-md p-2 flex-1 ml-2 text-right">
                 <p className="text-xs text-muted-foreground">Stock Value</p>
-                <p className="font-semibold">{newTotalStockValue || '-'}</p>
+                <p className="font-semibold text-sm">{newTotalStockValue || '-'}</p>
               </div>
             </div>
             <DialogFooter>
@@ -484,11 +475,11 @@ export default function IngredientsPage() {
           <div className="flex justify-between items-center pt-4">
             <div className="border rounded-md p-2 flex-1 mr-2">
               <p className="text-xs text-muted-foreground">Price per unit</p>
-              <p className="font-semibold">{editPricePerUnit || '-'}</p>
+              <p className="font-semibold text-sm">{editPricePerUnit || '-'}</p>
             </div>
             <div className="border rounded-md p-2 flex-1 ml-2 text-right">
               <p className="text-xs text-muted-foreground">Stock Value</p>
-              <p className="font-semibold">{editTotalStockValue || '-'}</p>
+              <p className="font-semibold text-sm">{editTotalStockValue || '-'}</p>
             </div>
           </div>
           <DialogFooter>
