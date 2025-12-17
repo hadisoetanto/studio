@@ -37,8 +37,14 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-2').imageHint,
     featured: false,
     category: 'Dessert',
-    ingredients: 'Not specified',
-    instructions: 'Not specified'
+    ingredients: [
+        { "id": "1", "name": "Cream Cheese", "quantity": 900, "unit": "g" },
+        { "id": "2", "name": "Sugar", "quantity": 200, "unit": "g" },
+        { "id": "3", "name": "Graham Cracker Crumbs", "quantity": 180, "unit": "g" },
+        { "id": "4", "name": "Melted Butter", "quantity": 115, "unit": "g" },
+        { "id": "5", "name": "Fresh Strawberries", "quantity": 450, "unit": "g" }
+    ],
+    instructions: '1. Mix graham cracker crumbs and melted butter. Press into a springform pan.\n2. Beat cream cheese and sugar until smooth. Pour over crust.\n3. Bake at 160°C (325°F) for 55 minutes.\n4. Let cool, then refrigerate for at least 4 hours.\n5. Top with fresh strawberries before serving.'
   },
   {
     name: 'Grilled Salmon',
@@ -48,8 +54,14 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-3').imageHint,
     featured: true,
     category: 'Main Course',
-    ingredients: 'Not specified',
-    instructions: 'Not specified'
+    ingredients: [
+        { "id": "1", "name": "Salmon Fillet", "quantity": 4, "unit": "pcs" },
+        { "id": "2", "name": "Olive Oil", "quantity": 30, "unit": "ml" },
+        { "id": "3", "name": "Lemon", "quantity": 1, "unit": "pcs" },
+        { "id": "4", "name": "Fresh Dill", "quantity": 15, "unit": "g" },
+        { "id": "5", "name": "Salt and Pepper", "quantity": 5, "unit": "g" }
+    ],
+    instructions: '1. Preheat grill to medium-high.\n2. Brush salmon with olive oil and season with salt and pepper.\n3. Grill for 6-8 minutes per side, or until cooked through.\n4. Serve with a squeeze of lemon and fresh dill.'
   },
   {
     name: 'Spaghetti Carbonara',
@@ -59,8 +71,14 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-4').imageHint,
     featured: true,
     category: 'Main Course',
-    ingredients: 'Not specified',
-    instructions: 'Not specified'
+    ingredients: [
+        { "id": "1", "name": "Spaghetti", "quantity": 400, "unit": "g" },
+        { "id": "2", "name": "Pancetta or Guanciale", "quantity": 150, "unit": "g" },
+        { "id": "3", "name": "Large Egg Yolks", "quantity": 4, "unit": "pcs" },
+        { "id": "4", "name": "Pecorino Romano Cheese", "quantity": 50, "unit": "g" },
+        { "id": "5", "name": "Black Pepper", "quantity": 5, "unit": "g" }
+    ],
+    instructions: '1. Cook spaghetti according to package directions.\n2. Sauté pancetta until crisp.\n3. Whisk egg yolks, cheese, and pepper.\n4. Drain pasta, reserving some pasta water. Combine pasta with pancetta. Off heat, stir in egg mixture, adding pasta water to create a creamy sauce.'
   },
   {
     name: 'Tiramisu',
@@ -70,8 +88,15 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-5').imageHint,
     featured: false,
     category: 'Dessert',
-    ingredients: 'Not specified',
-    instructions: 'Not specified'
+    ingredients: [
+        { "id": "1", "name": "Ladyfinger Cookies", "quantity": 24, "unit": "pcs" },
+        { "id": "2", "name": "Mascarpone Cheese", "quantity": 500, "unit": "g" },
+        { "id": "3", "name": "Espresso", "quantity": 240, "unit": "ml" },
+        { "id": "4", "name": "Large Egg Yolks", "quantity": 4, "unit": "pcs" },
+        { "id": "5", "name": "Sugar", "quantity": 100, "unit": "g" },
+        { "id": "6", "name": "Cocoa Powder", "quantity": 15, "unit": "g" }
+    ],
+    instructions: '1. Whisk egg yolks and sugar. Fold in mascarpone.\n2. Dip ladyfingers in espresso and layer in a dish.\n3. Spread half the mascarpone mixture over the ladyfingers.\n4. Repeat layers.\n5. Refrigerate for at least 4 hours. Dust with cocoa powder before serving.'
   },
   {
     name: 'Classic Pancake',
