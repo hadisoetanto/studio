@@ -305,7 +305,10 @@ export default function IngredientsPage() {
                   <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => handleStockButton(setNewIngredientData, -1)}>
                       <Minus className="h-4 w-4" />
                   </Button>
-                  <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center" placeholder="e.g. 10" />
+                  <div className="relative flex-grow">
+                    <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" placeholder="e.g. 10" />
+                    {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
+                  </div>
                   <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => handleStockButton(setNewIngredientData, 1)}>
                       <Plus className="h-4 w-4" />
                   </Button>
@@ -378,7 +381,7 @@ export default function IngredientsPage() {
                 <p className="text-sm text-gray-500">{renderIngredientDetails(ingredient)}</p>
                  {ingredient.stock !== undefined && (
                   <p className="text-sm text-gray-800 font-bold">
-                    Stock: {formatNumber(ingredient.stock)}
+                    Stock: {formatNumber(ingredient.stock)} {ingredient.unit}
                     {calculateTotalStockValue(ingredient) && ` (${calculateTotalStockValue(ingredient)})`}
                   </p>
                 )}
@@ -461,7 +464,10 @@ export default function IngredientsPage() {
                   <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => handleStockButton(setEditIngredientData, -1)}>
                       <Minus className="h-4 w-4" />
                   </Button>
-                  <Input id="edit-stock" type="text" value={formatNumber(editIngredientData.stock)} onChange={handleNumericChange(setEditIngredientData, 'stock')} className="no-spinner text-center" />
+                  <div className="relative flex-grow">
+                    <Input id="edit-stock" type="text" value={formatNumber(editIngredientData.stock)} onChange={handleNumericChange(setEditIngredientData, 'stock')} className="no-spinner text-center w-full" />
+                    {editIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{editIngredientData.unit}</span>}
+                  </div>
                   <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => handleStockButton(setEditIngredientData, 1)}>
                       <Plus className="h-4 w-4" />
                   </Button>
