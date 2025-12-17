@@ -265,7 +265,7 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="bg-destructive text-destructive-foreground">
+          <AlertDialogContent className="bg-destructive text-destructive-foreground sm:rounded-lg">
             <AlertDialogHeader>
               <AlertDialogTitle className="text-destructive-foreground">Are you sure?</AlertDialogTitle>
               <AlertDialogDescription className="text-destructive-foreground/80">
@@ -422,15 +422,19 @@ export default function EditRecipePage() {
                   ))}
                 </SelectContent>
               </Select>
-              <Input
-                type="number"
-                placeholder="Qty"
-                value={ingredient.quantity}
-                onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value)}
-                className="bg-white w-24"
-              />
-              <div className="w-28 h-10 flex items-center justify-center bg-gray-100 rounded-md text-sm text-muted-foreground">
-                {ingredient.unit}
+              <div className="relative w-32 flex-shrink-0">
+                <Input
+                  type="text"
+                  placeholder="Qty"
+                  value={ingredient.quantity}
+                  onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
+                  className="bg-white pr-10"
+                />
+                {ingredient.unit && (
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
+                    {ingredient.unit}
+                  </span>
+                )}
               </div>
               <Button
                 variant="ghost"
