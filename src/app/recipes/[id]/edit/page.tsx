@@ -265,7 +265,7 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="bg-destructive text-destructive-foreground">
+          <AlertDialogContent className="bg-destructive text-destructive-foreground sm:rounded-lg">
             <AlertDialogHeader>
               <AlertDialogTitle className="text-destructive-foreground">Are you sure?</AlertDialogTitle>
               <AlertDialogDescription className="text-destructive-foreground/80">
@@ -408,7 +408,6 @@ export default function EditRecipePage() {
           {recipeIngredients.map((ingredient, index) => (
             <div key={ingredient.id} className="flex items-center space-x-2">
               <Select
-                key={ingredient.id}
                 value={ingredient.name}
                 onValueChange={(value) => handleIngredientChange(index, 'name', value)}
               >

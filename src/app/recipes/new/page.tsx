@@ -331,7 +331,6 @@ export default function NewRecipePage() {
           {recipeIngredients.map((ingredient, index) => (
             <div key={ingredient.id} className="flex items-center space-x-2">
               <Select
-                key={ingredient.id}
                 value={ingredient.name}
                 onValueChange={(value) => handleIngredientChange(index, 'name', value)}
               >
