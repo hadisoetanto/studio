@@ -261,7 +261,7 @@ export default function IngredientsPage() {
             <DialogHeader className="text-center">
               <DialogTitle>Add New Ingredient</DialogTitle>
             </DialogHeader>
-            <div className="space-y-4 pt-4">
+            <div className="space-y-4">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="add-name" className="text-right">Name</Label>
                 <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
@@ -426,7 +426,7 @@ export default function IngredientsPage() {
           <DialogHeader className="text-center">
             <DialogTitle>Edit Ingredient</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 pt-4">
+          <div className="space-y-4">
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="edit-name" className="text-right">Name</Label>
               <Input id="edit-name" value={editIngredientData.name || ''} onChange={handleNameChange(setEditIngredientData)} className="col-span-3" />
