@@ -4,7 +4,7 @@ import { useState, useRef, ChangeEvent, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
 import { ChevronLeft, Camera, Plus, Trash2 } from 'lucide-react';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -118,7 +118,7 @@ export default function EditRecipePage() {
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image,
+      imageUrl: image || '',
     };
 
     updateProduct(product.id, updatedRecipe);
