@@ -91,7 +91,7 @@ export default function NewRecipePage() {
       description: `${name} has been successfully added.`,
     });
 
-    router.push('/');
+    router.push('/recipes');
   };
 
   const handleAddCategory = () => {

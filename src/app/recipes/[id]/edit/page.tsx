@@ -128,7 +128,7 @@ export default function EditRecipePage() {
       description: `${name} has been successfully updated.`,
     });
 
-    router.push('/');
+    router.push('/recipes');
   };
 
   const handleDelete = () => {
@@ -138,7 +138,7 @@ export default function EditRecipePage() {
       title: 'Recipe Deleted',
       description: `${name} has been successfully deleted.`,
     });
-    router.push('/');
+    router.push('/recipes');
   };
 
   const handleAddCategory = () => {
