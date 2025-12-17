@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Plus, Heart, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
+import { ChevronLeft, Plus, Heart, ArrowUpDown, ArrowUp, ArrowDown, Search } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
@@ -18,6 +18,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
+import { Input } from '@/components/ui/input';
 
 function ProductCard({
   product,
@@ -85,6 +86,7 @@ export default function RecipesPage() {
   const { products, loading, toggleFavorite } = useProducts();
   const [sortKey, setSortKey] = useState<SortKey>('name');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -97,17 +99,21 @@ export default function RecipesPage() {
 
   const sortedProducts = useMemo(() => {
     if (!products) return [];
-    return [...products].sort((a, b) => {
-      const dir = sortDirection === 'asc' ? 1 : -1;
-      if (sortKey === 'name') {
-        return a.name.localeCompare(b.name) * dir;
-      }
-      if (sortKey === 'category') {
-        return (a.category || '').localeCompare(b.category || '') * dir;
-      }
-      return 0;
-    });
-  }, [products, sortKey, sortDirection]);
+    return [...products]
+      .filter(product =>
+        product.name.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+      .sort((a, b) => {
+        const dir = sortDirection === 'asc' ? 1 : -1;
+        if (sortKey === 'name') {
+          return a.name.localeCompare(b.name) * dir;
+        }
+        if (sortKey === 'category') {
+          return (a.category || '').localeCompare(b.category || '') * dir;
+        }
+        return 0;
+      });
+  }, [products, sortKey, sortDirection, searchQuery]);
 
   if (loading) {
     return (
@@ -135,7 +141,16 @@ export default function RecipesPage() {
         </Link>
       </header>
 
-      <div className="flex justify-end -mt-4">
+      <div className="flex items-center gap-2 -mt-4">
+        <div className="relative flex-grow">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Input 
+            placeholder="Search recipes..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9 bg-white"
+          />
+        </div>
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon">
