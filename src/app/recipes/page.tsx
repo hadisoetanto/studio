@@ -8,6 +8,8 @@ import {
   ArrowDown,
   Search,
   Plus,
+  LayoutGrid,
+  List,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -94,8 +96,65 @@ function ProductCard({
   );
 }
 
+function ProductListCard({
+  product,
+  onToggleFavorite,
+}: {
+  product: Product;
+  onToggleFavorite: (id: string) => void;
+}) {
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onToggleFavorite(product.id);
+  };
+
+  return (
+    <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center w-full">
+      <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square">
+        <Image
+          src={product.imageUrl}
+          alt={product.name}
+          fill
+          className="object-cover rounded-xl"
+          data-ai-hint={product.imageHint}
+        />
+         <Button
+          variant="ghost"
+          size="icon"
+          className={cn(
+            'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors',
+            product.featured ? 'bg-red-500' : 'bg-white'
+          )}
+          onClick={handleFavoriteClick}
+        >
+          <Heart
+            className={cn(
+              'h-4 w-4',
+              product.featured ? 'fill-white text-white' : 'text-gray-400'
+            )}
+          />
+        </Button>
+      </div>
+      <div className="flex-grow h-[4.5rem]">
+        <h3 className="font-bold text-sm truncate">{product.name}</h3>
+        <p className="text-xs text-gray-500 truncate">{product.source}</p>
+        <p className="font-bold mt-1">${product.price.toFixed(2)}</p>
+      </div>
+      <Button
+        size="icon"
+        className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0"
+      >
+        <Plus className="h-5 w-5" />
+      </Button>
+    </Card>
+  );
+}
+
 type SortKey = 'name' | 'category';
 type SortDirection = 'asc' | 'desc';
+type ViewMode = 'card' | 'list';
+
 
 export default function RecipesPage() {
   const { products, loading: productsLoading, toggleFavorite } = useProducts();
@@ -104,6 +163,7 @@ export default function RecipesPage() {
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [viewMode, setViewMode] = useState<ViewMode>('card');
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories
@@ -172,6 +232,14 @@ export default function RecipesPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
                 />
+            </div>
+            <div className="flex items-center bg-white rounded-md p-1">
+              <Button variant="ghost" size="icon" className={cn('h-8 w-8', viewMode === 'card' ? 'bg-gray-100' : '')} onClick={() => setViewMode('card')}>
+                <LayoutGrid className="h-4 w-4" />
+              </Button>
+              <Button variant="ghost" size="icon" className={cn('h-8 w-8', viewMode === 'list' ? 'bg-gray-100' : '')} onClick={() => setViewMode('list')}>
+                <List className="h-4 w-4" />
+              </Button>
             </div>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -248,16 +316,27 @@ export default function RecipesPage() {
             </Carousel>
         </div>
 
-
-        <div className="grid grid-cols-2 gap-4">
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onToggleFavorite={toggleFavorite}
-            />
-          ))}
-        </div>
+        {viewMode === 'card' ? (
+          <div className="grid grid-cols-2 gap-4">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onToggleFavorite={toggleFavorite}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {filteredProducts.map((product) => (
+              <ProductListCard
+                key={product.id}
+                product={product}
+                onToggleFavorite={toggleFavorite}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
