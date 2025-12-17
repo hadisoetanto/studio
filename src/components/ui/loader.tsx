@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 
 export function Loader({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center justify-center", className)}>
+    <div className={cn('flex items-center justify-center', className)}>
       <svg
         width="48"
         height="48"
@@ -25,19 +25,19 @@ export function Loader({ className }: { className?: string }) {
               cx="16"
               cy="24"
               r="3"
-              className="animate-pulse"
+              className="animate-wave"
             />
             <circle
               cx="24"
               cy="24"
               r="3"
-              className="animate-pulse [animation-delay:0.2s]"
+              className="animate-wave [animation-delay:-0.1s]"
             />
             <circle
               cx="32"
               cy="24"
               r="3"
-              className="animate-pulse [animation-delay:0.4s]"
+              className="animate-wave [animation-delay:-0.2s]"
             />
           </g>
         </g>
