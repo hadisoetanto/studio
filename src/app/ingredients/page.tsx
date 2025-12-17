@@ -48,7 +48,7 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 
-const units = ['g.', 'kg.', 'ml.', 'L.', 'oz.', 'pcs.'];
+const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
 const currencies = ['Rp', '$'];
 
 const capitalizeWords = (str: string) => {
@@ -72,7 +72,7 @@ export default function IngredientsPage() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newIngredientData, setNewIngredientData] = useState<Partial<Ingredient>>({
     icon: iconList[0],
-    unit: 'g.',
+    unit: 'g',
     currency: 'Rp',
     stock: 0,
   });
@@ -119,21 +119,21 @@ export default function IngredientsPage() {
       let baseWeight = weight;
       let baseUnit = unit;
 
-      if (unit === 'kg.') {
+      if (unit === 'kg') {
         baseWeight *= 1000;
-        baseUnit = 'g.';
-      } else if (unit === 'L.') {
+        baseUnit = 'g';
+      } else if (unit === 'L') {
         baseWeight *= 1000;
-        baseUnit = 'ml.';
-      } else if (unit === 'oz.') {
+        baseUnit = 'ml';
+      } else if (unit === 'oz') {
         baseWeight *= 28.35; // Approximation
-        baseUnit = 'g.';
+        baseUnit = 'g';
       }
 
       if (baseWeight > 0) {
         const pricePerBaseUnit = price / baseWeight;
-        const displayUnit = baseUnit.replace('.','');
-        if (unit === 'pcs.') {
+        const displayUnit = baseUnit;
+        if (unit === 'pcs') {
           return `${currency} ${price.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / pcs`;
         }
         return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ${displayUnit}`;
@@ -199,7 +199,7 @@ export default function IngredientsPage() {
             title: "Ingredient Added",
             description: `The ingredient "${finalNewName}" has been created.`,
         });
-        setNewIngredientData({ icon: iconList[0], unit: 'g.', currency: 'Rp', stock: 0 });
+        setNewIngredientData({ icon: iconList[0], unit: 'g', currency: 'Rp', stock: 0 });
         setIsAddDialogOpen(false);
     }
   }
@@ -312,20 +312,16 @@ export default function IngredientsPage() {
                   </Button>
                 </div>
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <div className="col-start-2 col-span-3">
-                    <div className="flex justify-between items-center">
-                        <div className="border rounded-md p-2 flex-1 mr-2">
-                        <p className="text-xs text-muted-foreground">Price per unit</p>
-                        <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
-                        </div>
-                        <div className="border rounded-md p-2 flex-1 ml-2 text-right">
-                        <p className="text-xs text-muted-foreground">Stock Value</p>
-                        <p className="font-bold text-[13px]">{newTotalStockValue || '-'}</p>
-                        </div>
-                    </div>
+            </div>
+            <div className="flex justify-between items-center">
+                <div className="border rounded-md p-2 flex-1 mr-2">
+                    <p className="text-xs text-muted-foreground">Price per unit</p>
+                    <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
                 </div>
-              </div>
+                <div className="border rounded-md p-2 flex-1 ml-2 text-right">
+                    <p className="text-xs text-muted-foreground">Stock Value</p>
+                    <p className="font-bold text-[13px]">{newTotalStockValue || '-'}</p>
+                </div>
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
@@ -479,21 +475,17 @@ export default function IngredientsPage() {
                   </Button>
               </div>
             </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-                <div className="col-start-2 col-span-3">
-                    <div className="flex justify-between items-center">
-                        <div className="border rounded-md p-2 flex-1 mr-2">
-                            <p className="text-xs text-muted-foreground">Price per unit</p>
-                            <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
-                        </div>
-                        <div className="border rounded-md p-2 flex-1 ml-2 text-right">
-                            <p className="text-xs text-muted-foreground">Stock Value</p>
-                            <p className="font-bold text-[13px]">{editTotalStockValue || '-'}</p>
-                        </div>
-                    </div>
+          </div>
+            <div className="flex justify-between items-center">
+                <div className="border rounded-md p-2 flex-1 mr-2">
+                    <p className="text-xs text-muted-foreground">Price per unit</p>
+                    <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
+                </div>
+                <div className="border rounded-md p-2 flex-1 ml-2 text-right">
+                    <p className="text-xs text-muted-foreground">Stock Value</p>
+                    <p className="font-bold text-[13px]">{editTotalStockValue || '-'}</p>
                 </div>
             </div>
-          </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
             <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
@@ -503,3 +495,5 @@ export default function IngredientsPage() {
     </div>
   );
 }
+
+    

@@ -30,7 +30,7 @@ export type Ingredient = {
     name: string;
     icon: string; // Icon name as string
     weight?: number;
-    unit?: 'g.' | 'kg.' | 'ml.' | 'L.' | 'oz.' | 'pcs.';
+    unit?: 'g' | 'kg' | 'ml' | 'L' | 'oz' | 'pcs';
     price?: number;
     currency?: 'Rp' | '$';
     stock?: number;
@@ -41,8 +41,10 @@ export type DisplayIngredient = {
     name: string;
     icon: LucideIcon;
     weight?: number;
-    unit?: 'g.' | 'kg.' | 'ml.' | 'L.' | 'oz.' | 'pcs.';
+    unit?: 'g' | 'kg' | 'ml' | 'L' | 'oz' | 'pcs';
     price?: number;
     currency?: 'Rp' | '$';
     stock?: number;
 };
+
+    
