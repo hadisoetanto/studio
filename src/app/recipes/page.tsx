@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Plus, Heart } from 'lucide-react';
+import { ChevronLeft, Plus, Heart, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
@@ -11,12 +11,12 @@ import { cn } from '@/lib/utils';
 import { Loader } from '@/components/ui/loader';
 import { useMemo, useState } from 'react';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 function ProductCard({
   product,
@@ -77,22 +77,36 @@ function ProductCard({
   );
 }
 
+type SortKey = 'name' | 'category';
+type SortDirection = 'asc' | 'desc';
+
 export default function RecipesPage() {
   const { products, loading, toggleFavorite } = useProducts();
-  const [sortBy, setSortBy] = useState('name');
+  const [sortKey, setSortKey] = useState<SortKey>('name');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
+
+  const handleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortKey(key);
+      setSortDirection('asc');
+    }
+  };
 
   const sortedProducts = useMemo(() => {
     if (!products) return [];
     return [...products].sort((a, b) => {
-      if (sortBy === 'name') {
-        return a.name.localeCompare(b.name);
+      const dir = sortDirection === 'asc' ? 1 : -1;
+      if (sortKey === 'name') {
+        return a.name.localeCompare(b.name) * dir;
       }
-      if (sortBy === 'category') {
-        return (a.category || '').localeCompare(b.category || '');
+      if (sortKey === 'category') {
+        return (a.category || '').localeCompare(b.category || '') * dir;
       }
       return 0;
     });
-  }, [products, sortBy]);
+  }, [products, sortKey, sortDirection]);
 
   if (loading) {
     return (
@@ -120,16 +134,29 @@ export default function RecipesPage() {
         </Link>
       </header>
 
-      <div className="flex justify-end">
-        <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Sort by" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="name">Name</SelectItem>
-            <SelectItem value="category">Category</SelectItem>
-          </SelectContent>
-        </Select>
+      <div className="flex justify-end -mt-4">
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <ArrowUpDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuItem onSelect={() => handleSort('name')} className={cn(sortKey === 'name' && 'font-bold text-primary')}>
+                {sortKey === 'name' ? (
+                    sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+                ) : <div className="w-6 mr-2" />}
+                Name
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => handleSort('category')} className={cn(sortKey === 'category' && 'font-bold text-primary')}>
+                {sortKey === 'category' ? (
+                    sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+                ) : <div className="w-6 mr-2" />}
+                Category
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
       </div>
 
       <div className="grid grid-cols-2 gap-4">

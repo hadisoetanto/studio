@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Pencil, Trash2, Plus } from 'lucide-react';
+import { ChevronLeft, Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -39,6 +39,13 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { useIngredients } from '@/hooks/use-ingredients';
 import { cn } from '@/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const units = ['g', 'kg', 'ml', 'L', 'oz'];
 const currencies = ['Rp', '$'];
@@ -52,8 +59,12 @@ const unitFullNameMap: { [key: string]: string } = {
 };
 
 const capitalizeWords = (str: string) => {
+  if (!str) return '';
   return str.replace(/\b\w/g, char => char.toUpperCase());
 };
+
+type SortKey = 'name' | 'price';
+type SortDirection = 'asc' | 'desc';
 
 export default function IngredientsPage() {
   const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient } = useIngredients();
@@ -61,7 +72,8 @@ export default function IngredientsPage() {
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
   const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
-  const [sortBy, setSortBy] = useState('name-asc');
+  const [sortKey, setSortKey] = useState<SortKey>('name');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newIngredientData, setNewIngredientData] = useState<Partial<Ingredient>>({
@@ -69,6 +81,15 @@ export default function IngredientsPage() {
     unit: 'g',
     currency: 'Rp',
   });
+
+  const handleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortKey(key);
+      setSortDirection('asc');
+    }
+  };
 
   const formatNumber = (num: number | undefined | null) => {
     if (num === null || num === undefined) return '';
@@ -171,20 +192,16 @@ export default function IngredientsPage() {
 
   const sortedIngredients = useMemo(() => {
     return [...displayIngredients].sort((a, b) => {
-      switch (sortBy) {
-        case 'name-asc':
-          return a.name.localeCompare(b.name);
-        case 'name-desc':
-          return b.name.localeCompare(a.name);
-        case 'price-desc':
-          return (b.price ?? -1) - (a.price ?? -1);
-        case 'price-asc':
-          return (a.price ?? -1) - (b.price ?? -1);
-        default:
-          return a.name.localeCompare(b.name);
+      const dir = sortDirection === 'asc' ? 1 : -1;
+      if (sortKey === 'name') {
+        return a.name.localeCompare(b.name) * dir;
       }
+      if (sortKey === 'price') {
+        return ((a.price ?? 0) - (b.price ?? 0)) * dir;
+      }
+      return 0;
     });
-  }, [displayIngredients, sortBy]);
+  }, [displayIngredients, sortKey, sortDirection]);
 
 
   if (loading) {
@@ -275,17 +292,28 @@ export default function IngredientsPage() {
       </header>
 
       <div className="flex justify-end -mt-4">
-        <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Sort by" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="name-asc">Name (A-Z)</SelectItem>
-            <SelectItem value="name-desc">Name (Z-A)</SelectItem>
-            <SelectItem value="price-desc">Price (High-Low)</SelectItem>
-            <SelectItem value="price-asc">Price (Low-High)</SelectItem>
-          </SelectContent>
-        </Select>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <ArrowUpDown className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+            <DropdownMenuItem onSelect={() => handleSort('name')} className={cn(sortKey === 'name' && 'font-bold text-primary')}>
+              {sortKey === 'name' ? (
+                  sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+              ) : <div className="w-6 mr-2" />}
+              Name
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => handleSort('price')} className={cn(sortKey === 'price' && 'font-bold text-primary')}>
+              {sortKey === 'price' ? (
+                  sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+              ) : <div className="w-6 mr-2" />}
+              Price
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       <div className="space-y-4">
