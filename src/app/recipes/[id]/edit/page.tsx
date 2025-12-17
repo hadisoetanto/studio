@@ -265,7 +265,7 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="bg-destructive text-destructive-foreground sm:rounded-lg">
+          <AlertDialogContent className="bg-destructive text-destructive-foreground">
             <AlertDialogHeader>
               <AlertDialogTitle className="text-destructive-foreground">Are you sure?</AlertDialogTitle>
               <AlertDialogDescription className="text-destructive-foreground/80">
@@ -414,7 +414,7 @@ export default function EditRecipePage() {
                 <SelectTrigger className="bg-white">
                   <SelectValue placeholder="Select Ingredient" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent key={`${ingredient.id}-${index}`}>
                   {sortedIngredients.map((ing) => (
                     <SelectItem key={ing.id} value={ing.name}>
                       {ing.name}

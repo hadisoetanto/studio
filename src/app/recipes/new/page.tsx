@@ -337,7 +337,7 @@ export default function NewRecipePage() {
                 <SelectTrigger className="bg-white">
                   <SelectValue placeholder="Select Ingredient" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent key={`${ingredient.id}-${index}`}>
                   {sortedIngredients.map((ing) => (
                     <SelectItem key={ing.id} value={ing.name}>
                       {ing.name}
