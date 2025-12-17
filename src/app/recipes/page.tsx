@@ -148,7 +148,7 @@ export default function RecipesPage() {
             placeholder="Search recipes..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+            className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
           />
         </div>
         <DropdownMenu>
