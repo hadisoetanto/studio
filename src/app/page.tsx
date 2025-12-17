@@ -38,8 +38,6 @@ export default function Home() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
 
-  useDataSeeder();
-
   useEffect(() => {
     if (!isUserLoading && !user) {
       initiateAnonymousSignIn(auth);
