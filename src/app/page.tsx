@@ -96,21 +96,21 @@ export default function Home() {
               />
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-auto p-2 bg-black text-white border-black flex flex-col gap-1">
+          <PopoverContent align="end" className="w-48 p-0 bg-black text-white border-black flex flex-col gap-1">
             <Link href="/categories" passHref>
-              <Button variant="ghost" className="justify-start text-white font-bold">
+              <Button variant="ghost" className="justify-start text-white font-bold w-full rounded-none px-4 py-2">
                 Categories
               </Button>
             </Link>
-            <Separator className="bg-gray-500" />
+            <Separator className="bg-gray-700" />
             <Link href="/recipes" passHref>
-              <Button variant="ghost" className="justify-start text-white font-bold">
+              <Button variant="ghost" className="justify-start text-white font-bold w-full rounded-none px-4 py-2">
                 Recipes
               </Button>
             </Link>
-            <Separator className="bg-gray-500" />
+            <Separator className="bg-gray-700" />
             <Link href="/ingredients" passHref>
-              <Button variant="ghost" className="justify-start text-white font-bold">
+              <Button variant="ghost" className="justify-start text-white font-bold w-full rounded-none px-4 py-2">
                 Ingredients
               </Button>
             </Link>
