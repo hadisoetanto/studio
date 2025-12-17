@@ -221,7 +221,7 @@ export default function RecipesPage() {
               </Button>
             </div>
             <Button variant="ghost" size="icon" onClick={handleSort}>
-                {sortDirection === 'asc' ? <ArrowDown className="h-4 w-4" /> : <ArrowUp className="h-4 w-4" />}
+                <ArrowUpDown className="h-4 w-4" />
             </Button>
             </div>
             <Carousel
