@@ -353,9 +353,14 @@ export default function NewRecipePage() {
         />
       </div>
 
-      <div className="mt-auto pt-4">
-        <Button className="w-full" onClick={handleSave}>
-          Save Recipe
+      <div className="mt-auto pt-4 flex items-center gap-4">
+        <Link href="/recipes" passHref className="flex-1">
+          <Button variant="outline" className="w-full">
+            Cancel
+          </Button>
+        </Link>
+        <Button className="flex-1" onClick={handleSave}>
+          Save
         </Button>
       </div>
     </div>
