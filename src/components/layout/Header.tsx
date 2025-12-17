@@ -33,11 +33,13 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
     if (pathname !== '/') {
       setShowBackButton(true);
     } else {
+      // This logic helps in cleaning up the back button before showing the avatar again
+      // Although animations are removed from avatar, this state management is still useful.
       setIsAnimating(true);
       setTimeout(() => {
         setShowBackButton(false);
         setIsAnimating(false);
-      }, 300); // Duration of the animation
+      }, 300); // Duration of the back button animation
     }
   }, [pathname]);
 
@@ -114,12 +116,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
       <div className="flex items-center space-x-4">
         <div className="relative h-10 w-10">
           {!showBackButton && (
-            <div
-              className={cn(
-                'absolute inset-0',
-                isAnimating && 'animate-fade-out'
-              )}
-            >
+            <div className={'absolute inset-0'}>
               <Avatar>
                 <AvatarImage src={userAvatar?.imageUrl} alt="User" />
                 <AvatarFallback>U</AvatarFallback>
@@ -133,7 +130,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
                 size="icon"
                 className={cn(
                   'absolute inset-0',
-                  !isAnimating && 'animate-fade-in-rotate'
+                  'animate-fade-in-rotate'
                 )}
               >
                 <ChevronLeft className="h-6 w-6" />
