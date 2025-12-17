@@ -61,6 +61,7 @@ export default function IngredientsPage() {
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
   const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
+  const [sortBy, setSortBy] = useState('name-asc');
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newIngredientData, setNewIngredientData] = useState<Partial<Ingredient>>({
@@ -143,7 +144,7 @@ export default function IngredientsPage() {
 
   const handleEditSaveChanges = () => {
     if (editingIngredient && editIngredientData.name) {
-      const finalData = { ...editIngredientData, name: capitalizeWords(editIngredientData.name) };
+      const finalData = { ...editIngredientData, name: capitalizeWords(editIngredientData.name.trim()) };
       updateIngredient(editingIngredient.name, finalData);
       toast({
           title: "Ingredient Updated",
@@ -156,20 +157,35 @@ export default function IngredientsPage() {
   
   const handleAddIngredient = () => {
     const { name, icon, weight, unit, price, currency } = newIngredientData;
-    if (name && icon && !ingredients.find(i => i.name.toLowerCase() === name.toLowerCase())) {
-        addIngredient({ name, icon, weight, unit, price, currency });
+    const finalNewName = name?.trim();
+    if (finalNewName && icon && !ingredients.find(i => i.name.toLowerCase() === finalNewName.toLowerCase())) {
+        addIngredient({ name: finalNewName, icon, weight, unit, price, currency });
         toast({
             title: "Ingredient Added",
-            description: `The ingredient "${name}" has been created.`,
+            description: `The ingredient "${finalNewName}" has been created.`,
         });
         setNewIngredientData({ icon: iconList[0], unit: 'g', currency: 'Rp' });
         setIsAddDialogOpen(false);
     }
   }
 
-  const sortedIngredients = React.useMemo(() => {
-    return [...displayIngredients].sort((a, b) => a.name.localeCompare(b.name));
-  }, [displayIngredients]);
+  const sortedIngredients = useMemo(() => {
+    return [...displayIngredients].sort((a, b) => {
+      switch (sortBy) {
+        case 'name-asc':
+          return a.name.localeCompare(b.name);
+        case 'name-desc':
+          return b.name.localeCompare(a.name);
+        case 'price-desc':
+          return (b.price ?? -1) - (a.price ?? -1);
+        case 'price-asc':
+          return (a.price ?? -1) - (b.price ?? -1);
+        default:
+          return a.name.localeCompare(b.name);
+      }
+    });
+  }, [displayIngredients, sortBy]);
+
 
   if (loading) {
     return (
@@ -201,6 +217,18 @@ export default function IngredientsPage() {
           </Link>
           <h1 className="font-serif text-2xl font-bold">Ingredients</h1>
         </div>
+        <div className='flex items-center gap-2'>
+        <Select value={sortBy} onValueChange={setSortBy}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Sort by" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="name-asc">Name (A-Z)</SelectItem>
+            <SelectItem value="name-desc">Name (Z-A)</SelectItem>
+            <SelectItem value="price-desc">Price (High-Low)</SelectItem>
+            <SelectItem value="price-asc">Price (Low-High)</SelectItem>
+          </SelectContent>
+        </Select>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button variant="ghost" size="icon">
@@ -256,6 +284,7 @@ export default function IngredientsPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+        </div>
       </header>
 
       <div className="space-y-4">
