@@ -3,7 +3,7 @@
 import { useState, useRef, ChangeEvent, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
-import { ChevronLeft, Camera, Plus, Trash2 } from 'lucide-react';
+import { ChevronLeft, Camera, Plus, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -96,6 +96,14 @@ export default function EditRecipePage() {
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (file.size > 1024 * 1024) { // 1MB limit
+        toast({
+          variant: "destructive",
+          title: "File Too Large",
+          description: "Image size cannot exceed 1MB.",
+        });
+        return;
+      }
       const reader = new FileReader();
       reader.onloadend = () => {
         setImage(reader.result as string);
@@ -224,7 +232,7 @@ export default function EditRecipePage() {
       <div className="space-y-6">
         <div
           className="bg-gray-100 rounded-xl w-full aspect-video flex items-center justify-center cursor-pointer relative border-2 border-dashed border-gray-300"
-          onClick={() => fileInputRef.current?.click()}
+          onClick={() => !image && fileInputRef.current?.click()}
         >
           <input
             type="file"
@@ -234,12 +242,22 @@ export default function EditRecipePage() {
             accept="image/*"
           />
           {image ? (
-            <Image
-              src={image}
-              alt="Recipe preview"
-              fill
-              className="object-cover rounded-xl"
-            />
+            <>
+              <Image
+                src={image}
+                alt="Recipe preview"
+                fill
+                className="object-cover rounded-xl"
+              />
+              <Button 
+                variant="destructive" 
+                size="icon" 
+                className="absolute top-2 right-2 h-8 w-8 rounded-full z-10"
+                onClick={() => setImage(null)}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </>
           ) : (
             <div className="text-center text-gray-400">
               <Camera className="h-10 w-10 mx-auto" />
