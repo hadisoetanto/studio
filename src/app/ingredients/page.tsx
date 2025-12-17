@@ -314,14 +314,14 @@ export default function IngredientsPage() {
               </div>
             </div>
             <div className="flex justify-between items-center">
-                <div className="border rounded-md p-2 flex-1 mr-2">
-                    <p className="text-xs text-muted-foreground">Price per unit</p>
-                    <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
-                </div>
-                <div className="border rounded-md p-2 flex-1 ml-2 text-right">
-                    <p className="text-xs text-muted-foreground">Stock Value</p>
-                    <p className="font-bold text-[13px]">{newTotalStockValue || '-'}</p>
-                </div>
+              <div className="border rounded-md p-2 flex-1 mr-2">
+                <p className="text-xs text-muted-foreground">Price per unit</p>
+                <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
+              </div>
+              <div className="border rounded-md p-2 flex-1 ml-2 text-right">
+                <p className="text-xs text-muted-foreground">Stock Value</p>
+                <p className="font-bold text-[13px]">{newTotalStockValue || '-'}</p>
+              </div>
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
@@ -384,18 +384,11 @@ export default function IngredientsPage() {
                  {ingredient.stock !== undefined && (
                   <p className="text-sm text-gray-800 font-bold">
                     Stock: {formatNumber(ingredient.stock)} {ingredient.unit}
-                    {calculateTotalStockValue(ingredient) && ` (${calculateTotalStockValue(ingredient)})`}
                   </p>
                 )}
               </div>
             </div>
             <div className="flex items-center space-x-0.5">
-                <Button variant="ghost" size="icon" onClick={() => updateStock(ingredient.id, 1)}>
-                  <Plus className="h-4 w-4" />
-                </Button>
-                <Button variant="ghost" size="icon" onClick={() => updateStock(ingredient.id, -1)} disabled={(ingredient.stock || 0) <= 0}>
-                  <Minus className="h-4 w-4" />
-                </Button>
                 <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
                   <Pencil className="h-4 w-4 text-gray-400" />
                 </Button>
@@ -477,14 +470,14 @@ export default function IngredientsPage() {
             </div>
           </div>
             <div className="flex justify-between items-center">
-                <div className="border rounded-md p-2 flex-1 mr-2">
-                    <p className="text-xs text-muted-foreground">Price per unit</p>
-                    <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
-                </div>
-                <div className="border rounded-md p-2 flex-1 ml-2 text-right">
-                    <p className="text-xs text-muted-foreground">Stock Value</p>
-                    <p className="font-bold text-[13px]">{editTotalStockValue || '-'}</p>
-                </div>
+              <div className="border rounded-md p-2 flex-1 mr-2">
+                <p className="text-xs text-muted-foreground">Price per unit</p>
+                <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
+              </div>
+              <div className="border rounded-md p-2 flex-1 ml-2 text-right">
+                <p className="text-xs text-muted-foreground">Stock Value</p>
+                <p className="font-bold text-[13px]">{editTotalStockValue || '-'}</p>
+              </div>
             </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
