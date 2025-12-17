@@ -301,7 +301,6 @@ export default function NewRecipePage() {
                             </SelectTrigger>
                             <SelectContent>
                                 {sortedAvailableIngredients
-                                  .filter(availIng => !recipeIngredients.some(recipeIng => recipeIng.id === availIng.id))
                                   .map((ing) => (
                                     <SelectItem key={ing.id} value={ing.id}>{ing.name}</SelectItem>
                                 ))}
