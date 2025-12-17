@@ -320,9 +320,15 @@ export default function IngredientsPage() {
               {(newPricePerUnit || newTotalStockValue) && (
                 <div className="grid grid-cols-4 items-start gap-4">
                   <div />
-                  <div className="col-span-3 flex justify-between items-center">
-                    <p className="text-sm text-muted-foreground text-left font-bold">{newPricePerUnit}</p>
-                    <p className="text-sm text-muted-foreground text-right font-bold">{newTotalStockValue}</p>
+                  <div className="col-span-3 flex justify-between items-start">
+                    <div className="text-left">
+                      <p className="text-xs text-muted-foreground">Harga</p>
+                      <p className="text-sm font-bold">{newPricePerUnit}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-muted-foreground">Nilai Stok</p>
+                      <p className="text-sm font-bold">{newTotalStockValue}</p>
+                    </div>
                   </div>
                 </div>
               )}
@@ -482,9 +488,15 @@ export default function IngredientsPage() {
              {(editPricePerUnit || editTotalStockValue) && (
                 <div className="grid grid-cols-4 items-start gap-4">
                   <div />
-                  <div className="col-span-3 flex justify-between items-center">
-                    <p className="text-sm text-muted-foreground text-left font-bold">{editPricePerUnit}</p>
-                    <p className="text-sm text-muted-foreground text-right font-bold">{editTotalStockValue}</p>
+                  <div className="col-span-3 flex justify-between items-start">
+                    <div className="text-left">
+                      <p className="text-xs text-muted-foreground">Harga</p>
+                      <p className="text-sm font-bold">{editPricePerUnit}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-muted-foreground">Nilai Stok</p>
+                      <p className="text-sm font-bold">{editTotalStockValue}</p>
+                    </div>
                   </div>
                 </div>
               )}
