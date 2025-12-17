@@ -14,11 +14,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
 import { useToast } from '@/hooks/use-toast';
 import { type Product } from '@/lib/types';
 import Image from 'next/image';
+import { Label } from '@/components/ui/label';
+import { iconMap, iconList } from '@/lib/icons';
 
 const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
@@ -26,7 +36,7 @@ const capitalizeWords = (str: string) => {
 
 export default function NewRecipePage() {
   const router = useRouter();
-  const { categories } = useCategories();
+  const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { addProduct } = useProducts();
   const { toast } = useToast();
 
@@ -36,6 +46,10 @@ export default function NewRecipePage() {
   const [instructions, setInstructions] = useState('');
   const [image, setImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -75,6 +89,22 @@ export default function NewRecipePage() {
 
     router.push('/recipes');
   };
+
+  const handleAddCategory = () => {
+    const finalNewName = newCategoryName.trim();
+    if (finalNewName && !categories.find(c => c.name.toLowerCase() === finalNewName.toLowerCase())) {
+        addNewCategoryHook(finalNewName, newCategoryIcon);
+        toast({
+            title: "Category Added",
+            description: `The category "${finalNewName}" has been created.`,
+        });
+        setNewCategoryName('');
+        setNewCategoryIcon(iconList[0]);
+        setCategory(finalNewName); // auto-select the new category
+        setIsAddCategoryOpen(false);
+    }
+  }
+
 
   const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
 
@@ -139,11 +169,58 @@ export default function NewRecipePage() {
               ))}
             </SelectContent>
           </Select>
-          <Link href="/categories" passHref>
-            <Button variant="outline" size="icon" className="bg-white aspect-square h-10 w-10 flex-shrink-0">
-                <Plus className="h-4 w-4" />
-            </Button>
-          </Link>
+          <Dialog open={isAddCategoryOpen} onOpenChange={setIsAddCategoryOpen}>
+            <DialogTrigger asChild>
+                <Button variant="outline" size="icon" className="bg-white aspect-square h-10 w-10 flex-shrink-0">
+                    <Plus className="h-4 w-4" />
+                </Button>
+            </DialogTrigger>
+            <DialogContent hideCloseButton>
+                <DialogHeader className="text-center">
+                    <DialogTitle>Add New Category</DialogTitle>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="add-name" className="text-right">
+                        Name
+                    </Label>
+                    <Input
+                        id="add-name"
+                        value={newCategoryName}
+                        onChange={(e) => setNewCategoryName(capitalizeWords(e.target.value))}
+                        className="col-span-3"
+                        placeholder="Category name"
+                    />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="add-icon" className="text-right">
+                        Icon
+                    </Label>
+                    <Select value={newCategoryIcon} onValueChange={setNewCategoryIcon}>
+                        <SelectTrigger className="col-span-3">
+                        <SelectValue placeholder="Select an icon" />
+                        </SelectTrigger>
+                        <SelectContent>
+                        <div className="grid grid-cols-4 gap-2 p-2">
+                            {iconList.map((iconName) => {
+                            const IconComponent = iconMap[iconName];
+                            return (
+                                <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
+                                <IconComponent className="h-5 w-5" />
+                                </SelectItem>
+                            );
+                            })}
+                        </div>
+                        </SelectContent>
+                    </Select>
+                    </div>
+                </div>
+                <DialogFooter>
+                    <Button type="button" variant="outline" onClick={() => setIsAddCategoryOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
+                    <Button type="submit" onClick={handleAddCategory}>Save</Button>
+                </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
 
 
