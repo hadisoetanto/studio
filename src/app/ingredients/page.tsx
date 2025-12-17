@@ -43,6 +43,14 @@ import { cn } from '@/lib/utils';
 const units = ['g', 'kg', 'ml', 'L', 'oz'];
 const currencies = ['Rp', '$'];
 
+const unitFullNameMap: { [key: string]: string } = {
+  g: 'gram',
+  kg: 'kilogram',
+  ml: 'milliliter',
+  L: 'liter',
+  oz: 'ounce',
+};
+
 export default function IngredientsPage() {
   const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient } = useIngredients();
   const { toast } = useToast();
@@ -95,7 +103,8 @@ export default function IngredientsPage() {
 
       if (baseWeight > 0) {
         const pricePerBaseUnit = price / baseWeight;
-        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ${baseUnit}`;
+        const fullUnitName = unitFullNameMap[baseUnit] || baseUnit;
+        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ${fullUnitName}`;
       }
     }
     return null;
@@ -228,7 +237,7 @@ export default function IngredientsPage() {
               {newPricePerUnit && (
                 <div className="grid grid-cols-4 items-center gap-4">
                   <div />
-                  <p className="col-span-3 text-sm text-muted-foreground">{newPricePerUnit}</p>
+                  <p className="col-span-3 text-sm text-muted-foreground text-right font-bold pr-1">{newPricePerUnit}</p>
                 </div>
               )}
             </div>
@@ -318,7 +327,7 @@ export default function IngredientsPage() {
              {editPricePerUnit && (
                 <div className="grid grid-cols-4 items-center gap-4">
                   <div />
-                  <p className="col-span-3 text-sm text-muted-foreground">{editPricePerUnit}</p>
+                  <p className="col-span-3 text-sm text-muted-foreground text-right font-bold pr-1">{editPricePerUnit}</p>
                 </div>
               )}
           </div>
