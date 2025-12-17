@@ -31,6 +31,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
+  AlertDialogFooter,
 } from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
@@ -54,8 +55,8 @@ export default function EditRecipePage() {
   const { id: recipeId } = params;
 
   const { categories, addCategory: addNewCategoryHook } = useCategories();
-  const { products: allProducts, updateProduct, deleteProduct, uploadImage } = useProducts();
-  const { isUploading } = useStorage();
+  const { products: allProducts, updateProduct, deleteProduct } = useProducts();
+  const { uploadFile, isUploading } = useStorage();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -136,7 +137,7 @@ export default function EditRecipePage() {
 
       if (imageFile) {
         try {
-          imageUrl = await uploadImage(imageFile, `recipes/${product.id}`);
+          imageUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
         } catch (uploadError) {
           console.error("Error uploading image:", uploadError);
           toast({
@@ -399,8 +400,8 @@ export default function EditRecipePage() {
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
-          {isSaving ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isSaving || isUploading}>
+          {isSaving || isUploading ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>
