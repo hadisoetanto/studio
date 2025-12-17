@@ -38,9 +38,6 @@ const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
 };
 
-const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs', 'tsp', 'tbsp', 'cup', 'pinch'];
-
-
 export default function NewRecipePage() {
   const router = useRouter();
   const { categories, addCategory: addNewCategoryHook } = useCategories();
@@ -168,12 +165,20 @@ export default function NewRecipePage() {
   };
 
   const handleAddIngredient = () => {
-    setRecipeIngredients([...recipeIngredients, { id: Date.now().toString(), name: '', quantity: '', unit: 'g' }]);
+    setRecipeIngredients([...recipeIngredients, { id: Date.now().toString(), name: '', quantity: '', unit: '' }]);
   };
 
   const handleIngredientChange = (index: number, field: keyof RecipeIngredientItem, value: string) => {
     const newIngredients = [...recipeIngredients];
     (newIngredients[index] as any)[field] = value;
+
+    if (field === 'name') {
+      const selectedIngredient = allIngredients.find(ing => ing.name === value);
+      if (selectedIngredient) {
+        newIngredients[index].unit = selectedIngredient.unit || '';
+      }
+    }
+
     setRecipeIngredients(newIngredients);
   };
   
@@ -347,21 +352,9 @@ export default function NewRecipePage() {
                 onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value)}
                 className="bg-white w-24"
               />
-              <Select
-                value={ingredient.unit}
-                onValueChange={(value) => handleIngredientChange(index, 'unit', value)}
-              >
-                <SelectTrigger className="bg-white w-28">
-                  <SelectValue placeholder="Unit" />
-                </SelectTrigger>
-                <SelectContent>
-                  {units.map((unit) => (
-                    <SelectItem key={unit} value={unit}>
-                      {unit}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div className="w-28 h-10 flex items-center justify-center bg-gray-100 rounded-md text-sm text-muted-foreground">
+                {ingredient.unit}
+              </div>
               <Button
                 variant="ghost"
                 size="icon"
