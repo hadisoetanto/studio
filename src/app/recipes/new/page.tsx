@@ -186,7 +186,9 @@ export default function NewRecipePage() {
     return [...allIngredients].sort((a, b) => a.name.localeCompare(b.name));
   }, [allIngredients]);
 
-  const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
+  const userCategories = useMemo(() => {
+    return categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
+  }, [categories]);
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">

@@ -190,7 +190,7 @@ export default function EditRecipePage() {
   };
 
   const handleAddCategory = () => {
-    const finalNewName = newCategoryName.trim();
+    const finalNewName = capitalizeWords(newCategoryName.trim());
     if (finalNewName && !categories.find(c => c.name.toLowerCase() === finalNewName.toLowerCase())) {
         addNewCategoryHook(finalNewName, newCategoryIcon);
         toast({
@@ -231,7 +231,9 @@ export default function EditRecipePage() {
     return [...allIngredients].sort((a, b) => a.name.localeCompare(b.name));
   }, [allIngredients]);
 
-  const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
+  const userCategories = useMemo(() => {
+    return categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
+  }, [categories]);
 
   if (!product || ingredientsLoading) {
     return (
