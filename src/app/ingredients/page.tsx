@@ -302,14 +302,14 @@ export default function IngredientsPage() {
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="add-stock" className="text-right">Stock</Label>
                 <div className="col-span-3 flex items-center justify-between gap-2">
-                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-black text-white hover:bg-black/80" onClick={() => handleStockButton(setNewIngredientData, -1)}>
+                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-800 text-white hover:bg-gray-700" onClick={() => handleStockButton(setNewIngredientData, -1)}>
                       <Minus className="h-4 w-4" />
                   </Button>
                   <div className="relative flex-grow-0 w-20">
                     <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" placeholder="e.g. 10" />
                     {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
                   </div>
-                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-black text-white hover:bg-black/80" onClick={() => handleStockButton(setNewIngredientData, 1)}>
+                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-800 text-white hover:bg-gray-700" onClick={() => handleStockButton(setNewIngredientData, 1)}>
                       <Plus className="h-4 w-4" />
                   </Button>
                 </div>
@@ -461,14 +461,14 @@ export default function IngredientsPage() {
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="edit-stock" className="text-right">Stock</Label>
               <div className="col-span-3 flex items-center justify-between gap-2">
-                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-black text-white hover:bg-black/80" onClick={() => handleStockButton(setEditIngredientData, -1)}>
+                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-800 text-white hover:bg-gray-700" onClick={() => handleStockButton(setEditIngredientData, -1)}>
                       <Minus className="h-4 w-4" />
                   </Button>
                   <div className="relative flex-grow-0 w-20">
                     <Input id="edit-stock" type="text" value={formatNumber(editIngredientData.stock)} onChange={handleNumericChange(setEditIngredientData, 'stock')} className="no-spinner text-center w-full" />
                     {editIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{editIngredientData.unit}</span>}
                   </div>
-                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-black text-white hover:bg-black/80" onClick={() => handleStockButton(setEditIngredientData, 1)}>
+                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-800 text-white hover:bg-gray-700" onClick={() => handleStockButton(setEditIngredientData, 1)}>
                       <Plus className="h-4 w-4" />
                   </Button>
               </div>
