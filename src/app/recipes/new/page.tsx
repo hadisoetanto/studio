@@ -3,7 +3,7 @@
 import { useState, useRef, ChangeEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Camera } from 'lucide-react';
+import { ChevronLeft, Camera, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -44,7 +44,7 @@ export default function NewRecipePage() {
       reader.onloadend = () => {
         setImage(reader.result as string);
       };
-      reader.readAsDataURL(file);
+      reader.readDataURL(file);
     }
   };
 
@@ -126,18 +126,26 @@ export default function NewRecipePage() {
           className="bg-white"
         />
 
-        <Select value={category} onValueChange={setCategory}>
-          <SelectTrigger className="bg-white">
-            <SelectValue placeholder="Select Category" />
-          </SelectTrigger>
-          <SelectContent>
-            {userCategories.map((cat) => (
-              <SelectItem key={cat.id} value={cat.name}>
-                {cat.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="flex items-center space-x-2">
+          <Select value={category} onValueChange={setCategory}>
+            <SelectTrigger className="bg-white">
+              <SelectValue placeholder="Select Category" />
+            </SelectTrigger>
+            <SelectContent>
+              {userCategories.map((cat) => (
+                <SelectItem key={cat.id} value={cat.name}>
+                  {cat.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Link href="/categories" passHref>
+            <Button variant="outline" size="icon" className="bg-white aspect-square h-10 w-10 flex-shrink-0">
+                <Plus className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+
 
         <Textarea
           placeholder="Ingredients (e.g., 2 cups flour, 1 cup sugar, ...)"
