@@ -30,7 +30,6 @@ import {
   AlertDialogDescription,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
   AlertDialogFooter,
 } from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
@@ -54,7 +53,7 @@ export default function EditRecipePage() {
   const { id: recipeId } = params;
 
   const { categories, addCategory: addNewCategoryHook } = useCategories();
-  const { products: allProducts, updateProduct, deleteProduct } = useProducts();
+  const { products: allProducts, updateProduct, deleteProduct, uploadImage } = useProducts();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -63,7 +62,9 @@ export default function EditRecipePage() {
   const [category, setCategory] = useState('');
   const [recipeIngredients, setRecipeIngredients] = useState('');
   const [instructions, setInstructions] = useState('');
-  const [image, setImage] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
@@ -82,7 +83,7 @@ export default function EditRecipePage() {
         setCategory(productToEdit.category || '');
         setRecipeIngredients(productToEdit.ingredients || '');
         setInstructions(productToEdit.instructions || '');
-        setImage(productToEdit.imageUrl || null);
+        setImagePreview(productToEdit.imageUrl || null);
       } else {
         toast({
           variant: 'destructive',
@@ -104,9 +105,10 @@ export default function EditRecipePage() {
         });
         return;
       }
+      setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
-        setImage(reader.result as string);
+        setImagePreview(reader.result as string);
       };
       reader.readAsDataURL(file);
     }
@@ -128,13 +130,21 @@ export default function EditRecipePage() {
     setIsSaving(true);
     
     try {
+      let imageUrl = product.imageUrl;
+      if (imageFile) {
+        imageUrl = await uploadImage(imageFile, `recipes/${product.id}`);
+      } else if (imagePreview === null) {
+        // Handle case where image was removed
+        imageUrl = '';
+      }
+
       const updatedRecipe: Partial<Product> = {
         name,
         description,
         category,
         ingredients: recipeIngredients,
         instructions,
-        imageUrl: image,
+        imageUrl,
       };
 
       await updateProduct(product.id, updatedRecipe);
@@ -181,6 +191,14 @@ export default function EditRecipePage() {
         setIsAddCategoryOpen(false);
     }
   };
+  
+  const handleRemoveImage = () => {
+    setImagePreview(null);
+    setImageFile(null);
+    if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+    }
+  };
 
   const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
 
@@ -209,18 +227,17 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5 text-red-500" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive">
+          <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-              <AlertDialogDescription className="text-destructive-foreground/80">
+              <AlertDialogDescription>
                 This action cannot be undone. This will permanently delete the recipe.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
-                className={"bg-destructive-foreground text-destructive hover:bg-destructive-foreground/90"}
               >
                 Delete
               </AlertDialogAction>
@@ -232,7 +249,7 @@ export default function EditRecipePage() {
       <div className="space-y-6">
         <div
           className="bg-gray-100 rounded-xl w-full aspect-video flex items-center justify-center cursor-pointer relative border-2 border-dashed border-gray-300"
-          onClick={() => !image && fileInputRef.current?.click()}
+          onClick={() => !imagePreview && fileInputRef.current?.click()}
         >
           <input
             type="file"
@@ -241,10 +258,10 @@ export default function EditRecipePage() {
             className="hidden"
             accept="image/*"
           />
-          {image ? (
+          {imagePreview ? (
             <>
               <Image
-                src={image}
+                src={imagePreview}
                 alt="Recipe preview"
                 fill
                 className="object-cover rounded-xl"
@@ -253,7 +270,7 @@ export default function EditRecipePage() {
                 variant="destructive" 
                 size="icon" 
                 className="absolute top-2 right-2 h-8 w-8 rounded-full z-10"
-                onClick={() => setImage(null)}
+                onClick={handleRemoveImage}
               >
                 <X className="h-4 w-4" />
               </Button>

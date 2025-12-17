@@ -11,8 +11,10 @@ import {
   addDocumentNonBlocking,
   deleteDocumentNonBlocking,
   setDocumentNonBlocking,
+  useFirebase
 } from '@/firebase';
 import { collection, doc, query, where, getDocs, addDoc } from 'firebase/firestore';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -22,6 +24,7 @@ const capitalizeWords = (str: string) => {
 export function useProducts() {
   const { user } = useUser();
   const firestore = useFirestore();
+  const { storage } = useFirebase();
 
   const recipesCollection = useMemoFirebase(() => {
     if (!firestore || !user) return null;
@@ -42,15 +45,24 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
+  const uploadImage = async (file: File, path: string): Promise<string> => {
+    if (!storage) {
+        throw new Error("Firebase Storage is not initialized.");
+    }
+    const storageRef = ref(storage, path);
+    const snapshot = await uploadBytes(storageRef, file);
+    return getDownloadURL(snapshot.ref);
+  };
+  
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
     if (!recipesCollection) return;
-    await addDocumentNonBlocking(recipesCollection, newProductData);
+    await addDoc(recipesCollection, newProductData);
   };
   
   const updateProduct = async (id: string, updatedData: Partial<Product>) => {
     if (!firestore) return;
     const recipeRef = doc(firestore, 'recipes', id);
-    await updateDocumentNonBlocking(recipeRef, updatedData);
+    await updateDoc(recipeRef, updatedData);
   };
   
   const deleteProduct = (id: string) => {
@@ -94,5 +106,6 @@ export function useProducts() {
     addProduct,
     updateProduct,
     deleteProduct,
+    uploadImage,
   };
 }

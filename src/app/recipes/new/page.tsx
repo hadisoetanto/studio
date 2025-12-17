@@ -31,6 +31,7 @@ import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
 import { useFirestore } from '@/firebase';
 import { cn } from '@/lib/utils';
+import { doc, collection } from 'firebase/firestore';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -41,7 +42,7 @@ export default function NewRecipePage() {
   const router = useRouter();
   const firestore = useFirestore();
   const { categories, addCategory: addNewCategoryHook } = useCategories();
-  const { addProduct } = useProducts();
+  const { addProduct, uploadImage } = useProducts();
   const { toast } = useToast();
 
   const [name, setName] = useState('');
@@ -49,7 +50,9 @@ export default function NewRecipePage() {
   const [category, setCategory] = useState('');
   const [recipeIngredients, setRecipeIngredients] = useState('');
   const [instructions, setInstructions] = useState('');
-  const [image, setImage] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
@@ -69,9 +72,10 @@ export default function NewRecipePage() {
         });
         return;
       }
+      setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
-        setImage(reader.result as string);
+        setImagePreview(reader.result as string);
       };
       reader.readAsDataURL(file);
     }
@@ -92,13 +96,20 @@ export default function NewRecipePage() {
     setIsSaving(true);
     
     try {
+      let imageUrl = '';
+      if (imageFile) {
+        // Create a temporary doc ref to get an ID
+        const tempDocRef = doc(collection(firestore, 'recipes'));
+        imageUrl = await uploadImage(imageFile, `recipes/${tempDocRef.id}`);
+      }
+      
       const newRecipe: Omit<Product, 'id'> = {
         name: capitalizeWords(name),
         description,
         category: category || 'Uncategorized',
         ingredients: recipeIngredients,
         instructions,
-        imageUrl: image || '',
+        imageUrl: imageUrl,
         featured: false,
         source: 'User',
         imageHint: capitalizeWords(name),
@@ -121,6 +132,14 @@ export default function NewRecipePage() {
       });
     } finally {
       setIsSaving(false);
+    }
+  };
+  
+  const handleRemoveImage = () => {
+    setImagePreview(null);
+    setImageFile(null);
+    if (fileInputRef.current) {
+        fileInputRef.current.value = '';
     }
   };
 
@@ -157,7 +176,7 @@ export default function NewRecipePage() {
       <div className="space-y-6">
         <div
           className="bg-gray-100 rounded-xl w-full aspect-video flex items-center justify-center cursor-pointer relative border-2 border-dashed border-gray-300"
-          onClick={() => !image && fileInputRef.current?.click()}
+          onClick={() => !imagePreview && fileInputRef.current?.click()}
         >
           <input
             type="file"
@@ -166,10 +185,10 @@ export default function NewRecipePage() {
             className="hidden"
             accept="image/*"
           />
-          {image ? (
+          {imagePreview ? (
             <>
               <Image
-                src={image}
+                src={imagePreview}
                 alt="Recipe preview"
                 fill
                 className="object-cover rounded-xl"
@@ -178,7 +197,7 @@ export default function NewRecipePage() {
                 variant="destructive" 
                 size="icon" 
                 className="absolute top-2 right-2 h-8 w-8 rounded-full z-10"
-                onClick={() => setImage(null)}
+                onClick={handleRemoveImage}
               >
                 <X className="h-4 w-4" />
               </Button>
