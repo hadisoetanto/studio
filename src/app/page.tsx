@@ -88,8 +88,8 @@ export default function Home() {
             >
               <Plus
                 className={cn(
-                  "h-5 w-5 text-gray-500 transition-transform duration-300",
-                  isPopoverOpen ? "[transform:rotate(133deg)]" : ""
+                  "h-5 w-5 transition-all duration-300",
+                  isPopoverOpen ? "text-black [transform:rotate(133deg)]" : "text-gray-500"
                 )}
                 strokeWidth={isPopoverOpen ? 3 : 2}
               />
