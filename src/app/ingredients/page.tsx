@@ -237,11 +237,6 @@ export default function IngredientsPage() {
           title="Ingredients"
           rightAction={
             <div className="flex items-center space-x-2">
-              <Link href="/" passHref>
-                <Button variant="ghost" size="icon">
-                  <Home className="h-6 w-6" />
-                </Button>
-              </Link>
               <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
                 <DialogTrigger asChild>
                   <Button variant="ghost" size="icon">
