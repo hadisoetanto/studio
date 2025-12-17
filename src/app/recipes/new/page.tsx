@@ -81,7 +81,7 @@ export default function NewRecipePage() {
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image || undefined, // Pass undefined if image is null
+      imageUrl: image || '', // Pass empty string if image is null, useProducts will handle it
     };
 
     addProduct(newRecipe);
@@ -91,7 +91,7 @@ export default function NewRecipePage() {
       description: `${name} has been successfully added.`,
     });
 
-    router.push('/recipes');
+    router.push('/');
   };
 
   const handleAddCategory = () => {
@@ -115,7 +115,7 @@ export default function NewRecipePage() {
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
       <header className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <Link href="/recipes" passHref>
+          <Link href="/" passHref>
             <Button variant="ghost" size="icon">
               <ChevronLeft className="h-6 w-6" />
             </Button>
@@ -249,7 +249,7 @@ export default function NewRecipePage() {
       </div>
 
       <div className="mt-auto flex items-center gap-4">
-        <Link href="/recipes" passHref className="flex-1">
+        <Link href="/" passHref className="flex-1">
           <Button variant="outline" className="w-full">
             Cancel
           </Button>

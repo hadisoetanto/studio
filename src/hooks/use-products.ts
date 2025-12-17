@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { type Product, type RecipeIngredient } from '@/lib/types';
+import { type Product } from '@/lib/types';
 import {
   useCollection,
   useUser,
@@ -22,7 +22,6 @@ export function useProducts() {
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {
-    // Only return the collection reference if the user is authenticated
     if (!user) return null;
     return collection(firestore, 'recipes');
   }, [firestore, user]);
@@ -44,16 +43,16 @@ export function useProducts() {
   const addProduct = (newProductData: Partial<Omit<Product, 'id' | 'featured'>>) => {
     if (!recipesCollection) return;
 
-    const fullProductData = {
+    const fullProductData: Omit<Product, 'id'> = {
         name: capitalizeWords(newProductData.name || ''),
         description: newProductData.description || '',
         category: newProductData.category || 'Uncategorized',
         ingredients: newProductData.ingredients || '',
         instructions: newProductData.instructions || '',
         imageUrl: newProductData.imageUrl || 'https://picsum.photos/seed/default/400/500',
+        imageHint: newProductData.imageHint || capitalizeWords(newProductData.name || 'recipe'),
         featured: false,
         source: newProductData.source || 'User',
-        imageHint: newProductData.imageHint || capitalizeWords(newProductData.name || ''),
     };
 
     addDocumentNonBlocking(recipesCollection, fullProductData);
@@ -61,9 +60,9 @@ export function useProducts() {
   
   const updateProduct = (id: string, updatedData: Partial<Product>) => {
     const recipeRef = doc(firestore, 'recipes', id);
-    // Ensure we don't pass an empty string for imageUrl
+    // Ensure we don't pass an empty string for imageUrl, use a default placeholder instead
     if (updatedData.imageUrl === '') {
-        delete updatedData.imageUrl;
+        updatedData.imageUrl = 'https://picsum.photos/seed/default/400/500';
     }
     updateDocumentNonBlocking(recipeRef, updatedData);
   };
