@@ -41,22 +41,9 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
-  const addProduct = (newProductData: Partial<Omit<Product, 'id' | 'featured'>>) => {
+  const addProduct = (newProductData: Partial<Omit<Product, 'id'>>) => {
     if (!recipesCollection) return;
-
-    const fullProductData: Omit<Product, 'id'> = {
-        name: capitalizeWords(newProductData.name || ''),
-        description: newProductData.description || '',
-        category: newProductData.category || 'Uncategorized',
-        ingredients: newProductData.ingredients || '',
-        instructions: newProductData.instructions || '',
-        imageUrl: newProductData.imageUrl || '',
-        imageHint: capitalizeWords(newProductData.name || 'recipe'),
-        featured: false,
-        source: newProductData.source || 'User',
-    };
-
-    addDocumentNonBlocking(recipesCollection, fullProductData);
+    addDocumentNonBlocking(recipesCollection, newProductData);
   };
   
   const updateProduct = (id: string, updatedData: Partial<Product>) => {

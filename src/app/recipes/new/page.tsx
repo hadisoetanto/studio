@@ -75,13 +75,16 @@ export default function NewRecipePage() {
       return;
     }
 
-    const newRecipe: Partial<Omit<Product, 'id' | 'featured'>> = {
-      name,
+    const newRecipe: Partial<Omit<Product, 'id'>> = {
+      name: capitalizeWords(name),
       description,
-      category,
+      category: category || 'Uncategorized',
       ingredients: recipeIngredients,
       instructions,
       imageUrl: image || '',
+      featured: false,
+      source: 'User',
+      imageHint: capitalizeWords(name),
     };
 
     addProduct(newRecipe);
@@ -154,7 +157,7 @@ export default function NewRecipePage() {
         <Input
           placeholder="Recipe Name"
           value={name}
-          onChange={(e) => setName(capitalizeWords(e.target.value))}
+          onChange={(e) => setName(e.target.value)}
           className="bg-white"
         />
 
