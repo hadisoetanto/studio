@@ -74,7 +74,6 @@ export default function EditRecipePage() {
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
-  const [isSaving, setIsSaving] = useState(false);
   
   useEffect(() => {
     if (typeof recipeId === 'string' && allProducts.length > 0) {
@@ -130,8 +129,6 @@ export default function EditRecipePage() {
       return;
     }
     
-    setIsSaving(true);
-    
     try {
       let imageUrl = product.imageUrl;
 
@@ -145,7 +142,6 @@ export default function EditRecipePage() {
             title: "Image Upload Failed",
             description: "Could not upload the image. Please try saving again.",
           });
-          setIsSaving(false);
           return;
         }
       } else if (imagePreview === null) {
@@ -176,8 +172,6 @@ export default function EditRecipePage() {
         title: 'Update Failed',
         description: 'Could not update the recipe. Please try again.',
       });
-    } finally {
-      setIsSaving(false);
     }
   };
 
@@ -241,17 +235,18 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5 text-red-500" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent>
+          <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive">
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-              <AlertDialogDescription>
+              <AlertDialogDescription className="text-destructive-foreground/80">
                 This action cannot be undone. This will permanently delete the recipe.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
+                className={"bg-destructive-foreground text-destructive hover:bg-destructive-foreground/90"}
               >
                 Delete
               </AlertDialogAction>
@@ -396,12 +391,12 @@ export default function EditRecipePage() {
 
       <div className="mt-auto flex items-center gap-4">
         <Link href="/recipes" passHref className="flex-1">
-          <Button variant="outline" className="w-full" disabled={isSaving}>
+          <Button variant="outline" className="w-full" disabled={isUploading}>
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isSaving || isUploading}>
-          {isSaving || isUploading ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
+          {isUploading ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>
