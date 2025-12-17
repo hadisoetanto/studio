@@ -235,7 +235,7 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5 text-red-500" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive sm:rounded-lg">
+          <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive">
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
               <AlertDialogDescription className="text-destructive-foreground/80">
