@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { type Product } from '@/lib/types';
+import { type Product, type RecipeIngredient } from '@/lib/types';
 import {
   useCollection,
   useUser,
@@ -39,7 +39,7 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
-  const addProduct = (newProductData: Omit<Product, 'id'>) => {
+  const addProduct = (newProductData: Omit<Product, 'id' | 'ingredients'> & { ingredients: RecipeIngredient[] | string }) => {
     if (!recipesCollection) return;
 
     const fullProductData = {

@@ -3,7 +3,7 @@
 import { useState, useRef, ChangeEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Camera, Plus } from 'lucide-react';
+import { ChevronLeft, Camera, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -21,28 +21,35 @@ import {
   DialogTitle,
   DialogFooter,
   DialogTrigger,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
+import { useIngredients } from '@/hooks/use-ingredients';
 import { useToast } from '@/hooks/use-toast';
-import { type Product } from '@/lib/types';
+import { type Product, type RecipeIngredient } from '@/lib/types';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
+import { Card } from '@/components/ui/card';
 
 const capitalizeWords = (str: string) => {
+  if (!str) return '';
   return str.replace(/\b\w/g, char => char.toUpperCase());
 };
+
+const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
 
 export default function NewRecipePage() {
   const router = useRouter();
   const { categories, addCategory: addNewCategoryHook } = useCategories();
+  const { ingredients: availableIngredients } = useIngredients();
   const { addProduct } = useProducts();
   const { toast } = useToast();
 
   const [name, setName] = useState('');
   const [category, setCategory] = useState('');
-  const [ingredients, setIngredients] = useState('');
+  const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredient[]>([]);
   const [instructions, setInstructions] = useState('');
   const [image, setImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -50,6 +57,12 @@ export default function NewRecipePage() {
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
+  
+  const [isAddIngredientOpen, setIsAddIngredientOpen] = useState(false);
+  const [currentIngredient, setCurrentIngredient] = useState<string | undefined>(undefined);
+  const [currentQuantity, setCurrentQuantity] = useState('');
+  const [currentUnit, setCurrentUnit] = useState(units[0]);
+
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -63,7 +76,7 @@ export default function NewRecipePage() {
   };
 
   const handleSave = () => {
-    if (!name || !category || !ingredients || !instructions) {
+    if (!name || !category || recipeIngredients.length === 0 || !instructions) {
       toast({
         variant: 'destructive',
         title: 'Form Incomplete',
@@ -75,7 +88,7 @@ export default function NewRecipePage() {
     const newRecipe: Omit<Product, 'id' | 'featured' | 'price' | 'source' | 'imageHint'> = {
       name,
       category,
-      ingredients,
+      ingredients: recipeIngredients,
       instructions,
       imageUrl: image || 'https://picsum.photos/seed/default/400/500',
     };
@@ -103,7 +116,36 @@ export default function NewRecipePage() {
         setCategory(finalNewName); // auto-select the new category
         setIsAddCategoryOpen(false);
     }
-  }
+  };
+
+  const handleAddIngredient = () => {
+    if (!currentIngredient || !currentQuantity || !currentUnit) {
+      toast({
+          variant: 'destructive',
+          title: 'Ingredient Incomplete',
+          description: 'Please select an ingredient and specify the quantity and unit.',
+      });
+      return;
+    }
+    const selectedIngredient = availableIngredients.find(i => i.id === currentIngredient);
+    if (!selectedIngredient) return;
+
+    setRecipeIngredients(prev => [...prev, { 
+      id: selectedIngredient.id, 
+      name: selectedIngredient.name, 
+      quantity: parseFloat(currentQuantity),
+      unit: currentUnit as any
+    }]);
+
+    setCurrentIngredient(undefined);
+    setCurrentQuantity('');
+    setCurrentUnit(units[0]);
+    setIsAddIngredientOpen(false);
+  };
+
+  const handleRemoveIngredient = (ingredientId: string) => {
+    setRecipeIngredients(prev => prev.filter(i => i.id !== ingredientId));
+  };
 
 
   const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
@@ -223,13 +265,71 @@ export default function NewRecipePage() {
           </Dialog>
         </div>
 
+        <div>
+            <Label>Ingredients</Label>
+            <div className="space-y-2 mt-2">
+                {recipeIngredients.map((ing) => (
+                    <Card key={ing.id} className="p-2 flex justify-between items-center bg-white">
+                        <span className="font-medium">{ing.name}</span>
+                        <div className="flex items-center gap-2">
+                            <span className="text-sm text-gray-600">{ing.quantity} {ing.unit}</span>
+                            <Button variant="ghost" size="icon" className="h-7 w-7 text-red-500" onClick={() => handleRemoveIngredient(ing.id)}>
+                                <Trash2 className="h-4 w-4" />
+                            </Button>
+                        </div>
+                    </Card>
+                ))}
+            </div>
+            <Dialog open={isAddIngredientOpen} onOpenChange={setIsAddIngredientOpen}>
+                <DialogTrigger asChild>
+                    <Button variant="outline" className="w-full mt-2">
+                        <Plus className="h-4 w-4 mr-2" /> Add Ingredient
+                    </Button>
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Add Ingredient</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-4 py-4">
+                        <Select value={currentIngredient} onValueChange={setCurrentIngredient}>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Select an ingredient" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {availableIngredients
+                                  .filter(availIng => !recipeIngredients.some(recipeIng => recipeIng.id === availIng.id))
+                                  .map((ing) => (
+                                    <SelectItem key={ing.id} value={ing.id}>{ing.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        <div className="grid grid-cols-2 gap-4">
+                            <Input 
+                                type="number" 
+                                placeholder="Quantity" 
+                                value={currentQuantity}
+                                onChange={(e) => setCurrentQuantity(e.target.value)}
+                            />
+                            <Select value={currentUnit} onValueChange={setCurrentUnit}>
+                                <SelectTrigger>
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <DialogClose asChild>
+                           <Button type="button" variant="outline">Cancel</Button>
+                        </DialogClose>
+                        <Button onClick={handleAddIngredient}>Add</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+        </div>
 
-        <Textarea
-          placeholder="Ingredients (e.g., 2 cups flour, 1 cup sugar, ...)"
-          value={ingredients}
-          onChange={(e) => setIngredients(e.target.value)}
-          className="bg-white min-h-[100px]"
-        />
 
         <Textarea
           placeholder="Step-by-step instructions"
