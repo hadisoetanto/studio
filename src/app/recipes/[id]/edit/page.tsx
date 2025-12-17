@@ -3,8 +3,8 @@
 import { useState, useRef, ChangeEvent, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
-import { ChevronLeft, Camera, Plus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ChevronLeft, Camera, Plus, Trash2 } from 'lucide-react';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -22,6 +22,17 @@ import {
   DialogFooter,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
 import { useToast } from '@/hooks/use-toast';
@@ -42,7 +53,7 @@ export default function EditRecipePage() {
   const { id: recipeId } = params;
 
   const { categories, addCategory: addNewCategoryHook } = useCategories();
-  const { products: allProducts, updateProduct } = useProducts();
+  const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -59,7 +70,7 @@ export default function EditRecipePage() {
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   
   useEffect(() => {
-    if (recipeId && allProducts.length > 0) {
+    if (typeof recipeId === 'string' && allProducts.length > 0) {
       const productToEdit = allProducts.find(p => p.id === recipeId);
       if (productToEdit) {
         setProduct(productToEdit);
@@ -107,7 +118,7 @@ export default function EditRecipePage() {
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image || '',
+      imageUrl: image,
     };
 
     updateProduct(product.id, updatedRecipe);
@@ -117,6 +128,16 @@ export default function EditRecipePage() {
       description: `${name} has been successfully updated.`,
     });
 
+    router.push('/');
+  };
+
+  const handleDelete = () => {
+    if (!product) return;
+    deleteProduct(product.id);
+    toast({
+      title: 'Recipe Deleted',
+      description: `${name} has been successfully deleted.`,
+    });
     router.push('/');
   };
 
@@ -156,6 +177,30 @@ export default function EditRecipePage() {
           </Link>
           <h1 className="font-serif text-2xl font-bold">Edit Recipe</h1>
         </div>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Trash2 className="h-5 w-5 text-red-500" />
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This action cannot be undone. This will permanently delete the recipe.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={handleDelete}
+                className={buttonVariants({ variant: "destructive" })}
+              >
+                Delete
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </header>
 
       <div className="space-y-6">

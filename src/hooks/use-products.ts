@@ -9,6 +9,7 @@ import {
   useMemoFirebase,
   updateDocumentNonBlocking,
   addDocumentNonBlocking,
+  deleteDocumentNonBlocking,
 } from '@/firebase';
 import { collection, doc, query, where, getDocs } from 'firebase/firestore';
 
@@ -22,9 +23,10 @@ export function useProducts() {
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {
-    if (!firestore) return null;
+    // Wait for the user to be authenticated before creating the collection reference
+    if (!firestore || !user) return null;
     return collection(firestore, 'recipes');
-  }, [firestore]);
+  }, [firestore, user]);
 
   const {
     data: products,
@@ -63,6 +65,12 @@ export function useProducts() {
     const recipeRef = doc(firestore, 'recipes', id);
     updateDocumentNonBlocking(recipeRef, updatedData);
   };
+  
+  const deleteProduct = (id: string) => {
+    if (!firestore) return;
+    const recipeRef = doc(firestore, 'recipes', id);
+    deleteDocumentNonBlocking(recipeRef);
+  };
 
 
   const deleteCategory = (categoryName: string) => {
@@ -98,5 +106,6 @@ export function useProducts() {
     updateCategory,
     addProduct,
     updateProduct,
+    deleteProduct,
   };
 }
