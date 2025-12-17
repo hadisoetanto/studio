@@ -96,7 +96,7 @@ export default function Home() {
               />
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-48 p-0 bg-black text-white border-black flex flex-col gap-1">
+          <PopoverContent align="end" className="w-48 p-0 bg-black text-white border-black flex flex-col">
             <Link href="/categories" passHref>
               <Button variant="ghost" className="justify-start text-white font-bold w-full rounded-none px-4 py-2">
                 Categories
