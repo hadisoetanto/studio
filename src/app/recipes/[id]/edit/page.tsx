@@ -183,18 +183,18 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5 text-red-500" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent>
+          <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive">
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-              <AlertDialogDescription>
+              <AlertDialogDescription className="text-destructive-foreground/80">
                 This action cannot be undone. This will permanently delete the recipe.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
-                className={buttonVariants({ variant: "destructive" })}
+                className={"bg-destructive-foreground text-destructive hover:bg-destructive-foreground/90"}
               >
                 Delete
               </AlertDialogAction>

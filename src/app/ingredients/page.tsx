@@ -370,16 +370,16 @@ export default function IngredientsPage() {
                         <Trash2 className="h-4 w-4 text-red-500" />
                       </Button>
                     </AlertDialogTrigger>
-                    <AlertDialogContent>
+                    <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive">
                       <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription>
+                        <AlertDialogDescription className="text-destructive-foreground/80">
                           This will permanently delete this ingredient.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDelete(ingredient)} className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
+                        <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleDelete(ingredient)} className={"bg-destructive-foreground text-destructive hover:bg-destructive-foreground/90"}>Delete</AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
