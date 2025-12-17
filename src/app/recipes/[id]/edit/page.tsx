@@ -28,7 +28,6 @@ import {
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
-  AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
@@ -57,7 +56,7 @@ export default function EditRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { toast } = useToast();
-  const { uploadFile, isUploading } = useStorage();
+  const { uploadFile } = useStorage();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -73,6 +72,7 @@ export default function EditRecipePage() {
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
+  const [isSaving, setIsSaving] = useState(false);
   
   useEffect(() => {
     if (typeof recipeId === 'string' && allProducts.length > 0) {
@@ -90,7 +90,7 @@ export default function EditRecipePage() {
           variant: 'destructive',
           title: 'Recipe not found',
         });
-        router.push('/');
+        router.push('/recipes');
       }
     }
   }, [recipeId, allProducts, router, toast]);
@@ -119,7 +119,8 @@ export default function EditRecipePage() {
       });
       return;
     }
-
+    
+    setIsSaving(true);
     let finalImageUrl = product.imageUrl;
 
     if (imageFile) {
@@ -132,6 +133,7 @@ export default function EditRecipePage() {
           title: 'Image Upload Failed',
           description: 'Could not upload the new image. Please try again.',
         });
+        setIsSaving(false);
         return;
       }
     }
@@ -146,6 +148,7 @@ export default function EditRecipePage() {
     };
 
     updateProduct(product.id, updatedRecipe);
+    setIsSaving(false);
 
     toast({
       title: 'Recipe Updated',
@@ -182,7 +185,7 @@ export default function EditRecipePage() {
 
   const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
 
-  if (!product || isUploading) {
+  if (!product) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -194,7 +197,7 @@ export default function EditRecipePage() {
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
       <header className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <Link href="/" passHref>
+          <Link href="/recipes" passHref>
             <Button variant="ghost" size="icon">
               <ChevronLeft className="h-6 w-6" />
             </Button>
@@ -352,13 +355,13 @@ export default function EditRecipePage() {
       </div>
 
       <div className="mt-auto flex items-center gap-4">
-        <Link href="/" passHref className="flex-1">
+        <Link href="/recipes" passHref className="flex-1">
           <Button variant="outline" className="w-full">
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
-          {isUploading ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>

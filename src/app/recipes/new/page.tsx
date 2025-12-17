@@ -45,7 +45,7 @@ export default function NewRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { addProduct } = useProducts();
   const { toast } = useToast();
-  const { uploadFile, isUploading } = useStorage();
+  const { uploadFile } = useStorage();
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -60,6 +60,7 @@ export default function NewRecipePage() {
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
+  const [isSaving, setIsSaving] = useState(false);
   
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -85,6 +86,7 @@ export default function NewRecipePage() {
       return;
     }
     
+    setIsSaving(true);
     let imageUrl = '';
     const newRecipeRef = doc(firestore, 'recipes', 'temp-id'); // just for getting an ID
     const recipeId = newRecipeRef.id;
@@ -99,7 +101,8 @@ export default function NewRecipePage() {
                 title: 'Upload Failed',
                 description: 'Could not upload image. Please try again.',
             });
-            return; // Stop execution if upload fails
+            setIsSaving(false);
+            return; 
         }
     }
 
@@ -115,8 +118,8 @@ export default function NewRecipePage() {
       imageHint: capitalizeWords(name),
     };
 
-    // Use the real ID when adding the document
     addProduct(newRecipe, recipeId);
+    setIsSaving(false);
 
     toast({
       title: 'Recipe Added',
@@ -147,7 +150,7 @@ export default function NewRecipePage() {
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
       <header className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <Link href="/" passHref>
+          <Link href="/recipes" passHref>
             <Button variant="ghost" size="icon">
               <ChevronLeft className="h-6 w-6" />
             </Button>
@@ -282,12 +285,12 @@ export default function NewRecipePage() {
 
       <div className="mt-auto flex items-center gap-4">
         <Link href="/recipes" passHref className="flex-1">
-          <Button variant="outline" className="w-full" disabled={isUploading}>
+          <Button variant="outline" className="w-full" disabled={isSaving}>
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
-          {isUploading ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>
