@@ -1,11 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { Heart, ArrowUpDown, ArrowUp, ArrowDown, Search, Plus } from 'lucide-react';
+import {
+  Heart,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
+  Search,
+  Plus,
+} from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
-import { type Product } from '@/lib/types';
+import { type Product, type DisplayCategory } from '@/lib/types';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Loader } from '@/components/ui/loader';
@@ -20,7 +27,13 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Header } from '@/components/layout/Header';
-
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel';
+import { useCategories } from '@/hooks/use-categories';
+import { iconMap } from '@/lib/icons';
 
 function ProductCard({
   product,
@@ -85,10 +98,21 @@ type SortKey = 'name' | 'category';
 type SortDirection = 'asc' | 'desc';
 
 export default function RecipesPage() {
-  const { products, loading, toggleFavorite } = useProducts();
+  const { products, loading: productsLoading, toggleFavorite } = useProducts();
+  const { categories, loading: categoriesLoading } = useCategories();
   const [sortKey, setSortKey] = useState<SortKey>('name');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const displayCategories: DisplayCategory[] = useMemo(() => {
+    return categories
+      .map((c) => ({
+        ...c,
+        icon: iconMap[c.icon] || iconMap.Archive,
+      }))
+      .filter((c) => c.name !== 'Uncategorized');
+  }, [categories]);
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -99,25 +123,33 @@ export default function RecipesPage() {
     }
   };
 
-  const sortedProducts = useMemo(() => {
+  const filteredProducts = useMemo(() => {
     if (!products) return [];
-    return [...products]
-      .filter(product =>
-        product.name.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-      .sort((a, b) => {
-        const dir = sortDirection === 'asc' ? 1 : -1;
-        if (sortKey === 'name') {
-          return a.name.localeCompare(b.name) * dir;
-        }
-        if (sortKey === 'category') {
-          return (a.category || '').localeCompare(b.category || '') * dir;
-        }
-        return 0;
-      });
-  }, [products, sortKey, sortDirection, searchQuery]);
+    
+    const categoryFiltered =
+      selectedCategory === 'All'
+        ? products
+        : products.filter(
+            (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
+          );
 
-  if (loading) {
+    const searchFiltered = categoryFiltered.filter(product =>
+      product.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    return [...searchFiltered].sort((a, b) => {
+      const dir = sortDirection === 'asc' ? 1 : -1;
+      if (sortKey === 'name') {
+        return a.name.localeCompare(b.name) * dir;
+      }
+      if (sortKey === 'category') {
+        return (a.category || '').localeCompare(b.category || '') * dir;
+      }
+      return 0;
+    });
+  }, [products, sortKey, sortDirection, searchQuery, selectedCategory]);
+
+  if (productsLoading || categoriesLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -130,44 +162,93 @@ export default function RecipesPage() {
       <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
         <Header title="Recipes" rightActionHref="/recipes/new" />
 
-        <div className="flex items-center gap-2 -mt-4">
-          <div className="relative flex-grow flex items-center bg-white rounded-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-            <Input 
-              placeholder="Search recipes..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
-            />
-          </div>
-          <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <ArrowUpDown className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-                <DropdownMenuItem onSelect={() => handleSort('name')} className={cn(sortKey === 'name' && 'font-bold text-primary')}>
-                  {sortKey === 'name' ? (
-                      sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
-                  ) : <div className="w-6 mr-2" />}
-                  Name
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => handleSort('category')} className={cn(sortKey === 'category' && 'font-bold text-primary')}>
-                  {sortKey === 'category' ? (
-                      sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
-                  ) : <div className="w-6 mr-2" />}
-                  Category
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+        <div className="space-y-4 -mt-4">
+            <div className="flex items-center gap-2">
+            <div className="relative flex-grow flex items-center bg-white rounded-md">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                <Input
+                placeholder="Search recipes..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
+                />
+            </div>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                    <ArrowUpDown className="h-4 w-4" />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+                    <DropdownMenuItem
+                    onSelect={() => handleSort('name')}
+                    className={cn(sortKey === 'name' && 'font-bold text-primary')}
+                    >
+                    {sortKey === 'name' ? (
+                        sortDirection === 'asc' ? (
+                        <ArrowUp className="h-4 w-4 mr-2" />
+                        ) : (
+                        <ArrowDown className="h-4 w-4 mr-2" />
+                        )
+                    ) : (
+                        <div className="w-6 mr-2" />
+                    )}
+                    Name
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                    onSelect={() => handleSort('category')}
+                    className={cn(sortKey === 'category' && 'font-bold text-primary')}
+                    >
+                    {sortKey === 'category' ? (
+                        sortDirection === 'asc' ? (
+                        <ArrowUp className="h-4 w-4 mr-2" />
+                        ) : (
+                        <ArrowDown className="h-4 w-4 mr-2" />
+                        )
+                    ) : (
+                        <div className="w-6 mr-2" />
+                    )}
+                    Category
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
+            <Carousel
+                opts={{ align: 'start', loop: false, dragFree: true }}
+                className="w-full no-scrollbar"
+            >
+                <CarouselContent className="-ml-2">
+                {displayCategories.map(({ name, icon: Icon }) => (
+                    <CarouselItem key={name} className="basis-1/4 pl-2">
+                    <div
+                        onClick={() => setSelectedCategory(name)}
+                        className={cn(
+                        'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
+                        selectedCategory === name
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-white text-gray-400'
+                        )}
+                    >
+                        <Icon
+                        className="h-6 w-6"
+                        />
+                    </div>
+                    </CarouselItem>
+                ))}
+                </CarouselContent>
+            </Carousel>
         </div>
 
+
         <div className="grid grid-cols-2 gap-4">
-          {sortedProducts.map((product) => (
-            <ProductCard key={product.id} product={product} onToggleFavorite={toggleFavorite} />
+          {filteredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onToggleFavorite={toggleFavorite}
+            />
           ))}
         </div>
       </div>
