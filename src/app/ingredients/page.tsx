@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
+import { ChevronLeft, Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -75,6 +75,7 @@ export default function IngredientsPage() {
   const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
   const [sortKey, setSortKey] = useState<SortKey>('name');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newIngredientData, setNewIngredientData] = useState<Partial<Ingredient>>({
@@ -192,17 +193,21 @@ export default function IngredientsPage() {
   }
 
   const sortedIngredients = useMemo(() => {
-    return [...displayIngredients].sort((a, b) => {
-      const dir = sortDirection === 'asc' ? 1 : -1;
-      if (sortKey === 'name') {
-        return a.name.localeCompare(b.name) * dir;
-      }
-      if (sortKey === 'price') {
-        return ((a.price ?? 0) - (b.price ?? 0)) * dir;
-      }
-      return 0;
-    });
-  }, [displayIngredients, sortKey, sortDirection]);
+    return [...displayIngredients]
+      .filter(ingredient => 
+        ingredient.name.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+      .sort((a, b) => {
+        const dir = sortDirection === 'asc' ? 1 : -1;
+        if (sortKey === 'name') {
+          return a.name.localeCompare(b.name) * dir;
+        }
+        if (sortKey === 'price') {
+          return ((a.price ?? 0) - (b.price ?? 0)) * dir;
+        }
+        return 0;
+      });
+  }, [displayIngredients, sortKey, sortDirection, searchQuery]);
 
 
   if (loading) {
@@ -292,7 +297,16 @@ export default function IngredientsPage() {
         </Dialog>
       </header>
 
-      <div className="flex justify-end -mt-4">
+      <div className="flex items-center gap-2 -mt-4">
+        <div className="relative flex-grow">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Input 
+            placeholder="Search ingredients..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9 bg-white"
+          />
+        </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon">
