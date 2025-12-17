@@ -23,7 +23,6 @@ export function useProducts() {
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {
-    // Wait for the user to be authenticated before creating the collection reference
     if (!firestore || !user) return null;
     return collection(firestore, 'recipes');
   }, [firestore, user]);
@@ -51,6 +50,7 @@ export function useProducts() {
         category: newProductData.category || 'Uncategorized',
         ingredients: newProductData.ingredients || '',
         instructions: newProductData.instructions || '',
+        // Correctly use the provided imageUrl, or default to an empty string.
         imageUrl: newProductData.imageUrl || '',
         imageHint: capitalizeWords(newProductData.name || 'recipe'),
         featured: false,
@@ -63,6 +63,7 @@ export function useProducts() {
   const updateProduct = (id: string, updatedData: Partial<Product>) => {
     if (!firestore) return;
     const recipeRef = doc(firestore, 'recipes', id);
+    // Directly pass the updatedData object which contains the correct imageUrl.
     updateDocumentNonBlocking(recipeRef, updatedData);
   };
   
