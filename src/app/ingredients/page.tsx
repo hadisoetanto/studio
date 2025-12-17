@@ -318,6 +318,16 @@ export default function IngredientsPage() {
                 </div>
               </div>
             </div>
+            <div className="flex justify-between items-center pt-4">
+              <div className="border rounded-md p-2 flex-1 mr-2">
+                <p className="text-xs text-muted-foreground">Price per unit</p>
+                <p className="font-semibold">{newPricePerUnit || '-'}</p>
+              </div>
+              <div className="border rounded-md p-2 flex-1 ml-2 text-right">
+                <p className="text-xs text-muted-foreground">Stock Value</p>
+                <p className="font-semibold">{newTotalStockValue || '-'}</p>
+              </div>
+            </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
               <Button type="submit" onClick={handleAddIngredient}>Save</Button>
@@ -469,6 +479,16 @@ export default function IngredientsPage() {
                       <Plus className="h-4 w-4" />
                   </Button>
               </div>
+            </div>
+          </div>
+          <div className="flex justify-between items-center pt-4">
+            <div className="border rounded-md p-2 flex-1 mr-2">
+              <p className="text-xs text-muted-foreground">Price per unit</p>
+              <p className="font-semibold">{editPricePerUnit || '-'}</p>
+            </div>
+            <div className="border rounded-md p-2 flex-1 ml-2 text-right">
+              <p className="text-xs text-muted-foreground">Stock Value</p>
+              <p className="font-semibold">{editTotalStockValue || '-'}</p>
             </div>
           </div>
           <DialogFooter>
