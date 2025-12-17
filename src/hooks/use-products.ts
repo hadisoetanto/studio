@@ -48,7 +48,7 @@ export function useProducts() {
         name: capitalizeWords(newProductData.name || ''),
         description: newProductData.description || '',
         category: newProductData.category || 'Uncategorized',
-        ingredients: newProductData.ingredients || [],
+        ingredients: newProductData.ingredients || '',
         instructions: newProductData.instructions || '',
         imageUrl: newProductData.imageUrl || 'https://picsum.photos/seed/default/400/500',
         featured: false,

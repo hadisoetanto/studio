@@ -16,7 +16,7 @@ export type Product = {
   featured: boolean;
   category?: string;
   description?: string;
-  ingredients?: string | RecipeIngredient[];
+  ingredients?: string;
   instructions?: string;
 };
 
