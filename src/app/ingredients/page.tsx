@@ -217,18 +217,6 @@ export default function IngredientsPage() {
           </Link>
           <h1 className="font-serif text-2xl font-bold">Ingredients</h1>
         </div>
-        <div className='flex items-center gap-2'>
-        <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Sort by" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="name-asc">Name (A-Z)</SelectItem>
-            <SelectItem value="name-desc">Name (Z-A)</SelectItem>
-            <SelectItem value="price-desc">Price (High-Low)</SelectItem>
-            <SelectItem value="price-asc">Price (Low-High)</SelectItem>
-          </SelectContent>
-        </Select>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button variant="ghost" size="icon">
@@ -284,8 +272,21 @@ export default function IngredientsPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-        </div>
       </header>
+
+      <div className="flex justify-end -mt-4">
+        <Select value={sortBy} onValueChange={setSortBy}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Sort by" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="name-asc">Name (A-Z)</SelectItem>
+            <SelectItem value="name-desc">Name (Z-A)</SelectItem>
+            <SelectItem value="price-desc">Price (High-Low)</SelectItem>
+            <SelectItem value="price-asc">Price (Low-High)</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
 
       <div className="space-y-4">
         {sortedIngredients.map((ingredient) => (
