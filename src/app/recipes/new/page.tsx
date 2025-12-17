@@ -32,6 +32,7 @@ import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
 import { Card } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -208,7 +209,7 @@ export default function NewRecipePage() {
           placeholder="Description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="bg-white"
+          className="bg-white no-scrollbar"
         />
 
         <div className="flex items-center space-x-2">
