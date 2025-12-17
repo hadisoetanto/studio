@@ -76,7 +76,7 @@ export default function EditRecipePage() {
           variant: 'destructive',
           title: 'Recipe not found',
         });
-        router.push('/recipes');
+        router.push('/');
       }
     }
   }, [recipeId, allProducts, router, toast]);
@@ -119,7 +119,7 @@ export default function EditRecipePage() {
       description: `${name} has been successfully updated.`,
     });
 
-    router.push('/recipes');
+    router.push('/');
   };
 
   const handleAddCategory = () => {
@@ -151,7 +151,7 @@ export default function EditRecipePage() {
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
       <header className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <Link href="/recipes" passHref>
+          <Link href="/" passHref>
             <Button variant="ghost" size="icon">
               <ChevronLeft className="h-6 w-6" />
             </Button>
@@ -285,7 +285,7 @@ export default function EditRecipePage() {
       </div>
 
       <div className="mt-auto flex items-center gap-4">
-        <Link href="/recipes" passHref className="flex-1">
+        <Link href="/" passHref className="flex-1">
           <Button variant="outline" className="w-full">
             Cancel
           </Button>
