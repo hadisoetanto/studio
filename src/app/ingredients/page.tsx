@@ -51,6 +51,10 @@ const unitFullNameMap: { [key: string]: string } = {
   oz: 'ounce',
 };
 
+const capitalizeWords = (str: string) => {
+  return str.replace(/\b\w/g, char => char.toUpperCase());
+};
+
 export default function IngredientsPage() {
   const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient } = useIngredients();
   const { toast } = useToast();
@@ -82,6 +86,10 @@ export default function IngredientsPage() {
     if (value === '' || (numericValue !== undefined && !isNaN(numericValue))) {
         setter(d => ({ ...d, [field]: numericValue }));
     }
+  };
+
+  const handleNameChange = (setter: React.Dispatch<React.SetStateAction<Partial<Ingredient>>>) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    setter(d => ({ ...d, name: capitalizeWords(e.target.value) }));
   };
 
   const calculatePricePerUnit = (data: Partial<Ingredient>): string | null => {
@@ -205,7 +213,7 @@ export default function IngredientsPage() {
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="add-name" className="text-right">Name</Label>
-                <Input id="add-name" value={newIngredientData.name || ''} onChange={(e) => setNewIngredientData(d => ({ ...d, name: e.target.value }))} className="col-span-3" placeholder="Ingredient name" />
+                <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="add-icon" className="text-right">Icon</Label>
@@ -295,7 +303,7 @@ export default function IngredientsPage() {
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="edit-name" className="text-right">Name</Label>
-              <Input id="edit-name" value={editIngredientData.name || ''} onChange={(e) => setEditIngredientData(d => ({ ...d, name: e.target.value }))} className="col-span-3" />
+              <Input id="edit-name" value={editIngredientData.name || ''} onChange={handleNameChange(setEditIngredientData)} className="col-span-3" />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="edit-icon" className="text-right">Icon</Label>

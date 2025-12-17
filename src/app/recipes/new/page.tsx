@@ -20,6 +20,10 @@ import { useToast } from '@/hooks/use-toast';
 import { type Product } from '@/lib/types';
 import Image from 'next/image';
 
+const capitalizeWords = (str: string) => {
+  return str.replace(/\b\w/g, char => char.toUpperCase());
+};
+
 export default function NewRecipePage() {
   const router = useRouter();
   const { categories } = useCategories();
@@ -118,7 +122,7 @@ export default function NewRecipePage() {
         <Input
           placeholder="Recipe Name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => setName(capitalizeWords(e.target.value))}
           className="bg-white"
         />
 

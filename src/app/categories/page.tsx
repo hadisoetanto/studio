@@ -40,6 +40,10 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 
+const capitalizeWords = (str: string) => {
+  return str.replace(/\b\w/g, char => char.toUpperCase());
+};
+
 export default function CategoriesPage() {
   const { products, loading: productsLoading, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
   const { categories, loading: categoriesLoading, addCategory, deleteCategory, updateCategory } = useCategories();
@@ -168,7 +172,7 @@ export default function CategoriesPage() {
                 <Input
                   id="add-name"
                   value={newCategoryName}
-                  onChange={(e) => setNewCategoryName(e.target.value)}
+                  onChange={(e) => setNewCategoryName(capitalizeWords(e.target.value))}
                   className="col-span-3"
                   placeholder="Category name"
                 />
@@ -257,7 +261,7 @@ export default function CategoriesPage() {
               <Input
                 id="name"
                 value={editCategoryName}
-                onChange={(e) => setEditCategoryName(e.target.value)}
+                onChange={(e) => setEditCategoryName(capitalizeWords(e.target.value))}
                 className="col-span-3"
               />
             </div>
