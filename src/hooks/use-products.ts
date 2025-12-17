@@ -10,6 +10,7 @@ import {
   updateDocumentNonBlocking,
   addDocumentNonBlocking,
   deleteDocumentNonBlocking,
+  setDocumentNonBlocking,
 } from '@/firebase';
 import { collection, doc, query, where, getDocs } from 'firebase/firestore';
 
@@ -41,9 +42,10 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
-  const addProduct = (newProductData: Partial<Omit<Product, 'id'>>) => {
-    if (!recipesCollection) return;
-    addDocumentNonBlocking(recipesCollection, newProductData);
+  const addProduct = (newProductData: Omit<Product, 'id'>, id: string) => {
+    if (!firestore) return;
+    const newDocRef = doc(firestore, 'recipes', id);
+    setDocumentNonBlocking(newDocRef, newProductData, {});
   };
   
   const updateProduct = (id: string, updatedData: Partial<Product>) => {
@@ -95,3 +97,5 @@ export function useProducts() {
     deleteProduct,
   };
 }
+
+    

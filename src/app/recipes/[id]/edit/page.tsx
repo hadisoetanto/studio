@@ -28,7 +28,6 @@ import {
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
-  AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
@@ -41,6 +40,7 @@ import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
 import { Loader } from '@/components/ui/loader';
+import { useStorage } from '@/firebase/storage/use-storage';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -55,6 +55,7 @@ export default function EditRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { toast } = useToast();
+  const { uploadFile, isUploading } = useStorage();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -62,7 +63,8 @@ export default function EditRecipePage() {
   const [category, setCategory] = useState('');
   const [recipeIngredients, setRecipeIngredients] = useState('');
   const [instructions, setInstructions] = useState('');
-  const [image, setImage] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
@@ -79,7 +81,7 @@ export default function EditRecipePage() {
         setCategory(productToEdit.category || '');
         setRecipeIngredients(productToEdit.ingredients || '');
         setInstructions(productToEdit.instructions || '');
-        setImage(productToEdit.imageUrl || null);
+        setImagePreview(productToEdit.imageUrl || null);
       } else {
         toast({
           variant: 'destructive',
@@ -93,15 +95,16 @@ export default function EditRecipePage() {
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
-        setImage(reader.result as string);
+        setImagePreview(reader.result as string);
       };
       reader.readAsDataURL(file);
     }
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!product) return;
     if (!name) {
       toast({
@@ -112,13 +115,29 @@ export default function EditRecipePage() {
       return;
     }
 
+    let finalImageUrl = product.imageUrl;
+
+    if (imageFile) {
+      try {
+        const downloadUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
+        finalImageUrl = downloadUrl;
+      } catch (error) {
+        toast({
+          variant: 'destructive',
+          title: 'Image Upload Failed',
+          description: 'Could not upload the new image. Please try again.',
+        });
+        return;
+      }
+    }
+
     const updatedRecipe: Partial<Product> = {
       name,
       description,
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image || '',
+      imageUrl: finalImageUrl,
     };
 
     updateProduct(product.id, updatedRecipe);
@@ -158,7 +177,7 @@ export default function EditRecipePage() {
 
   const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
 
-  if (!product) {
+  if (!product || isUploading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -215,9 +234,9 @@ export default function EditRecipePage() {
             className="hidden"
             accept="image/*"
           />
-          {image ? (
+          {imagePreview ? (
             <Image
-              src={image}
+              src={imagePreview}
               alt="Recipe preview"
               fill
               className="object-cover rounded-xl"
@@ -333,10 +352,12 @@ export default function EditRecipePage() {
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave}>
-          Save
+        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
+          {isUploading ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>
   );
 }
+
+    
