@@ -208,7 +208,7 @@ export default function EditRecipePage() {
     }
   };
 
-  const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
+  const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
 
   if (!product) {
     return (

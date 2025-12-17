@@ -145,7 +145,7 @@ export default function NewRecipePage() {
   };
 
   const handleAddCategory = () => {
-    const finalNewName = newCategoryName.trim();
+    const finalNewName = capitalizeWords(newCategoryName.trim());
     if (finalNewName && !categories.find(c => c.name.toLowerCase() === finalNewName.toLowerCase())) {
         addNewCategoryHook(finalNewName, newCategoryIcon);
         toast({
@@ -159,7 +159,7 @@ export default function NewRecipePage() {
     }
   };
 
-  const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
+  const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
