@@ -77,7 +77,7 @@ export default function NewRecipePage() {
       reader.onloadend = () => {
         setImage(reader.result as string);
       };
-      reader.readDataURL(file);
+      reader.readAsDataURL(file);
     }
   };
 
