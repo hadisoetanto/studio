@@ -318,18 +318,6 @@ export default function IngredientsPage() {
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-4 items-center gap-x-4 gap-y-2 pt-4">
-                <div className="col-start-2 col-span-3 flex justify-between items-start gap-2">
-                  <div className="border rounded-md p-2 flex-1">
-                    <p className="text-xs text-muted-foreground">Price per unit</p>
-                    <p className="text-sm font-bold">{newPricePerUnit || '-'}</p>
-                  </div>
-                  <div className="border rounded-md p-2 flex-1 text-right">
-                    <p className="text-xs text-muted-foreground">Stock Value</p>
-                    <p className="text-sm font-bold">{newTotalStockValue || '-'}</p>
-                  </div>
-                </div>
-              </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
               <Button type="submit" onClick={handleAddIngredient}>Save</Button>
@@ -480,18 +468,6 @@ export default function IngredientsPage() {
                   <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setEditIngredientData, 1)}>
                       <Plus className="h-4 w-4" />
                   </Button>
-              </div>
-            </div>
-          </div>
-          <div className="grid grid-cols-4 items-center gap-x-4 gap-y-2 pt-4">
-            <div className="col-start-2 col-span-3 flex justify-between items-start gap-2">
-              <div className="border rounded-md p-2 flex-1">
-                  <p className="text-xs text-muted-foreground">Price per unit</p>
-                  <p className="text-sm font-bold">{editPricePerUnit || '-'}</p>
-              </div>
-              <div className="border rounded-md p-2 flex-1 text-right">
-                  <p className="text-xs text-muted-foreground">Stock Value</p>
-                  <p className="text-sm font-bold">{editTotalStockValue || '-'}</p>
               </div>
             </div>
           </div>
