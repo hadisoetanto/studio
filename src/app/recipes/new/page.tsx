@@ -244,7 +244,7 @@ export default function NewRecipePage() {
           placeholder="Step-by-step instructions"
           value={instructions}
           onChange={(e) => setInstructions(e.target.value)}
-          className="bg-white min-h-[150px]"
+          className="bg-white min-h-[150px] no-scrollbar"
         />
       </div>
 
