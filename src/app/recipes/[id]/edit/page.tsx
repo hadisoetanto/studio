@@ -261,22 +261,22 @@ export default function EditRecipePage() {
         </div>
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="ghost" size="icon">
-              <Trash2 className="h-5 w-5 text-red-500" />
+            <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+              <Trash2 className="h-5 w-5" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent>
+          <AlertDialogContent className="bg-destructive text-destructive-foreground">
             <AlertDialogHeader>
-              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-              <AlertDialogDescription>
+              <AlertDialogTitle className="text-destructive-foreground">Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription className="text-destructive-foreground/80">
                 This action cannot be undone. This will permanently delete the recipe.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                className="bg-destructive-foreground text-destructive"
               >
                 Delete
               </AlertDialogAction>
@@ -408,6 +408,7 @@ export default function EditRecipePage() {
           {recipeIngredients.map((ingredient, index) => (
             <div key={ingredient.id} className="flex items-center space-x-2">
               <Select
+                key={ingredient.id}
                 value={ingredient.name}
                 onValueChange={(value) => handleIngredientChange(index, 'name', value)}
               >
