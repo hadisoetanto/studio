@@ -22,9 +22,10 @@ export function useProducts() {
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {
-    if (!user) return null;
+    // This collection hook now correctly depends on `firestore` only.
+    // The query itself will be conditional on the user later if needed.
     return collection(firestore, 'recipes');
-  }, [firestore, user]);
+  }, [firestore]);
 
   const {
     data: products,
@@ -34,13 +35,14 @@ export function useProducts() {
 
   const toggleFavorite = (id: string) => {
     const product = products?.find((p) => p.id === id);
-    if (!product) return;
+    if (!product || !firestore) return;
 
     const recipeRef = doc(firestore, 'recipes', id);
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
   const addProduct = (newProductData: Partial<Omit<Product, 'id' | 'featured'>>) => {
+    // Guard against undefined collection
     if (!recipesCollection) return;
 
     const fullProductData: Omit<Product, 'id'> = {
@@ -59,17 +61,15 @@ export function useProducts() {
   };
   
   const updateProduct = (id: string, updatedData: Partial<Product>) => {
+    // Guard against missing firestore instance
+    if (!firestore) return;
     const recipeRef = doc(firestore, 'recipes', id);
-    const updatePayload: Partial<Product> = { ...updatedData };
-    if (typeof updatePayload.imageUrl === 'undefined') {
-      updatePayload.imageUrl = '';
-    }
-    updateDocumentNonBlocking(recipeRef, updatePayload);
+    updateDocumentNonBlocking(recipeRef, updatedData);
   };
 
 
   const deleteCategory = (categoryName: string) => {
-    if (!products) return;
+    if (!products || !firestore) return;
     products.forEach((p) => {
       if (p.category === categoryName) {
         const recipeRef = doc(firestore, 'recipes', p.id);

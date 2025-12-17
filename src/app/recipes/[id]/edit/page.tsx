@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useRef, ChangeEvent, useMemo, useEffect } from 'react';
+import { useState, useRef, ChangeEvent, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
-import { ChevronLeft, Camera, Plus, Trash2 } from 'lucide-react';
+import { ChevronLeft, Camera, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -21,7 +21,6 @@ import {
   DialogTitle,
   DialogFooter,
   DialogTrigger,
-  DialogClose,
 } from '@/components/ui/dialog';
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
@@ -71,7 +70,6 @@ export default function EditRecipePage() {
         setInstructions(productToEdit.instructions || '');
         setImage(productToEdit.imageUrl || null);
       } else {
-        // Handle case where product is not found
         toast({
           variant: 'destructive',
           title: 'Recipe not found',
@@ -93,6 +91,7 @@ export default function EditRecipePage() {
   };
 
   const handleSave = () => {
+    if (!product) return;
     if (!name) {
       toast({
         variant: 'destructive',
@@ -101,7 +100,6 @@ export default function EditRecipePage() {
       });
       return;
     }
-    if (!product) return;
 
     const updatedRecipe: Partial<Product> = {
       name,
@@ -132,7 +130,7 @@ export default function EditRecipePage() {
         });
         setNewCategoryName('');
         setNewCategoryIcon(iconList[0]);
-        setCategory(finalNewName); // auto-select the new category
+        setCategory(finalNewName);
         setIsAddCategoryOpen(false);
     }
   };

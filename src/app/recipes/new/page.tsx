@@ -81,7 +81,7 @@ export default function NewRecipePage() {
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image || '',
+      imageUrl: image || '', // Pass the data URL or an empty string
     };
 
     addProduct(newRecipe);
