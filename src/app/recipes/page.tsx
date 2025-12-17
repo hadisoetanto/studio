@@ -4,8 +4,6 @@ import Link from 'next/link';
 import {
   Heart,
   ArrowUpDown,
-  ArrowUp,
-  ArrowDown,
   Search,
   Plus,
   LayoutGrid,
@@ -221,7 +219,7 @@ export default function RecipesPage() {
               </Button>
             </div>
             <Button variant="ghost" size="icon" onClick={handleSort}>
-                <ArrowUpDown className="h-4 w-4" />
+                <ArrowUpDown className={cn('h-4 w-4 transition-transform', sortDirection === 'desc' ? 'rotate-180' : '')} />
             </Button>
             </div>
             <Carousel
