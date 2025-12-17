@@ -96,26 +96,37 @@ export default function NewRecipePage() {
     setIsSaving(true);
     
     try {
-      let imageUrl = '';
-      if (imageFile) {
-        // Create a temporary doc ref to get an ID
-        const tempDocRef = doc(collection(firestore, 'recipes'));
-        imageUrl = await uploadImage(imageFile, `recipes/${tempDocRef.id}`);
-      }
-      
-      const newRecipe: Omit<Product, 'id'> = {
+      const newRecipeData: Omit<Product, 'id' | 'imageUrl'> & { imageUrl?: string } = {
         name: capitalizeWords(name),
         description,
         category: category || 'Uncategorized',
         ingredients: recipeIngredients,
         instructions,
-        imageUrl: imageUrl,
         featured: false,
         source: 'User',
         imageHint: capitalizeWords(name),
       };
 
-      await addProduct(newRecipe);
+      const recipeId = await addProduct(newRecipeData);
+
+      let imageUrl = '';
+      if (imageFile) {
+        try {
+          imageUrl = await uploadImage(imageFile, `recipes/${recipeId}`);
+          await updateProduct(recipeId, { imageUrl });
+        } catch (uploadError) {
+          console.error("Error uploading image:", uploadError);
+          toast({
+            variant: "destructive",
+            title: "Image Upload Failed",
+            description: "Could not upload the image. Please try saving again.",
+          });
+          // Optionally, you might want to delete the recipe document if image upload fails
+          // await deleteProduct(recipeId);
+          setIsSaving(false);
+          return;
+        }
+      }
 
       toast({
         title: 'Recipe Added',
@@ -135,6 +146,8 @@ export default function NewRecipePage() {
     }
   };
   
+  const { updateProduct } = useProducts();
+
   const handleRemoveImage = () => {
     setImagePreview(null);
     setImageFile(null);

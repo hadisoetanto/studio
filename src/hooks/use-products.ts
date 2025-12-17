@@ -56,7 +56,8 @@ export function useProducts() {
   
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
     if (!recipesCollection) return;
-    await addDoc(recipesCollection, newProductData);
+    const newDocRef = await addDoc(recipesCollection, newProductData);
+    return newDocRef.id;
   };
   
   const updateProduct = async (id: string, updatedData: Partial<Product>) => {

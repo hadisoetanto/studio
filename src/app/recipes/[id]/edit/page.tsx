@@ -30,7 +30,6 @@ import {
   AlertDialogDescription,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogFooter,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
@@ -55,8 +54,8 @@ export default function EditRecipePage() {
   const { id: recipeId } = params;
 
   const { categories, addCategory: addNewCategoryHook } = useCategories();
-  const { products: allProducts, updateProduct, deleteProduct } = useProducts();
-  const { uploadFile, isUploading } = useStorage();
+  const { products: allProducts, updateProduct, deleteProduct, uploadImage } = useProducts();
+  const { isUploading } = useStorage();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -74,6 +73,7 @@ export default function EditRecipePage() {
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
+  const [isSaving, setIsSaving] = useState(false);
   
   useEffect(() => {
     if (typeof recipeId === 'string' && allProducts.length > 0) {
@@ -129,10 +129,24 @@ export default function EditRecipePage() {
       return;
     }
     
+    setIsSaving(true);
+    
     try {
       let imageUrl = product.imageUrl;
+
       if (imageFile) {
-        imageUrl = await uploadFile(imageFile, `recipes/${product.id}`);
+        try {
+          imageUrl = await uploadImage(imageFile, `recipes/${product.id}`);
+        } catch (uploadError) {
+          console.error("Error uploading image:", uploadError);
+          toast({
+            variant: "destructive",
+            title: "Image Upload Failed",
+            description: "Could not upload the image. Please try saving again.",
+          });
+          setIsSaving(false);
+          return;
+        }
       } else if (imagePreview === null) {
         imageUrl = '';
       }
@@ -161,6 +175,8 @@ export default function EditRecipePage() {
         title: 'Update Failed',
         description: 'Could not update the recipe. Please try again.',
       });
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -379,12 +395,12 @@ export default function EditRecipePage() {
 
       <div className="mt-auto flex items-center gap-4">
         <Link href="/recipes" passHref className="flex-1">
-          <Button variant="outline" className="w-full" disabled={isUploading}>
+          <Button variant="outline" className="w-full" disabled={isSaving}>
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
-          {isUploading ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>
