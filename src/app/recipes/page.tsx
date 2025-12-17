@@ -8,6 +8,7 @@ import {
   Pencil,
   LayoutGrid,
   List,
+  MoreHorizontal,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -78,7 +79,7 @@ function ProductCard({
               size="icon"
               className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md"
             >
-              <Pencil className="h-5 w-5" />
+              <MoreHorizontal className="h-5 w-5" />
             </Button>
           </Link>
         </div>
@@ -136,7 +137,7 @@ function ProductListCard({
           size="icon"
           className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0"
         >
-          <Pencil className="h-5 w-5" />
+          <MoreHorizontal className="h-5 w-5" />
         </Button>
       </Link>
     </Card>

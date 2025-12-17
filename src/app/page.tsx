@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, Pencil, X } from 'lucide-react';
+import { Heart, Pencil, X, MoreHorizontal } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -197,7 +197,7 @@ function ProductCard({
               size="icon"
               className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md"
             >
-              <Pencil className="h-5 w-5" />
+              <MoreHorizontal className="h-5 w-5" />
             </Button>
           </Link>
         </div>
@@ -227,7 +227,7 @@ function FeaturedProductCard({ product }: { product: Product }) {
           size="icon"
           className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0"
         >
-          <Pencil className="h-5 w-5" />
+          <MoreHorizontal className="h-5 w-5" />
         </Button>
       </Link>
     </Card>
