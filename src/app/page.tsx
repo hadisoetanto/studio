@@ -27,6 +27,7 @@ import { useAuth, useUser } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { Loader } from '@/components/ui/loader';
 import { useDataSeeder } from '@/hooks/use-data-seeder';
+import { Separator } from '@/components/ui/separator';
 
 const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
 
@@ -95,17 +96,19 @@ export default function Home() {
               />
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-auto p-2 bg-black text-white border-black flex flex-col">
+          <PopoverContent align="end" className="w-auto p-2 bg-black text-white border-black flex flex-col gap-1">
             <Link href="/categories" passHref>
               <Button variant="ghost" className="justify-start text-white font-bold">
                 Categories
               </Button>
             </Link>
+            <Separator className="bg-gray-500" />
             <Link href="/recipes" passHref>
               <Button variant="ghost" className="justify-start text-white font-bold">
                 Recipes
               </Button>
             </Link>
+            <Separator className="bg-gray-500" />
             <Link href="/ingredients" passHref>
               <Button variant="ghost" className="justify-start text-white font-bold">
                 Ingredients
