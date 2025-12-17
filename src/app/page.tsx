@@ -91,6 +91,7 @@ export default function Home() {
                   "h-5 w-5 text-gray-500 transition-transform duration-300",
                   isPopoverOpen ? "[transform:rotate(133deg)]" : ""
                 )}
+                strokeWidth={isPopoverOpen ? 3 : 2}
               />
             </Button>
           </PopoverTrigger>
