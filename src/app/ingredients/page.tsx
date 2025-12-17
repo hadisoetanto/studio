@@ -317,7 +317,7 @@ export default function IngredientsPage() {
                   </Button>
                 </div>
               </div>
-              {(newPricePerUnit || newTotalStockValue) && (
+              <div className="grid grid-cols-4 items-center gap-4">
                 <div className="col-start-2 col-span-3 flex justify-between items-start gap-2">
                   <div className="text-left border rounded-md p-2 flex-1">
                     <p className="text-xs text-muted-foreground">Price per unit</p>
@@ -328,7 +328,7 @@ export default function IngredientsPage() {
                     <p className="text-sm font-bold">{newTotalStockValue || '-'}</p>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
@@ -482,7 +482,7 @@ export default function IngredientsPage() {
                   </Button>
               </div>
             </div>
-             {(editPricePerUnit || editTotalStockValue) && (
+            <div className="grid grid-cols-4 items-center gap-4">
               <div className="col-start-2 col-span-3 flex justify-between items-start gap-2">
                 <div className="text-left border rounded-md p-2 flex-1">
                     <p className="text-xs text-muted-foreground">Price per unit</p>
@@ -493,7 +493,7 @@ export default function IngredientsPage() {
                     <p className="text-sm font-bold">{editTotalStockValue || '-'}</p>
                 </div>
               </div>
-            )}
+            </div>
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
