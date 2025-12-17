@@ -76,10 +76,11 @@ function ProductCard({
         <div className="flex items-center justify-end mt-auto">
           <Link href={`/recipes/${product.id}/edit`} passHref>
             <Button
+              variant="ghost"
               size="icon"
-              className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md"
+              className="h-8 w-8"
             >
-              <MoreHorizontal className="h-5 w-5" />
+              <MoreHorizontal className="h-5 w-5 text-black" />
             </Button>
           </Link>
         </div>
@@ -134,10 +135,11 @@ function ProductListCard({
       </div>
       <Link href={`/recipes/${product.id}/edit`} passHref>
         <Button
+          variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0"
+          className="h-8 w-8 flex-shrink-0"
         >
-          <MoreHorizontal className="h-5 w-5" />
+          <MoreHorizontal className="h-5 w-5 text-black" />
         </Button>
       </Link>
     </Card>
