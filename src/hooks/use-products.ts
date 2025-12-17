@@ -50,7 +50,7 @@ export function useProducts() {
         ingredients: newProductData.ingredients || '',
         instructions: newProductData.instructions || '',
         imageUrl: newProductData.imageUrl || '',
-        imageHint: newProductData.imageHint || capitalizeWords(newProductData.name || 'recipe'),
+        imageHint: capitalizeWords(newProductData.name || 'recipe'),
         featured: false,
         source: newProductData.source || 'User',
     };
@@ -60,7 +60,11 @@ export function useProducts() {
   
   const updateProduct = (id: string, updatedData: Partial<Product>) => {
     const recipeRef = doc(firestore, 'recipes', id);
-    updateDocumentNonBlocking(recipeRef, updatedData);
+    const updatePayload: Partial<Product> = { ...updatedData };
+    if (typeof updatePayload.imageUrl === 'undefined') {
+      updatePayload.imageUrl = '';
+    }
+    updateDocumentNonBlocking(recipeRef, updatePayload);
   };
 
 
