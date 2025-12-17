@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, ChangeEvent } from 'react';
+import { useState, useRef, ChangeEvent, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Camera, Plus, Trash2 } from 'lucide-react';
@@ -62,6 +62,10 @@ export default function NewRecipePage() {
   const [currentIngredient, setCurrentIngredient] = useState<string | undefined>(undefined);
   const [currentQuantity, setCurrentQuantity] = useState('');
   const [currentUnit, setCurrentUnit] = useState(units[0]);
+
+  const sortedAvailableIngredients = useMemo(() => {
+    return [...availableIngredients].sort((a, b) => a.name.localeCompare(b.name));
+  }, [availableIngredients]);
 
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -296,19 +300,20 @@ export default function NewRecipePage() {
                                 <SelectValue placeholder="Select an ingredient" />
                             </SelectTrigger>
                             <SelectContent>
-                                {availableIngredients
+                                {sortedAvailableIngredients
                                   .filter(availIng => !recipeIngredients.some(recipeIng => recipeIng.id === availIng.id))
                                   .map((ing) => (
                                     <SelectItem key={ing.id} value={ing.id}>{ing.name}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-3 gap-2">
                             <Input 
                                 type="number" 
                                 placeholder="Quantity" 
                                 value={currentQuantity}
                                 onChange={(e) => setCurrentQuantity(e.target.value)}
+                                className="col-span-2"
                             />
                             <Select value={currentUnit} onValueChange={setCurrentUnit}>
                                 <SelectTrigger>
