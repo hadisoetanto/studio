@@ -94,7 +94,7 @@ export default function NewRecipePage() {
 
       <div className="space-y-6">
         <div
-          className="bg-gray-100 rounded-xl w-full aspect-video flex items-center justify-center cursor-pointer relative"
+          className="bg-gray-100 rounded-xl w-full aspect-video flex items-center justify-center cursor-pointer relative border-2 border-dashed border-gray-300"
           onClick={() => fileInputRef.current?.click()}
         >
           <input
