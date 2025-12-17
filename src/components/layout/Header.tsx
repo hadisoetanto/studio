@@ -137,10 +137,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
                 <AvatarImage src={userAvatar?.imageUrl} alt="User" />
                 <AvatarFallback>U</AvatarFallback>
               </Avatar>
-              <div className='flex flex-col'>
-                <p className='text-sm text-gray-500'>Hello,</p>
-                <p className='font-bold text-base'>{user?.displayName || 'User'}</p>
-              </div>
+              <p className='text-sm text-gray-500'>Hello, <span className='font-bold text-base text-foreground'>{user?.displayName || 'User'}</span></p>
             </div>
         )}
         {title && (
