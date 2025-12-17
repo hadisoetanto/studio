@@ -319,18 +319,16 @@ export default function IngredientsPage() {
               </div>
               {(newPricePerUnit || newTotalStockValue) && (
                 <div className="grid grid-cols-4 items-start gap-4">
-                    <div className="col-span-4">
-                        <div className="flex justify-between items-start gap-2">
-                            <div className="text-left border rounded-md p-2 flex-1">
-                                <p className="text-xs text-muted-foreground">Price per unit</p>
-                                <p className="text-sm font-bold">{newPricePerUnit || '-'}</p>
-                            </div>
-                            <div className="text-right border rounded-md p-2 flex-1">
-                                <p className="text-xs text-muted-foreground">Stock Value</p>
-                                <p className="text-sm font-bold">{newTotalStockValue || '-'}</p>
-                            </div>
-                        </div>
-                    </div>
+                  <div className="col-start-2 col-span-3 flex justify-between items-start gap-2">
+                      <div className="text-left border rounded-md p-2 flex-1">
+                          <p className="text-xs text-muted-foreground">Price per unit</p>
+                          <p className="text-sm font-bold">{newPricePerUnit || '-'}</p>
+                      </div>
+                      <div className="text-right border rounded-md p-2 flex-1">
+                          <p className="text-xs text-muted-foreground">Stock Value</p>
+                          <p className="text-sm font-bold">{newTotalStockValue || '-'}</p>
+                      </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -487,21 +485,19 @@ export default function IngredientsPage() {
               </div>
             </div>
              {(editPricePerUnit || editTotalStockValue) && (
-                <div className="grid grid-cols-4 items-start gap-4">
-                    <div className="col-span-4">
-                        <div className="flex justify-between items-start gap-2">
-                            <div className="text-left border rounded-md p-2 flex-1">
-                                <p className="text-xs text-muted-foreground">Price per unit</p>
-                                <p className="text-sm font-bold">{editPricePerUnit || '-'}</p>
-                            </div>
-                            <div className="text-right border rounded-md p-2 flex-1">
-                                <p className="text-xs text-muted-foreground">Stock Value</p>
-                                <p className="text-sm font-bold">{editTotalStockValue || '-'}</p>
-                            </div>
-                        </div>
+              <div className="grid grid-cols-4 items-start gap-4">
+                <div className="col-start-2 col-span-3 flex justify-between items-start gap-2">
+                    <div className="text-left border rounded-md p-2 flex-1">
+                        <p className="text-xs text-muted-foreground">Price per unit</p>
+                        <p className="text-sm font-bold">{editPricePerUnit || '-'}</p>
+                    </div>
+                    <div className="text-right border rounded-md p-2 flex-1">
+                        <p className="text-xs text-muted-foreground">Stock Value</p>
+                        <p className="text-sm font-bold">{editTotalStockValue || '-'}</p>
                     </div>
                 </div>
-              )}
+              </div>
+            )}
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
