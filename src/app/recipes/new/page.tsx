@@ -29,7 +29,6 @@ import { type Product } from '@/lib/types';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
-import { doc } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import { cn } from '@/lib/utils';
 
@@ -85,9 +84,6 @@ export default function NewRecipePage() {
     setIsSaving(true);
     
     try {
-      const newRecipeRef = doc(firestore, 'recipes', 'temp-id');
-      const recipeId = newRecipeRef.id;
-
       const newRecipe: Omit<Product, 'id'> = {
         name: capitalizeWords(name),
         description,
@@ -100,7 +96,7 @@ export default function NewRecipePage() {
         imageHint: capitalizeWords(name),
       };
 
-      await addProduct(newRecipe, recipeId);
+      await addProduct(newRecipe);
 
       toast({
         title: 'Recipe Added',

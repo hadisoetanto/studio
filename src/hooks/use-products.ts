@@ -12,7 +12,7 @@ import {
   deleteDocumentNonBlocking,
   setDocumentNonBlocking,
 } from '@/firebase';
-import { collection, doc, query, where, getDocs } from 'firebase/firestore';
+import { collection, doc, query, where, getDocs, addDoc } from 'firebase/firestore';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -42,10 +42,9 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
-  const addProduct = async (newProductData: Omit<Product, 'id'>, id: string) => {
-    if (!firestore) return;
-    const newDocRef = doc(firestore, 'recipes', id);
-    await setDocumentNonBlocking(newDocRef, newProductData, {});
+  const addProduct = async (newProductData: Omit<Product, 'id'>) => {
+    if (!recipesCollection) return;
+    await addDocumentNonBlocking(recipesCollection, newProductData);
   };
   
   const updateProduct = async (id: string, updatedData: Partial<Product>) => {
