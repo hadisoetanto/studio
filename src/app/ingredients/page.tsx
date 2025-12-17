@@ -309,7 +309,7 @@ export default function IngredientsPage() {
                       <Minus className="h-4 w-4" />
                   </Button>
                   <div className="relative flex-grow-0 w-20">
-                    <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" placeholder="e.g. 10" />
+                    <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" />
                     {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
                   </div>
                   <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, 1)}>
