@@ -147,17 +147,20 @@ export default function IngredientsPage() {
     return null;
   };
 
-  const calculateTotalStockValue = (ingredient: Ingredient) => {
-    if (ingredient.price && ingredient.weight && ingredient.stock && ingredient.weight > 0) {
-      const pricePerWeight = ingredient.price / ingredient.weight;
-      const totalValue = pricePerWeight * ingredient.stock;
-       return `${ingredient.currency || ''} ${formatNumber(totalValue)}`;
+  const calculateTotalStockValue = (data: Partial<Ingredient> | Ingredient): string | null => {
+    if (data.price && data.weight && data.stock && data.weight > 0) {
+      const pricePerWeight = data.price / data.weight;
+      const totalValue = pricePerWeight * data.stock;
+       return `${data.currency || ''} ${formatNumber(totalValue)}`;
     }
     return null;
   };
 
   const editPricePerUnit = useMemo(() => calculatePricePerUnit(editIngredientData), [editIngredientData]);
   const newPricePerUnit = useMemo(() => calculatePricePerUnit(newIngredientData), [newIngredientData]);
+  
+  const editTotalStockValue = useMemo(() => calculateTotalStockValue(editIngredientData), [editIngredientData]);
+  const newTotalStockValue = useMemo(() => calculateTotalStockValue(newIngredientData), [newIngredientData]);
 
   const displayIngredients: DisplayIngredient[] = useMemo(() => {
     return ingredients.map(i => ({
@@ -314,10 +317,13 @@ export default function IngredientsPage() {
                   </Button>
                 </div>
               </div>
-              {newPricePerUnit && (
-                <div className="grid grid-cols-4 items-center gap-4">
+              {(newPricePerUnit || newTotalStockValue) && (
+                <div className="grid grid-cols-4 items-start gap-4">
                   <div />
-                  <p className="col-span-3 text-sm text-muted-foreground text-right font-bold pr-1">{newPricePerUnit}</p>
+                  <div className="col-span-3 flex justify-between items-center">
+                    <p className="text-sm text-muted-foreground text-left font-bold">{newPricePerUnit}</p>
+                    <p className="text-sm text-muted-foreground text-right font-bold">{newTotalStockValue}</p>
+                  </div>
                 </div>
               )}
             </div>
@@ -473,10 +479,13 @@ export default function IngredientsPage() {
                   </Button>
               </div>
             </div>
-             {editPricePerUnit && (
-                <div className="grid grid-cols-4 items-center gap-4">
+             {(editPricePerUnit || editTotalStockValue) && (
+                <div className="grid grid-cols-4 items-start gap-4">
                   <div />
-                  <p className="col-span-3 text-sm text-muted-foreground text-right font-bold pr-1">{editPricePerUnit}</p>
+                  <div className="col-span-3 flex justify-between items-center">
+                    <p className="text-sm text-muted-foreground text-left font-bold">{editPricePerUnit}</p>
+                    <p className="text-sm text-muted-foreground text-right font-bold">{editTotalStockValue}</p>
+                  </div>
                 </div>
               )}
           </div>
