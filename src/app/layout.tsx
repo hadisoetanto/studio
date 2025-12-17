@@ -26,8 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${manrope.variable} ${playfairDisplay.variable} font-body antialiased`}>
+    <html lang="en">
+      <body 
+        className={`${manrope.variable} ${playfairDisplay.variable} font-body antialiased`}
+        suppressHydrationWarning
+      >
         <FirebaseClientProvider>
           <div className="bg-background">
               <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-hidden bg-transparent">
