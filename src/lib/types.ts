@@ -1,10 +1,10 @@
 import { type LucideIcon } from 'lucide-react';
 
-export type RecipeIngredient = {
+export type RecipeIngredientItem = {
   id: string;
   name: string;
-  quantity: number;
-  unit: 'g' | 'kg' | 'ml' | 'L' | 'oz' | 'pcs';
+  quantity: string;
+  unit: string;
 };
 
 export type Product = {
@@ -16,7 +16,7 @@ export type Product = {
   featured: boolean;
   category?: string;
   description?: string;
-  ingredients?: string;
+  ingredients?: RecipeIngredientItem[];
   instructions?: string;
 };
 

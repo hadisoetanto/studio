@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, ChangeEvent, useEffect } from 'react';
+import { useState, useRef, ChangeEvent, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
 import { ChevronLeft, Camera, Plus, Trash2, X } from 'lucide-react';
@@ -30,24 +30,27 @@ import {
   AlertDialogDescription,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
   AlertDialogFooter,
 } from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
 import { useToast } from '@/hooks/use-toast';
-import { type Product } from '@/lib/types';
+import { type Product, type RecipeIngredientItem } from '@/lib/types';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
 import { Loader } from '@/components/ui/loader';
 import { cn } from '@/lib/utils';
 import { useStorage } from '@/firebase/storage/use-storage';
+import { useIngredients } from '@/hooks/use-ingredients';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
   return str.replace(/\b\w/g, char => char.toUpperCase());
 };
+
+const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs', 'tsp', 'tbsp', 'cup', 'pinch'];
+
 
 export default function EditRecipePage() {
   const router = useRouter();
@@ -56,6 +59,7 @@ export default function EditRecipePage() {
 
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
+  const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const { uploadFile, isUploading } = useStorage();
   const { toast } = useToast();
 
@@ -63,7 +67,7 @@ export default function EditRecipePage() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
-  const [recipeIngredients, setRecipeIngredients] = useState('');
+  const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredientItem[]>([]);
   const [instructions, setInstructions] = useState('');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -83,7 +87,7 @@ export default function EditRecipePage() {
         setName(productToEdit.name);
         setDescription(productToEdit.description || '');
         setCategory(productToEdit.category || '');
-        setRecipeIngredients(productToEdit.ingredients || '');
+        setRecipeIngredients(productToEdit.ingredients || []);
         setInstructions(productToEdit.instructions || '');
         setImagePreview(productToEdit.imageUrl || null);
       } else {
@@ -207,10 +211,29 @@ export default function EditRecipePage() {
         fileInputRef.current.value = '';
     }
   };
+  
+  const handleAddIngredient = () => {
+    setRecipeIngredients([...recipeIngredients, { id: Date.now().toString(), name: '', quantity: '', unit: 'g' }]);
+  };
+
+  const handleIngredientChange = (index: number, field: keyof RecipeIngredientItem, value: string) => {
+    const newIngredients = [...recipeIngredients];
+    (newIngredients[index] as any)[field] = value;
+    setRecipeIngredients(newIngredients);
+  };
+  
+  const handleRemoveIngredient = (index: number) => {
+    const newIngredients = recipeIngredients.filter((_, i) => i !== index);
+    setRecipeIngredients(newIngredients);
+  };
+
+  const sortedIngredients = useMemo(() => {
+    return [...allIngredients].sort((a, b) => a.name.localeCompare(b.name));
+  }, [allIngredients]);
 
   const userCategories = categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
 
-  if (!product) {
+  if (!product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -246,6 +269,7 @@ export default function EditRecipePage() {
               <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
                 Delete
               </AlertDialogAction>
@@ -372,12 +396,61 @@ export default function EditRecipePage() {
           </Dialog>
         </div>
 
-        <Textarea
-          placeholder="Ingredients (one per line)"
-          value={recipeIngredients}
-          onChange={(e) => setRecipeIngredients(e.target.value)}
-          className="bg-white min-h-[150px] no-scrollbar"
-        />
+        <div className="space-y-4">
+          <Label>Ingredients</Label>
+          {recipeIngredients.map((ingredient, index) => (
+            <div key={ingredient.id} className="flex items-center space-x-2">
+              <Select
+                value={ingredient.name}
+                onValueChange={(value) => handleIngredientChange(index, 'name', value)}
+              >
+                <SelectTrigger className="bg-white">
+                  <SelectValue placeholder="Select Ingredient" />
+                </SelectTrigger>
+                <SelectContent>
+                  {sortedIngredients.map((ing) => (
+                    <SelectItem key={ing.id} value={ing.name}>
+                      {ing.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Input
+                type="number"
+                placeholder="Qty"
+                value={ingredient.quantity}
+                onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value)}
+                className="bg-white w-24"
+              />
+              <Select
+                value={ingredient.unit}
+                onValueChange={(value) => handleIngredientChange(index, 'unit', value)}
+              >
+                <SelectTrigger className="bg-white w-28">
+                  <SelectValue placeholder="Unit" />
+                </SelectTrigger>
+                <SelectContent>
+                  {units.map((unit) => (
+                    <SelectItem key={unit} value={unit}>
+                      {unit}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => handleRemoveIngredient(index)}
+              >
+                <Trash2 className="h-4 w-4 text-red-500" />
+              </Button>
+            </div>
+          ))}
+          <Button variant="outline" onClick={handleAddIngredient} className="w-full">
+            <Plus className="h-4 w-4 mr-2" />
+            Add Ingredient
+          </Button>
+        </div>
 
 
         <Textarea
