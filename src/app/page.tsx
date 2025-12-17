@@ -88,14 +88,8 @@ export default function Home() {
             >
               <Plus
                 className={cn(
-                  "h-5 w-5 text-gray-500 transition-all duration-300",
-                  isPopoverOpen ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
-                )}
-              />
-              <X
-                className={cn(
-                  "h-5 w-5 text-black stroke-[3] absolute transition-all duration-300",
-                  isPopoverOpen ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
+                  "h-5 w-5 text-gray-500 transition-transform duration-300",
+                  isPopoverOpen ? "[transform:rotate(133deg)]" : ""
                 )}
               />
             </Button>
