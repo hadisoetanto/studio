@@ -11,7 +11,6 @@ import {
   updateDocumentNonBlocking,
 } from '@/firebase';
 import { collection, query, where, getDocs, doc, runTransaction } from 'firebase/firestore';
-import { INITIAL_INGREDIENTS } from '@/lib/ingredients-data';
 
 export function useIngredients() {
   const firestore = useFirestore();
@@ -27,16 +26,7 @@ export function useIngredients() {
   } = useCollection<Ingredient>(ingredientsCollection);
 
   const ingredients = useMemo(() => {
-    const dbIngredients = ingredientsData || [];
-    // Combine initial ingredients with fetched ones, avoiding duplicates
-    const all = [...INITIAL_INGREDIENTS, ...dbIngredients];
-    const uniqueNames = new Set<string>();
-    return all.filter(ing => {
-      const isDuplicate = uniqueNames.has(ing.name.toLowerCase());
-      uniqueNames.add(ing.name.toLowerCase());
-      return !isDuplicate;
-    });
-
+    return ingredientsData || [];
   }, [ingredientsData]);
 
   const addIngredient = (ingredientData: Omit<Ingredient, 'id'>) => {
