@@ -42,16 +42,16 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
-  const addProduct = (newProductData: Omit<Product, 'id'>, id: string) => {
+  const addProduct = async (newProductData: Omit<Product, 'id'>, id: string) => {
     if (!firestore) return;
     const newDocRef = doc(firestore, 'recipes', id);
-    setDocumentNonBlocking(newDocRef, newProductData, {});
+    await setDocumentNonBlocking(newDocRef, newProductData, {});
   };
   
-  const updateProduct = (id: string, updatedData: Partial<Product>) => {
+  const updateProduct = async (id: string, updatedData: Partial<Product>) => {
     if (!firestore) return;
     const recipeRef = doc(firestore, 'recipes', id);
-    updateDocumentNonBlocking(recipeRef, updatedData);
+    await updateDocumentNonBlocking(recipeRef, updatedData);
   };
   
   const deleteProduct = (id: string) => {
@@ -97,5 +97,3 @@ export function useProducts() {
     deleteProduct,
   };
 }
-
-    

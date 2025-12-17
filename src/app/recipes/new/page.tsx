@@ -29,7 +29,6 @@ import { type Product } from '@/lib/types';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
-import { useStorage } from '@/firebase/storage/use-storage';
 import { doc } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import { cn } from '@/lib/utils';
@@ -45,29 +44,27 @@ export default function NewRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { addProduct } = useProducts();
   const { toast } = useToast();
-  const { uploadFile, isUploading } = useStorage();
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [recipeIngredients, setRecipeIngredients] = useState('');
   const [instructions, setInstructions] = useState('');
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [image, setImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
+  const [isSaving, setIsSaving] = useState(false);
   
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
-        setImagePreview(reader.result as string);
+        setImage(reader.result as string);
       };
       reader.readAsDataURL(file);
     }
@@ -85,44 +82,42 @@ export default function NewRecipePage() {
       return;
     }
     
-    let imageUrl = '';
-    const newRecipeRef = doc(firestore, 'recipes', 'temp-id'); // just for getting an ID
-    const recipeId = newRecipeRef.id;
+    setIsSaving(true);
+    
+    try {
+      const newRecipeRef = doc(firestore, 'recipes', 'temp-id');
+      const recipeId = newRecipeRef.id;
 
-    if (imageFile) {
-        try {
-            imageUrl = await uploadFile(imageFile, `recipes/${recipeId}/${imageFile.name}`);
-        } catch (error) {
-            console.error("Error uploading file:", error);
-            toast({
-                variant: 'destructive',
-                title: 'Upload Failed',
-                description: 'Could not upload image. Please try again.',
-            });
-            return; 
-        }
+      const newRecipe: Omit<Product, 'id'> = {
+        name: capitalizeWords(name),
+        description,
+        category: category || 'Uncategorized',
+        ingredients: recipeIngredients,
+        instructions,
+        imageUrl: image || '',
+        featured: false,
+        source: 'User',
+        imageHint: capitalizeWords(name),
+      };
+
+      await addProduct(newRecipe, recipeId);
+
+      toast({
+        title: 'Recipe Added',
+        description: `${name} has been successfully added.`,
+      });
+
+      router.push('/recipes');
+    } catch (error) {
+      console.error("Error saving recipe:", error);
+      toast({
+          variant: 'destructive',
+          title: 'Save Failed',
+          description: 'Could not save the recipe. Please try again.',
+      });
+    } finally {
+      setIsSaving(false);
     }
-
-    const newRecipe: Omit<Product, 'id'> = {
-      name: capitalizeWords(name),
-      description,
-      category: category || 'Uncategorized',
-      ingredients: recipeIngredients,
-      instructions,
-      imageUrl: imageUrl,
-      featured: false,
-      source: 'User',
-      imageHint: capitalizeWords(name),
-    };
-
-    addProduct(newRecipe, recipeId);
-
-    toast({
-      title: 'Recipe Added',
-      description: `${name} has been successfully added.`,
-    });
-
-    router.push('/recipes');
   };
 
   const handleAddCategory = () => {
@@ -167,9 +162,9 @@ export default function NewRecipePage() {
             className="hidden"
             accept="image/*"
           />
-          {imagePreview ? (
+          {image ? (
             <Image
-              src={imagePreview}
+              src={image}
               alt="Recipe preview"
               fill
               className="object-cover rounded-xl"
@@ -281,12 +276,12 @@ export default function NewRecipePage() {
 
       <div className="mt-auto flex items-center gap-4">
         <Link href="/recipes" passHref className="flex-1">
-          <Button variant="outline" className="w-full" disabled={isUploading}>
+          <Button variant="outline" className="w-full" disabled={isSaving}>
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
-          {isUploading ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>

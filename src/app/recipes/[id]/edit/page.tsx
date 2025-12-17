@@ -41,7 +41,6 @@ import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
 import { Loader } from '@/components/ui/loader';
-import { useStorage } from '@/firebase/storage/use-storage';
 import { cn } from '@/lib/utils';
 
 const capitalizeWords = (str: string) => {
@@ -57,7 +56,6 @@ export default function EditRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { toast } = useToast();
-  const { uploadFile, isUploading } = useStorage();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -65,14 +63,14 @@ export default function EditRecipePage() {
   const [category, setCategory] = useState('');
   const [recipeIngredients, setRecipeIngredients] = useState('');
   const [instructions, setInstructions] = useState('');
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [image, setImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
+  const [isSaving, setIsSaving] = useState(false);
   
   useEffect(() => {
     if (typeof recipeId === 'string' && allProducts.length > 0) {
@@ -84,7 +82,7 @@ export default function EditRecipePage() {
         setCategory(productToEdit.category || '');
         setRecipeIngredients(productToEdit.ingredients || '');
         setInstructions(productToEdit.instructions || '');
-        setImagePreview(productToEdit.imageUrl || null);
+        setImage(productToEdit.imageUrl || null);
       } else {
         toast({
           variant: 'destructive',
@@ -98,10 +96,9 @@ export default function EditRecipePage() {
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
-        setImagePreview(reader.result as string);
+        setImage(reader.result as string);
       };
       reader.readAsDataURL(file);
     }
@@ -120,39 +117,36 @@ export default function EditRecipePage() {
       return;
     }
     
-    let finalImageUrl = product.imageUrl;
+    setIsSaving(true);
+    
+    try {
+      const updatedRecipe: Partial<Product> = {
+        name,
+        description,
+        category,
+        ingredients: recipeIngredients,
+        instructions,
+        imageUrl: image,
+      };
 
-    if (imageFile) {
-      try {
-        const downloadUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
-        finalImageUrl = downloadUrl;
-      } catch (error) {
-        toast({
-          variant: 'destructive',
-          title: 'Image Upload Failed',
-          description: 'Could not upload the new image. Please try again.',
-        });
-        return;
-      }
+      await updateProduct(product.id, updatedRecipe);
+
+      toast({
+        title: 'Recipe Updated',
+        description: `${name} has been successfully updated.`,
+      });
+
+      router.push('/recipes');
+    } catch(error) {
+      console.error("Error updating recipe:", error);
+      toast({
+        variant: 'destructive',
+        title: 'Update Failed',
+        description: 'Could not update the recipe. Please try again.',
+      });
+    } finally {
+      setIsSaving(false);
     }
-
-    const updatedRecipe: Partial<Product> = {
-      name,
-      description,
-      category,
-      ingredients: recipeIngredients,
-      instructions,
-      imageUrl: finalImageUrl,
-    };
-
-    updateProduct(product.id, updatedRecipe);
-
-    toast({
-      title: 'Recipe Updated',
-      description: `${name} has been successfully updated.`,
-    });
-
-    router.push('/recipes');
   };
 
   const handleDelete = () => {
@@ -239,9 +233,9 @@ export default function EditRecipePage() {
             className="hidden"
             accept="image/*"
           />
-          {imagePreview ? (
+          {image ? (
             <Image
-              src={imagePreview}
+              src={image}
               alt="Recipe preview"
               fill
               className="object-cover rounded-xl"
@@ -357,8 +351,8 @@ export default function EditRecipePage() {
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
-          {isUploading ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>
