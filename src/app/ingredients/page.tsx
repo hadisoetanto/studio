@@ -143,7 +143,8 @@ export default function IngredientsPage() {
 
   const handleEditSaveChanges = () => {
     if (editingIngredient && editIngredientData.name) {
-      updateIngredient(editingIngredient.name, editIngredientData);
+      const finalData = { ...editIngredientData, name: capitalizeWords(editIngredientData.name) };
+      updateIngredient(editingIngredient.name, finalData);
       toast({
           title: "Ingredient Updated",
           description: `The ingredient "${editingIngredient.name}" has been updated.`,

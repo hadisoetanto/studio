@@ -91,13 +91,13 @@ export default function CategoriesPage() {
 
   const handleEditSaveChanges = () => {
     if (editingCategory) {
-      const finalNewName = editCategoryName.trim();
+      const finalNewName = capitalizeWords(editCategoryName.trim());
       if (finalNewName && (finalNewName !== editingCategory.name || editCategoryIcon !== editingCategory.icon)) {
         updateProductCategory(editingCategory.name, finalNewName);
         updateCategory(editingCategory.name, finalNewName, editCategoryIcon);
         toast({
             title: "Category Updated",
-            description: `The category "${editingCategory.name}" has been updated.`,
+            description: `The category "${editingCategory.name}" has been updated to "${finalNewName}".`,
         });
       }
     }

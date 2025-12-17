@@ -12,6 +12,11 @@ import {
 } from '@/firebase';
 import { collection, doc, query, where, getDocs } from 'firebase/firestore';
 
+const capitalizeWords = (str: string) => {
+  if (!str) return '';
+  return str.replace(/\b\w/g, char => char.toUpperCase());
+};
+
 export function useProducts() {
   const { user } = useUser();
   const firestore = useFirestore();
@@ -39,6 +44,7 @@ export function useProducts() {
 
     const fullProductData = {
         ...newProductData,
+        name: capitalizeWords(newProductData.name),
         id: '', // Firestore will generate this
         featured: false,
         price: 0,
