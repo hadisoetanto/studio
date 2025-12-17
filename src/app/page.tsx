@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, Plus, X } from 'lucide-react';
+import { Heart, Pencil, X } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -109,7 +109,7 @@ export default function Home() {
               <CarouselItem className="basis-1/4 pl-2">
                 <Link href="/categories" className="w-full">
                   <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
-                    <Plus className="h-6 w-6" />
+                    <Pencil className="h-6 w-6" />
                   </div>
                 </Link>
               </CarouselItem>
@@ -193,12 +193,14 @@ function ProductCard({
         </div>
         <div className="flex items-center justify-between mt-auto">
           <p className="font-bold"></p>
-          <Button
-            size="icon"
-            className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md"
-          >
-            <Plus className="h-5 w-5" />
-          </Button>
+          <Link href={`/recipes/${product.id}/edit`} passHref>
+            <Button
+              size="icon"
+              className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md"
+            >
+              <Pencil className="h-5 w-5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </Card>
@@ -222,12 +224,14 @@ function FeaturedProductCard({ product }: { product: Product }) {
         <p className="text-xs text-gray-500 truncate">{product.source}</p>
         
       </div>
-      <Button
-        size="icon"
-        className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0"
-      >
-        <Plus className="h-5 w-5" />
-      </Button>
+      <Link href={`/recipes/${product.id}/edit`} passHref>
+        <Button
+          size="icon"
+          className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md flex-shrink-0"
+        >
+          <Pencil className="h-5 w-5" />
+        </Button>
+      </Link>
     </Card>
   );
 }

@@ -56,6 +56,11 @@ export function useProducts() {
 
     addDocumentNonBlocking(recipesCollection, fullProductData);
   };
+  
+  const updateProduct = (id: string, updatedData: Partial<Product>) => {
+    const recipeRef = doc(firestore, 'recipes', id);
+    updateDocumentNonBlocking(recipeRef, updatedData);
+  };
 
 
   const deleteCategory = (categoryName: string) => {
@@ -90,5 +95,6 @@ export function useProducts() {
     deleteCategory,
     updateCategory,
     addProduct,
+    updateProduct,
   };
 }
