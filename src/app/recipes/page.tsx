@@ -19,14 +19,6 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Loader } from '@/components/ui/loader';
 import { useMemo, useState } from 'react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-  DropdownMenuSeparator,
-} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Header } from '@/components/layout/Header';
 import {
@@ -151,7 +143,6 @@ function ProductListCard({
   );
 }
 
-type SortKey = 'name' | 'category';
 type SortDirection = 'asc' | 'desc';
 type ViewMode = 'card' | 'list';
 
@@ -159,7 +150,6 @@ type ViewMode = 'card' | 'list';
 export default function RecipesPage() {
   const { products, loading: productsLoading, toggleFavorite } = useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
-  const [sortKey, setSortKey] = useState<SortKey>('name');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -174,13 +164,8 @@ export default function RecipesPage() {
       .filter((c) => c.name !== 'Uncategorized');
   }, [categories]);
 
-  const handleSort = (key: SortKey) => {
-    if (sortKey === key) {
-      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortKey(key);
-      setSortDirection('asc');
-    }
+  const handleSort = () => {
+    setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
   };
 
   const filteredProducts = useMemo(() => {
@@ -199,15 +184,9 @@ export default function RecipesPage() {
 
     return [...searchFiltered].sort((a, b) => {
       const dir = sortDirection === 'asc' ? 1 : -1;
-      if (sortKey === 'name') {
-        return a.name.localeCompare(b.name) * dir;
-      }
-      if (sortKey === 'category') {
-        return (a.category || '').localeCompare(b.category || '') * dir;
-      }
-      return 0;
+      return a.name.localeCompare(b.name) * dir;
     });
-  }, [products, sortKey, sortDirection, searchQuery, selectedCategory]);
+  }, [products, sortDirection, searchQuery, selectedCategory]);
 
   if (productsLoading || categoriesLoading) {
     return (
@@ -241,47 +220,9 @@ export default function RecipesPage() {
                 <List className="h-4 w-4" />
               </Button>
             </div>
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                    <ArrowUpDown className="h-4 w-4" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-                    <DropdownMenuItem
-                    onSelect={() => handleSort('name')}
-                    className={cn(sortKey === 'name' && 'font-bold text-primary')}
-                    >
-                    {sortKey === 'name' ? (
-                        sortDirection === 'asc' ? (
-                        <ArrowUp className="h-4 w-4 mr-2" />
-                        ) : (
-                        <ArrowDown className="h-4 w-4 mr-2" />
-                        )
-                    ) : (
-                        <div className="w-6 mr-2" />
-                    )}
-                    Name
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                    onSelect={() => handleSort('category')}
-                    className={cn(sortKey === 'category' && 'font-bold text-primary')}
-                    >
-                    {sortKey === 'category' ? (
-                        sortDirection === 'asc' ? (
-                        <ArrowUp className="h-4 w-4 mr-2" />
-                        ) : (
-                        <ArrowDown className="h-4 w-4 mr-2" />
-                        )
-                    ) : (
-                        <div className="w-6 mr-2" />
-                    )}
-                    Category
-                    </DropdownMenuItem>
-                </DropdownMenuContent>
-                </DropdownMenu>
+            <Button variant="ghost" size="icon" onClick={handleSort}>
+                {sortDirection === 'asc' ? <ArrowDown className="h-4 w-4" /> : <ArrowUp className="h-4 w-4" />}
+            </Button>
             </div>
             <Carousel
                 opts={{ align: 'start', loop: false, dragFree: true }}
