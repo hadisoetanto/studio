@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search, Minus } from 'lucide-react';
+import { ChevronLeft, Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search, Minus, Home } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -140,20 +140,8 @@ export default function IngredientsPage() {
     return null;
   };
 
-  const calculateTotalStockValue = (data: Partial<Ingredient> | Ingredient): string | null => {
-    if (data.price && data.weight && data.stock && data.weight > 0) {
-      const pricePerWeight = data.price / data.weight;
-      const totalValue = pricePerWeight * data.stock;
-       return `${data.currency || ''} ${formatNumber(totalValue)}`;
-    }
-    return null;
-  };
-
   const editPricePerUnit = useMemo(() => calculatePricePerUnit(editIngredientData), [editIngredientData]);
   const newPricePerUnit = useMemo(() => calculatePricePerUnit(newIngredientData), [newIngredientData]);
-  
-  const editTotalStockValue = useMemo(() => calculateTotalStockValue(editIngredientData), [editIngredientData]);
-  const newTotalStockValue = useMemo(() => calculateTotalStockValue(newIngredientData), [newIngredientData]);
 
   const displayIngredients: DisplayIngredient[] = useMemo(() => {
     return ingredients.map(i => ({
@@ -252,73 +240,76 @@ export default function IngredientsPage() {
           </Link>
           <h1 className="font-serif text-2xl font-bold">Ingredients</h1>
         </div>
-        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-          <DialogTrigger asChild>
-            <Button variant="ghost" size="icon">
-              <Plus className="h-6 w-6" />
-            </Button>
-          </DialogTrigger>
-          <DialogContent hideCloseButton>
-            <DialogHeader className="text-center">
-              <DialogTitle>Add New Ingredient</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="add-name" className="text-right">Name</Label>
-                <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="add-weight" className="text-right">Weight</Label>
-                <div className="grid grid-cols-5 col-span-3 gap-2">
-                  <Input id="add-weight" type="text" value={formatNumber(newIngredientData.weight)} onChange={handleNumericChange(setNewIngredientData, 'weight')} className="col-span-3 no-spinner" placeholder="e.g. 100" />
-                  <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
-                    <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
-                    <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
-                  </Select>
-                </div>
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="add-price" className="text-right">Price</Label>
-                <div className="grid grid-cols-5 col-span-3 gap-2">
-                   <Input id="add-price" type="text" value={formatNumber(newIngredientData.price)} onChange={handleNumericChange(setNewIngredientData, 'price')} className="col-span-3 no-spinner" placeholder="e.g. 10.99" />
-                  <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
-                    <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
-                    <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
-                  </Select>
-                </div>
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="add-stock" className="text-right">Stock</Label>
-                <div className="col-span-3 flex items-center justify-between gap-2">
-                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, -1)}>
-                      <Minus className="h-4 w-4" />
-                  </Button>
-                  <div className="relative flex-grow-0 w-20">
-                    <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" />
-                    {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
+        <div className="flex items-center space-x-2">
+            <Link href="/" passHref>
+              <Button variant="ghost" size="icon">
+                <Home className="h-6 w-6" />
+              </Button>
+            </Link>
+            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+              <DialogTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Plus className="h-6 w-6" />
+                </Button>
+              </DialogTrigger>
+              <DialogContent hideCloseButton>
+                <DialogHeader className="text-center">
+                  <DialogTitle>Add New Ingredient</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="add-name" className="text-right">Name</Label>
+                    <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
                   </div>
-                  <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, 1)}>
-                      <Plus className="h-4 w-4" />
-                  </Button>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="add-weight" className="text-right">Weight</Label>
+                    <div className="grid grid-cols-5 col-span-3 gap-2">
+                      <Input id="add-weight" type="text" value={formatNumber(newIngredientData.weight)} onChange={handleNumericChange(setNewIngredientData, 'weight')} className="col-span-3 no-spinner" placeholder="e.g. 100" />
+                      <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
+                        <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
+                        <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="add-price" className="text-right">Price</Label>
+                    <div className="grid grid-cols-5 col-span-3 gap-2">
+                       <Input id="add-price" type="text" value={formatNumber(newIngredientData.price)} onChange={handleNumericChange(setNewIngredientData, 'price')} className="col-span-3 no-spinner" placeholder="e.g. 10.99" />
+                      <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
+                        <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
+                        <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="add-stock" className="text-right">Stock</Label>
+                    <div className="col-span-3 flex items-center justify-between gap-2">
+                      <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, -1)}>
+                          <Minus className="h-4 w-4" />
+                      </Button>
+                      <div className="relative flex-grow-0 w-20">
+                        <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" />
+                        {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
+                      </div>
+                      <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, 1)}>
+                          <Plus className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <div className="border rounded-md p-2 flex-1 mr-2">
+                      <p className="text-xs text-muted-foreground">Price per unit</p>
+                      <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="flex justify-between items-center">
-                <div className="border rounded-md p-2 flex-1 mr-2">
-                  <p className="text-xs text-muted-foreground">Price per unit</p>
-                  <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
-                </div>
-                <div className="border rounded-md p-2 flex-1 ml-2 text-right">
-                  <p className="text-xs text-muted-foreground">Stock Value</p>
-                  <p className="font-bold text-[13px]">{newTotalStockValue || '-'}</p>
-                </div>
-              </div>
-            </div>
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
-              <Button type="submit" onClick={handleAddIngredient}>Save</Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+                <DialogFooter>
+                  <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
+                  <Button type="submit" onClick={handleAddIngredient}>Save</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+        </div>
       </header>
 
       <div className="flex items-center gap-2 -mt-4">
@@ -454,10 +445,6 @@ export default function IngredientsPage() {
               <div className="border rounded-md p-2 flex-1 mr-2">
                 <p className="text-xs text-muted-foreground">Price per unit</p>
                 <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
-              </div>
-              <div className="border rounded-md p-2 flex-1 ml-2 text-right">
-                <p className="text-xs text-muted-foreground">Stock Value</p>
-                <p className="font-bold text-[13px]">{editTotalStockValue || '-'}</p>
               </div>
             </div>
           </div>
