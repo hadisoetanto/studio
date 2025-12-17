@@ -233,7 +233,7 @@ export default function CategoriesPage() {
                         </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                        <AlertDialogCancel className="mt-2 sm:mt-0">Cancel</AlertDialogCancel>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
                         <AlertDialogAction onClick={() => handleDelete(category)} className={buttonVariants({ variant: "destructive" })}>Delete</AlertDialogAction>
                         </AlertDialogFooter>
                     </AlertDialogContent>
