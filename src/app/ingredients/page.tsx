@@ -322,11 +322,11 @@ export default function IngredientsPage() {
                   <div />
                   <div className="col-span-3 flex justify-between items-start">
                     <div className="text-left">
-                      <p className="text-xs text-muted-foreground">Harga</p>
+                      <p className="text-xs text-muted-foreground">Price per unit</p>
                       <p className="text-sm font-bold">{newPricePerUnit}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-muted-foreground">Nilai Stok</p>
+                      <p className="text-xs text-muted-foreground">Stock Value</p>
                       <p className="text-sm font-bold">{newTotalStockValue}</p>
                     </div>
                   </div>
@@ -490,11 +490,11 @@ export default function IngredientsPage() {
                   <div />
                   <div className="col-span-3 flex justify-between items-start">
                     <div className="text-left">
-                      <p className="text-xs text-muted-foreground">Harga</p>
+                      <p className="text-xs text-muted-foreground">Price per unit</p>
                       <p className="text-sm font-bold">{editPricePerUnit}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-muted-foreground">Nilai Stok</p>
+                      <p className="text-xs text-muted-foreground">Stock Value</p>
                       <p className="text-sm font-bold">{editTotalStockValue}</p>
                     </div>
                   </div>
