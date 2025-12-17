@@ -192,7 +192,7 @@ function ProductCard({
           <p className="text-xs text-gray-500 truncate">{product.source}</p>
         </div>
         <div className="flex items-center justify-between mt-auto">
-          <p className="font-bold">${product.price.toFixed(2)}</p>
+          <p className="font-bold"></p>
           <Button
             size="icon"
             className="h-8 w-8 rounded-full bg-primary text-primary-foreground shadow-md"
@@ -220,7 +220,7 @@ function FeaturedProductCard({ product }: { product: Product }) {
       <div className="flex-grow h-[4.5rem]">
         <h3 className="font-bold text-sm truncate">{product.name}</h3>
         <p className="text-xs text-gray-500 truncate">{product.source}</p>
-        <p className="font-bold mt-1">${product.price.toFixed(2)}</p>
+        
       </div>
       <Button
         size="icon"

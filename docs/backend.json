@@ -22,10 +22,6 @@
           "type": "string",
           "description": "The source of the recipe (e.g., magazine, website)."
         },
-        "price": {
-          "type": "number",
-          "description": "Estimated price of the recipe."
-        },
         "imageUrl": {
           "type": "string",
           "description": "URI of the recipe image.",

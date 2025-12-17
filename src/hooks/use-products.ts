@@ -39,7 +39,7 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
-  const addProduct = (newProductData: Omit<Product, 'id' | 'ingredients' | 'price' | 'source' | 'imageHint' | 'featured'> & { ingredients?: RecipeIngredient[] | string }) => {
+  const addProduct = (newProductData: Omit<Product, 'id' | 'ingredients' | 'source' | 'imageHint' | 'featured'> & { ingredients?: RecipeIngredient[] | string }) => {
     if (!recipesCollection) return;
 
     const fullProductData = {
@@ -50,7 +50,6 @@ export function useProducts() {
         instructions: newProductData.instructions || '',
         imageUrl: newProductData.imageUrl || 'https://picsum.photos/seed/default/400/500',
         featured: false,
-        price: 0, // Default price to 0
         source: 'User', // Default source
         imageHint: capitalizeWords(newProductData.name), // Default image hint
     };

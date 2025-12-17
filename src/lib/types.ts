@@ -11,7 +11,6 @@ export type Product = {
   id: string;
   name: string;
   source: string;
-  price: number;
   imageUrl: string;
   imageHint: string;
   featured: boolean;
