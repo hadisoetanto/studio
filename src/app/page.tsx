@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, Plus } from 'lucide-react';
+import { Heart, Plus, X } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -84,9 +84,20 @@ export default function Home() {
             <Button
               variant="ghost"
               size="icon"
-              className="bg-white rounded-full shadow-sm"
+              className="bg-white rounded-full shadow-sm relative h-9 w-9"
             >
-              <Plus className={cn("h-5 w-5 transition-transform duration-300", isPopoverOpen ? "rotate-45 text-black stroke-[3]" : "text-gray-500")} />
+              <Plus
+                className={cn(
+                  "h-5 w-5 text-gray-500 transition-all duration-300",
+                  isPopoverOpen ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                )}
+              />
+              <X
+                className={cn(
+                  "h-5 w-5 text-black stroke-[3] absolute transition-all duration-300",
+                  isPopoverOpen ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
+                )}
+              />
             </Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-auto p-2 bg-black text-white border-black flex flex-col">
