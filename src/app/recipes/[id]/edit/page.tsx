@@ -31,6 +31,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
+  AlertDialogFooter,
 } from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
@@ -56,7 +57,7 @@ export default function EditRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { toast } = useToast();
-  const { uploadFile } = useStorage();
+  const { uploadFile, isUploading } = useStorage();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -72,7 +73,6 @@ export default function EditRecipePage() {
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
-  const [isSaving, setIsSaving] = useState(false);
   
   useEffect(() => {
     if (typeof recipeId === 'string' && allProducts.length > 0) {
@@ -120,7 +120,6 @@ export default function EditRecipePage() {
       return;
     }
     
-    setIsSaving(true);
     let finalImageUrl = product.imageUrl;
 
     if (imageFile) {
@@ -133,7 +132,6 @@ export default function EditRecipePage() {
           title: 'Image Upload Failed',
           description: 'Could not upload the new image. Please try again.',
         });
-        setIsSaving(false);
         return;
       }
     }
@@ -148,7 +146,6 @@ export default function EditRecipePage() {
     };
 
     updateProduct(product.id, updatedRecipe);
-    setIsSaving(false);
 
     toast({
       title: 'Recipe Updated',
@@ -360,8 +357,8 @@ export default function EditRecipePage() {
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
-          {isSaving ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
+          {isUploading ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>
