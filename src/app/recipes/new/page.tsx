@@ -91,13 +91,13 @@ export default function NewRecipePage() {
       return;
     }
 
-    const newRecipe: Omit<Product, 'id' | 'featured' | 'price' | 'source' | 'imageHint'> = {
+    const newRecipe: Omit<Product, 'id' | 'featured' | 'source' | 'imageHint'> = {
       name,
       description,
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image || '',
+      imageUrl: image || undefined, // Pass undefined if image is null
     };
 
     addProduct(newRecipe);

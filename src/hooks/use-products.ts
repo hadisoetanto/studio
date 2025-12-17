@@ -41,11 +41,11 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
-  const addProduct = (newProductData: Omit<Product, 'id' | 'featured'> & { ingredients?: RecipeIngredient[] | string }) => {
+  const addProduct = (newProductData: Partial<Omit<Product, 'id' | 'featured'>>) => {
     if (!recipesCollection) return;
 
     const fullProductData = {
-        name: capitalizeWords(newProductData.name),
+        name: capitalizeWords(newProductData.name || ''),
         description: newProductData.description || '',
         category: newProductData.category || 'Uncategorized',
         ingredients: newProductData.ingredients || [],
@@ -53,7 +53,7 @@ export function useProducts() {
         imageUrl: newProductData.imageUrl || 'https://picsum.photos/seed/default/400/500',
         featured: false,
         source: newProductData.source || 'User',
-        imageHint: newProductData.imageHint || capitalizeWords(newProductData.name),
+        imageHint: newProductData.imageHint || capitalizeWords(newProductData.name || ''),
     };
 
     addDocumentNonBlocking(recipesCollection, fullProductData);
@@ -61,6 +61,10 @@ export function useProducts() {
   
   const updateProduct = (id: string, updatedData: Partial<Product>) => {
     const recipeRef = doc(firestore, 'recipes', id);
+    // Ensure we don't pass an empty string for imageUrl
+    if (updatedData.imageUrl === '') {
+        delete updatedData.imageUrl;
+    }
     updateDocumentNonBlocking(recipeRef, updatedData);
   };
 

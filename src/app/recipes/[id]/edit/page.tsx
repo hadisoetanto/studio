@@ -126,7 +126,7 @@ export default function EditRecipePage() {
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image || '',
+      imageUrl: image || undefined, // Pass undefined if image is null
     };
 
     updateProduct(product.id, updatedRecipe);
