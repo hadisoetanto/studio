@@ -22,8 +22,10 @@ export function useProducts() {
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {
+    // Only return the collection reference if the user is authenticated
+    if (!user) return null;
     return collection(firestore, 'recipes');
-  }, [firestore]);
+  }, [firestore, user]);
 
   const {
     data: products,
@@ -39,7 +41,7 @@ export function useProducts() {
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
-  const addProduct = (newProductData: Omit<Product, 'id' | 'ingredients' | 'source' | 'imageHint' | 'featured'> & { ingredients?: RecipeIngredient[] | string }) => {
+  const addProduct = (newProductData: Omit<Product, 'id' | 'featured'> & { ingredients?: RecipeIngredient[] | string }) => {
     if (!recipesCollection) return;
 
     const fullProductData = {
@@ -50,8 +52,8 @@ export function useProducts() {
         instructions: newProductData.instructions || '',
         imageUrl: newProductData.imageUrl || 'https://picsum.photos/seed/default/400/500',
         featured: false,
-        source: 'User', // Default source
-        imageHint: capitalizeWords(newProductData.name), // Default image hint
+        source: newProductData.source || 'User',
+        imageHint: newProductData.imageHint || capitalizeWords(newProductData.name),
     };
 
     addDocumentNonBlocking(recipesCollection, fullProductData);
