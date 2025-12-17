@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, Pencil, X, MoreHorizontal } from 'lucide-react';
+import { Heart, Pencil, X, MoreHorizontal, Camera } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -161,14 +161,18 @@ function ProductCard({
 
   return (
     <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
-      <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          className="object-cover rounded-xl"
-          data-ai-hint={product.imageHint}
-        />
+      <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative flex items-center justify-center">
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            className="object-cover rounded-xl"
+            data-ai-hint={product.imageHint}
+          />
+        ) : (
+          <Camera className="h-10 w-10 text-gray-300" />
+        )}
         <Button
           variant="ghost"
           size="icon"
@@ -210,14 +214,18 @@ function ProductCard({
 function FeaturedProductCard({ product }: { product: Product }) {
   return (
     <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
-      <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          className="object-cover rounded-xl"
-          data-ai-hint={product.imageHint}
-        />
+      <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            className="object-cover rounded-xl"
+            data-ai-hint={product.imageHint}
+          />
+        ) : (
+          <Camera className="h-10 w-10 text-gray-300" />
+        )}
       </div>
       <div className="flex-grow h-[4.5rem]">
         <h3 className="font-bold text-sm truncate">{product.name}</h3>

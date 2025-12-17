@@ -9,6 +9,7 @@ import {
   LayoutGrid,
   List,
   MoreHorizontal,
+  Camera,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -43,14 +44,18 @@ function ProductCard({
 
   return (
     <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
-      <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          className="object-cover rounded-xl"
-          data-ai-hint={product.imageHint}
-        />
+      <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative flex items-center justify-center">
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            className="object-cover rounded-xl"
+            data-ai-hint={product.imageHint}
+          />
+        ) : (
+          <Camera className="h-10 w-10 text-gray-300" />
+        )}
         <Button
           variant="ghost"
           size="icon"
@@ -104,14 +109,18 @@ function ProductListCard({
 
   return (
     <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center w-full">
-      <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          className="object-cover rounded-xl"
-          data-ai-hint={product.imageHint}
-        />
+      <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            className="object-cover rounded-xl"
+            data-ai-hint={product.imageHint}
+          />
+        ) : (
+          <Camera className="h-10 w-10 text-gray-300" />
+        )}
          <Button
           variant="ghost"
           size="icon"

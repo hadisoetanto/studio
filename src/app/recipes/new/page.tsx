@@ -81,7 +81,7 @@ export default function NewRecipePage() {
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image || '', // Pass empty string if image is null, useProducts will handle it
+      imageUrl: image || '',
     };
 
     addProduct(newRecipe);

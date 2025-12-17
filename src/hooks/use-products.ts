@@ -49,7 +49,7 @@ export function useProducts() {
         category: newProductData.category || 'Uncategorized',
         ingredients: newProductData.ingredients || '',
         instructions: newProductData.instructions || '',
-        imageUrl: newProductData.imageUrl || 'https://picsum.photos/seed/default/400/500',
+        imageUrl: newProductData.imageUrl || '',
         imageHint: newProductData.imageHint || capitalizeWords(newProductData.name || 'recipe'),
         featured: false,
         source: newProductData.source || 'User',
@@ -60,10 +60,6 @@ export function useProducts() {
   
   const updateProduct = (id: string, updatedData: Partial<Product>) => {
     const recipeRef = doc(firestore, 'recipes', id);
-    // Ensure we don't pass an empty string for imageUrl, use a default placeholder instead
-    if (updatedData.imageUrl === '') {
-        updatedData.imageUrl = 'https://picsum.photos/seed/default/400/500';
-    }
     updateDocumentNonBlocking(recipeRef, updatedData);
   };
 
