@@ -86,17 +86,12 @@ export default function RecipesPage() {
   const [sortKey, setSortKey] = useState<SortKey>('name');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
 
-  const handleSort = (key: SortKey, direction?: SortDirection) => {
-    if (direction) {
-      setSortKey(key);
-      setSortDirection(direction);
+  const handleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
     } else {
-      if (sortKey === key) {
-        setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
-      } else {
-        setSortKey(key);
-        setSortDirection('asc');
-      }
+      setSortKey(key);
+      setSortDirection('asc');
     }
   };
 
@@ -149,11 +144,11 @@ export default function RecipesPage() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-              <DropdownMenuItem onSelect={() => handleSort('name', 'asc')} className={cn(sortKey === 'name' && sortDirection === 'asc' && 'font-bold text-primary')}>
-                Name (A-Z)
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => handleSort('name', 'desc')} className={cn(sortKey === 'name' && sortDirection === 'desc' && 'font-bold text-primary')}>
-                Name (Z-A)
+              <DropdownMenuItem onSelect={() => handleSort('name')} className={cn(sortKey === 'name' && 'font-bold text-primary')}>
+                {sortKey === 'name' ? (
+                    sortDirection === 'asc' ? <ArrowUp className="h-4 w-4 mr-2" /> : <ArrowDown className="h-4 w-4 mr-2" />
+                ) : <div className="w-6 mr-2" />}
+                Name
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => handleSort('category')} className={cn(sortKey === 'category' && 'font-bold text-primary')}>
