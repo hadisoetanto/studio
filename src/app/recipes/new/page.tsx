@@ -32,6 +32,7 @@ import { iconMap, iconList } from '@/lib/icons';
 import { useStorage } from '@/firebase/storage/use-storage';
 import { doc } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
+import { cn } from '@/lib/utils';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -58,6 +59,7 @@ export default function NewRecipePage() {
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
+  const [errors, setErrors] = useState<{ name?: boolean }>({});
   
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -72,7 +74,9 @@ export default function NewRecipePage() {
   };
 
   const handleSave = async () => {
+    setErrors({});
     if (!name) {
+      setErrors({ name: true });
       toast({
         variant: 'destructive',
         title: 'Form Incomplete',
@@ -183,7 +187,7 @@ export default function NewRecipePage() {
           placeholder="Recipe Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="bg-white"
+          className={cn("bg-white", errors.name && "border-red-500")}
         />
 
         <Textarea
@@ -289,5 +293,3 @@ export default function NewRecipePage() {
     </div>
   );
 }
-
-    

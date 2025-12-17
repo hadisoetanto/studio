@@ -42,6 +42,7 @@ import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
 import { Loader } from '@/components/ui/loader';
 import { useStorage } from '@/firebase/storage/use-storage';
+import { cn } from '@/lib/utils';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -71,6 +72,7 @@ export default function EditRecipePage() {
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
+  const [errors, setErrors] = useState<{ name?: boolean }>({});
   
   useEffect(() => {
     if (typeof recipeId === 'string' && allProducts.length > 0) {
@@ -107,7 +109,9 @@ export default function EditRecipePage() {
 
   const handleSave = async () => {
     if (!product) return;
+    setErrors({});
     if (!name) {
+      setErrors({ name: true });
       toast({
         variant: 'destructive',
         title: 'Form Incomplete',
@@ -254,7 +258,7 @@ export default function EditRecipePage() {
           placeholder="Recipe Name"
           value={name}
           onChange={(e) => setName(capitalizeWords(e.target.value))}
-          className="bg-white"
+          className={cn("bg-white", errors.name && "border-red-500")}
         />
 
         <Textarea
