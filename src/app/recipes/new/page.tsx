@@ -82,11 +82,11 @@ export default function NewRecipePage() {
   };
 
   const handleSave = () => {
-    if (!name || !category || recipeIngredients.length === 0 || !instructions) {
+    if (!name) {
       toast({
         variant: 'destructive',
         title: 'Form Incomplete',
-        description: 'Please fill out all required fields.',
+        description: 'Please fill out recipe name.',
       });
       return;
     }
@@ -97,7 +97,7 @@ export default function NewRecipePage() {
       category,
       ingredients: recipeIngredients,
       instructions,
-      imageUrl: image || 'https://picsum.photos/seed/default/400/500',
+      imageUrl: image || '',
     };
 
     addProduct(newRecipe);

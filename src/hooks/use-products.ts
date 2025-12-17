@@ -43,8 +43,12 @@ export function useProducts() {
     if (!recipesCollection) return;
 
     const fullProductData = {
-        ...newProductData,
         name: capitalizeWords(newProductData.name),
+        description: newProductData.description || '',
+        category: newProductData.category || 'Uncategorized',
+        ingredients: newProductData.ingredients || [],
+        instructions: newProductData.instructions || '',
+        imageUrl: newProductData.imageUrl || 'https://picsum.photos/seed/default/400/500',
         id: '', // Firestore will generate this
         featured: false,
         price: 0,
