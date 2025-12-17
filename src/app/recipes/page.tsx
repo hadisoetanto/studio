@@ -237,6 +237,13 @@ export default function RecipesPage() {
                     </div>
                     </CarouselItem>
                 ))}
+                <CarouselItem className="basis-1/4 pl-2">
+                  <Link href="/categories" className="w-full">
+                    <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
+                      <Plus className="h-6 w-6" />
+                    </div>
+                  </Link>
+                </CarouselItem>
                 </CarouselContent>
             </Carousel>
         </div>
