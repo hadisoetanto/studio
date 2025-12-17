@@ -16,6 +16,7 @@ export type Product = {
   imageHint: string;
   featured: boolean;
   category?: string;
+  description?: string;
   ingredients?: string | RecipeIngredient[];
   instructions?: string;
 };

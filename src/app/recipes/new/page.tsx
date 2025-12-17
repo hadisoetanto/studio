@@ -48,6 +48,7 @@ export default function NewRecipePage() {
   const { toast } = useToast();
 
   const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredient[]>([]);
   const [instructions, setInstructions] = useState('');
@@ -91,6 +92,7 @@ export default function NewRecipePage() {
 
     const newRecipe: Omit<Product, 'id' | 'featured' | 'price' | 'source' | 'imageHint'> = {
       name,
+      description,
       category,
       ingredients: recipeIngredients,
       instructions,
@@ -199,6 +201,13 @@ export default function NewRecipePage() {
           placeholder="Recipe Name"
           value={name}
           onChange={(e) => setName(capitalizeWords(e.target.value))}
+          className="bg-white"
+        />
+
+        <Textarea
+          placeholder="Description"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
           className="bg-white"
         />
 
