@@ -264,7 +264,7 @@ export default function IngredientsPage() {
             <div className="flex items-center">
               <ingredient.icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
               <div>
-                <h2 className="font-semibold text-lg">{ingredient.name}</h2>
+                <h2 className="font-semibold text-base">{ingredient.name}</h2>
                 <p className="text-sm text-gray-500">{renderIngredientDetails(ingredient)}</p>
               </div>
             </div>

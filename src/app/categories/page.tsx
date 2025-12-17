@@ -214,7 +214,7 @@ export default function CategoriesPage() {
             <div className="flex items-center">
               <category.icon className="h-5 w-5 text-[hsl(var(--app-blue))] mr-4" />
               <div>
-                <h2 className="font-semibold text-lg">{category.name}</h2>
+                <h2 className="font-semibold text-base">{category.name}</h2>
                 <p className="text-sm text-gray-500">{getProductCountForCategory(category.name)} items</p>
               </div>
             </div>
