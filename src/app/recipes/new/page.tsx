@@ -29,9 +29,8 @@ import { type Product } from '@/lib/types';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
-import { useFirestore } from '@/firebase';
 import { cn } from '@/lib/utils';
-import { doc, collection } from 'firebase/firestore';
+import { useStorage } from '@/firebase/storage/use-storage';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -40,9 +39,9 @@ const capitalizeWords = (str: string) => {
 
 export default function NewRecipePage() {
   const router = useRouter();
-  const firestore = useFirestore();
   const { categories, addCategory: addNewCategoryHook } = useCategories();
-  const { addProduct, uploadImage } = useProducts();
+  const { addProduct, updateProduct } = useProducts();
+  const { uploadFile, isUploading } = useStorage();
   const { toast } = useToast();
 
   const [name, setName] = useState('');
@@ -59,7 +58,6 @@ export default function NewRecipePage() {
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
-  const [isSaving, setIsSaving] = useState(false);
   
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -93,8 +91,6 @@ export default function NewRecipePage() {
       return;
     }
     
-    setIsSaving(true);
-    
     try {
       const newRecipeData: Omit<Product, 'id' | 'imageUrl'> & { imageUrl?: string } = {
         name: capitalizeWords(name),
@@ -109,10 +105,9 @@ export default function NewRecipePage() {
 
       const recipeId = await addProduct(newRecipeData);
 
-      let imageUrl = '';
       if (imageFile) {
         try {
-          imageUrl = await uploadImage(imageFile, `recipes/${recipeId}`);
+          const imageUrl = await uploadFile(imageFile, `recipes/${recipeId}/${imageFile.name}`);
           await updateProduct(recipeId, { imageUrl });
         } catch (uploadError) {
           console.error("Error uploading image:", uploadError);
@@ -121,9 +116,6 @@ export default function NewRecipePage() {
             title: "Image Upload Failed",
             description: "Could not upload the image. Please try saving again.",
           });
-          // Optionally, you might want to delete the recipe document if image upload fails
-          // await deleteProduct(recipeId);
-          setIsSaving(false);
           return;
         }
       }
@@ -141,12 +133,8 @@ export default function NewRecipePage() {
           title: 'Save Failed',
           description: 'Could not save the recipe. Please try again.',
       });
-    } finally {
-      setIsSaving(false);
     }
   };
-  
-  const { updateProduct } = useProducts();
 
   const handleRemoveImage = () => {
     setImagePreview(null);
@@ -226,7 +214,7 @@ export default function NewRecipePage() {
         <Input
           placeholder="Recipe Name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => setName(capitalizeWords(e.target.value))}
           className={cn("bg-white", errors.name && "border-red-500")}
         />
 
@@ -256,8 +244,8 @@ export default function NewRecipePage() {
                     <Plus className="h-4 w-4" />
                 </Button>
             </DialogTrigger>
-            <DialogContent hideCloseButton>
-                <DialogHeader className="text-center">
+            <DialogContent>
+                <DialogHeader>
                     <DialogTitle>Add New Category</DialogTitle>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
@@ -297,7 +285,7 @@ export default function NewRecipePage() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button type="button" variant="outline" onClick={() => setIsAddCategoryOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
+                    <Button type="button" variant="outline" onClick={() => setIsAddCategoryOpen(false)}>Cancel</Button>
                     <Button type="submit" onClick={handleAddCategory}>Save</Button>
                 </DialogFooter>
             </DialogContent>
@@ -322,12 +310,12 @@ export default function NewRecipePage() {
 
       <div className="mt-auto flex items-center gap-4">
         <Link href="/recipes" passHref className="flex-1">
-          <Button variant="outline" className="w-full" disabled={isSaving}>
+          <Button variant="outline" className="w-full" disabled={isUploading}>
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
-          {isSaving ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
+          {isUploading ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>

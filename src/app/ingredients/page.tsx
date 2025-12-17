@@ -1,8 +1,8 @@
 'use client';
 
-import { Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search, Minus, Home } from 'lucide-react';
+import { Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search, Minus } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -45,7 +45,6 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
-import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 
 const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
@@ -243,8 +242,8 @@ export default function IngredientsPage() {
                     <Plus className="h-6 w-6" />
                   </Button>
                 </DialogTrigger>
-                <DialogContent hideCloseButton>
-                  <DialogHeader className="text-center">
+                <DialogContent>
+                  <DialogHeader>
                     <DialogTitle>Add New Ingredient</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4">
@@ -295,7 +294,7 @@ export default function IngredientsPage() {
                     </div>
                   </div>
                   <DialogFooter>
-                    <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
+                    <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
                     <Button type="submit" onClick={handleAddIngredient}>Save</Button>
                   </DialogFooter>
                 </DialogContent>
@@ -370,16 +369,16 @@ export default function IngredientsPage() {
                         <Trash2 className="h-4 w-4 text-red-500" />
                       </Button>
                     </AlertDialogTrigger>
-                    <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive">
+                    <AlertDialogContent>
                       <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription className="text-destructive-foreground/80">
+                        <AlertDialogDescription>
                           This will permanently delete this ingredient.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDelete(ingredient)} className={"bg-destructive-foreground text-destructive hover:bg-destructive-foreground/90"}>Delete</AlertDialogAction>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleDelete(ingredient)}>Delete</AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
@@ -389,8 +388,8 @@ export default function IngredientsPage() {
         </div>
 
         <Dialog open={!!editingIngredient} onOpenChange={(isOpen) => !isOpen && setEditingIngredient(null)}>
-          <DialogContent hideCloseButton>
-            <DialogHeader className="text-center">
+          <DialogContent>
+            <DialogHeader>
               <DialogTitle>Edit Ingredient</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
@@ -441,7 +440,7 @@ export default function IngredientsPage() {
               </div>
             </div>
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
+              <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)}>Cancel</Button>
               <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
             </DialogFooter>
           </DialogContent>

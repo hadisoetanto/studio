@@ -2,7 +2,7 @@
 
 import { Pencil, Trash2, Plus } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
 import {
   AlertDialog,
@@ -39,7 +39,6 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
-import { cn } from '@/lib/utils';
 
 const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
@@ -108,7 +107,7 @@ export default function CategoriesPage() {
   };
 
   const handleAddCategory = () => {
-    const finalNewName = newCategoryName.trim();
+    const finalNewName = capitalizeWords(newCategoryName.trim());
     if (finalNewName && !categories.find(c => c.name.toLowerCase() === finalNewName.toLowerCase())) {
         addCategory(finalNewName, newCategoryIcon);
         toast({
@@ -156,8 +155,8 @@ export default function CategoriesPage() {
                     <Plus className="h-6 w-6" />
                 </Button>
                 </DialogTrigger>
-                <DialogContent hideCloseButton>
-                <DialogHeader className="text-center">
+                <DialogContent>
+                <DialogHeader>
                     <DialogTitle>Add New Category</DialogTitle>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
@@ -197,7 +196,7 @@ export default function CategoriesPage() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
+                    <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
                     <Button type="submit" onClick={handleAddCategory}>Save</Button>
                 </DialogFooter>
                 </DialogContent>
@@ -226,16 +225,16 @@ export default function CategoriesPage() {
                         <Trash2 className="h-5 w-5 text-red-500" />
                         </Button>
                     </AlertDialogTrigger>
-                    <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive">
+                    <AlertDialogContent>
                         <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription className="text-destructive-foreground/80">
+                        <AlertDialogDescription>
                             This will permanently delete this category.
                         </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                        <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDelete(category)} className={"bg-destructive-foreground text-destructive hover:bg-destructive-foreground/90"}>Delete</AlertDialogAction>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleDelete(category)}>Delete</AlertDialogAction>
                         </AlertDialogFooter>
                     </AlertDialogContent>
                     </AlertDialog>
@@ -246,8 +245,8 @@ export default function CategoriesPage() {
         </div>
 
         <Dialog open={!!editingCategory} onOpenChange={(isOpen) => !isOpen && setEditingCategory(null)}>
-            <DialogContent hideCloseButton>
-            <DialogHeader className="text-center">
+            <DialogContent>
+            <DialogHeader>
                 <DialogTitle>Edit Category</DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
@@ -286,7 +285,7 @@ export default function CategoriesPage() {
                 </div>
             </div>
             <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setEditingCategory(null)} className="mt-2 sm:mt-0">Cancel</Button>
+                <Button type="button" variant="outline" onClick={() => setEditingCategory(null)}>Cancel</Button>
                 <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
             </DialogFooter>
             </DialogContent>

@@ -149,7 +149,7 @@ export default function EditRecipePage() {
       }
 
       const updatedRecipe: Partial<Product> = {
-        name,
+        name: capitalizeWords(name),
         description,
         category,
         ingredients: recipeIngredients,
@@ -235,18 +235,17 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5 text-red-500" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="bg-destructive text-destructive-foreground border-destructive">
+          <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-              <AlertDialogDescription className="text-destructive-foreground/80">
+              <AlertDialogDescription>
                 This action cannot be undone. This will permanently delete the recipe.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
-                className={"bg-destructive-foreground text-destructive hover:bg-destructive-foreground/90"}
               >
                 Delete
               </AlertDialogAction>
@@ -325,8 +324,8 @@ export default function EditRecipePage() {
                     <Plus className="h-4 w-4" />
                 </Button>
             </DialogTrigger>
-            <DialogContent hideCloseButton>
-                <DialogHeader className="text-center">
+            <DialogContent>
+                <DialogHeader>
                     <DialogTitle>Add New Category</DialogTitle>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
@@ -366,7 +365,7 @@ export default function EditRecipePage() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button type="button" variant="outline" onClick={() => setIsAddCategoryOpen(false)} className="mt-2 sm:mt-0">Cancel</Button>
+                    <Button type="button" variant="outline" onClick={() => setIsAddCategoryOpen(false)}>Cancel</Button>
                     <Button type="submit" onClick={handleAddCategory}>Save</Button>
                 </DialogFooter>
             </DialogContent>
