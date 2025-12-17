@@ -298,13 +298,13 @@ export default function IngredientsPage() {
       </header>
 
       <div className="flex items-center gap-2 -mt-4">
-        <div className="relative flex-grow">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+        <div className="relative flex-grow flex items-center bg-white rounded-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
           <Input 
             placeholder="Search ingredients..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 bg-white"
+            className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
           />
         </div>
         <DropdownMenu>
