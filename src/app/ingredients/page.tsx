@@ -113,6 +113,10 @@ export default function IngredientsPage() {
     }
   };
 
+  const handleStockButton = (setter: React.Dispatch<React.SetStateAction<Partial<Ingredient>>>, amount: number) => {
+    setter(d => ({...d, stock: Math.max(0, (d.stock || 0) + amount)}));
+  }
+
   const handleNameChange = (setter: React.Dispatch<React.SetStateAction<Partial<Ingredient>>>) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setter(d => ({ ...d, name: capitalizeWords(e.target.value) }));
   };
@@ -297,7 +301,15 @@ export default function IngredientsPage() {
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="add-stock" className="text-right">Stock</Label>
-                <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="col-span-3 no-spinner" placeholder="e.g. 10" />
+                <div className="col-span-3 flex items-center gap-2">
+                  <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => handleStockButton(setNewIngredientData, -1)}>
+                      <Minus className="h-4 w-4" />
+                  </Button>
+                  <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center" placeholder="e.g. 10" />
+                  <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => handleStockButton(setNewIngredientData, 1)}>
+                      <Plus className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
               {newPricePerUnit && (
                 <div className="grid grid-cols-4 items-center gap-4">
@@ -444,8 +456,16 @@ export default function IngredientsPage() {
               </div>
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="edit-stock" className="text-right">Stock</Label>
-                <Input id="edit-stock" type="text" value={formatNumber(editIngredientData.stock)} onChange={handleNumericChange(setEditIngredientData, 'stock')} className="col-span-3 no-spinner" />
+              <Label htmlFor="edit-stock" className="text-right">Stock</Label>
+              <div className="col-span-3 flex items-center gap-2">
+                  <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => handleStockButton(setEditIngredientData, -1)}>
+                      <Minus className="h-4 w-4" />
+                  </Button>
+                  <Input id="edit-stock" type="text" value={formatNumber(editIngredientData.stock)} onChange={handleNumericChange(setEditIngredientData, 'stock')} className="no-spinner text-center" />
+                  <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => handleStockButton(setEditIngredientData, 1)}>
+                      <Plus className="h-4 w-4" />
+                  </Button>
+              </div>
             </div>
              {editPricePerUnit && (
                 <div className="grid grid-cols-4 items-center gap-4">
