@@ -302,15 +302,15 @@ export default function IngredientsPage() {
                   </Button>
                 </div>
               </div>
-            </div>
-            <div className="flex justify-between items-center pt-4">
-              <div className="border rounded-md p-2 flex-1 mr-2">
-                <p className="text-xs text-muted-foreground">Price per unit</p>
-                <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
-              </div>
-              <div className="border rounded-md p-2 flex-1 ml-2 text-right">
-                <p className="text-xs text-muted-foreground">Stock Value</p>
-                <p className="font-bold text-[13px]">{newTotalStockValue || '-'}</p>
+              <div className="flex justify-between items-center pt-4">
+                <div className="border rounded-md p-2 flex-1 mr-2">
+                  <p className="text-xs text-muted-foreground">Price per unit</p>
+                  <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
+                </div>
+                <div className="border rounded-md p-2 flex-1 ml-2 text-right">
+                  <p className="text-xs text-muted-foreground">Stock Value</p>
+                  <p className="font-bold text-[13px]">{newTotalStockValue || '-'}</p>
+                </div>
               </div>
             </div>
             <DialogFooter className="pt-4">
@@ -450,7 +450,6 @@ export default function IngredientsPage() {
                   </Button>
               </div>
             </div>
-          </div>
             <div className="flex justify-between items-center pt-4">
               <div className="border rounded-md p-2 flex-1 mr-2">
                 <p className="text-xs text-muted-foreground">Price per unit</p>
@@ -461,6 +460,7 @@ export default function IngredientsPage() {
                 <p className="font-bold text-[13px]">{editTotalStockValue || '-'}</p>
               </div>
             </div>
+          </div>
           <DialogFooter className="pt-4">
             <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)} className="mt-2 sm:mt-0">Cancel</Button>
             <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
