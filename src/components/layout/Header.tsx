@@ -80,30 +80,30 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
         </PopoverTrigger>
         <PopoverContent
           align="end"
-          className="w-48 p-0 bg-black text-white border-black flex flex-col"
+          className="w-40 p-0 bg-black text-white border-black flex flex-col rounded-lg"
         >
           <Link href="/categories" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-0 hover:bg-gray-700"
+              className="justify-start text-white font-bold w-full rounded-none px-4 py-3 text-base my-0 hover:bg-gray-700"
             >
               Categories
             </Button>
           </Link>
-          <Separator className="bg-gray-700" />
+          <Separator className="bg-gray-700 my-0" />
           <Link href="/recipes" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-0 hover:bg-gray-700"
+              className="justify-start text-white font-bold w-full rounded-none px-4 py-3 text-base my-0 hover:bg-gray-700"
             >
               Recipes
             </Button>
           </Link>
-          <Separator className="bg-gray-700" />
+          <Separator className="bg-gray-700 my-0" />
           <Link href="/ingredients" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-0 hover:bg-gray-700"
+              className="justify-start text-white font-bold w-full rounded-none px-4 py-3 text-base my-0 hover:bg-gray-700"
             >
               Ingredients
             </Button>
