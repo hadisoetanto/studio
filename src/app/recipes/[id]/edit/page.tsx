@@ -566,7 +566,7 @@ export default function EditRecipePage() {
         </div>
 
         <div className="flex gap-2">
-            <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+            <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-between">
                 <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
                 <Input
                     type="number"
@@ -576,7 +576,7 @@ export default function EditRecipePage() {
                     className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                 />
             </div>
-            <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+            <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-between">
               <p className="text-xs text-muted-foreground">Nett Weight</p>
               <Input
                     type="text"
@@ -585,7 +585,7 @@ export default function EditRecipePage() {
                     className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
                 />
             </div>
-            <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+            <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-between">
                 <p className="text-xs text-muted-foreground">Yield (g)</p>
                   <Input
                     type="number"
@@ -595,7 +595,7 @@ export default function EditRecipePage() {
                     className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
             </div>
-             <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+             <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-between">
                 <p className="text-xs text-muted-foreground">Pcs</p>
                  <Input
                     type="text"
