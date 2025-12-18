@@ -128,7 +128,7 @@ export default function EditRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
-  const { uploadFile } = useStorage();
+  const { uploadFile, isUploading } = useStorage();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -239,6 +239,7 @@ export default function EditRecipePage() {
 
   const handleSave = async () => {
     if (!product) return;
+
     setErrors({});
     if (!name) {
       setErrors({ name: true });
@@ -252,22 +253,23 @@ export default function EditRecipePage() {
     
     setIsSaving(true);
     try {
-      let finalImageUrl = product.imageUrl;
+      let imageUrlForDb = product.imageUrl;
 
       if (imageFile) {
-        const uploadedUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
-        finalImageUrl = uploadedUrl;
+        // If there's a new file, upload it and get the URL
+        imageUrlForDb = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
       } else if (imagePreview === null) {
-        finalImageUrl = '';
+        // If image was removed (preview is null) and there's no new file
+        imageUrlForDb = '';
       }
-
+      
       const updatedRecipe: Partial<Product> = {
         name: capitalizeWords(name),
         description,
         category,
         ingredients: recipeIngredients,
         instructions: instructions.filter(step => step.trim() !== ''),
-        imageUrl: finalImageUrl,
+        imageUrl: imageUrlForDb, // Use the determined URL
       };
 
       await updateProduct(product.id, updatedRecipe);
@@ -278,6 +280,7 @@ export default function EditRecipePage() {
       });
 
       router.push('/recipes');
+
     } catch(error) {
       console.error("Error updating recipe:", error);
       toast({
