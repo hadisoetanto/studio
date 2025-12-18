@@ -3,7 +3,7 @@
 import React, { useState, useRef, ChangeEvent, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Camera, Plus, X, Trash2 } from 'lucide-react';
+import { ChevronLeft, Camera, Plus, X, Trash2, GripVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -34,6 +34,22 @@ import { cn } from '@/lib/utils';
 import { useStorage } from '@/firebase/storage/use-storage';
 import { useIngredients } from '@/hooks/use-ingredients';
 import { Separator } from '@/components/ui/separator';
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+  useSortable,
+} from '@dnd-kit/sortable';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -41,6 +57,55 @@ const capitalizeWords = (str: string) => {
 };
 
 const SEPARATOR_VALUE = '--- Separator ---';
+
+function SortableIngredientItem({ ingredient, index, onIngredientChange, onRemoveIngredient, allIngredients, children }: { ingredient: RecipeIngredientItem, index: number, onIngredientChange: (index: number, field: keyof RecipeIngredientItem, value: string) => void, onRemoveIngredient: (index: number) => void, allIngredients: any[], children: React.ReactNode}) {
+    const {
+        attributes,
+        listeners,
+        setNodeRef,
+        transform,
+        transition,
+    } = useSortable({id: ingredient.id});
+    
+    const style = {
+        transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
+        transition,
+    };
+
+    return (
+        <div ref={setNodeRef} style={style} className="flex items-center space-x-2">
+            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab">
+                <GripVertical className="h-5 w-5 text-gray-400" />
+            </Button>
+            {children}
+        </div>
+    );
+}
+
+
+function SortableInstructionItem({ step, index, onInstructionChange, onRemoveInstruction, children }: { step: string, index: number, onInstructionChange: (index: number, value: string) => void, onRemoveInstruction: (index: number) => void, children: React.ReactNode}) {
+    const {
+        attributes,
+        listeners,
+        setNodeRef,
+        transform,
+        transition,
+    } = useSortable({id: `instruction-${index}`});
+    
+    const style = {
+        transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
+        transition,
+    };
+
+    return (
+        <div ref={setNodeRef} style={style} className="flex items-start space-x-2">
+            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab mt-1">
+                <GripVertical className="h-5 w-5 text-gray-400" />
+            </Button>
+            {children}
+        </div>
+    );
+}
 
 export default function NewRecipePage() {
   const router = useRouter();
@@ -65,6 +130,37 @@ export default function NewRecipePage() {
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
   
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  function handleIngredientsDragEnd(event: DragEndEvent) {
+    const {active, over} = event;
+    
+    if (active.id !== over?.id) {
+      setRecipeIngredients((items) => {
+        const oldIndex = items.findIndex((item) => item.id === active.id);
+        const newIndex = items.findIndex((item) => item.id === over!.id);
+        return arrayMove(items, oldIndex, newIndex);
+      });
+    }
+  }
+
+  function handleInstructionsDragEnd(event: DragEndEvent) {
+    const {active, over} = event;
+    
+    if (active.id !== over?.id) {
+      setInstructions((items) => {
+        const oldIndex = items.findIndex((_, index) => `instruction-${index}` === active.id);
+        const newIndex = items.findIndex((_, index) => `instruction-${index}` === over!.id);
+        return arrayMove(items, oldIndex, newIndex);
+      });
+    }
+  }
+
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -354,61 +450,79 @@ export default function NewRecipePage() {
 
         <div className="space-y-2">
           <Label>Ingredients</Label>
-          <div className="space-y-2">
-            {recipeIngredients.map((ingredient, index) => (
-              <div key={ingredient.id} className="flex items-center space-x-2">
-                <Select
-                  value={ingredient.name}
-                  onValueChange={(value) => handleIngredientChange(index, 'name', value)}
-                >
-                  <SelectTrigger className="bg-white">
-                    <SelectValue placeholder="Select Ingredient" />
-                  </SelectTrigger>
-                  <SelectContent key={`${ingredient.id}-${index}`}>
-                     {sortedIngredients.map((ing) => (
-                      <React.Fragment key={ing.id}>
-                        {ing.name === SEPARATOR_VALUE ? (
-                           <SelectItem value={SEPARATOR_VALUE}>{SEPARATOR_VALUE}</SelectItem>
-                        ) : (
-                          <SelectItem value={ing.name}>
-                            {ing.name}
-                          </SelectItem>
+          <DndContext 
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleIngredientsDragEnd}
+          >
+            <SortableContext 
+              items={recipeIngredients}
+              strategy={verticalListSortingStrategy}
+            >
+              <div className="space-y-2">
+                {recipeIngredients.map((ingredient, index) => (
+                  <SortableIngredientItem 
+                    key={ingredient.id}
+                    ingredient={ingredient}
+                    index={index}
+                    onIngredientChange={handleIngredientChange}
+                    onRemoveIngredient={handleRemoveIngredient}
+                    allIngredients={sortedIngredients}
+                  >
+                    <Select
+                      value={ingredient.name}
+                      onValueChange={(value) => handleIngredientChange(index, 'name', value)}
+                    >
+                      <SelectTrigger className="bg-white">
+                        <SelectValue placeholder="Select Ingredient" />
+                      </SelectTrigger>
+                      <SelectContent key={`${ingredient.id}-${index}`}>
+                        {sortedIngredients.map((ing) => (
+                          <React.Fragment key={ing.id}>
+                            {ing.name === SEPARATOR_VALUE ? (
+                              <SelectItem value={SEPARATOR_VALUE}>{SEPARATOR_VALUE}</SelectItem>
+                            ) : (
+                              <SelectItem value={ing.name}>
+                                {ing.name}
+                              </SelectItem>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </SelectContent>
+                    </Select>
+    
+                    {ingredient.name === SEPARATOR_VALUE ? (
+                      <div className='w-full flex items-center'>
+                        <Separator className='flex-grow' />
+                      </div>
+                    ) : (
+                      <div className="relative w-32 flex-shrink-0">
+                        <Input
+                          type="text"
+                          placeholder="Qty"
+                          value={ingredient.quantity}
+                          onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
+                          className="bg-white pr-12 no-spinner text-right"
+                        />
+                        {ingredient.unit && (
+                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
+                            {ingredient.unit}
+                          </span>
                         )}
-                      </React.Fragment>
-                    ))}
-                  </SelectContent>
-                </Select>
-
-                {ingredient.name === SEPARATOR_VALUE ? (
-                  <div className='w-full flex items-center'>
-                    <Separator className='flex-grow' />
-                  </div>
-                ) : (
-                  <div className="relative w-32 flex-shrink-0">
-                    <Input
-                      type="text"
-                      placeholder="Qty"
-                      value={ingredient.quantity}
-                      onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
-                      className="bg-white pr-12 no-spinner text-right"
-                    />
-                    {ingredient.unit && (
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
-                        {ingredient.unit}
-                      </span>
+                      </div>
                     )}
-                  </div>
-                )}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => handleRemoveIngredient(index)}
-                >
-                  <Trash2 className="h-4 w-4 text-red-500" />
-                </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleRemoveIngredient(index)}
+                    >
+                      <Trash2 className="h-4 w-4 text-red-500" />
+                    </Button>
+                  </SortableIngredientItem>
+                ))}
               </div>
-            ))}
-          </div>
+            </SortableContext>
+          </DndContext>
           <Button variant="outline" onClick={handleAddIngredient} className="w-full">
             <Plus className="h-4 w-4 mr-2" />
             Add Ingredient
@@ -417,27 +531,45 @@ export default function NewRecipePage() {
 
         <div className="space-y-2">
           <Label>Step-by-step Instructions</Label>
-          <div className="space-y-2">
-            {instructions.map((step, index) => (
-              <div key={index} className="flex items-start space-x-2">
-                <span className="font-semibold text-gray-500 pt-2">{index + 1}.</span>
-                <Textarea
-                  placeholder={`Step ${index + 1}`}
-                  value={step}
-                  onChange={(e) => handleInstructionChange(index, e.target.value)}
-                  className="bg-white flex-grow no-scrollbar"
-                  rows={1}
-                />
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => handleRemoveInstruction(index)}
-                >
-                  <Trash2 className="h-4 w-4 text-red-500" />
-                </Button>
+           <DndContext 
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleInstructionsDragEnd}
+          >
+            <SortableContext 
+              items={instructions.map((_, index) => `instruction-${index}`)}
+              strategy={verticalListSortingStrategy}
+            >
+              <div className="space-y-2">
+                {instructions.map((step, index) => (
+                   <SortableInstructionItem 
+                    key={`instruction-${index}`}
+                    step={step}
+                    index={index}
+                    onInstructionChange={handleInstructionChange}
+                    onRemoveInstruction={handleRemoveInstruction}
+                  >
+                    <span className="font-semibold text-gray-500 pt-2">{index + 1}.</span>
+                    <Textarea
+                      placeholder={`Step ${index + 1}`}
+                      value={step}
+                      onChange={(e) => handleInstructionChange(index, e.target.value)}
+                      className="bg-white flex-grow no-scrollbar"
+                      rows={1}
+                    />
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleRemoveInstruction(index)}
+                      className="mt-1"
+                    >
+                      <Trash2 className="h-4 w-4 text-red-500" />
+                    </Button>
+                  </SortableInstructionItem>
+                ))}
               </div>
-            ))}
-          </div>
+            </SortableContext>
+          </DndContext>
           <Button variant="outline" onClick={handleAddInstruction} className="w-full">
             <Plus className="h-4 w-4 mr-2" />
             Add Step
