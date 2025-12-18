@@ -139,6 +139,7 @@ export default function EditRecipePage() {
   const [isSaving, setIsSaving] = useState(false);
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
   const [yieldUnit, setYieldUnit] = useState('');
+  const [cookingTime, setCookingTime] = useState<number | undefined>();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -184,6 +185,7 @@ export default function EditRecipePage() {
         setImagePreview(productToEdit.imageUrl || null);
         setYieldPerPortion(productToEdit.yieldPerPortion);
         setYieldUnit(productToEdit.yieldUnit || '');
+        setCookingTime(productToEdit.cookingTime);
       } else {
         toast({
           variant: 'destructive',
@@ -291,6 +293,7 @@ export default function EditRecipePage() {
         imageUrl: imagePreview || '',
         yieldPerPortion: yieldPerPortion,
         yieldUnit: yieldUnit,
+        cookingTime: cookingTime,
       };
 
       await updateProduct(product.id, updatedRecipe);
@@ -583,6 +586,16 @@ export default function EditRecipePage() {
              <div className="border rounded-md p-2 flex-1 bg-white text-center">
                 <p className="text-xs text-muted-foreground">Pcs</p>
                  <p className="font-bold text-sm">{totalPcs}</p>
+            </div>
+            <div className="border rounded-md p-2 flex-1 bg-white text-center">
+                <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
+                <Input
+                    type="number"
+                    placeholder="0"
+                    value={cookingTime || ''}
+                    onChange={(e) => setCookingTime(parseInt(e.target.value) || undefined)}
+                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                />
             </div>
         </div>
 

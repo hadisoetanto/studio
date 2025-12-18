@@ -20,6 +20,7 @@ export type Product = {
   instructions?: string[];
   yieldPerPortion?: number;
   yieldUnit?: string;
+  cookingTime?: number;
 };
 
 export type Category = {
