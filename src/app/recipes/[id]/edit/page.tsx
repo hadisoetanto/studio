@@ -44,11 +44,14 @@ import { Loader } from '@/components/ui/loader';
 import { cn } from '@/lib/utils';
 import { useStorage } from '@/firebase/storage/use-storage';
 import { useIngredients } from '@/hooks/use-ingredients';
+import { Separator } from '@/components/ui/separator';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
   return str.replace(/\b\w/g, char => char.toUpperCase());
 };
+
+const SEPARATOR_VALUE = '--- Separator ---';
 
 export default function EditRecipePage() {
   const router = useRouter();
@@ -226,9 +229,14 @@ export default function EditRecipePage() {
     (newIngredients[index] as any)[field] = value;
     
     if (field === 'name') {
-      const selectedIngredient = allIngredients.find(ing => ing.name === value);
-      if (selectedIngredient) {
-        newIngredients[index].unit = selectedIngredient.unit || '';
+      if (value === SEPARATOR_VALUE) {
+        newIngredients[index].unit = '';
+        newIngredients[index].quantity = '';
+      } else {
+        const selectedIngredient = allIngredients.find(ing => ing.name === value);
+        if (selectedIngredient) {
+          newIngredients[index].unit = selectedIngredient.unit || '';
+        }
       }
     }
     
@@ -256,7 +264,9 @@ export default function EditRecipePage() {
   };
 
   const sortedIngredients = useMemo(() => {
-    return [...allIngredients].sort((a, b) => a.name.localeCompare(b.name));
+    const separatorOption = { id: SEPARATOR_VALUE, name: SEPARATOR_VALUE };
+    const sorted = [...allIngredients].sort((a, b) => a.name.localeCompare(b.name));
+    return [separatorOption, ...sorted];
   }, [allIngredients]);
 
   const userCategories = useMemo(() => {
@@ -441,28 +451,39 @@ export default function EditRecipePage() {
                   <SelectContent key={`${ingredient.id}-${index}`}>
                     {sortedIngredients.map((ing, ingIndex) => (
                       <React.Fragment key={ing.id}>
-                        <SelectItem key={ing.id} value={ing.name}>
-                          {ing.name}
-                        </SelectItem>
-                        {ingIndex === 4 && <SelectSeparator />}
+                        {ing.name === SEPARATOR_VALUE ? (
+                          <SelectSeparator />
+                        ) : (
+                          <SelectItem value={ing.name}>
+                            {ing.name}
+                          </SelectItem>
+                        )}
                       </React.Fragment>
                     ))}
                   </SelectContent>
                 </Select>
-                <div className="relative w-32 flex-shrink-0">
-                  <Input
-                    type="text"
-                    placeholder="Qty"
-                    value={ingredient.quantity}
-                    onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
-                    className="bg-white pr-12 no-spinner text-right"
-                  />
-                  {ingredient.unit && (
-                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
-                      {ingredient.unit}
-                    </span>
-                  )}
-                </div>
+                
+                {ingredient.name === SEPARATOR_VALUE ? (
+                  <div className='w-full flex items-center'>
+                    <Separator className='flex-grow' />
+                  </div>
+                ) : (
+                  <div className="relative w-32 flex-shrink-0">
+                    <Input
+                      type="text"
+                      placeholder="Qty"
+                      value={ingredient.quantity}
+                      onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
+                      className="bg-white pr-12 no-spinner text-right"
+                    />
+                    {ingredient.unit && (
+                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
+                        {ingredient.unit}
+                      </span>
+                    )}
+                  </div>
+                )}
+                
                 <Button
                   variant="ghost"
                   size="icon"
