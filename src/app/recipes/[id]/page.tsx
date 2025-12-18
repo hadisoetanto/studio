@@ -147,7 +147,7 @@ export default function RecipeDetailPage() {
       
       <div className="flex-1 bg-background -mt-8 rounded-t-3xl pt-12 px-6 pb-6 space-y-6">
         <div className="space-y-2">
-          <h2 className="font-serif text-3xl font-bold">{name}</h2>
+          <h2 className="text-3xl font-bold">{name}</h2>
           {description && <p className="text-gray-500">{description}</p>}
         </div>
 
@@ -159,7 +159,7 @@ export default function RecipeDetailPage() {
 
         {ingredientGroups && ingredientGroups.length > 0 && (
           <div className="space-y-4">
-            <h3 className="font-serif text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
+            <h3 className="text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
             <div className="space-y-3">
               {ingredientGroups.map((group, groupIndex) => {
                 if (group.length > 0) {
@@ -186,7 +186,7 @@ export default function RecipeDetailPage() {
 
         {instructions && instructions.length > 0 && (
           <div className="space-y-4">
-            <h3 className="font-serif text-xl font-bold">Instructions</h3>
+            <h3 className="text-xl font-bold">Instructions</h3>
             <ol className="space-y-4">
               {instructions.map((step, index) => (
                 step.trim() && (
