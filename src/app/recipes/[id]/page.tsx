@@ -168,7 +168,7 @@ export default function RecipeDetailPage() {
                       {group.map((ing, ingIndex) => (
                         <React.Fragment key={ing.id}>
                           <div className="flex items-center justify-between">
-                            <p className="font-bold">{ing.name}</p>
+                            <p className="font-semibold">{ing.name}</p>
                             <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
                           </div>
                           {ingIndex < group.length - 1 && <Separator />}
