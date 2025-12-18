@@ -300,13 +300,13 @@ export default function IngredientsPage() {
                         </Button>
                       </div>
                     </div>
-                    <div className="flex justify-between items-center gap-2">
+                    <div className="flex justify-between items-start gap-2">
                         <div className="border rounded-md p-2 flex-1">
                             <p className="text-xs text-muted-foreground">Price per unit</p>
                             <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
                         </div>
-                        <div className="border rounded-md p-2 flex-1">
-                            <p className="text-xs text-muted-foreground">Net Value Stock</p>
+                        <div className="border rounded-md p-2 flex-1 text-right">
+                            <p className="text-xs text-muted-foreground text-left">Net Value Stock</p>
                             <p className="font-bold text-[13px]">{newNetValue || '-'}</p>
                         </div>
                     </div>
@@ -450,13 +450,13 @@ export default function IngredientsPage() {
                     </Button>
                 </div>
               </div>
-              <div className="flex justify-between items-center gap-2">
+              <div className="flex justify-between items-start gap-2">
                   <div className="border rounded-md p-2 flex-1">
                       <p className="text-xs text-muted-foreground">Price per unit</p>
                       <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
                   </div>
-                  <div className="border rounded-md p-2 flex-1">
-                      <p className="text-xs text-muted-foreground">Net Value Stock</p>
+                  <div className="border rounded-md p-2 flex-1 text-right">
+                      <p className="text-xs text-muted-foreground text-left">Net Value Stock</p>
                       <p className="font-bold text-[13px]">{editNetValue || '-'}</p>
                   </div>
               </div>
