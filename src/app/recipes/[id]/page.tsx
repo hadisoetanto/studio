@@ -96,7 +96,7 @@ export default function RecipeDetailPage() {
         </div>
       </div>
       
-      <div className="flex-1 bg-background -mt-8 rounded-t-3xl p-6 space-y-6">
+      <div className="flex-1 bg-background -mt-8 rounded-t-3xl pt-8 px-6 pb-6 space-y-6">
         <div className="space-y-2">
           <h2 className="font-serif text-3xl font-bold">{name}</h2>
           {description && <p className="text-gray-500">{description}</p>}
