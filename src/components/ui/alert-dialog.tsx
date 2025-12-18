@@ -102,10 +102,10 @@ AlertDialogDescription.displayName =
 const AlertDialogAction = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Action>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Action> & { variant?: ButtonProps["variant"] }
->(({ className, variant, ...props }, ref) => (
+>(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Action
     ref={ref}
-    className={cn(buttonVariants({ variant }), "bg-white text-black", className)}
+    className={cn(buttonVariants(), "bg-white text-black", className)}
     {...props}
   />
 ))
@@ -119,7 +119,7 @@ const AlertDialogCancel = React.forwardRef<
     ref={ref}
     className={cn(
       buttonVariants({ variant: "outline" }),
-      "mt-2 sm:mt-0 border-white/50 text-white hover:bg-white/10 hover:text-white",
+      "mt-2 sm:mt-0 bg-white text-black hover:bg-white/90 hover:text-black",
       className
     )}
     {...props}
