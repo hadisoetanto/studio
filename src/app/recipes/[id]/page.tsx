@@ -4,7 +4,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, Clock, Camera, Heart, Crown, Users } from 'lucide-react';
+import { ChevronLeft, Clock, Camera, Heart, Crown, Users, Package, Cookie } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type RecipeIngredientItem } from '@/lib/types';
@@ -12,6 +12,8 @@ import { Loader } from '@/components/ui/loader';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { useIngredients } from '@/hooks/use-ingredients';
+
+const SEPARATOR_VALUE = '--- Separator ---';
 
 export default function RecipeDetailPage() {
   const router = useRouter();
@@ -32,6 +34,36 @@ export default function RecipeDetailPage() {
       }
     }
   }, [recipeId, products, router]);
+
+  const nettWeight = useMemo(() => {
+    if (!product?.ingredients) return 0;
+
+    const convertToGrams = (quantity: string, unit: string): number => {
+        const numericQuantity = parseFloat(quantity);
+        if (isNaN(numericQuantity)) return 0;
+
+        switch (unit.toLowerCase()) {
+            case 'kg': return numericQuantity * 1000;
+            case 'l': return numericQuantity * 1000; // Simplified conversion
+            case 'g': return numericQuantity;
+            case 'ml': return numericQuantity; // Simplified conversion
+            case 'oz': return numericQuantity * 28.35;
+            default: return 0; // pcs, etc.
+        }
+    };
+
+    return product.ingredients.reduce((total, ingredient) => {
+        if (ingredient.name === SEPARATOR_VALUE) return total;
+        return total + convertToGrams(ingredient.quantity, ingredient.unit);
+    }, 0);
+  }, [product?.ingredients]);
+
+  const totalPcs = useMemo(() => {
+    if (!nettWeight || !product?.yieldPerPortion || product.yieldPerPortion <= 0) {
+      return 0;
+    }
+    return Math.ceil(nettWeight / product.yieldPerPortion);
+  }, [nettWeight, product?.yieldPerPortion]);
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -44,7 +76,7 @@ export default function RecipeDetailPage() {
   const getIngredientImage = (ingredientName: string) => {
     const found = allIngredients.find(i => i.name.toLowerCase() === ingredientName.toLowerCase());
     // This is a placeholder for future functionality where ingredients might have images.
-    // For now, we return a generic placeholder or null.
+    // For now, we return a null. 
     return null; 
   };
 
@@ -66,7 +98,8 @@ export default function RecipeDetailPage() {
     servings,
     ingredients,
     instructions,
-    featured
+    featured,
+    yieldPerPortion
   } = product;
 
   return (
@@ -103,9 +136,9 @@ export default function RecipeDetailPage() {
         </div>
 
         <div className="grid grid-cols-3 gap-4">
-            <InfoCard icon={Clock} label="Cooking time" value={`${cookingTime || 'N/A'} mins`} />
-            <InfoCard icon={Crown} label="Difficulty" value={difficulty || 'N/A'} />
-            <InfoCard icon={Users} label="Servings" value={`${servings || 'N/A'} people`} />
+            <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
+            <InfoCard icon={Package} value={`${yieldPerPortion || 'N/A'} g`} />
+            <InfoCard icon={Cookie} value={`${totalPcs || 'N/A'} pcs`} />
         </div>
 
         {ingredients && ingredients.length > 0 && (
@@ -162,11 +195,10 @@ export default function RecipeDetailPage() {
 }
 
 
-function InfoCard({ icon: Icon, label, value }: { icon: React.ElementType, label: string, value: string }) {
+function InfoCard({ icon: Icon, value }: { icon: React.ElementType, value: string }) {
     return (
         <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-2">
             <Icon className="h-6 w-6 text-gray-400" />
-            <p className="text-xs text-gray-400">{label}</p>
             <p className="font-bold text-sm">{value}</p>
         </div>
     );
