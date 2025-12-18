@@ -489,8 +489,8 @@ export default function NewRecipePage() {
                 />
             </div>
             <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
-              <p className="text-xs text-muted-foreground">Nett Weight</p>
-              <Input
+                <p className="text-xs text-muted-foreground">Nett Weight</p>
+                <Input
                     type="text"
                     value={`${nettWeight.toLocaleString('de-DE')}g`}
                     disabled
@@ -509,7 +509,7 @@ export default function NewRecipePage() {
             </div>
              <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
                 <p className="text-xs text-muted-foreground">Pcs</p>
-                 <Input
+                <Input
                     type="text"
                     value={totalPcs}
                     disabled
