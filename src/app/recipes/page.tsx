@@ -111,17 +111,17 @@ function ProductCard({
                   <MoreVertical className="h-5 w-5 text-black" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="bg-black text-white border-black">
                 <Link href={`/recipes/${product.id}/edit`} passHref>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem className="focus:bg-gray-700 focus:text-white">
                     <Pencil className="mr-2 h-4 w-4" />
                     <span>Edit</span>
                   </DropdownMenuItem>
                 </Link>
-                <DropdownMenuSeparator />
+                <DropdownMenuSeparator className="bg-gray-700" />
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                    <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white">
                       <Trash2 className="mr-2 h-4 w-4 text-red-500" />
                       <span className="text-red-500">Delete</span>
                     </DropdownMenuItem>
@@ -207,17 +207,17 @@ function ProductListCard({
             <MoreVertical className="h-5 w-5 text-black" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent align="end" className="bg-black text-white border-black">
           <Link href={`/recipes/${product.id}/edit`} passHref>
-            <DropdownMenuItem>
+            <DropdownMenuItem className="focus:bg-gray-700 focus:text-white">
               <Pencil className="mr-2 h-4 w-4" />
               <span>Edit</span>
             </DropdownMenuItem>
           </Link>
-          <DropdownMenuSeparator />
+          <DropdownMenuSeparator className="bg-gray-700" />
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white">
                 <Trash2 className="mr-2 h-4 w-4 text-red-500" />
                 <span className="text-red-500">Delete</span>
               </DropdownMenuItem>

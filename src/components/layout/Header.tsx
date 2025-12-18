@@ -80,12 +80,12 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
         </PopoverTrigger>
         <PopoverContent
           align="end"
-          className="w-40 p-2 bg-black text-white border-black flex flex-col"
+          className="w-48 p-0 bg-black text-white border-black flex flex-col"
         >
           <Link href="/categories" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-1"
+              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-0 hover:bg-gray-700"
             >
               Categories
             </Button>
@@ -94,7 +94,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
           <Link href="/recipes" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-1"
+              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-0 hover:bg-gray-700"
             >
               Recipes
             </Button>
@@ -103,7 +103,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
           <Link href="/ingredients" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-1"
+              className="justify-start text-white font-bold w-full rounded-md px-4 py-3 text-base my-0 hover:bg-gray-700"
             >
               Ingredients
             </Button>
