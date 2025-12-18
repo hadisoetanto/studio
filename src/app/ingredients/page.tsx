@@ -135,9 +135,9 @@ export default function IngredientsPage() {
         const pricePerBaseUnit = price / baseWeight;
         const displayUnit = baseUnit;
         if (unit === 'pcs') {
-          return `${currency} ${price.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / pcs`;
+          return `${currency} ${price.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / pcs`;
         }
-        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ${displayUnit}`;
+        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { maximumFractionDigits: 2 })} / ${displayUnit}`;
       }
     }
     return null;
@@ -148,7 +148,7 @@ export default function IngredientsPage() {
       const { price, weight, stock, currency } = data;
       if (weight > 0) {
         const netValue = (price / weight) * stock;
-        return `${currency} ${netValue.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        return `${currency} ${netValue.toLocaleString('de-DE', { maximumFractionDigits: 0 })}`;
       }
     }
     return null;
@@ -319,7 +319,7 @@ export default function IngredientsPage() {
                             <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
                         </div>
                         <div className="border rounded-md p-2 flex-1 text-right">
-                            <p className="text-xs text-muted-foreground">Net Value</p>
+                            <p className="text-xs text-muted-foreground text-right">Net Value</p>
                             <p className="font-bold text-[13px]">{newNetValue || '-'}</p>
                         </div>
                     </div>
@@ -469,7 +469,7 @@ export default function IngredientsPage() {
                       <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
                   </div>
                   <div className="border rounded-md p-2 flex-1 text-right">
-                      <p className="text-xs text-muted-foreground">Net Value</p>
+                      <p className="text-xs text-muted-foreground text-right">Net Value</p>
                       <p className="font-bold text-[13px]">{editNetValue || '-'}</p>
                   </div>
               </div>
