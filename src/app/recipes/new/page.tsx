@@ -343,10 +343,6 @@ export default function NewRecipePage() {
 
         <div className="space-y-2">
           <Label>Ingredients</Label>
-          <Button variant="outline" onClick={handleAddIngredient} className="w-full">
-            <Plus className="h-4 w-4 mr-2" />
-            Add Ingredient
-          </Button>
           <div className="space-y-2">
             {recipeIngredients.map((ingredient, index) => (
               <div key={ingredient.id} className="flex items-center space-x-2">
@@ -389,14 +385,14 @@ export default function NewRecipePage() {
               </div>
             ))}
           </div>
+          <Button variant="outline" onClick={handleAddIngredient} className="w-full">
+            <Plus className="h-4 w-4 mr-2" />
+            Add Ingredient
+          </Button>
         </div>
 
         <div className="space-y-2">
           <Label>Step-by-step Instructions</Label>
-          <Button variant="outline" onClick={handleAddInstruction} className="w-full">
-            <Plus className="h-4 w-4 mr-2" />
-            Add Step
-          </Button>
           <div className="space-y-2">
             {instructions.map((step, index) => (
               <div key={index} className="flex items-start space-x-2">
@@ -419,6 +415,10 @@ export default function NewRecipePage() {
               </div>
             ))}
           </div>
+          <Button variant="outline" onClick={handleAddInstruction} className="w-full">
+            <Plus className="h-4 w-4 mr-2" />
+            Add Step
+          </Button>
         </div>
       </div>
 
