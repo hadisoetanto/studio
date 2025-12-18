@@ -23,6 +23,7 @@ export type Product = {
   cookingTime?: number;
   difficulty?: 'Easy' | 'Medium' | 'Hard';
   servings?: number;
+  cost?: number;
 };
 
 export type Category = {

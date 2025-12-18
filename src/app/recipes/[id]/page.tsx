@@ -4,7 +4,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, Clock, Camera, Heart, Crown, Users, Package, Cookie } from 'lucide-react';
+import { ChevronLeft, Clock, Camera, Heart, Crown, Users, Package, Cookie, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type RecipeIngredientItem } from '@/lib/types';
@@ -77,6 +77,65 @@ export default function RecipeDetailPage() {
         return total + convertToGrams(ingredient.quantity, ingredient.unit);
     }, 0);
   }, [ingredients, multiplier]);
+
+  const totalCost = useMemo(() => {
+    if (!ingredients || !allIngredients.length) return { amount: 0, currency: '' };
+
+    let total = 0;
+    let currency = '';
+
+    const getBaseUnit = (unit: string) => {
+        switch (unit.toLowerCase()) {
+            case 'kg':
+            case 'g':
+                return 'g';
+            case 'l':
+            case 'ml':
+                return 'ml';
+            case 'oz':
+                return 'oz';
+            case 'pcs':
+                return 'pcs';
+            default:
+                return unit;
+        }
+    }
+
+    const convertToSmallestUnit = (quantity: number, unit: string) => {
+        switch(unit.toLowerCase()) {
+            case 'kg': return quantity * 1000;
+            case 'l': return quantity * 1000;
+            default: return quantity;
+        }
+    }
+
+    for (const recipeIngredient of ingredients) {
+        if (recipeIngredient.name === SEPARATOR_VALUE) continue;
+        
+        const fullIngredient = allIngredients.find(i => i.name === recipeIngredient.name);
+        if (fullIngredient && fullIngredient.price && fullIngredient.weight && fullIngredient.unit && fullIngredient.currency) {
+            
+            const recipeQty = parseFloat(multipliedIngredients(recipeIngredient.quantity));
+            if (isNaN(recipeQty)) continue;
+
+            const priceBaseQty = convertToSmallestUnit(fullIngredient.weight, fullIngredient.unit);
+            const recipeBaseQty = convertToSmallestUnit(recipeQty, recipeIngredient.unit);
+            
+            const recipeBaseUnit = getBaseUnit(recipeIngredient.unit);
+            const priceBaseUnit = getBaseUnit(fullIngredient.unit);
+
+            if (priceBaseQty > 0 && recipeBaseUnit === priceBaseUnit) {
+                const cost = (fullIngredient.price / priceBaseQty) * recipeBaseQty;
+                total += cost;
+                if (!currency) {
+                    currency = fullIngredient.currency;
+                }
+            }
+        }
+    }
+
+    return { amount: total, currency };
+  }, [ingredients, allIngredients, multiplier]);
 
   const totalPcs = useMemo(() => {
     if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
@@ -156,11 +215,19 @@ export default function RecipeDetailPage() {
         <div className="space-y-2">
           <h2 className="text-3xl font-bold font-serif">{name}</h2>
           {description && <p className="text-gray-500">{description}</p>}
+           {totalCost.amount > 0 && (
+            <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
+              <Wallet className="h-5 w-5 text-gray-400" />
+              <span>
+                {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-3 gap-4">
             <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
-            <InfoCard icon={Package} value={`${(yieldPerPortion || 0).toLocaleString('de-DE')} g`} />
+            <InfoCard icon={Package} value={`${(nettWeight || 0).toLocaleString('de-DE')} g`} />
             <InfoCard icon={Cookie} value={`${totalPcs || 'N/A'} pcs`} />
         </div>
 
