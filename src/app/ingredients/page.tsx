@@ -206,7 +206,15 @@ export default function IngredientsPage() {
     const { name, weight, unit, price, currency, stock } = newIngredientData;
     const finalNewName = name?.trim();
     if (finalNewName && !ingredients.find(i => i.name.toLowerCase() === finalNewName.toLowerCase())) {
-        addIngredient({ name: finalNewName, weight, unit, price, currency, stock });
+        const ingredientToAdd = {
+          name: finalNewName,
+          weight: weight === undefined ? null : weight,
+          unit: unit === undefined ? null : unit,
+          price: price === undefined ? null : price,
+          currency: currency === undefined ? null : currency,
+          stock: stock === undefined ? null : stock,
+        };
+        addIngredient(ingredientToAdd);
         toast({
             title: "Ingredient Added",
             description: `The ingredient "${finalNewName}" has been created.`,
@@ -484,5 +492,3 @@ export default function IngredientsPage() {
     </div>
   );
 }
-
-    
