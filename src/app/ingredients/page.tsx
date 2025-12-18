@@ -322,14 +322,14 @@ export default function IngredientsPage() {
                       </div>
                     </div>
                     <div className="flex justify-between items-start gap-2">
-                        <div className="border rounded-md p-2 flex-1">
-                            <p className="text-xs text-muted-foreground">Price per unit</p>
-                            <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
-                        </div>
-                        <div className="border rounded-md p-2 flex-1 text-right">
-                            <p className="text-xs text-muted-foreground text-right">Net Value</p>
-                            <p className="font-bold text-[13px]">{newNetValue || '-'}</p>
-                        </div>
+                      <div className="border rounded-md p-2 flex-1">
+                          <p className="text-xs text-muted-foreground">Price per unit</p>
+                          <p className="font-bold">{newPricePerUnit || '-'}</p>
+                      </div>
+                      <div className="border rounded-md p-2 flex-1">
+                          <p className="text-xs text-muted-foreground">Net Value</p>
+                          <p className="font-bold">{newNetValue || '-'}</p>
+                      </div>
                     </div>
                   </div>
                   <DialogFooter>
@@ -472,14 +472,14 @@ export default function IngredientsPage() {
                 </div>
               </div>
               <div className="flex justify-between items-start gap-2">
-                  <div className="border rounded-md p-2 flex-1">
-                      <p className="text-xs text-muted-foreground">Price per unit</p>
-                      <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
-                  </div>
-                  <div className="border rounded-md p-2 flex-1 text-right">
-                      <p className="text-xs text-muted-foreground text-right">Net Value</p>
-                      <p className="font-bold text-[13px]">{editNetValue || '-'}</p>
-                  </div>
+                <div className="border rounded-md p-2 flex-1">
+                    <p className="text-xs text-muted-foreground">Price per unit</p>
+                    <p className="font-bold">{editPricePerUnit || '-'}</p>
+                </div>
+                <div className="border rounded-md p-2 flex-1">
+                    <p className="text-xs text-muted-foreground">Net Value</p>
+                    <p className="font-bold">{editNetValue || '-'}</p>
+                </div>
               </div>
             </div>
             <DialogFooter>
