@@ -80,7 +80,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
         </PopoverTrigger>
         <PopoverContent
           align="end"
-          className="w-40 p-0 bg-black text-white border-black flex flex-col rounded-lg"
+          className="w-32 p-0 bg-black text-white border-black flex flex-col rounded-lg"
         >
           <Link href="/categories" passHref>
             <Button
