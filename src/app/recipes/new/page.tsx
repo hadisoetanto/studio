@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, ChangeEvent, useMemo } from 'react';
+import React, { useState, useRef, ChangeEvent, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Camera, Plus, X, Trash2 } from 'lucide-react';

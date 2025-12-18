@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, ChangeEvent, useEffect, useMemo } from 'react';
+import React, { useState, useRef, ChangeEvent, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
 import { ChevronLeft, Camera, Plus, Trash2, X } from 'lucide-react';
@@ -440,12 +440,12 @@ export default function EditRecipePage() {
                   </SelectTrigger>
                   <SelectContent key={`${ingredient.id}-${index}`}>
                     {sortedIngredients.map((ing, ingIndex) => (
-                      <>
+                      <React.Fragment key={ing.id}>
                         <SelectItem key={ing.id} value={ing.name}>
                           {ing.name}
                         </SelectItem>
                         {ingIndex === 4 && <SelectSeparator />}
-                      </>
+                      </React.Fragment>
                     ))}
                   </SelectContent>
                 </Select>
