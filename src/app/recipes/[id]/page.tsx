@@ -35,7 +35,7 @@ export default function RecipeDetailPage() {
       }
     }
   }, [recipeId, products, router]);
-
+  
   const {
     name,
     imageUrl,
@@ -214,8 +214,7 @@ export default function RecipeDetailPage() {
       <div className="flex-1 bg-background -mt-8 rounded-t-3xl pt-12 px-6 pb-6 space-y-6">
         <div className="space-y-2">
           <h2 className="text-3xl font-bold font-serif">{name}</h2>
-          {description && <p className="text-gray-500">{description}</p>}
-           {totalCost.amount > 0 && (
+          {totalCost.amount > 0 && (
             <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
               <Wallet className="h-5 w-5 text-gray-400" />
               <span>
@@ -223,6 +222,7 @@ export default function RecipeDetailPage() {
               </span>
             </div>
           )}
+          {description && <p className="text-gray-500">{description}</p>}
         </div>
 
         <div className="grid grid-cols-3 gap-4">
