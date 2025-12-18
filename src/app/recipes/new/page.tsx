@@ -477,7 +477,17 @@ export default function NewRecipePage() {
           </Dialog>
         </div>
         
-        <div className="flex items-center gap-2">
+        <div className="flex gap-2">
+            <div className="border rounded-md p-2 flex-1 bg-white text-center">
+                <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
+                <Input
+                    type="number"
+                    placeholder="0"
+                    value={cookingTime || ''}
+                    onChange={(e) => setCookingTime(parseInt(e.target.value) || undefined)}
+                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                />
+            </div>
             <div className="border rounded-md p-2 flex-1 bg-white text-center">
               <p className="text-xs text-muted-foreground">Nett Weight</p>
               <p className="font-bold text-sm">{nettWeight.toLocaleString('de-DE')}g</p>
@@ -497,16 +507,6 @@ export default function NewRecipePage() {
              <div className="border rounded-md p-2 flex-1 bg-white text-center">
                 <p className="text-xs text-muted-foreground">Pcs</p>
                  <p className="font-bold text-sm">{totalPcs}</p>
-            </div>
-            <div className="border rounded-md p-2 flex-1 bg-white text-center">
-                <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
-                <Input
-                    type="number"
-                    placeholder="0"
-                    value={cookingTime || ''}
-                    onChange={(e) => setCookingTime(parseInt(e.target.value) || undefined)}
-                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                />
             </div>
         </div>
 
