@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, Pencil, X, MoreVertical, Camera } from 'lucide-react';
+import { Heart, Pencil, X, MoreVertical, Camera, Trash2 } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -229,17 +229,17 @@ function ProductCard({
                 <MoreVertical className="h-5 w-5 text-black" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
+            <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
               <Link href={`/recipes/${product.id}/edit`} passHref>
                 <DropdownMenuItem>
-                  Edit
+                  <Pencil className="h-4 w-4 text-white" />
                 </DropdownMenuItem>
               </Link>
-              <DropdownMenuSeparator className="bg-gray-700" />
+              <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
-                    Delete
+                    <Trash2 className="h-4 w-4 text-red-500" />
                   </DropdownMenuItem>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -293,17 +293,17 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
             <MoreVertical className="h-5 w-5 text-black" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
+        <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
           <Link href={`/recipes/${product.id}/edit`} passHref>
             <DropdownMenuItem>
-              Edit
+              <Pencil className="h-4 w-4 text-white" />
             </DropdownMenuItem>
           </Link>
-          <DropdownMenuSeparator className="bg-gray-700" />
+          <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
-                Delete
+                <Trash2 className="h-4 w-4 text-red-500" />
               </DropdownMenuItem>
             </AlertDialogTrigger>
             <AlertDialogContent>

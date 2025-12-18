@@ -9,7 +9,8 @@ import {
   LayoutGrid,
   List,
   MoreVertical,
-  Camera
+  Camera,
+  Trash2
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -110,17 +111,17 @@ function ProductCard({
                   <MoreVertical className="h-5 w-5 text-black" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
+              <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
                 <Link href={`/recipes/${product.id}/edit`} passHref>
                   <DropdownMenuItem>
-                    Edit
+                    <Pencil className="h-4 w-4 text-white" />
                   </DropdownMenuItem>
                 </Link>
-                <DropdownMenuSeparator className="bg-gray-700" />
+                <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
-                      Delete
+                      <Trash2 className="h-4 w-4 text-red-500" />
                     </DropdownMenuItem>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
@@ -204,17 +205,17 @@ function ProductListCard({
             <MoreVertical className="h-5 w-5 text-black" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
+        <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
           <Link href={`/recipes/${product.id}/edit`} passHref>
             <DropdownMenuItem>
-              Edit
+              <Pencil className="h-4 w-4 text-white" />
             </DropdownMenuItem>
           </Link>
-          <DropdownMenuSeparator className="bg-gray-700" />
+          <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
-                Delete
+                <Trash2 className="h-4 w-4 text-red-500" />
               </DropdownMenuItem>
             </AlertDialogTrigger>
             <AlertDialogContent>
