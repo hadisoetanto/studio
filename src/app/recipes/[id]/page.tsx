@@ -48,12 +48,18 @@ export default function RecipeDetailPage() {
     featured,
     yieldPerPortion
   } = product || {};
-  
+
+  const multipliedIngredients = (quantity: string) => {
+    const numericQuantity = parseFloat(quantity);
+    if (isNaN(numericQuantity)) return quantity;
+    return (numericQuantity * multiplier).toString();
+  };
+
   const nettWeight = useMemo(() => {
     if (!ingredients) return 0;
 
     const convertToGrams = (quantity: string, unit: string): number => {
-        const numericQuantity = parseFloat(quantity);
+        const numericQuantity = parseFloat(multipliedIngredients(quantity));
         if (isNaN(numericQuantity)) return 0;
 
         switch (unit.toLowerCase()) {
@@ -70,15 +76,14 @@ export default function RecipeDetailPage() {
         if (ingredient.name === SEPARATOR_VALUE) return total;
         return total + convertToGrams(ingredient.quantity, ingredient.unit);
     }, 0);
-  }, [ingredients]);
+  }, [ingredients, multiplier]);
 
   const totalPcs = useMemo(() => {
     if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
       return 0;
     }
-    const calculatedPcs = Math.ceil(nettWeight / yieldPerPortion);
-    return calculatedPcs * multiplier;
-  }, [nettWeight, yieldPerPortion, multiplier]);
+    return Math.ceil(nettWeight / yieldPerPortion);
+  }, [nettWeight, yieldPerPortion]);
 
   const ingredientGroups = useMemo(() => {
     if (!ingredients) return [];
@@ -103,10 +108,6 @@ export default function RecipeDetailPage() {
 
     return groups;
   }, [ingredients]);
-
-  const multipliedYield = useMemo(() => {
-    return (nettWeight || 0) * multiplier;
-  }, [nettWeight, multiplier]);
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -115,13 +116,6 @@ export default function RecipeDetailPage() {
       toggleFavorite(product.id);
     }
   };
-
-  const multipliedIngredients = (quantity: string) => {
-    const numericQuantity = parseFloat(quantity);
-    if (isNaN(numericQuantity)) return quantity;
-    return (numericQuantity * multiplier).toString();
-  };
-
 
   if (loading || !product || ingredientsLoading) {
     return (
@@ -166,7 +160,7 @@ export default function RecipeDetailPage() {
 
         <div className="grid grid-cols-3 gap-4">
             <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
-            <InfoCard icon={Package} value={`${multipliedYield.toLocaleString('de-DE') || 'N/A'} g`} />
+            <InfoCard icon={Package} value={`${(yieldPerPortion || 0).toLocaleString('de-DE')} g`} />
             <InfoCard icon={Cookie} value={`${totalPcs || 'N/A'} pcs`} />
         </div>
 
