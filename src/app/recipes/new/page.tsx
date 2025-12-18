@@ -124,6 +124,9 @@ export default function NewRecipePage() {
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
   const [yieldUnit, setYieldUnit] = useState('');
   const [cookingTime, setCookingTime] = useState<number | undefined>();
+  const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>();
+  const [servings, setServings] = useState<number | undefined>();
+
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -248,6 +251,8 @@ export default function NewRecipePage() {
         yieldPerPortion: yieldPerPortion,
         yieldUnit: yieldUnit,
         cookingTime: cookingTime,
+        difficulty: difficulty,
+        servings: servings,
       };
 
       await addProduct(newRecipeData);
@@ -484,50 +489,76 @@ export default function NewRecipePage() {
         </div>
         
         <div className="flex flex-col space-y-2">
-            <div className="flex gap-2">
-                <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
-                    <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
-                    <Input
-                        type="number"
-                        placeholder="0"
-                        value={cookingTime || ''}
-                        onFocus={handleFocus}
-                        onChange={(e) => setCookingTime(parseInt(e.target.value) || undefined)}
-                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                    />
-                </div>
-                <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
-                    <p className="text-xs text-muted-foreground">Nett Weight</p>
-                    <Input
-                        type="text"
-                        value={`${nettWeight.toLocaleString('de-DE')}g`}
-                        disabled
-                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
-                    />
-                </div>
-            </div>
-            <div className="flex gap-2">
-                <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
-                    <p className="text-xs text-muted-foreground">Yield (g)</p>
-                    <Input
+          <div className="flex gap-2">
+              <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+                  <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
+                  <Input
                       type="number"
                       placeholder="0"
-                      value={yieldPerPortion || ''}
+                      value={cookingTime || ''}
                       onFocus={handleFocus}
-                      onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
+                      onChange={(e) => setCookingTime(parseInt(e.target.value) || undefined)}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                    />
-                </div>
-                 <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
-                    <p className="text-xs text-muted-foreground">Pcs</p>
-                    <Input
-                        type="text"
-                        value={totalPcs}
-                        disabled
-                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
-                    />
-                </div>
-            </div>
+                  />
+              </div>
+              <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+                  <p className="text-xs text-muted-foreground">Nett Weight</p>
+                  <Input
+                      type="text"
+                      value={`${nettWeight.toLocaleString('de-DE')}g`}
+                      disabled
+                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
+                  />
+              </div>
+          </div>
+          <div className="flex gap-2">
+              <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+                  <p className="text-xs text-muted-foreground">Yield (g)</p>
+                  <Input
+                    type="number"
+                    placeholder="0"
+                    value={yieldPerPortion || ''}
+                    onFocus={handleFocus}
+                    onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
+                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                  />
+              </div>
+               <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+                  <p className="text-xs text-muted-foreground">Pcs</p>
+                  <Input
+                      type="text"
+                      value={totalPcs}
+                      disabled
+                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
+                  />
+              </div>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label>Difficulty</Label>
+          <Select value={difficulty} onValueChange={(value) => setDifficulty(value as 'Easy' | 'Medium' | 'Hard')}>
+            <SelectTrigger className="bg-white">
+              <SelectValue placeholder="Select difficulty" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Easy">Easy</SelectItem>
+              <SelectItem value="Medium">Medium</SelectItem>
+              <SelectItem value="Hard">Hard</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label>Servings</Label>
+          <Input
+            type="number"
+            placeholder="e.g. 4"
+            value={servings || ''}
+            onFocus={(e) => e.target.value === '0' && setServings(undefined)}
+            onChange={(e) => setServings(parseInt(e.target.value) || undefined)}
+            className="bg-white"
+          />
         </div>
 
 

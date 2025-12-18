@@ -140,6 +140,9 @@ export default function EditRecipePage() {
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
   const [yieldUnit, setYieldUnit] = useState('');
   const [cookingTime, setCookingTime] = useState<number | undefined>();
+  const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>();
+  const [servings, setServings] = useState<number | undefined>();
+
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -186,6 +189,8 @@ export default function EditRecipePage() {
         setYieldPerPortion(productToEdit.yieldPerPortion);
         setYieldUnit(productToEdit.yieldUnit || '');
         setCookingTime(productToEdit.cookingTime);
+        setDifficulty(productToEdit.difficulty);
+        setServings(productToEdit.servings);
       } else {
         toast({
           variant: 'destructive',
@@ -294,6 +299,8 @@ export default function EditRecipePage() {
         yieldPerPortion: yieldPerPortion,
         yieldUnit: yieldUnit,
         cookingTime: cookingTime,
+        difficulty: difficulty,
+        servings: servings,
       };
 
       await updateProduct(product.id, updatedRecipe);
@@ -420,7 +427,7 @@ export default function EditRecipePage() {
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
       <header className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <Link href="/recipes" passHref>
+          <Link href={`/recipes/${product.id}`} passHref>
             <Button variant="ghost" size="icon">
               <ChevronLeft className="h-6 w-6" />
             </Button>
@@ -619,6 +626,32 @@ export default function EditRecipePage() {
         </div>
 
         <div className="space-y-2">
+          <Label>Difficulty</Label>
+          <Select value={difficulty} onValueChange={(value) => setDifficulty(value as 'Easy' | 'Medium' | 'Hard')}>
+            <SelectTrigger className="bg-white">
+              <SelectValue placeholder="Select difficulty" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Easy">Easy</SelectItem>
+              <SelectItem value="Medium">Medium</SelectItem>
+              <SelectItem value="Hard">Hard</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label>Servings</Label>
+          <Input
+            type="number"
+            placeholder="e.g. 4"
+            value={servings || ''}
+            onFocus={(e) => e.target.value === '0' && setServings(undefined)}
+            onChange={(e) => setServings(parseInt(e.target.value) || undefined)}
+            className="bg-white"
+          />
+        </div>
+
+        <div className="space-y-2">
           <Label>Ingredients</Label>
           <DndContext 
             sensors={sensors}
@@ -747,7 +780,7 @@ export default function EditRecipePage() {
       </div>
 
       <div className="mt-auto pt-6 flex items-center gap-4">
-        <Link href="/recipes" passHref className="flex-1">
+        <Link href={`/recipes/${product.id}`} passHref className="flex-1">
           <Button variant="outline" className="w-full" disabled={isSaving}>
             Cancel
           </Button>

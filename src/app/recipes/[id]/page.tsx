@@ -1,22 +1,25 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, Pencil, Clock, Camera } from 'lucide-react';
+import { ChevronLeft, Clock, Camera, Heart, Crown, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
-import { type Product } from '@/lib/types';
+import { type Product, type RecipeIngredientItem } from '@/lib/types';
 import { Loader } from '@/components/ui/loader';
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
+import { useIngredients } from '@/hooks/use-ingredients';
 
 export default function RecipeDetailPage() {
   const router = useRouter();
   const params = useParams();
   const { id: recipeId } = params;
 
-  const { products, loading } = useProducts();
+  const { products, loading, toggleFavorite } = useProducts();
+  const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const [product, setProduct] = useState<Product | null>(null);
 
   useEffect(() => {
@@ -29,10 +32,26 @@ export default function RecipeDetailPage() {
       }
     }
   }, [recipeId, products, router]);
+  
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if(product) {
+      toggleFavorite(product.id);
+    }
+  };
 
-  if (loading || !product) {
+  const getIngredientImage = (ingredientName: string) => {
+    const found = allIngredients.find(i => i.name.toLowerCase() === ingredientName.toLowerCase());
+    // This is a placeholder for future functionality where ingredients might have images.
+    // For now, we return a generic placeholder or null.
+    return null; 
+  };
+
+
+  if (loading || !product || ingredientsLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
+      <div className="flex items-center justify-center min-h-screen bg-background">
         <Loader />
       </div>
     );
@@ -41,32 +60,18 @@ export default function RecipeDetailPage() {
   const {
     name,
     imageUrl,
-    category,
     description,
     cookingTime,
+    difficulty,
+    servings,
     ingredients,
     instructions,
+    featured
   } = product;
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <header className="flex items-center justify-between p-4 bg-white shadow-sm sticky top-0 z-10">
-        <div className="flex items-center space-x-2">
-          <Link href="/recipes" passHref>
-            <Button variant="ghost" size="icon">
-              <ChevronLeft className="h-6 w-6" />
-            </Button>
-          </Link>
-          <h1 className="font-serif text-xl font-bold truncate">{name}</h1>
-        </div>
-        <Link href={`/recipes/${recipeId}/edit`} passHref>
-            <Button variant="ghost" size="icon">
-                <Pencil className="h-5 w-5" />
-            </Button>
-        </Link>
-      </header>
-
-      <div className="w-full h-64 relative">
+    <div className="flex flex-col min-h-screen bg-background">
+      <div className="w-full h-[45vh] relative">
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -79,54 +84,67 @@ export default function RecipeDetailPage() {
                 <Camera className="h-12 w-12 text-gray-400" />
             </div>
         )}
+        <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center">
+            <Link href="/recipes" passHref>
+                <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
+                    <ChevronLeft className="h-6 w-6" />
+                </Button>
+            </Link>
+            <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
+                <Heart className={cn('h-5 w-5', featured ? 'text-red-500 fill-red-500' : 'text-gray-600')} />
+            </Button>
+        </div>
       </div>
-
-      <div className="p-6 space-y-6">
+      
+      <div className="flex-1 bg-background -mt-8 rounded-t-3xl p-6 space-y-6">
         <div className="space-y-2">
-          <p className="text-sm font-medium text-primary">{category}</p>
           <h2 className="font-serif text-3xl font-bold">{name}</h2>
-          {description && <p className="text-gray-600">{description}</p>}
+          {description && <p className="text-gray-500">{description}</p>}
         </div>
 
-        {cookingTime && (
-            <div className="flex items-center space-x-2 text-sm text-gray-500 bg-white p-3 rounded-lg shadow-sm">
-                <Clock className="h-4 w-4" />
-                <span>Cooking Time: {cookingTime} minutes</span>
-            </div>
-        )}
-
-        <Separator />
+        <div className="grid grid-cols-3 gap-4">
+            <InfoCard icon={Clock} label="Cooking time" value={`${cookingTime || 'N/A'} mins`} />
+            <InfoCard icon={Crown} label="Difficulty" value={difficulty || 'N/A'} />
+            <InfoCard icon={Users} label="Servings" value={`${servings || 'N/A'} people`} />
+        </div>
 
         {ingredients && ingredients.length > 0 && (
-          <div className="space-y-3">
-            <h3 className="font-serif text-xl font-bold">Ingredients</h3>
-            <ul className="space-y-2">
-              {ingredients.map((ing, index) => {
+          <div className="space-y-4">
+            <h3 className="font-serif text-xl font-bold">Ingredients ({ingredients.filter(ing => ing.name !== '--- Separator ---').length})</h3>
+            <div className="space-y-3">
+              {ingredients.map((ing) => {
                 if (ing.name === '--- Separator ---') {
                   return <Separator key={ing.id} className="my-2" />;
                 }
+                const ingImage = getIngredientImage(ing.name);
+
                 return (
-                  <li key={ing.id} className="flex justify-between items-center text-sm bg-white p-3 rounded-lg shadow-sm">
-                    <span>{ing.name}</span>
-                    <span className="font-medium">{ing.quantity} {ing.unit}</span>
-                  </li>
+                  <div key={ing.id} className="flex items-center bg-white p-3 rounded-xl shadow-sm">
+                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
+                      {ingImage ? <Image src={ingImage} alt={ing.name} width={48} height={48} className="object-cover rounded-lg" /> : <Camera className="h-6 w-6 text-gray-300"/>}
+                    </div>
+                    <div className="flex-1">
+                        <p className="font-bold">{ing.name}</p>
+                        <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
+                    </div>
+                  </div>
                 );
               })}
-            </ul>
+            </div>
           </div>
         )}
 
         {instructions && instructions.length > 0 && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <h3 className="font-serif text-xl font-bold">Instructions</h3>
             <ol className="space-y-4">
               {instructions.map((step, index) => (
                 step.trim() && (
-                  <li key={index} className="flex items-start space-x-3">
-                    <span className="flex items-center justify-center h-6 w-6 rounded-full bg-primary text-primary-foreground font-bold text-xs flex-shrink-0 mt-1">
+                  <li key={index} className="flex items-start space-x-4">
+                    <span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 text-primary font-bold text-sm flex-shrink-0 mt-1">
                       {index + 1}
                     </span>
-                    <p className="text-gray-700">{step}</p>
+                    <p className="text-gray-700 pt-1.5">{step}</p>
                   </li>
                 )
               ))}
@@ -134,6 +152,22 @@ export default function RecipeDetailPage() {
           </div>
         )}
       </div>
+      <div className="sticky bottom-0 bg-background p-4 border-t border-gray-200">
+        <Link href={`/recipes/${recipeId}/edit`} passHref>
+          <Button className="w-full" size="lg">Edit Recipe</Button>
+        </Link>
+      </div>
     </div>
   );
+}
+
+
+function InfoCard({ icon: Icon, label, value }: { icon: React.ElementType, label: string, value: string }) {
+    return (
+        <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-2">
+            <Icon className="h-6 w-6 text-gray-400" />
+            <p className="text-xs text-gray-400">{label}</p>
+            <p className="font-bold text-sm">{value}</p>
+        </div>
+    );
 }
