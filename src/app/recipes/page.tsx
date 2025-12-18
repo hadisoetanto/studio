@@ -64,6 +64,11 @@ function ProductCard({
     onToggleFavorite(product.id);
   };
 
+  const stopPropagation = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
   return (
     <>
       <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
@@ -101,7 +106,7 @@ function ProductCard({
             <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
             <p className="text-xs text-gray-500 truncate">{product.category}</p>
           </div>
-          <div className="flex items-center justify-end mt-auto">
+          <div className="flex items-center justify-end mt-auto" onClick={stopPropagation}>
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -131,7 +136,7 @@ function ProductCard({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+            <AlertDialogAction onClick={(e) => { stopPropagation(e); onDelete(product); }}>Delete</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -154,6 +159,11 @@ function ProductListCard({
     e.preventDefault();
     e.stopPropagation();
     onToggleFavorite(product.id);
+  };
+
+  const stopPropagation = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
   };
 
   return (
@@ -192,22 +202,24 @@ function ProductListCard({
           <h3 className="font-bold text-sm truncate">{product.name}</h3>
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
-              <MoreVertical className="h-5 w-5 text-black" />
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
-            <Link href={`/recipes/${product.id}/edit`} className="p-3">
-              <Pencil className="h-4 w-4 text-white" />
-            </Link>
-            <Separator orientation="vertical" className="bg-gray-700 h-6" />
-            <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
-              <Trash2 className="h-4 w-4 text-red-500" />
-            </Button>
-          </PopoverContent>
-        </Popover>
+        <div onClick={stopPropagation}>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                <MoreVertical className="h-5 w-5 text-black" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
+              <Link href={`/recipes/${product.id}/edit`} className="p-3">
+                <Pencil className="h-4 w-4 text-white" />
+              </Link>
+              <Separator orientation="vertical" className="bg-gray-700 h-6" />
+              <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
+                <Trash2 className="h-4 w-4 text-red-500" />
+              </Button>
+            </PopoverContent>
+          </Popover>
+        </div>
       </Card>
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
         <AlertDialogContent variant="destructive">
@@ -219,7 +231,7 @@ function ProductListCard({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+            <AlertDialogAction onClick={(e) => { stopPropagation(e); onDelete(product); }}>Delete</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -353,23 +365,25 @@ export default function RecipesPage() {
         {viewMode === 'card' ? (
           <div className="grid grid-cols-2 gap-4">
             {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onToggleFavorite={toggleFavorite}
-                onDelete={handleDelete}
-              />
+              <Link key={product.id} href={`/recipes/${product.id}`} passHref>
+                <ProductCard
+                  product={product}
+                  onToggleFavorite={toggleFavorite}
+                  onDelete={handleDelete}
+                />
+              </Link>
             ))}
           </div>
         ) : (
           <div className="space-y-4">
             {filteredProducts.map((product) => (
-              <ProductListCard
-                key={product.id}
-                product={product}
-                onToggleFavorite={toggleFavorite}
-                onDelete={handleDelete}
-              />
+              <Link key={product.id} href={`/recipes/${product.id}`} passHref>
+                <ProductListCard
+                  product={product}
+                  onToggleFavorite={toggleFavorite}
+                  onDelete={handleDelete}
+                />
+              </Link>
             ))}
           </div>
         )}
