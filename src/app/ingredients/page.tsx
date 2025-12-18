@@ -140,8 +140,22 @@ export default function IngredientsPage() {
     return null;
   };
 
+  const calculateNetValue = (data: Partial<Ingredient>): string | null => {
+    if (data.price && data.weight && data.stock && data.currency) {
+      const { price, weight, stock, currency } = data;
+      if (weight > 0) {
+        const netValue = (price / weight) * stock;
+        return `${currency} ${netValue.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+    }
+    return null;
+  };
+
   const editPricePerUnit = useMemo(() => calculatePricePerUnit(editIngredientData), [editIngredientData]);
   const newPricePerUnit = useMemo(() => calculatePricePerUnit(newIngredientData), [newIngredientData]);
+  
+  const editNetValue = useMemo(() => calculateNetValue(editIngredientData), [editIngredientData]);
+  const newNetValue = useMemo(() => calculateNetValue(newIngredientData), [newIngredientData]);
 
   const displayIngredients: DisplayIngredient[] = useMemo(() => {
     return ingredients.map(i => ({
@@ -286,11 +300,15 @@ export default function IngredientsPage() {
                         </Button>
                       </div>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <div className="border rounded-md p-2 flex-1 mr-2">
-                        <p className="text-xs text-muted-foreground">Price per unit</p>
-                        <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
-                      </div>
+                    <div className="flex justify-between items-center gap-2">
+                        <div className="border rounded-md p-2 flex-1">
+                            <p className="text-xs text-muted-foreground">Price per unit</p>
+                            <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
+                        </div>
+                        <div className="border rounded-md p-2 flex-1">
+                            <p className="text-xs text-muted-foreground">Net Value Stock</p>
+                            <p className="font-bold text-[13px]">{newNetValue || '-'}</p>
+                        </div>
                     </div>
                   </div>
                   <DialogFooter>
@@ -432,11 +450,15 @@ export default function IngredientsPage() {
                     </Button>
                 </div>
               </div>
-              <div className="flex justify-between items-center">
-                <div className="border rounded-md p-2 flex-1 mr-2">
-                  <p className="text-xs text-muted-foreground">Price per unit</p>
-                  <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
-                </div>
+              <div className="flex justify-between items-center gap-2">
+                  <div className="border rounded-md p-2 flex-1">
+                      <p className="text-xs text-muted-foreground">Price per unit</p>
+                      <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
+                  </div>
+                  <div className="border rounded-md p-2 flex-1">
+                      <p className="text-xs text-muted-foreground">Net Value Stock</p>
+                      <p className="font-bold text-[13px]">{editNetValue || '-'}</p>
+                  </div>
               </div>
             </div>
             <DialogFooter>
