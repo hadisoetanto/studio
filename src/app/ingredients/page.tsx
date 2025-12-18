@@ -74,6 +74,9 @@ export default function IngredientsPage() {
     currency: 'Rp',
     stock: 0,
   });
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [ingredientToDelete, setIngredientToDelete] = useState<Ingredient | null>(null);
+
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -163,13 +166,23 @@ export default function IngredientsPage() {
     }));
   }, [ingredients]);
 
-  const handleDelete = (ingredient: Ingredient) => {
-    deleteIngredient(ingredient.name);
-    toast({
-        title: "Ingredient Deleted",
-        description: `The ingredient "${ingredient.name}" has been deleted.`,
-    });
+  const handleDeleteRequest = (ingredient: Ingredient) => {
+    setIngredientToDelete(ingredient);
+    setIsDeleteDialogOpen(true);
   };
+
+  const handleDeleteConfirm = () => {
+    if (ingredientToDelete) {
+      deleteIngredient(ingredientToDelete.name);
+      toast({
+          title: "Ingredient Deleted",
+          description: `The ingredient "${ingredientToDelete.name}" has been deleted.`,
+      });
+    }
+    setIsDeleteDialogOpen(false);
+    setIngredientToDelete(null);
+  };
+
 
   const handleEditClick = (ingredient: Ingredient) => {
     setEditingIngredient(ingredient);
@@ -306,7 +319,7 @@ export default function IngredientsPage() {
                             <p className="font-bold text-[13px]">{newPricePerUnit || '-'}</p>
                         </div>
                         <div className="border rounded-md p-2 flex-1 text-right">
-                            <p className="text-xs text-muted-foreground text-left">Net Value Stock</p>
+                            <p className="text-xs text-muted-foreground">Net Value</p>
                             <p className="font-bold text-[13px]">{newNetValue || '-'}</p>
                         </div>
                     </div>
@@ -381,29 +394,29 @@ export default function IngredientsPage() {
                   <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
                     <Pencil className="h-4 w-4 text-gray-400" />
                   </Button>
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent variant="destructive">
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          This will permanently delete this ingredient.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDelete(ingredient)}>Delete</AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
+                    <Trash2 className="h-4 w-4 text-red-500" />
+                  </Button>
               </div>
             </Card>
           ))}
         </div>
+        
+        <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+            <AlertDialogContent variant="destructive">
+                <AlertDialogHeader>
+                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    This will permanently delete this ingredient.
+                </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)}>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={handleDeleteConfirm}>Delete</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+
 
         <Dialog open={!!editingIngredient} onOpenChange={(isOpen) => !isOpen && setEditingIngredient(null)}>
           <DialogContent>
@@ -456,7 +469,7 @@ export default function IngredientsPage() {
                       <p className="font-bold text-[13px]">{editPricePerUnit || '-'}</p>
                   </div>
                   <div className="border rounded-md p-2 flex-1 text-right">
-                      <p className="text-xs text-muted-foreground text-left">Net Value Stock</p>
+                      <p className="text-xs text-muted-foreground">Net Value</p>
                       <p className="font-bold text-[13px]">{editNetValue || '-'}</p>
                   </div>
               </div>
@@ -471,3 +484,5 @@ export default function IngredientsPage() {
     </div>
   );
 }
+
+    
