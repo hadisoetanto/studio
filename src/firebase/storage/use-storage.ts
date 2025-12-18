@@ -21,12 +21,12 @@ export function useStorage() {
       const storageRef = ref(storage, path);
       const snapshot = await uploadBytes(storageRef, file);
       const downloadURL = await getDownloadURL(snapshot.ref);
-      setIsUploading(false);
       return downloadURL;
     } catch (e: any) {
       setError(e);
-      setIsUploading(false);
       throw e;
+    } finally {
+      setIsUploading(false);
     }
   };
 
