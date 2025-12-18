@@ -8,8 +8,9 @@ import {
   Pencil,
   LayoutGrid,
   List,
-  MoreHorizontal,
+  MoreVertical,
   Camera,
+  Trash2
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -26,15 +27,35 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
 import { iconMap } from '@/lib/icons';
+import { useToast } from '@/hooks/use-toast';
 
 function ProductCard({
   product,
   onToggleFavorite,
+  onDelete
 }: {
   product: Product;
   onToggleFavorite: (id: string) => void;
+  onDelete: (product: Product) => void;
 }) {
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -79,15 +100,45 @@ function ProductCard({
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
         <div className="flex items-center justify-end mt-auto">
-          <Link href={`/recipes/${product.id}/edit`} passHref>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8"
-            >
-              <MoreHorizontal className="h-5 w-5 text-black" />
-            </Button>
-          </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8"
+                >
+                  <MoreVertical className="h-5 w-5 text-black" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <Link href={`/recipes/${product.id}/edit`} passHref>
+                  <DropdownMenuItem>
+                    <Pencil className="mr-2 h-4 w-4" />
+                    <span>Edit</span>
+                  </DropdownMenuItem>
+                </Link>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                      <Trash2 className="mr-2 h-4 w-4 text-red-500" />
+                      <span className="text-red-500">Delete</span>
+                    </DropdownMenuItem>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This action cannot be undone. This will permanently delete the recipe.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </DropdownMenuContent>
+            </DropdownMenu>
         </div>
       </div>
     </Card>
@@ -97,9 +148,11 @@ function ProductCard({
 function ProductListCard({
   product,
   onToggleFavorite,
+  onDelete,
 }: {
   product: Product;
   onToggleFavorite: (id: string) => void;
+  onDelete: (product: Product) => void;
 }) {
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -142,15 +195,45 @@ function ProductListCard({
         <h3 className="font-bold text-sm truncate">{product.name}</h3>
         <p className="text-xs text-gray-500 truncate">{product.category}</p>
       </div>
-      <Link href={`/recipes/${product.id}/edit`} passHref>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 flex-shrink-0"
-        >
-          <MoreHorizontal className="h-5 w-5 text-black" />
-        </Button>
-      </Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 flex-shrink-0"
+          >
+            <MoreVertical className="h-5 w-5 text-black" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <Link href={`/recipes/${product.id}/edit`} passHref>
+            <DropdownMenuItem>
+              <Pencil className="mr-2 h-4 w-4" />
+              <span>Edit</span>
+            </DropdownMenuItem>
+          </Link>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                <Trash2 className="mr-2 h-4 w-4 text-red-500" />
+                <span className="text-red-500">Delete</span>
+              </DropdownMenuItem>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete the recipe.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </Card>
   );
 }
@@ -160,12 +243,13 @@ type ViewMode = 'card' | 'list';
 
 
 export default function RecipesPage() {
-  const { products, loading: productsLoading, toggleFavorite } = useProducts();
+  const { products, loading: productsLoading, toggleFavorite, deleteProduct } = useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [viewMode, setViewMode] = useState<ViewMode>('card');
+  const { toast } = useToast();
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories
@@ -178,6 +262,14 @@ export default function RecipesPage() {
 
   const handleSort = () => {
     setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+  };
+
+  const handleDelete = (product: Product) => {
+    deleteProduct(product.id);
+    toast({
+      title: 'Recipe Deleted',
+      description: `${product.name} has been successfully deleted.`,
+    });
   };
 
   const filteredProducts = useMemo(() => {
@@ -276,6 +368,7 @@ export default function RecipesPage() {
                 key={product.id}
                 product={product}
                 onToggleFavorite={toggleFavorite}
+                onDelete={handleDelete}
               />
             ))}
           </div>
@@ -286,6 +379,7 @@ export default function RecipesPage() {
                 key={product.id}
                 product={product}
                 onToggleFavorite={toggleFavorite}
+                onDelete={handleDelete}
               />
             ))}
           </div>

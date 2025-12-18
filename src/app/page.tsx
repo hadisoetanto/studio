@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, Pencil, X, MoreHorizontal, Camera } from 'lucide-react';
+import { Heart, Pencil, X, MoreVertical, Camera, Trash2 } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -12,10 +12,22 @@ import {
   CarouselItem,
 } from '@/components/ui/carousel';
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -28,12 +40,14 @@ import { Loader } from '@/components/ui/loader';
 import { useDataSeeder } from '@/hooks/use-data-seeder';
 import { Separator } from '@/components/ui/separator';
 import { Header } from '@/components/layout/Header';
+import { useToast } from '@/hooks/use-toast';
 
 export default function Home() {
-  const { products, featuredProducts, toggleFavorite, loading: productsLoading } =
+  const { products, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
     useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const { toast } = useToast();
   
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
@@ -52,6 +66,14 @@ export default function Home() {
       }))
       .filter((c) => c.name !== 'Uncategorized');
   }, [categories]);
+
+  const handleDelete = (product: Product) => {
+    deleteProduct(product.id);
+    toast({
+      title: 'Recipe Deleted',
+      description: `${product.name} has been successfully deleted.`,
+    });
+  };
 
   if (productsLoading || categoriesLoading || isUserLoading) {
     return (
@@ -124,7 +146,7 @@ export default function Home() {
             <CarouselContent className="-ml-4">
               {filteredProducts.map((product) => (
                 <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                  <ProductCard product={product} onToggleFavorite={toggleFavorite} />
+                  <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -135,7 +157,7 @@ export default function Home() {
           <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
           <div className="space-y-4">
             {featuredProducts.map((product) => (
-              <FeaturedProductCard key={product.id} product={product} />
+              <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
             ))}
           </div>
         </section>
@@ -147,9 +169,11 @@ export default function Home() {
 function ProductCard({
   product,
   onToggleFavorite,
+  onDelete
 }: {
   product: Product;
   onToggleFavorite: (id: string) => void;
+  onDelete: (product: Product) => void;
 }) {
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -194,22 +218,52 @@ function ProductCard({
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
         <div className="flex items-center justify-end mt-auto">
-          <Link href={`/recipes/${product.id}/edit`} passHref>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8"
-            >
-              <MoreHorizontal className="h-5 w-5 text-black" />
-            </Button>
-          </Link>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+              >
+                <MoreVertical className="h-5 w-5 text-black" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <Link href={`/recipes/${product.id}/edit`} passHref>
+                <DropdownMenuItem>
+                  <Pencil className="mr-2 h-4 w-4" />
+                  <span>Edit</span>
+                </DropdownMenuItem>
+              </Link>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                    <Trash2 className="mr-2 h-4 w-4 text-red-500" />
+                    <span className="text-red-500">Delete</span>
+                  </DropdownMenuItem>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This action cannot be undone. This will permanently delete the recipe.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </Card>
   );
 }
 
-function FeaturedProductCard({ product }: { product: Product }) {
+function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete: (product: Product) => void; }) {
   return (
     <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
       <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
@@ -229,15 +283,45 @@ function FeaturedProductCard({ product }: { product: Product }) {
         <h3 className="font-bold text-sm truncate">{product.name}</h3>
         <p className="text-xs text-gray-500 truncate">{product.category}</p>
       </div>
-      <Link href={`/recipes/${product.id}/edit`} passHref>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 flex-shrink-0"
-        >
-          <MoreHorizontal className="h-5 w-5 text-black" />
-        </Button>
-      </Link>
+       <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 flex-shrink-0"
+          >
+            <MoreVertical className="h-5 w-5 text-black" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <Link href={`/recipes/${product.id}/edit`} passHref>
+            <DropdownMenuItem>
+              <Pencil className="mr-2 h-4 w-4" />
+              <span>Edit</span>
+            </DropdownMenuItem>
+          </Link>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                <Trash2 className="mr-2 h-4 w-4 text-red-500" />
+                <span className="text-red-500">Delete</span>
+              </DropdownMenuItem>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete the recipe.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </Card>
   );
 }
