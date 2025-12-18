@@ -13,6 +13,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  SelectSeparator,
 } from '@/components/ui/select';
 import {
   Dialog,
@@ -438,10 +439,13 @@ export default function EditRecipePage() {
                     <SelectValue placeholder="Select Ingredient" />
                   </SelectTrigger>
                   <SelectContent key={`${ingredient.id}-${index}`}>
-                    {sortedIngredients.map((ing) => (
-                      <SelectItem key={ing.id} value={ing.name}>
-                        {ing.name}
-                      </SelectItem>
+                    {sortedIngredients.map((ing, ingIndex) => (
+                      <>
+                        <SelectItem key={ing.id} value={ing.name}>
+                          {ing.name}
+                        </SelectItem>
+                        {ingIndex === 4 && <SelectSeparator />}
+                      </>
                     ))}
                   </SelectContent>
                 </Select>
