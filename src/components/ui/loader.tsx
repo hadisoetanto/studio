@@ -12,34 +12,25 @@ export function Loader({ className }: { className?: string }) {
         xmlns="http://www.w3.org/2000/svg"
         className="text-primary"
       >
-        <g fill="none" fillRule="evenodd">
+        <g fill="currentColor" fillRule="evenodd">
           <circle
-            stroke="currentColor"
-            strokeWidth="2"
+            cx="16"
+            cy="24"
+            r="3"
+            className="animate-wave"
+          />
+          <circle
             cx="24"
             cy="24"
-            r="23"
+            r="3"
+            className="animate-wave [animation-delay:-0.1s]"
           />
-          <g fill="currentColor">
-            <circle
-              cx="16"
-              cy="24"
-              r="3"
-              className="animate-wave"
-            />
-            <circle
-              cx="24"
-              cy="24"
-              r="3"
-              className="animate-wave [animation-delay:-0.1s]"
-            />
-            <circle
-              cx="32"
-              cy="24"
-              r="3"
-              className="animate-wave [animation-delay:-0.2s]"
-            />
-          </g>
+          <circle
+            cx="32"
+            cy="24"
+            r="3"
+            className="animate-wave [animation-delay:-0.2s]"
+          />
         </g>
       </svg>
     </div>
