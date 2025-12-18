@@ -21,7 +21,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
@@ -487,7 +486,7 @@ export default function NewRecipePage() {
                       placeholder="0"
                       value={yieldPerPortion || ''}
                       onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
-                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent text-right focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full pr-1"
+                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full"
                   />
                   { (yieldPerPortion ?? 0) > 0 && <span className="text-sm font-bold text-muted-foreground">g</span>}
                 </div>
