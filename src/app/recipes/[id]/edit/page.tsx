@@ -562,16 +562,16 @@ export default function EditRecipePage() {
                         <SelectValue placeholder="Select Ingredient" />
                       </SelectTrigger>
                       <SelectContent key={`${ingredient.id}-${index}`}>
-                        {sortedIngredients.map((ing) => (
+                        {sortedIngredients.map((ing, ingIndex) => (
                           <React.Fragment key={ing.id}>
                             {ing.name === SEPARATOR_VALUE ? (
-                              <SelectItem value={SEPARATOR_VALUE}>{SEPARATOR_VALUE}</SelectItem>
+                                <SelectItem value={SEPARATOR_VALUE} >{SEPARATOR_VALUE}</SelectItem>
                             ) : (
-                              <SelectItem value={ing.name}>
+                                <SelectItem value={ing.name}>
                                 {ing.name}
-                              </SelectItem>
+                                </SelectItem>
                             )}
-                          </React.Fragment>
+                            </React.Fragment>
                         ))}
                       </SelectContent>
                     </Select>
@@ -587,10 +587,10 @@ export default function EditRecipePage() {
                           placeholder="Qty"
                           value={ingredient.quantity}
                           onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
-                          className="bg-white pr-12 no-spinner text-right"
+                          className="bg-white pr-10 no-spinner text-right"
                         />
                         {ingredient.unit && (
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
+                          <span className="absolute right-2 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
                             {ingredient.unit}
                           </span>
                         )}
