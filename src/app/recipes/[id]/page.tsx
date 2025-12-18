@@ -227,8 +227,8 @@ export default function RecipeDetailPage() {
 
         <div className="grid grid-cols-3 gap-4">
             <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
-            <InfoCard icon={Package} value={`${nettWeight.toLocaleString('de-DE')} g`} />
             <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'} g`} />
+            <InfoCard icon={Package} value={`${totalPcs} pcs`} />
         </div>
 
         {ingredientGroups && ingredientGroups.length > 0 && (
