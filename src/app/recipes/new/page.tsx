@@ -147,6 +147,26 @@ export default function NewRecipePage() {
     })
   );
 
+  const nettWeight = useMemo(() => {
+    const convertToGrams = (quantity: string, unit: string): number => {
+        const numericQuantity = parseFloat(quantity);
+        if (isNaN(numericQuantity)) return 0;
+
+        switch (unit.toLowerCase()) {
+            case 'kg': return numericQuantity * 1000;
+            case 'l': return numericQuantity * 1000; // Simplified conversion
+            case 'g': return numericQuantity;
+            case 'ml': return numericQuantity; // Simplified conversion
+            case 'oz': return numericQuantity * 28.35;
+            default: return 0; // pcs, etc.
+        }
+    };
+
+    return recipeIngredients.reduce((total, ingredient) => {
+        return total + convertToGrams(ingredient.quantity, ingredient.unit);
+    }, 0);
+  }, [recipeIngredients]);
+
   function handleIngredientsDragEnd(event: DragEndEvent) {
     const {active, over} = event;
     
@@ -493,7 +513,7 @@ export default function NewRecipePage() {
                           type="text"
                           placeholder="Qty"
                           value={ingredient.quantity}
-                          onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
+                          onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9.]/g, ''))}
                           className="bg-white pr-10 no-spinner text-right"
                         />
                         {ingredient.unit && (
@@ -515,6 +535,9 @@ export default function NewRecipePage() {
               </div>
             </SortableContext>
           </DndContext>
+          <div className="flex justify-end items-center text-sm font-medium pr-14">
+            Nett Weight: {nettWeight.toLocaleString('de-DE')}g
+          </div>
           <Button variant="outline" onClick={handleAddIngredient} className="w-full">
             <Plus className="h-4 w-4 mr-2" />
             Add Ingredient
