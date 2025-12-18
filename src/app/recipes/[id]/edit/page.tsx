@@ -206,6 +206,7 @@ export default function EditRecipePage() {
     };
 
     return recipeIngredients.reduce((total, ingredient) => {
+        if (ingredient.name === SEPARATOR_VALUE) return total;
         return total + convertToGrams(ingredient.quantity, ingredient.unit);
     }, 0);
   }, [recipeIngredients]);
@@ -547,8 +548,8 @@ export default function EditRecipePage() {
           </Dialog>
         </div>
 
-        <div className="rounded-md bg-white p-4">
-          <p className="text-sm text-gray-500">Nett Weight</p>
+        <div className="border rounded-md p-2 flex-1 bg-white">
+          <p className="text-xs text-muted-foreground">Nett Weight</p>
           <p className="font-bold">{nettWeight.toLocaleString('de-DE')}g</p>
         </div>
 
