@@ -137,7 +137,7 @@ export default function IngredientsPage() {
         if (unit === 'pcs') {
           return `${currency} ${price.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / pcs`;
         }
-        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { maximumFractionDigits: 2 })} / ${displayUnit}`;
+        return `${currency} ${pricePerBaseUnit.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / ${displayUnit}`;
       }
     }
     return null;
@@ -269,7 +269,7 @@ export default function IngredientsPage() {
                     <Plus className="h-6 w-6" />
                   </Button>
                 </DialogTrigger>
-                <DialogContent>
+                <DialogContent hideCloseButton>
                   <DialogHeader>
                     <DialogTitle>Add New Ingredient</DialogTitle>
                   </DialogHeader>
@@ -419,7 +419,7 @@ export default function IngredientsPage() {
 
 
         <Dialog open={!!editingIngredient} onOpenChange={(isOpen) => !isOpen && setEditingIngredient(null)}>
-          <DialogContent>
+          <DialogContent hideCloseButton>
             <DialogHeader>
               <DialogTitle>Edit Ingredient</DialogTitle>
             </DialogHeader>

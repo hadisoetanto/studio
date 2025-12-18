@@ -394,7 +394,7 @@ export default function NewRecipePage() {
                     <Plus className="h-4 w-4" />
                 </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent hideCloseButton>
                 <DialogHeader>
                     <DialogTitle>Add New Category</DialogTitle>
                 </DialogHeader>

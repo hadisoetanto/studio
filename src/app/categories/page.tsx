@@ -155,7 +155,7 @@ export default function CategoriesPage() {
                     <Plus className="h-6 w-6" />
                 </Button>
                 </DialogTrigger>
-                <DialogContent>
+                <DialogContent hideCloseButton>
                 <DialogHeader>
                     <DialogTitle>Add New Category</DialogTitle>
                 </DialogHeader>
@@ -245,7 +245,7 @@ export default function CategoriesPage() {
         </div>
 
         <Dialog open={!!editingCategory} onOpenChange={(isOpen) => !isOpen && setEditingCategory(null)}>
-            <DialogContent>
+            <DialogContent hideCloseButton>
             <DialogHeader>
                 <DialogTitle>Edit Category</DialogTitle>
             </DialogHeader>
