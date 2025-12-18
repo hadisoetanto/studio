@@ -17,7 +17,7 @@ export type Product = {
   category?: string;
   description?: string;
   ingredients?: RecipeIngredientItem[];
-  instructions?: string;
+  instructions?: string[];
 };
 
 export type Category = {

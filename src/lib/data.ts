@@ -20,8 +20,13 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-1').imageHint,
     featured: false,
     category: 'Dessert',
-    ingredients: '120g Dark Chocolate\n60g Unsalted Butter\n2 Eggs\n30g Sugar\n15g All-purpose Flour',
-    instructions: '1. Preheat oven to 200°C (400°F).\n2. Melt chocolate and butter together.\n3. Whisk eggs and sugar, then fold in chocolate mixture and flour.\n4. Pour into greased ramekins and bake for 12-15 minutes.'
+    ingredients: [],
+    instructions: [
+        'Preheat oven to 200°C (400°F).',
+        'Melt chocolate and butter together.',
+        'Whisk eggs and sugar, then fold in chocolate mixture and flour.',
+        'Pour into greased ramekins and bake for 12-15 minutes.'
+    ]
   },
   {
     name: 'Strawberry Cheesecake',
@@ -31,8 +36,14 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-2').imageHint,
     featured: false,
     category: 'Dessert',
-    ingredients: '900g Cream Cheese\n200g Sugar\n180g Graham Cracker Crumbs\n115g Melted Butter\n450g Fresh Strawberries',
-    instructions: '1. Mix graham cracker crumbs and melted butter. Press into a springform pan.\n2. Beat cream cheese and sugar until smooth. Pour over crust.\n3. Bake at 160°C (325°F) for 55 minutes.\n4. Let cool, then refrigerate for at least 4 hours.\n5. Top with fresh strawberries before serving.'
+    ingredients: [],
+    instructions: [
+        'Mix graham cracker crumbs and melted butter. Press into a springform pan.',
+        'Beat cream cheese and sugar until smooth. Pour over crust.',
+        'Bake at 160°C (325°F) for 55 minutes.',
+        'Let cool, then refrigerate for at least 4 hours.',
+        'Top with fresh strawberries before serving.'
+    ]
   },
   {
     name: 'Grilled Salmon',
@@ -42,8 +53,13 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-3').imageHint,
     featured: true,
     category: 'Main Course',
-    ingredients: '4 Salmon Fillets\n30ml Olive Oil\n1 Lemon\n15g Fresh Dill\n5g Salt and Pepper',
-    instructions: '1. Preheat grill to medium-high.\n2. Brush salmon with olive oil and season with salt and pepper.\n3. Grill for 6-8 minutes per side, or until cooked through.\n4. Serve with a squeeze of lemon and fresh dill.'
+    ingredients: [],
+    instructions: [
+        'Preheat grill to medium-high.',
+        'Brush salmon with olive oil and season with salt and pepper.',
+        'Grill for 6-8 minutes per side, or until cooked through.',
+        'Serve with a squeeze of lemon and fresh dill.'
+    ]
   },
   {
     name: 'Spaghetti Carbonara',
@@ -53,8 +69,13 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-4').imageHint,
     featured: true,
     category: 'Main Course',
-    ingredients: '400g Spaghetti\n150g Pancetta or Guanciale\n4 Large Egg Yolks\n50g Pecorino Romano Cheese\n5g Black Pepper',
-    instructions: '1. Cook spaghetti according to package directions.\n2. Sauté pancetta until crisp.\n3. Whisk egg yolks, cheese, and pepper.\n4. Drain pasta, reserving some pasta water. Combine pasta with pancetta. Off heat, stir in egg mixture, adding pasta water to create a creamy sauce.'
+    ingredients: [],
+    instructions: [
+        'Cook spaghetti according to package directions.',
+        'Sauté pancetta until crisp.',
+        'Whisk egg yolks, cheese, and pepper.',
+        'Drain pasta, reserving some pasta water. Combine pasta with pancetta. Off heat, stir in egg mixture, adding pasta water to create a creamy sauce.'
+    ]
   },
   {
     name: 'Tiramisu',
@@ -64,8 +85,14 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: findImage('product-5').imageHint,
     featured: false,
     category: 'Dessert',
-    ingredients: '24 Ladyfinger Cookies\n500g Mascarpone Cheese\n240ml Espresso\n4 Large Egg Yolks\n100g Sugar\n15g Cocoa Powder',
-    instructions: '1. Whisk egg yolks and sugar. Fold in mascarpone.\n2. Dip ladyfingers in espresso and layer in a dish.\n3. Spread half the mascarpone mixture over the ladyfingers.\n4. Repeat layers.\n5. Refrigerate for at least 4 hours. Dust with cocoa powder before serving.'
+    ingredients: [],
+    instructions: [
+        'Whisk egg yolks and sugar. Fold in mascarpone.',
+        'Dip ladyfingers in espresso and layer in a dish.',
+        'Spread half the mascarpone mixture over the ladyfingers.',
+        'Repeat layers.',
+        'Refrigerate for at least 4 hours. Dust with cocoa powder before serving.'
+    ]
   },
   {
     name: 'Classic Pancake',
@@ -75,7 +102,15 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     imageHint: 'pancakes stack',
     featured: false,
     category: 'Dessert',
-    ingredients: '150g All-purpose Flour\n15g Sugar\n7g Baking Powder\n2g Salt\n240ml Milk\n1 Egg\n30g Melted Butter',
-    instructions: '1. In a large bowl, whisk together flour, sugar, baking powder, and salt.\n2. In a separate bowl, whisk together milk, egg, and melted butter.\n3. Pour the wet ingredients into the dry ingredients and stir until just combined.\n4. Heat a lightly oiled griddle or frying pan over medium-high heat.\n5. Pour or scoop the batter onto the griddle, using approximately 1/4 cup for each pancake.\n6. Cook until bubbles form and the edges are dry, about 2-3 minutes. Flip and cook until browned on the other side.\n7. Serve hot with maple syrup, butter, and fresh berries.'
+    ingredients: [],
+    instructions: [
+        'In a large bowl, whisk together flour, sugar, baking powder, and salt.',
+        'In a separate bowl, whisk together milk, egg, and melted butter.',
+        'Pour the wet ingredients into the dry ingredients and stir until just combined.',
+        'Heat a lightly oiled griddle or frying pan over medium-high heat.',
+        'Pour or scoop the batter onto the griddle, using approximately 1/4 cup for each pancake.',
+        'Cook until bubbles form and the edges are dry, about 2-3 minutes. Flip and cook until browned on the other side.',
+        'Serve hot with maple syrup, butter, and fresh berries.'
+    ]
   }
 ];

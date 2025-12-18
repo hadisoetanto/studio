@@ -65,7 +65,7 @@ export default function EditRecipePage() {
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredientItem[]>([]);
-  const [instructions, setInstructions] = useState('');
+  const [instructions, setInstructions] = useState<string[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
 
@@ -85,7 +85,14 @@ export default function EditRecipePage() {
         setDescription(productToEdit.description || '');
         setCategory(productToEdit.category || '');
         setRecipeIngredients(productToEdit.ingredients || []);
-        setInstructions(productToEdit.instructions || '');
+        if(Array.isArray(productToEdit.instructions)) {
+          setInstructions(productToEdit.instructions);
+        } else if (typeof productToEdit.instructions === 'string') {
+          // Handle old string format, split by newline
+          setInstructions(productToEdit.instructions.split('\n').filter(s => s.trim() !== ''));
+        } else {
+          setInstructions(['']);
+        }
         setImagePreview(productToEdit.imageUrl || null);
       } else {
         toast({
@@ -154,7 +161,7 @@ export default function EditRecipePage() {
         description,
         category,
         ingredients: recipeIngredients,
-        instructions,
+        instructions: instructions.filter(step => step.trim() !== ''),
         imageUrl,
       };
 
@@ -232,6 +239,25 @@ export default function EditRecipePage() {
     setRecipeIngredients(newIngredients);
   };
 
+  const handleInstructionChange = (index: number, value: string) => {
+    const newInstructions = [...instructions];
+    newInstructions[index] = value;
+    setInstructions(newInstructions);
+  };
+
+  const handleAddInstruction = () => {
+    setInstructions([...instructions, '']);
+  };
+
+  const handleRemoveInstruction = (index: number) => {
+    if (instructions.length > 1) {
+      const newInstructions = instructions.filter((_, i) => i !== index);
+      setInstructions(newInstructions);
+    } else {
+      setInstructions(['']);
+    }
+  };
+
   const sortedIngredients = useMemo(() => {
     return [...allIngredients].sort((a, b) => a.name.localeCompare(b.name));
   }, [allIngredients]);
@@ -265,18 +291,18 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="bg-destructive text-destructive-foreground sm:rounded-lg">
+          <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle className="text-destructive-foreground">Are you sure?</AlertDialogTitle>
-              <AlertDialogDescription className="text-destructive-foreground/80">
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
                 This action cannot be undone. This will permanently delete the recipe.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel className="bg-transparent text-destructive-foreground hover:bg-destructive-foreground/10 border-destructive-foreground/20">Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
-                className="bg-destructive-foreground text-destructive"
+                className="bg-destructive text-destructive-foreground"
               >
                 Delete
               </AlertDialogAction>
@@ -428,7 +454,7 @@ export default function EditRecipePage() {
                   placeholder="Qty"
                   value={ingredient.quantity}
                   onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
-                  className="bg-white pr-10"
+                  className="bg-white pr-12 no-spinner text-right"
                 />
                 {ingredient.unit && (
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
@@ -452,15 +478,34 @@ export default function EditRecipePage() {
         </div>
 
 
-        <Textarea
-          placeholder="Step-by-step instructions"
-          value={instructions}
-          onChange={(e) => setInstructions(e.target.value)}
-          className="bg-white min-h-[150px] no-scrollbar"
-        />
+        <div className="space-y-4">
+          <Label>Step-by-step Instructions</Label>
+          {instructions.map((step, index) => (
+            <div key={index} className="flex items-center space-x-2">
+              <span className="font-semibold text-gray-500">{index + 1}.</span>
+              <Input
+                placeholder={`Step ${index + 1}`}
+                value={step}
+                onChange={(e) => handleInstructionChange(index, e.target.value)}
+                className="bg-white flex-grow"
+              />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => handleRemoveInstruction(index)}
+              >
+                <Trash2 className="h-4 w-4 text-red-500" />
+              </Button>
+            </div>
+          ))}
+          <Button variant="outline" onClick={handleAddInstruction} className="w-full">
+            <Plus className="h-4 w-4 mr-2" />
+            Add Step
+          </Button>
+        </div>
       </div>
 
-      <div className="mt-auto flex items-center gap-4">
+      <div className="mt-auto pt-6 flex items-center gap-4">
         <Link href="/recipes" passHref className="flex-1">
           <Button variant="outline" className="w-full" disabled={isUploading}>
             Cancel
