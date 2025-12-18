@@ -141,7 +141,7 @@ export default function RecipeDetailPage() {
     if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
       return 0;
     }
-    return Math.floor(nettWeight / yieldPerPortion);
+    return Math.ceil(nettWeight / yieldPerPortion);
   }, [nettWeight, yieldPerPortion]);
 
   const ingredientGroups = useMemo(() => {
@@ -273,7 +273,7 @@ export default function RecipeDetailPage() {
 
         {instructions && instructions.length > 0 && (
           <div className="space-y-4">
-            <h3 className="text-xl font-bold font-serif">Instructions</h3>
+            <h3 className="text-xl font-bold">Instructions</h3>
             <ol className="space-y-4">
               {instructions.map((step, index) => (
                 step.trim() && (
