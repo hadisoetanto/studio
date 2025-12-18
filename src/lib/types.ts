@@ -15,14 +15,14 @@ export type Product = {
   imageHint: string;
   featured: boolean;
   category?: string;
-  description?: string;
+  description?: string | null;
   ingredients?: RecipeIngredientItem[];
   instructions?: string[];
-  yieldPerPortion?: number;
-  yieldUnit?: string;
-  cookingTime?: number;
-  difficulty?: 'Easy' | 'Medium' | 'Hard';
-  servings?: number;
+  yieldPerPortion?: number | null;
+  yieldUnit?: string | null;
+  cookingTime?: number | null;
+  difficulty?: 'Easy' | 'Medium' | 'Hard' | null;
+  servings?: number | null;
   cost?: number;
 };
 

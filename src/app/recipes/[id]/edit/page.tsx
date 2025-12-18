@@ -296,11 +296,11 @@ export default function EditRecipePage() {
         ingredients: recipeIngredients,
         instructions: instructions.filter(step => step.trim() !== ''),
         imageUrl: imagePreview || '',
-        yieldPerPortion: yieldPerPortion,
-        yieldUnit: yieldUnit,
-        cookingTime: cookingTime,
-        difficulty: difficulty,
-        servings: servings,
+        yieldPerPortion: yieldPerPortion ?? null,
+        yieldUnit: yieldUnit ?? null,
+        cookingTime: cookingTime ?? null,
+        difficulty: difficulty ?? null,
+        servings: servings ?? null,
       };
 
       await updateProduct(product.id, updatedRecipe);
