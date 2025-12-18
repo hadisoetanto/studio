@@ -85,6 +85,7 @@ export default function RecipeDetailPage() {
     let currency = '';
 
     const getBaseUnit = (unit: string) => {
+        if (!unit) return '';
         switch (unit.toLowerCase()) {
             case 'kg':
             case 'g':
@@ -102,6 +103,7 @@ export default function RecipeDetailPage() {
     }
 
     const convertToSmallestUnit = (quantity: number, unit: string) => {
+        if (!unit) return quantity;
         switch(unit.toLowerCase()) {
             case 'kg': return quantity * 1000;
             case 'l': return quantity * 1000;
@@ -143,6 +145,11 @@ export default function RecipeDetailPage() {
     }
     return Math.ceil(nettWeight / yieldPerPortion);
   }, [nettWeight, yieldPerPortion]);
+  
+  const costPerPc = useMemo(() => {
+    if (totalPcs === 0 || totalCost.amount === 0) return 0;
+    return totalCost.amount / totalPcs;
+  }, [totalCost, totalPcs]);
 
   const ingredientGroups = useMemo(() => {
     if (!ingredients) return [];
@@ -220,6 +227,11 @@ export default function RecipeDetailPage() {
               <span>
                 {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
               </span>
+              {costPerPc > 0 && (
+                 <span className="text-gray-500 font-normal">
+                    ({totalCost.currency} {costPerPc.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / pc)
+                 </span>
+              )}
             </div>
           )}
           {description && <p className="text-gray-500">{description}</p>}
@@ -273,7 +285,7 @@ export default function RecipeDetailPage() {
 
         {instructions && instructions.length > 0 && (
           <div className="space-y-4">
-            <h3 className="text-xl font-bold">Instructions</h3>
+            <h3 className="text-xl font-bold font-serif">Instructions</h3>
             <ol className="space-y-4">
               {instructions.map((step, index) => (
                 step.trim() && (
