@@ -97,7 +97,7 @@ export default function RecipeDetailPage() {
 
     return groups;
   }, [product?.ingredients]);
-
+  
   if (loading || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
@@ -165,13 +165,12 @@ export default function RecipeDetailPage() {
             <div className="space-y-3">
               {ingredientGroups.map((group, groupIndex) => {
                 const isSeparatorGroup = group.length === 1 && group[0].name === SEPARATOR_VALUE;
+                
                 if (isSeparatorGroup) {
-                  return <Separator key={`sep-${group[0].id}`} className="my-2" />;
+                  return <Separator key={`sep-${group[0].id || groupIndex}`} className="my-2" />;
                 }
 
-                const isFirstGroup = groupIndex === 0 && group.length > 1;
-                
-                if (isFirstGroup) {
+                if (group.length > 0) {
                   return (
                     <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
                       {group.map((ing, ingIndex) => (
@@ -188,20 +187,8 @@ export default function RecipeDetailPage() {
                     </div>
                   );
                 }
-
-                // Render subsequent groups or single-item groups in individual cards
-                return (
-                  <div key={`group-${groupIndex}`} className="space-y-3">
-                    {group.map(ing => (
-                      <div key={ing.id} className="flex items-center bg-white p-4 rounded-xl shadow-sm">
-                        <div className="flex-1">
-                          <p className="font-bold">{ing.name}</p>
-                          <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                );
+                
+                return null;
               })}
             </div>
           </div>
