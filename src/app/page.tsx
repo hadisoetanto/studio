@@ -41,6 +41,7 @@ import { useDataSeeder } from '@/hooks/use-data-seeder';
 import { Separator } from '@/components/ui/separator';
 import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
+import { DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 
 export default function Home() {
   const { products, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
@@ -235,6 +236,7 @@ function ProductCard({
                   <span>Edit</span>
                 </DropdownMenuItem>
               </Link>
+              <DropdownMenuSeparator />
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
@@ -300,6 +302,7 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
               <span>Edit</span>
             </DropdownMenuItem>
           </Link>
+          <DropdownMenuSeparator />
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <DropdownMenuItem onSelect={(e) => e.preventDefault()}>

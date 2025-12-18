@@ -47,6 +47,7 @@ import {
 import { useCategories } from '@/hooks/use-categories';
 import { iconMap } from '@/lib/icons';
 import { useToast } from '@/hooks/use-toast';
+import { DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 
 function ProductCard({
   product,
@@ -117,6 +118,7 @@ function ProductCard({
                     <span>Edit</span>
                   </DropdownMenuItem>
                 </Link>
+                <DropdownMenuSeparator />
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
@@ -212,6 +214,7 @@ function ProductListCard({
               <span>Edit</span>
             </DropdownMenuItem>
           </Link>
+          <DropdownMenuSeparator />
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
