@@ -393,19 +393,20 @@ export default function NewRecipePage() {
           )}
         </div>
 
-        <Input
-          placeholder="Recipe Name"
-          value={name}
-          onChange={(e) => setName(capitalizeWords(e.target.value))}
-          className={cn("bg-white", errors.name && "border-red-500")}
-        />
-
-        <Textarea
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          className="bg-white no-scrollbar"
-        />
+        <div className="space-y-2">
+          <Input
+            placeholder="Recipe Name"
+            value={name}
+            onChange={(e) => setName(capitalizeWords(e.target.value))}
+            className={cn("bg-white", errors.name && "border-red-500")}
+          />
+          <Textarea
+            placeholder="Description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className="bg-white no-scrollbar"
+          />
+        </div>
 
         <div className="flex items-center space-x-2">
           <Select value={category} onValueChange={setCategory}>
@@ -481,13 +482,15 @@ export default function NewRecipePage() {
             </div>
             <div className="border rounded-md p-2 flex-1 bg-white text-center">
                 <p className="text-xs text-muted-foreground">Yield (g)</p>
-                <Input
-                  type="number"
-                  placeholder="0"
-                  value={yieldPerPortion || ''}
-                  onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
-                  className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                />
+                <div className="flex items-center justify-center">
+                  <Input
+                    type="number"
+                    placeholder="0"
+                    value={yieldPerPortion || ''}
+                    onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
+                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                  />
+                </div>
             </div>
              <div className="border rounded-md p-2 flex-1 bg-white text-center">
                 <p className="text-xs text-muted-foreground">Pcs</p>
