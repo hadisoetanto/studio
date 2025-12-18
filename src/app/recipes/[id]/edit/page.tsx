@@ -42,7 +42,6 @@ import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
 import { Loader } from '@/components/ui/loader';
 import { cn } from '@/lib/utils';
-import { useStorage } from '@/firebase/storage/use-storage';
 import { useIngredients } from '@/hooks/use-ingredients';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -128,7 +127,6 @@ export default function EditRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
-  const { uploadFile } = useStorage();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -138,7 +136,6 @@ export default function EditRecipePage() {
   const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredientItem[]>([]);
   const [instructions, setInstructions] = useState<string[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [imageFile, setImageFile] = useState<File | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -224,11 +221,10 @@ export default function EditRecipePage() {
         toast({
           variant: "destructive",
           title: "File Too Large",
-          description: "Image size cannot exceed 1MB.",
+          description: "Image size cannot exceed 1MB. Please choose a smaller file.",
         });
         return;
       }
-      setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
         setImagePreview(reader.result as string);
@@ -253,22 +249,13 @@ export default function EditRecipePage() {
     
     setIsSaving(true);
     try {
-      let imageUrlForDb = product.imageUrl;
-
-      if (imageFile) {
-        const uploadedUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
-        imageUrlForDb = uploadedUrl;
-      } else if (imagePreview === null) {
-        imageUrlForDb = '';
-      }
-      
       const updatedRecipe: Partial<Product> = {
         name: capitalizeWords(name),
         description,
         category,
         ingredients: recipeIngredients,
         instructions: instructions.filter(step => step.trim() !== ''),
-        imageUrl: imageUrlForDb,
+        imageUrl: imagePreview || '',
       };
 
       await updateProduct(product.id, updatedRecipe);
@@ -319,7 +306,6 @@ export default function EditRecipePage() {
   
   const handleRemoveImage = () => {
     setImagePreview(null);
-    setImageFile(null);
     if (fileInputRef.current) {
         fileInputRef.current.value = '';
     }

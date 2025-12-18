@@ -31,7 +31,6 @@ import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { iconMap, iconList } from '@/lib/icons';
 import { cn } from '@/lib/utils';
-import { useStorage } from '@/firebase/storage/use-storage';
 import { useIngredients } from '@/hooks/use-ingredients';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -113,7 +112,6 @@ export default function NewRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { ingredients: allIngredients } = useIngredients();
   const { addProduct } = useProducts();
-  const { uploadFile } = useStorage();
   const { toast } = useToast();
 
   const [name, setName] = useState('');
@@ -122,7 +120,6 @@ export default function NewRecipePage() {
   const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredientItem[]>([]);
   const [instructions, setInstructions] = useState<string[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [imageFile, setImageFile] = useState<File | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -181,11 +178,10 @@ export default function NewRecipePage() {
         toast({
           variant: "destructive",
           title: "File Too Large",
-          description: "Image size cannot exceed 1MB.",
+          description: "Image size cannot exceed 1MB. Please choose a smaller file.",
         });
         return;
       }
-      setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
         setImagePreview(reader.result as string);
@@ -208,13 +204,6 @@ export default function NewRecipePage() {
     
     setIsSaving(true);
     try {
-      let imageUrl = '';
-      const recipeId = Date.now().toString(); // temp id for storage path
-
-      if (imageFile) {
-        imageUrl = await uploadFile(imageFile, `recipes/${recipeId}/${imageFile.name}`);
-      }
-
       const newRecipeData: Omit<Product, 'id'> = {
         name: capitalizeWords(name),
         description,
@@ -224,7 +213,7 @@ export default function NewRecipePage() {
         featured: false,
         source: 'User',
         imageHint: capitalizeWords(name),
-        imageUrl: imageUrl,
+        imageUrl: imagePreview || '',
       };
 
       await addProduct(newRecipeData);
@@ -249,7 +238,6 @@ export default function NewRecipePage() {
 
   const handleRemoveImage = () => {
     setImagePreview(null);
-    setImageFile(null);
     if (fileInputRef.current) {
         fileInputRef.current.value = '';
     }
@@ -594,5 +582,3 @@ export default function NewRecipePage() {
     </div>
   );
 }
-
-    
