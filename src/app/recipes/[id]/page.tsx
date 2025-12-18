@@ -141,7 +141,7 @@ export default function RecipeDetailPage() {
     if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
       return 0;
     }
-    return Math.ceil(nettWeight / yieldPerPortion);
+    return Math.floor(nettWeight / yieldPerPortion);
   }, [nettWeight, yieldPerPortion]);
 
   const ingredientGroups = useMemo(() => {
@@ -227,8 +227,8 @@ export default function RecipeDetailPage() {
 
         <div className="grid grid-cols-3 gap-4">
             <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
-            <InfoCard icon={Package} value={`${(nettWeight || 0).toLocaleString('de-DE')} g`} />
-            <InfoCard icon={Cookie} value={`${totalPcs || 'N/A'} pcs`} />
+            <InfoCard icon={Package} value={`${nettWeight.toLocaleString('de-DE')} g`} />
+            <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'} g`} />
         </div>
 
         {ingredientGroups && ingredientGroups.length > 0 && (
@@ -273,7 +273,7 @@ export default function RecipeDetailPage() {
 
         {instructions && instructions.length > 0 && (
           <div className="space-y-4">
-            <h3 className="text-xl font-bold">Instructions</h3>
+            <h3 className="text-xl font-bold font-serif">Instructions</h3>
             <ol className="space-y-4">
               {instructions.map((step, index) => (
                 step.trim() && (
