@@ -149,13 +149,9 @@ export default function RecipeDetailPage() {
                 if (ing.name === '--- Separator ---') {
                   return <Separator key={ing.id} className="my-2" />;
                 }
-                const ingImage = getIngredientImage(ing.name);
 
                 return (
-                  <div key={ing.id} className="flex items-center bg-white p-3 rounded-xl shadow-sm">
-                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
-                      {ingImage ? <Image src={ingImage} alt={ing.name} width={48} height={48} className="object-cover rounded-lg" /> : <Camera className="h-6 w-6 text-gray-300"/>}
-                    </div>
+                  <div key={ing.id} className="flex items-center bg-white p-4 rounded-xl shadow-sm">
                     <div className="flex-1">
                         <p className="font-bold">{ing.name}</p>
                         <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
