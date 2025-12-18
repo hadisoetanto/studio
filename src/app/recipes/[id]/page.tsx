@@ -101,6 +101,32 @@ export default function RecipeDetailPage() {
     featured,
     yieldPerPortion
   } = product;
+  
+  const ingredientGroups = useMemo(() => {
+    if (!ingredients) return [];
+    
+    const groups: RecipeIngredientItem[][] = [];
+    let currentGroup: RecipeIngredientItem[] = [];
+
+    for (const ingredient of ingredients) {
+      if (ingredient.name === SEPARATOR_VALUE) {
+        if (currentGroup.length > 0) {
+          groups.push(currentGroup);
+        }
+        groups.push([ingredient]); // The separator itself is a group
+        currentGroup = [];
+      } else {
+        currentGroup.push(ingredient);
+      }
+    }
+
+    if (currentGroup.length > 0) {
+      groups.push(currentGroup);
+    }
+
+    return groups;
+  }, [ingredients]);
+
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -141,23 +167,42 @@ export default function RecipeDetailPage() {
             <InfoCard icon={Cookie} value={`${totalPcs || 'N/A'} pcs`} />
         </div>
 
-        {ingredients && ingredients.length > 0 && (
+        {ingredientGroups && ingredientGroups.length > 0 && (
           <div className="space-y-4">
-            <h3 className="font-serif text-xl font-bold">Ingredients ({ingredients.filter(ing => ing.name !== '--- Separator ---').length})</h3>
+            <h3 className="font-serif text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
             <div className="space-y-3">
-              {ingredients.map((ing) => {
-                if (ing.name === '--- Separator ---') {
-                  return <Separator key={ing.id} className="my-2" />;
+              {ingredientGroups.map((group, groupIndex) => {
+                const isSeparatorGroup = group.length === 1 && group[0].name === SEPARATOR_VALUE;
+                if (isSeparatorGroup) {
+                  return <Separator key={`sep-${group[0].id}`} className="my-2" />;
                 }
 
-                return (
+                if (groupIndex === 0 && group.length > 1) {
+                  return (
+                    <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
+                      {group.map((ing, ingIndex) => (
+                        <React.Fragment key={ing.id}>
+                          <div className="flex items-center">
+                            <div className="flex-1">
+                              <p className="font-bold">{ing.name}</p>
+                              <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
+                            </div>
+                          </div>
+                          {ingIndex < group.length - 1 && <Separator />}
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  );
+                }
+
+                return group.map(ing => (
                   <div key={ing.id} className="flex items-center bg-white p-4 rounded-xl shadow-sm">
                     <div className="flex-1">
-                        <p className="font-bold">{ing.name}</p>
-                        <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
+                      <p className="font-bold">{ing.name}</p>
+                      <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
                     </div>
                   </div>
-                );
+                ));
               })}
             </div>
           </div>
