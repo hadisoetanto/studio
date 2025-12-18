@@ -4,7 +4,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, Clock, Camera, Heart, Crown, Users, Package, Cookie, Wallet } from 'lucide-react';
+import { ChevronLeft, Clock, Camera, Heart, Cookie, Package, Wallet, MoreVertical, Pencil, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type RecipeIngredientItem } from '@/lib/types';
@@ -12,6 +12,22 @@ import { Loader } from '@/components/ui/loader';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { useIngredients } from '@/hooks/use-ingredients';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { useToast } from '@/hooks/use-toast';
 
 const SEPARATOR_VALUE = '--- Separator ---';
 
@@ -19,11 +35,14 @@ export default function RecipeDetailPage() {
   const router = useRouter();
   const params = useParams();
   const { id: recipeId } = params;
+  const { toast } = useToast();
 
-  const { products, loading, toggleFavorite } = useProducts();
+  const { products, loading, toggleFavorite, deleteProduct } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const [product, setProduct] = useState<Product | null>(null);
   const [multiplier, setMultiplier] = useState(1);
+  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+
 
   useEffect(() => {
     if (typeof recipeId === 'string' && products.length > 0) {
@@ -183,6 +202,16 @@ export default function RecipeDetailPage() {
     }
   };
 
+  const handleDelete = () => {
+    if (!product) return;
+    deleteProduct(product.id);
+    toast({
+      title: 'Recipe Deleted',
+      description: `${product.name} has been successfully deleted.`,
+    });
+    router.push('/recipes');
+  };
+
   if (loading || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
@@ -220,22 +249,41 @@ export default function RecipeDetailPage() {
       
       <div className="flex-1 bg-background -mt-8 rounded-t-3xl pt-12 px-6 pb-6 space-y-6">
         <div className="space-y-2">
-          <h2 className="text-3xl font-bold font-serif">{name}</h2>
-          {totalCost.amount > 0 && (
-            <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
-              <Wallet className="h-5 w-5 text-gray-400" />
-              <span>
-                {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
-              </span>
-              {costPerPc > 0 && (
-                 <span className="text-gray-500 font-normal">
-                    ({totalCost.currency} {costPerPc.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / pc)
-                 </span>
-              )}
+            <div className="flex justify-between items-start">
+              <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                    <MoreVertical className="h-5 w-5 text-black" />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
+                  <Link href={`/recipes/${product.id}/edit`} className="p-3">
+                    <Pencil className="h-4 w-4 text-white" />
+                  </Link>
+                  <Separator orientation="vertical" className="bg-gray-700 h-6" />
+                  <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
+                    <Trash2 className="h-4 w-4 text-red-500" />
+                  </Button>
+                </PopoverContent>
+              </Popover>
             </div>
-          )}
-          {description && <p className="text-gray-500">{description}</p>}
+            {totalCost.amount > 0 && (
+                <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
+                <Wallet className="h-5 w-5 text-gray-400" />
+                <span>
+                    {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
+                </span>
+                {costPerPc > 0 && (
+                    <span className="text-gray-500 font-normal">
+                        ({totalCost.currency} {costPerPc.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / pc)
+                    </span>
+                )}
+                </div>
+            )}
+            {description && <p className="text-gray-500">{description}</p>}
         </div>
+
 
         <div className="grid grid-cols-3 gap-4">
             <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
@@ -301,11 +349,20 @@ export default function RecipeDetailPage() {
           </div>
         )}
       </div>
-      <div className="sticky bottom-0 bg-background p-4 border-t border-gray-200">
-        <Link href={`/recipes/${recipeId}/edit`} passHref>
-          <Button className="w-full" size="lg">Edit Recipe</Button>
-        </Link>
-      </div>
+      <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
+        <AlertDialogContent variant="destructive">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the recipe.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
