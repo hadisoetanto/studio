@@ -31,7 +31,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
@@ -277,7 +276,7 @@ export default function EditRecipePage() {
         imageUrl,
       };
 
-      await updateProduct(product.id, updatedRecipe);
+      updateProduct(product.id, updatedRecipe);
 
       toast({
         title: 'Recipe Updated',

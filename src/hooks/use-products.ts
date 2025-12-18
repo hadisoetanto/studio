@@ -49,10 +49,10 @@ export function useProducts() {
     return docRef.id;
   };
   
-  const updateProduct = async (id: string, updatedData: Partial<Product>) => {
+  const updateProduct = (id: string, updatedData: Partial<Product>) => {
     if (!firestore) return;
     const recipeRef = doc(firestore, 'recipes', id);
-    await updateDoc(recipeRef, updatedData);
+    updateDocumentNonBlocking(recipeRef, updatedData);
   };
   
   const deleteProduct = (id: string) => {
