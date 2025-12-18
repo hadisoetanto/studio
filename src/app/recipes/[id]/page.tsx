@@ -4,7 +4,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, Clock, Camera, Heart, Cookie, Package, Wallet, MoreVertical, Pencil, Trash2 } from 'lucide-react';
+import { ChevronLeft, Clock, Camera, Heart, Cookie, Package, Wallet, MoreVertical, Pencil, Trash2, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type RecipeIngredientItem } from '@/lib/types';
@@ -28,6 +28,14 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from '@/components/ui/carousel';
 
 const SEPARATOR_VALUE = '--- Separator ---';
 
@@ -42,7 +50,22 @@ export default function RecipeDetailPage() {
   const [product, setProduct] = useState<Product | null>(null);
   const [multiplier, setMultiplier] = useState(1);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+  const [current, setCurrent] = useState(0)
+  const [count, setCount] = useState(0)
 
+  useEffect(() => {
+    if (!carouselApi) {
+      return
+    }
+ 
+    setCount(carouselApi.scrollSnapList().length)
+    setCurrent(carouselApi.selectedScrollSnap() + 1)
+ 
+    carouselApi.on("select", () => {
+      setCurrent(carouselApi.selectedScrollSnap() + 1)
+    })
+  }, [carouselApi])
 
   useEffect(() => {
     if (typeof recipeId === 'string' && products.length > 0) {
@@ -210,6 +233,10 @@ export default function RecipeDetailPage() {
     router.push('/recipes');
   };
 
+  const cleanInstructions = useMemo(() => {
+    return instructions?.filter(step => step.trim()) || [];
+  }, [instructions]);
+
   if (loading || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
@@ -329,21 +356,32 @@ export default function RecipeDetailPage() {
           </div>
         )}
 
-        {instructions && instructions.length > 0 && (
+        {cleanInstructions.length > 0 && (
           <div className="space-y-4">
             <h3 className="text-xl font-bold font-serif">Instructions</h3>
-            <ol className="space-y-4">
-              {instructions.map((step, index) => (
-                step.trim() && (
-                  <li key={index} className="flex items-start space-x-4">
-                    <span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 text-primary font-bold text-sm flex-shrink-0 mt-1">
-                      {index + 1}
-                    </span>
-                    <p className="text-gray-700 pt-1.5">{step}</p>
-                  </li>
-                )
-              ))}
-            </ol>
+            <Carousel setApi={setCarouselApi} className="w-full">
+              <CarouselContent>
+                {cleanInstructions.map((step, index) => (
+                  <CarouselItem key={index}>
+                    <div className="p-1">
+                      <div className="bg-white p-6 rounded-xl shadow-sm flex flex-col items-center text-center space-y-4 aspect-[4/3] justify-center">
+                        <span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 text-primary font-bold text-sm flex-shrink-0">
+                          {index + 1}
+                        </span>
+                        <p className="text-gray-700">{step}</p>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="flex items-center justify-center space-x-4 mt-4">
+                <CarouselPrevious className="static translate-y-0"/>
+                <div className="py-2 text-center text-sm text-muted-foreground">
+                  Step {current} of {count}
+                </div>
+                <CarouselNext className="static translate-y-0"/>
+              </div>
+            </Carousel>
           </div>
         )}
       </div>
