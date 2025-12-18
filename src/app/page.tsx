@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, Pencil, X, MoreVertical, Camera, Trash2 } from 'lucide-react';
+import { Heart, Pencil, X, MoreVertical, Camera } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -231,14 +231,14 @@ function ProductCard({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
               <Link href={`/recipes/${product.id}/edit`} passHref>
-                <DropdownMenuItem className="focus:bg-gray-700 focus:text-white">
+                <DropdownMenuItem>
                   Edit
                 </DropdownMenuItem>
               </Link>
               <DropdownMenuSeparator className="bg-gray-700" />
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white text-red-500">
+                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
                     Delete
                   </DropdownMenuItem>
                 </AlertDialogTrigger>
@@ -295,14 +295,14 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
           <Link href={`/recipes/${product.id}/edit`} passHref>
-            <DropdownMenuItem className="focus:bg-gray-700 focus:text-white">
+            <DropdownMenuItem>
               Edit
             </DropdownMenuItem>
           </Link>
           <DropdownMenuSeparator className="bg-gray-700" />
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white text-red-500">
+              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
                 Delete
               </DropdownMenuItem>
             </AlertDialogTrigger>

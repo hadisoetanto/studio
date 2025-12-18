@@ -9,8 +9,7 @@ import {
   LayoutGrid,
   List,
   MoreVertical,
-  Camera,
-  Trash2
+  Camera
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -113,14 +112,14 @@ function ProductCard({
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
                 <Link href={`/recipes/${product.id}/edit`} passHref>
-                  <DropdownMenuItem className="focus:bg-gray-700 focus:text-white">
+                  <DropdownMenuItem>
                     Edit
                   </DropdownMenuItem>
                 </Link>
                 <DropdownMenuSeparator className="bg-gray-700" />
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white text-red-500">
+                    <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
                       Delete
                     </DropdownMenuItem>
                   </AlertDialogTrigger>
@@ -207,14 +206,14 @@ function ProductListCard({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
           <Link href={`/recipes/${product.id}/edit`} passHref>
-            <DropdownMenuItem className="focus:bg-gray-700 focus:text-white">
+            <DropdownMenuItem>
               Edit
             </DropdownMenuItem>
           </Link>
           <DropdownMenuSeparator className="bg-gray-700" />
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white text-red-500">
+              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
                 Delete
               </DropdownMenuItem>
             </AlertDialogTrigger>
