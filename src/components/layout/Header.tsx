@@ -85,7 +85,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
           <Link href="/categories" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-none px-4 py-3 text-base my-0 hover:bg-gray-700"
+              className="justify-start text-white font-bold w-full rounded-none px-4 py-4 text-base my-0 hover:bg-gray-700"
             >
               Categories
             </Button>
@@ -94,7 +94,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
           <Link href="/recipes" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-none px-4 py-3 text-base my-0 hover:bg-gray-700"
+              className="justify-start text-white font-bold w-full rounded-none px-4 py-4 text-base my-0 hover:bg-gray-700"
             >
               Recipes
             </Button>
@@ -103,7 +103,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
           <Link href="/ingredients" passHref>
             <Button
               variant="ghost"
-              className="justify-start text-white font-bold w-full rounded-none px-4 py-3 text-base my-0 hover:bg-gray-700"
+              className="justify-start text-white font-bold w-full rounded-none px-4 py-4 text-base my-0 hover:bg-gray-700"
             >
               Ingredients
             </Button>
