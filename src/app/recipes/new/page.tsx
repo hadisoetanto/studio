@@ -481,14 +481,16 @@ export default function NewRecipePage() {
             </div>
             <div className="border rounded-md p-2 flex-1 bg-white relative text-center">
                 <p className="text-xs text-muted-foreground">Yield</p>
-                <Input 
-                    type="number"
-                    placeholder="0"
-                    value={yieldPerPortion || ''}
-                    onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
-                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full pr-4 text-center"
-                />
-                <span className="absolute right-2 top-1/2 -translate-y-1/2 text-sm font-bold text-muted-foreground">g</span>
+                <div className="relative">
+                  <Input 
+                      type="number"
+                      placeholder="0"
+                      value={yieldPerPortion || ''}
+                      onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
+                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full pr-4 text-center"
+                  />
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-sm font-bold text-muted-foreground">g</span>
+                </div>
             </div>
              <div className="border rounded-md p-2 flex-1 bg-white relative text-center">
                 <p className="text-xs text-muted-foreground">Pcs</p>
