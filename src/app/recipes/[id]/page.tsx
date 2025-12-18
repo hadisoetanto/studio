@@ -35,7 +35,7 @@ export default function RecipeDetailPage() {
       }
     }
   }, [recipeId, products, router]);
-  
+
   const {
     name,
     imageUrl,
@@ -48,7 +48,7 @@ export default function RecipeDetailPage() {
     featured,
     yieldPerPortion
   } = product || {};
-
+  
   const nettWeight = useMemo(() => {
     if (!ingredients) return 0;
 
@@ -103,6 +103,10 @@ export default function RecipeDetailPage() {
 
     return groups;
   }, [ingredients]);
+
+  const multipliedYield = useMemo(() => {
+    return (nettWeight || 0) * multiplier;
+  }, [nettWeight, multiplier]);
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -111,10 +115,6 @@ export default function RecipeDetailPage() {
       toggleFavorite(product.id);
     }
   };
-
-  const multipliedYield = useMemo(() => {
-    return (yieldPerPortion || 0) * multiplier;
-  }, [yieldPerPortion, multiplier]);
 
   const multipliedIngredients = (quantity: string) => {
     const numericQuantity = parseFloat(quantity);
@@ -166,7 +166,7 @@ export default function RecipeDetailPage() {
 
         <div className="grid grid-cols-3 gap-4">
             <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
-            <InfoCard icon={Package} value={`${multipliedYield || 'N/A'} g`} />
+            <InfoCard icon={Package} value={`${multipliedYield.toLocaleString('de-DE') || 'N/A'} g`} />
             <InfoCard icon={Cookie} value={`${totalPcs || 'N/A'} pcs`} />
         </div>
 
