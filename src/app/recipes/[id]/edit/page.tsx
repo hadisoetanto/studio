@@ -150,14 +150,12 @@ export default function EditRecipePage() {
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
-        // Drag is activated after a 100ms delay and 5px of movement
         delay: 100,
         tolerance: 5,
       },
     }),
     useSensor(TouchSensor, {
       activationConstraint: {
-        // Drag is activated after a 100ms delay and 5px of movement
         delay: 100,
         tolerance: 5,
       },
@@ -179,7 +177,6 @@ export default function EditRecipePage() {
         if(Array.isArray(productToEdit.instructions)) {
           setInstructions(productToEdit.instructions);
         } else if (typeof productToEdit.instructions === 'string') {
-          // Handle old string format, split by newline
           setInstructions(productToEdit.instructions.split('\n').filter(s => s.trim() !== ''));
         } else {
           setInstructions([]);
@@ -575,17 +572,15 @@ export default function EditRecipePage() {
                       <SelectTrigger className="bg-white">
                         <SelectValue placeholder="Select Ingredient" />
                       </SelectTrigger>
-                      <SelectContent key={`${ingredient.id}-${index}`}>
-                        {sortedIngredients.map((ing, ingIndex) => (
-                          <React.Fragment key={ing.id}>
-                            {ing.name === SEPARATOR_VALUE ? (
-                                <SelectItem value={SEPARATOR_VALUE} >{SEPARATOR_VALUE}</SelectItem>
-                            ) : (
-                                <SelectItem value={ing.name}>
-                                {ing.name}
-                                </SelectItem>
-                            )}
-                            </React.Fragment>
+                      <SelectContent>
+                        {sortedIngredients.map((ing) => (
+                          ing.name === SEPARATOR_VALUE ? (
+                              <SelectItem key={ing.id} value={SEPARATOR_VALUE} >{SEPARATOR_VALUE}</SelectItem>
+                          ) : (
+                              <SelectItem key={ing.id} value={ing.name}>
+                              {ing.name}
+                              </SelectItem>
+                          )
                         ))}
                       </SelectContent>
                     </Select>

@@ -134,14 +134,12 @@ export default function NewRecipePage() {
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
-        // Drag is activated after a 100ms delay and 5px of movement
         delay: 100,
         tolerance: 5,
       },
     }),
     useSensor(TouchSensor, {
       activationConstraint: {
-        // Drag is activated after a 100ms delay and 5px of movement
         delay: 100,
         tolerance: 5,
       },
@@ -490,17 +488,15 @@ export default function NewRecipePage() {
                       <SelectTrigger className="bg-white">
                         <SelectValue placeholder="Select Ingredient" />
                       </SelectTrigger>
-                      <SelectContent key={`${ingredient.id}-${index}`}>
-                        {sortedIngredients.map((ing, ingIndex) => (
-                          <React.Fragment key={ing.id}>
-                            {ing.name === SEPARATOR_VALUE ? (
-                                <SelectItem value={SEPARATOR_VALUE} >{SEPARATOR_VALUE}</SelectItem>
-                            ) : (
-                                <SelectItem value={ing.name}>
-                                {ing.name}
-                                </SelectItem>
-                            )}
-                            </React.Fragment>
+                      <SelectContent>
+                        {sortedIngredients.map((ing) => (
+                          ing.name === SEPARATOR_VALUE ? (
+                              <SelectItem key={ing.id} value={SEPARATOR_VALUE} >{SEPARATOR_VALUE}</SelectItem>
+                          ) : (
+                              <SelectItem key={ing.id} value={ing.name}>
+                              {ing.name}
+                              </SelectItem>
+                          )
                         ))}
                       </SelectContent>
                     </Select>
