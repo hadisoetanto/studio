@@ -73,13 +73,30 @@ export default function RecipeDetailPage() {
     }
   };
 
-  const getIngredientImage = (ingredientName: string) => {
-    const found = allIngredients.find(i => i.name.toLowerCase() === ingredientName.toLowerCase());
-    // This is a placeholder for future functionality where ingredients might have images.
-    // For now, we return a null. 
-    return null; 
-  };
+  const ingredientGroups = useMemo(() => {
+    if (!product?.ingredients) return [];
+    
+    const groups: RecipeIngredientItem[][] = [];
+    let currentGroup: RecipeIngredientItem[] = [];
 
+    for (const ingredient of product.ingredients) {
+      if (ingredient.name === SEPARATOR_VALUE) {
+        if (currentGroup.length > 0) {
+          groups.push(currentGroup);
+        }
+        groups.push([ingredient]); // The separator itself is a group
+        currentGroup = [];
+      } else {
+        currentGroup.push(ingredient);
+      }
+    }
+
+    if (currentGroup.length > 0) {
+      groups.push(currentGroup);
+    }
+
+    return groups;
+  }, [product?.ingredients]);
 
   if (loading || !product || ingredientsLoading) {
     return (
@@ -101,31 +118,6 @@ export default function RecipeDetailPage() {
     featured,
     yieldPerPortion
   } = product;
-  
-  const ingredientGroups = useMemo(() => {
-    if (!ingredients) return [];
-    
-    const groups: RecipeIngredientItem[][] = [];
-    let currentGroup: RecipeIngredientItem[] = [];
-
-    for (const ingredient of ingredients) {
-      if (ingredient.name === SEPARATOR_VALUE) {
-        if (currentGroup.length > 0) {
-          groups.push(currentGroup);
-        }
-        groups.push([ingredient]); // The separator itself is a group
-        currentGroup = [];
-      } else {
-        currentGroup.push(ingredient);
-      }
-    }
-
-    if (currentGroup.length > 0) {
-      groups.push(currentGroup);
-    }
-
-    return groups;
-  }, [ingredients]);
 
 
   return (
@@ -177,7 +169,9 @@ export default function RecipeDetailPage() {
                   return <Separator key={`sep-${group[0].id}`} className="my-2" />;
                 }
 
-                if (groupIndex === 0 && group.length > 1) {
+                const isFirstGroup = groupIndex === 0 && group.length > 1;
+                
+                if (isFirstGroup) {
                   return (
                     <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
                       {group.map((ing, ingIndex) => (
@@ -195,14 +189,19 @@ export default function RecipeDetailPage() {
                   );
                 }
 
-                return group.map(ing => (
-                  <div key={ing.id} className="flex items-center bg-white p-4 rounded-xl shadow-sm">
-                    <div className="flex-1">
-                      <p className="font-bold">{ing.name}</p>
-                      <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
-                    </div>
+                // Render subsequent groups or single-item groups in individual cards
+                return (
+                  <div key={`group-${groupIndex}`} className="space-y-3">
+                    {group.map(ing => (
+                      <div key={ing.id} className="flex items-center bg-white p-4 rounded-xl shadow-sm">
+                        <div className="flex-1">
+                          <p className="font-bold">{ing.name}</p>
+                          <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ));
+                );
               })}
             </div>
           </div>
