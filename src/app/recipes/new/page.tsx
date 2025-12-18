@@ -496,7 +496,7 @@ export default function NewRecipePage() {
                         <Separator className='flex-grow' />
                       </div>
                     ) : (
-                      <div className="relative w-32 flex-shrink-0">
+                      <div className="relative w-24 flex-shrink-0">
                         <Input
                           type="text"
                           placeholder="Qty"
