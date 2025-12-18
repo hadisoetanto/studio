@@ -219,7 +219,7 @@ export default function EditRecipePage() {
     if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
       return 0;
     }
-    return Math.floor(nettWeight / yieldPerPortion);
+    return Math.ceil(nettWeight / yieldPerPortion);
   }, [nettWeight, yieldPerPortion]);
 
 
