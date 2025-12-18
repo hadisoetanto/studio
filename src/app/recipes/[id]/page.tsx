@@ -311,9 +311,9 @@ export default function RecipeDetailPage() {
 
 
         <div className="grid grid-cols-3 gap-4">
-            <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
-            <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'} g`} />
-            <InfoCard icon={Package} value={`${totalServings} Servings`} />
+            <InfoCard icon={Clock} value={`${cookingTime || 'N/A'}`} label="mins" />
+            <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'}`} label="g" />
+            <InfoCard icon={Package} value={`${totalServings}`} />
         </div>
 
         {ingredientGroups && ingredientGroups.length > 0 && (
@@ -404,11 +404,13 @@ export default function RecipeDetailPage() {
 }
 
 
-function InfoCard({ icon: Icon, value }: { icon: React.ElementType, value: string }) {
+function InfoCard({ icon: Icon, value, label }: { icon: React.ElementType, value: string, label?: string }) {
     return (
         <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-2">
             <Icon className="h-5 w-5 text-gray-400" />
-            <p className="font-bold text-sm">{value}</p>
+            <p className="font-bold text-sm">{value}
+              {label && <span className="font-normal text-gray-500 ml-1">{label}</span>}
+            </p>
         </div>
     );
 }
