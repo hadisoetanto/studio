@@ -128,7 +128,7 @@ export default function EditRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
-  const { uploadFile, isUploading } = useStorage();
+  const { uploadFile } = useStorage();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -174,7 +174,7 @@ export default function EditRecipePage() {
         setName(productToEdit.name);
         setDescription(productToEdit.description || '');
         setCategory(productToEdit.category || '');
-        setRecipeIngredients(productToEdit.ingredients || []);
+        setRecipeIngredients(Array.isArray(productToEdit.ingredients) ? productToEdit.ingredients : []);
         if(Array.isArray(productToEdit.instructions)) {
           setInstructions(productToEdit.instructions);
         } else if (typeof productToEdit.instructions === 'string') {
@@ -256,10 +256,9 @@ export default function EditRecipePage() {
       let imageUrlForDb = product.imageUrl;
 
       if (imageFile) {
-        // If there's a new file, upload it and get the URL
-        imageUrlForDb = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
+        const uploadedUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
+        imageUrlForDb = uploadedUrl;
       } else if (imagePreview === null) {
-        // If image was removed (preview is null) and there's no new file
         imageUrlForDb = '';
       }
       
@@ -269,7 +268,7 @@ export default function EditRecipePage() {
         category,
         ingredients: recipeIngredients,
         instructions: instructions.filter(step => step.trim() !== ''),
-        imageUrl: imageUrlForDb, // Use the determined URL
+        imageUrl: imageUrlForDb,
       };
 
       await updateProduct(product.id, updatedRecipe);
