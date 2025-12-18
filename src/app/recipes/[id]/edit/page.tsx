@@ -578,7 +578,12 @@ export default function EditRecipePage() {
             </div>
             <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
               <p className="text-xs text-muted-foreground">Nett Weight</p>
-              <p className="font-bold text-sm">{nettWeight.toLocaleString('de-DE')}g</p>
+              <Input
+                    type="text"
+                    value={`${nettWeight.toLocaleString('de-DE')}g`}
+                    disabled
+                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
+                />
             </div>
             <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
                 <p className="text-xs text-muted-foreground">Yield (g)</p>
@@ -592,7 +597,12 @@ export default function EditRecipePage() {
             </div>
              <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
                 <p className="text-xs text-muted-foreground">Pcs</p>
-                 <p className="font-bold text-sm">{totalPcs}</p>
+                 <Input
+                    type="text"
+                    value={totalPcs}
+                    disabled
+                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
+                />
             </div>
         </div>
 
