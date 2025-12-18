@@ -566,20 +566,20 @@ export default function EditRecipePage() {
               <p className="text-xs text-muted-foreground">Nett Weight</p>
               <p className="font-bold text-sm">{nettWeight.toLocaleString('de-DE')}g</p>
             </div>
-            <div className="border rounded-md p-2 flex-1 bg-white relative text-center">
+            <div className="border rounded-md p-2 flex-1 bg-white text-center">
                 <p className="text-xs text-muted-foreground">Yield</p>
-                <div className="relative">
+                <div className="relative flex items-center justify-center">
                   <Input 
                       type="number"
                       placeholder="0"
                       value={yieldPerPortion || ''}
                       onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
-                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full pr-4 text-center"
+                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent text-right focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full pr-1"
                   />
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-sm font-bold text-muted-foreground">g</span>
+                  { (yieldPerPortion ?? 0) > 0 && <span className="text-sm font-bold text-muted-foreground">g</span>}
                 </div>
             </div>
-             <div className="border rounded-md p-2 flex-1 bg-white relative text-center">
+             <div className="border rounded-md p-2 flex-1 bg-white text-center">
                 <p className="text-xs text-muted-foreground">Pcs</p>
                  <p className="font-bold text-sm">{totalPcs}</p>
             </div>
