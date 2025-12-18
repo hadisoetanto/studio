@@ -229,19 +229,17 @@ function ProductCard({
                 <MoreVertical className="h-5 w-5 text-black" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="bg-black text-white border-black">
+            <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
               <Link href={`/recipes/${product.id}/edit`} passHref>
                 <DropdownMenuItem className="focus:bg-gray-700 focus:text-white">
-                  <Pencil className="mr-2 h-4 w-4" />
-                  <span>Edit</span>
+                  Edit
                 </DropdownMenuItem>
               </Link>
               <DropdownMenuSeparator className="bg-gray-700" />
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white">
-                    <Trash2 className="mr-2 h-4 w-4 text-red-500" />
-                    <span className="text-red-500">Delete</span>
+                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white text-red-500">
+                    Delete
                   </DropdownMenuItem>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -295,19 +293,17 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
             <MoreVertical className="h-5 w-5 text-black" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="bg-black text-white border-black">
+        <DropdownMenuContent align="end" className="bg-black text-white border-black w-32 rounded-lg">
           <Link href={`/recipes/${product.id}/edit`} passHref>
             <DropdownMenuItem className="focus:bg-gray-700 focus:text-white">
-              <Pencil className="mr-2 h-4 w-4" />
-              <span>Edit</span>
+              Edit
             </DropdownMenuItem>
           </Link>
           <DropdownMenuSeparator className="bg-gray-700" />
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white">
-                <Trash2 className="mr-2 h-4 w-4 text-red-500" />
-                <span className="text-red-500">Delete</span>
+              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-gray-700 focus:text-white text-red-500">
+                Delete
               </DropdownMenuItem>
             </AlertDialogTrigger>
             <AlertDialogContent>
