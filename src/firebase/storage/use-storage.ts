@@ -7,7 +7,6 @@ import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 export function useStorage() {
   const { storage } = useFirebase();
   const [error, setError] = useState<Error | null>(null);
-  const [isUploading, setIsUploading] = useState(false);
 
   const uploadFile = async (file: File, path: string): Promise<string> => {
     if (!storage) {
@@ -15,7 +14,6 @@ export function useStorage() {
     }
     
     setError(null);
-    setIsUploading(true);
 
     try {
       const storageRef = ref(storage, path);
@@ -25,10 +23,10 @@ export function useStorage() {
     } catch (e: any) {
       setError(e);
       throw e;
-    } finally {
-      setIsUploading(false);
     }
   };
 
-  return { uploadFile, error, isUploading };
+  return { uploadFile, error };
 }
+
+    

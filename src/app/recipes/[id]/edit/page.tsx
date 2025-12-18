@@ -128,7 +128,7 @@ export default function EditRecipePage() {
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
-  const { uploadFile, isUploading } = useStorage();
+  const { uploadFile } = useStorage();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -139,6 +139,7 @@ export default function EditRecipePage() {
   const [instructions, setInstructions] = useState<string[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -249,24 +250,14 @@ export default function EditRecipePage() {
       return;
     }
     
+    setIsSaving(true);
     try {
       let finalImageUrl = product.imageUrl;
 
       if (imageFile) {
-        try {
-          const uploadedUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
-          finalImageUrl = uploadedUrl;
-        } catch (uploadError) {
-          console.error("Error uploading image:", uploadError);
-          toast({
-            variant: "destructive",
-            title: "Image Upload Failed",
-            description: "Could not upload the image. Please try saving again.",
-          });
-          return; // Stop execution if upload fails
-        }
+        const uploadedUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
+        finalImageUrl = uploadedUrl;
       } else if (imagePreview === null) {
-        // This case handles when the user removes an existing image
         finalImageUrl = '';
       }
 
@@ -294,6 +285,8 @@ export default function EditRecipePage() {
         title: 'Update Failed',
         description: 'Could not update the recipe. Please try again.',
       });
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -677,12 +670,12 @@ export default function EditRecipePage() {
 
       <div className="mt-auto pt-6 flex items-center gap-4">
         <Link href="/recipes" passHref className="flex-1">
-          <Button variant="outline" className="w-full" disabled={isUploading}>
+          <Button variant="outline" className="w-full" disabled={isSaving}>
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isUploading}>
-          {isUploading ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>
