@@ -172,7 +172,7 @@ export default function NewRecipePage() {
     }, 0);
   }, [recipeIngredients]);
   
-  const totalPcs = useMemo(() => {
+  const totalServings = useMemo(() => {
     if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
       return 0;
     }
@@ -520,10 +520,10 @@ export default function NewRecipePage() {
                   />
               </div>
                <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
-                  <p className="text-xs text-muted-foreground">Pcs</p>
+                  <p className="text-xs text-muted-foreground">Servings</p>
                   <Input
                       type="text"
-                      value={totalPcs}
+                      value={totalServings}
                       disabled
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
                   />

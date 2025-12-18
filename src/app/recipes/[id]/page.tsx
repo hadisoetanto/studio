@@ -179,17 +179,17 @@ export default function RecipeDetailPage() {
     return { amount: total, currency };
   }, [ingredients, allIngredients, multiplier]);
 
-  const totalPcs = useMemo(() => {
+  const totalServings = useMemo(() => {
     if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
       return 0;
     }
     return Math.ceil(nettWeight / yieldPerPortion);
   }, [nettWeight, yieldPerPortion]);
   
-  const costPerPc = useMemo(() => {
-    if (totalPcs === 0 || totalCost.amount === 0) return 0;
-    return totalCost.amount / totalPcs;
-  }, [totalCost, totalPcs]);
+  const costPerServing = useMemo(() => {
+    if (totalServings === 0 || totalCost.amount === 0) return 0;
+    return totalCost.amount / totalServings;
+  }, [totalCost, totalServings]);
 
   const ingredientGroups = useMemo(() => {
     if (!ingredients) return [];
@@ -299,9 +299,9 @@ export default function RecipeDetailPage() {
                 <span>
                     {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
                 </span>
-                {costPerPc > 0 && (
+                {costPerServing > 0 && (
                     <span className="text-gray-500 font-normal">
-                        ({totalCost.currency} {costPerPc.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / pc)
+                        ({totalCost.currency} {costPerServing.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / serving)
                     </span>
                 )}
                 </div>
@@ -313,7 +313,7 @@ export default function RecipeDetailPage() {
         <div className="grid grid-cols-3 gap-4">
             <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
             <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'} g`} />
-            <InfoCard icon={Package} value={`${totalPcs} pcs`} />
+            <InfoCard icon={Package} value={`${totalServings} Servings`} />
         </div>
 
         {ingredientGroups && ingredientGroups.length > 0 && (
