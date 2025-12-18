@@ -219,42 +219,42 @@ function ProductCard({
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
         <div className="flex items-center justify-end mt-auto">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8"
-              >
-                <MoreVertical className="h-5 w-5 text-black" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
-              <Link href={`/recipes/${product.id}/edit`} passHref className="p-3">
-                <Pencil className="h-4 w-4 text-white" />
-              </Link>
-              <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
-              <AlertDialog>
+          <AlertDialog>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8"
+                >
+                  <MoreVertical className="h-5 w-5 text-black" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
+                <Link href={`/recipes/${product.id}/edit`} passHref className="p-3">
+                  <Pencil className="h-4 w-4 text-white" />
+                </Link>
+                <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
                 <AlertDialogTrigger asChild>
                   <button className="p-3 text-red-500">
                     <Trash2 className="h-4 w-4 text-red-500" />
                   </button>
                 </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This action cannot be undone. This will permanently delete the recipe.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete the recipe.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
     </Card>
@@ -281,42 +281,42 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
         <h3 className="font-bold text-sm truncate">{product.name}</h3>
         <p className="text-xs text-gray-500 truncate">{product.category}</p>
       </div>
-       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 flex-shrink-0"
-          >
-            <MoreVertical className="h-5 w-5 text-black" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
-          <Link href={`/recipes/${product.id}/edit`} passHref className="p-3">
-            <Pencil className="h-4 w-4 text-white" />
-          </Link>
-          <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
-          <AlertDialog>
+       <AlertDialog>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 flex-shrink-0"
+            >
+              <MoreVertical className="h-5 w-5 text-black" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
+            <Link href={`/recipes/${product.id}/edit`} passHref className="p-3">
+              <Pencil className="h-4 w-4 text-white" />
+            </Link>
+            <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
             <AlertDialogTrigger asChild>
               <button className="p-3 text-red-500">
                 <Trash2 className="h-4 w-4 text-red-500" />
               </button>
             </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  This action cannot be undone. This will permanently delete the recipe.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the recipe.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }
