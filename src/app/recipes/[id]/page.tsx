@@ -35,8 +35,21 @@ export default function RecipeDetailPage() {
     }
   }, [recipeId, products, router]);
 
+  const {
+    name,
+    imageUrl,
+    description,
+    cookingTime,
+    difficulty,
+    servings,
+    ingredients,
+    instructions,
+    featured,
+    yieldPerPortion
+  } = product || {};
+
   const nettWeight = useMemo(() => {
-    if (!product?.ingredients) return 0;
+    if (!ingredients) return 0;
 
     const convertToGrams = (quantity: string, unit: string): number => {
         const numericQuantity = parseFloat(quantity);
@@ -52,26 +65,26 @@ export default function RecipeDetailPage() {
         }
     };
 
-    return product.ingredients.reduce((total, ingredient) => {
+    return ingredients.reduce((total, ingredient) => {
         if (ingredient.name === SEPARATOR_VALUE) return total;
         return total + convertToGrams(ingredient.quantity, ingredient.unit);
     }, 0);
-  }, [product?.ingredients]);
+  }, [ingredients]);
 
   const totalPcs = useMemo(() => {
-    if (!nettWeight || !product?.yieldPerPortion || product.yieldPerPortion <= 0) {
+    if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
       return 0;
     }
-    return Math.ceil(nettWeight / product.yieldPerPortion);
-  }, [nettWeight, product?.yieldPerPortion]);
+    return Math.ceil(nettWeight / yieldPerPortion);
+  }, [nettWeight, yieldPerPortion]);
 
   const ingredientGroups = useMemo(() => {
-    if (!product?.ingredients) return [];
+    if (!ingredients) return [];
     
     const groups: RecipeIngredientItem[][] = [];
     let currentGroup: RecipeIngredientItem[] = [];
 
-    for (const ingredient of product.ingredients) {
+    for (const ingredient of ingredients) {
       if (ingredient.name === SEPARATOR_VALUE) {
         if (currentGroup.length > 0) {
           groups.push(currentGroup);
@@ -87,7 +100,7 @@ export default function RecipeDetailPage() {
     }
 
     return groups;
-  }, [product?.ingredients]);
+  }, [ingredients]);
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -105,27 +118,13 @@ export default function RecipeDetailPage() {
     );
   }
 
-  const {
-    name,
-    imageUrl,
-    description,
-    cookingTime,
-    difficulty,
-    servings,
-    ingredients,
-    instructions,
-    featured,
-    yieldPerPortion
-  } = product;
-
-
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <div className="w-full h-[45vh] relative">
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt={name}
+            alt={name!}
             fill
             className="object-cover"
           />
@@ -168,11 +167,9 @@ export default function RecipeDetailPage() {
                     <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
                       {group.map((ing, ingIndex) => (
                         <React.Fragment key={ing.id}>
-                          <div className="flex items-center">
-                            <div className="flex-1">
-                              <p className="font-bold">{ing.name}</p>
-                              <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
-                            </div>
+                          <div className="flex items-center justify-between">
+                            <p className="font-bold">{ing.name}</p>
+                            <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
                           </div>
                           {ingIndex < group.length - 1 && <Separator />}
                         </React.Fragment>
