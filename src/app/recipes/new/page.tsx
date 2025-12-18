@@ -480,7 +480,7 @@ export default function NewRecipePage() {
               <p className="font-bold text-sm">{nettWeight.toLocaleString('de-DE')}g</p>
             </div>
             <div className="border rounded-md p-2 flex-1 bg-white text-center">
-                <p className="text-xs text-muted-foreground">Yield</p>
+                <p className="text-xs text-muted-foreground">Yield (g)</p>
                 <Input
                   type="number"
                   placeholder="0"
