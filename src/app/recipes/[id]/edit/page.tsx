@@ -250,11 +250,12 @@ export default function EditRecipePage() {
     }
     
     try {
-      let imageUrl = product.imageUrl;
+      let finalImageUrl = product.imageUrl;
 
       if (imageFile) {
         try {
-          imageUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
+          const uploadedUrl = await uploadFile(imageFile, `recipes/${product.id}/${imageFile.name}`);
+          finalImageUrl = uploadedUrl;
         } catch (uploadError) {
           console.error("Error uploading image:", uploadError);
           toast({
@@ -262,10 +263,11 @@ export default function EditRecipePage() {
             title: "Image Upload Failed",
             description: "Could not upload the image. Please try saving again.",
           });
-          return;
+          return; // Stop execution if upload fails
         }
       } else if (imagePreview === null) {
-        imageUrl = '';
+        // This case handles when the user removes an existing image
+        finalImageUrl = '';
       }
 
       const updatedRecipe: Partial<Product> = {
@@ -274,10 +276,10 @@ export default function EditRecipePage() {
         category,
         ingredients: recipeIngredients,
         instructions: instructions.filter(step => step.trim() !== ''),
-        imageUrl,
+        imageUrl: finalImageUrl,
       };
 
-      updateProduct(product.id, updatedRecipe);
+      await updateProduct(product.id, updatedRecipe);
 
       toast({
         title: 'Recipe Updated',
