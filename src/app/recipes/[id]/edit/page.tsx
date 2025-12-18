@@ -389,7 +389,7 @@ export default function EditRecipePage() {
               <Trash2 className="h-5 w-5" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent>
+          <AlertDialogContent variant="destructive">
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -400,7 +400,6 @@ export default function EditRecipePage() {
               <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
-                variant="destructive"
               >
                 Delete
               </AlertDialogAction>

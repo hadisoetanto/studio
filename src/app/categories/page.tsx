@@ -225,7 +225,7 @@ export default function CategoriesPage() {
                         <Trash2 className="h-5 w-5 text-red-500" />
                         </Button>
                     </AlertDialogTrigger>
-                    <AlertDialogContent>
+                    <AlertDialogContent variant="destructive">
                         <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                         <AlertDialogDescription>
@@ -234,7 +234,7 @@ export default function CategoriesPage() {
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDelete(category)} variant="destructive">Delete</AlertDialogAction>
+                        <AlertDialogAction onClick={() => handleDelete(category)}>Delete</AlertDialogAction>
                         </AlertDialogFooter>
                     </AlertDialogContent>
                     </AlertDialog>
