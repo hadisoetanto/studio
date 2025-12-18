@@ -547,6 +547,11 @@ export default function EditRecipePage() {
           </Dialog>
         </div>
 
+        <div className="rounded-md bg-white p-4">
+          <p className="text-sm text-gray-500">Nett Weight</p>
+          <p className="font-bold">{nettWeight.toLocaleString('de-DE')}g</p>
+        </div>
+
         <div className="space-y-2">
           <Label>Ingredients</Label>
           <DndContext 
@@ -620,9 +625,6 @@ export default function EditRecipePage() {
               </div>
             </SortableContext>
           </DndContext>
-          <div className="flex justify-end items-center text-sm font-medium pr-14">
-            Nett Weight: {nettWeight.toLocaleString('de-DE')}g
-          </div>
           <Button variant="outline" onClick={handleAddIngredient} className="w-full">
             <Plus className="h-4 w-4 mr-2" />
             Add Ingredient
