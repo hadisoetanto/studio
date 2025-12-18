@@ -137,7 +137,7 @@ export default function EditRecipePage() {
   const [instructions, setInstructions] = useState<string[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
-  const [yieldQuantity, setYieldQuantity] = useState<number | undefined>();
+  const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
   const [yieldUnit, setYieldUnit] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -182,7 +182,7 @@ export default function EditRecipePage() {
           setInstructions([]);
         }
         setImagePreview(productToEdit.imageUrl || null);
-        setYieldQuantity(productToEdit.yieldQuantity);
+        setYieldPerPortion(productToEdit.yieldPerPortion);
         setYieldUnit(productToEdit.yieldUnit || '');
       } else {
         toast({
@@ -214,6 +214,13 @@ export default function EditRecipePage() {
         return total + convertToGrams(ingredient.quantity, ingredient.unit);
     }, 0);
   }, [recipeIngredients]);
+
+  const totalPcs = useMemo(() => {
+    if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
+      return 0;
+    }
+    return Math.floor(nettWeight / yieldPerPortion);
+  }, [nettWeight, yieldPerPortion]);
 
 
   function handleIngredientsDragEnd(event: DragEndEvent) {
@@ -282,7 +289,7 @@ export default function EditRecipePage() {
         ingredients: recipeIngredients,
         instructions: instructions.filter(step => step.trim() !== ''),
         imageUrl: imagePreview || '',
-        yieldQuantity: yieldQuantity,
+        yieldPerPortion: yieldPerPortion,
         yieldUnit: yieldUnit,
       };
 
@@ -559,24 +566,20 @@ export default function EditRecipePage() {
               <p className="text-xs text-muted-foreground">Nett Weight</p>
               <p className="font-bold text-sm">{nettWeight.toLocaleString('de-DE')}g</p>
             </div>
-            <div className="border rounded-md p-2 flex-1 bg-white">
+            <div className="border rounded-md p-2 flex-1 bg-white relative">
                 <p className="text-xs text-muted-foreground">Yield</p>
-                <div className="flex items-center gap-2">
-                    <Input 
-                        type="number"
-                        placeholder="Qty"
-                        value={yieldQuantity || ''}
-                        onChange={(e) => setYieldQuantity(parseInt(e.target.value) || undefined)}
-                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-1/2"
-                    />
-                    <Input 
-                        type="text"
-                        placeholder="Unit"
-                        value={yieldUnit}
-                        onChange={(e) => setYieldUnit(e.target.value)}
-                         className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 w-1/2"
-                    />
-                </div>
+                <Input 
+                    type="number"
+                    placeholder="0"
+                    value={yieldPerPortion || ''}
+                    onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
+                    className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full pr-4"
+                />
+                <span className="absolute right-2 top-1/2 -translate-y-1/2 text-sm font-bold text-muted-foreground">g</span>
+            </div>
+             <div className="border rounded-md p-2 flex-1 bg-white relative">
+                <p className="text-xs text-muted-foreground">Pcs</p>
+                 <p className="font-bold text-sm">{totalPcs}</p>
             </div>
         </div>
 

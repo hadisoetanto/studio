@@ -18,7 +18,7 @@ export type Product = {
   description?: string;
   ingredients?: RecipeIngredientItem[];
   instructions?: string[];
-  yieldQuantity?: number;
+  yieldPerPortion?: number;
   yieldUnit?: string;
 };
 
