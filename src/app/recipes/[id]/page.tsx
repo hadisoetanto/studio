@@ -64,14 +64,6 @@ export default function RecipeDetailPage() {
     }
     return Math.ceil(nettWeight / product.yieldPerPortion);
   }, [nettWeight, product?.yieldPerPortion]);
-  
-  const handleFavoriteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if(product) {
-      toggleFavorite(product.id);
-    }
-  };
 
   const ingredientGroups = useMemo(() => {
     if (!product?.ingredients) return [];
@@ -84,7 +76,6 @@ export default function RecipeDetailPage() {
         if (currentGroup.length > 0) {
           groups.push(currentGroup);
         }
-        groups.push([ingredient]); // The separator itself is a group
         currentGroup = [];
       } else {
         currentGroup.push(ingredient);
@@ -98,6 +89,14 @@ export default function RecipeDetailPage() {
     return groups;
   }, [product?.ingredients]);
   
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if(product) {
+      toggleFavorite(product.id);
+    }
+  };
+
   if (loading || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
@@ -164,12 +163,6 @@ export default function RecipeDetailPage() {
             <h3 className="font-serif text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
             <div className="space-y-3">
               {ingredientGroups.map((group, groupIndex) => {
-                const isSeparatorGroup = group.length === 1 && group[0].name === SEPARATOR_VALUE;
-                
-                if (isSeparatorGroup) {
-                  return <Separator key={`sep-${group[0].id || groupIndex}`} className="my-2" />;
-                }
-
                 if (group.length > 0) {
                   return (
                     <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
