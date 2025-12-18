@@ -124,8 +124,6 @@ export default function NewRecipePage() {
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
   const [yieldUnit, setYieldUnit] = useState('');
   const [cookingTime, setCookingTime] = useState<number | undefined>();
-  const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>();
-  const [servings, setServings] = useState<number | undefined>();
 
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -248,11 +246,9 @@ export default function NewRecipePage() {
         source: 'User',
         imageHint: capitalizeWords(name),
         imageUrl: imagePreview || '',
-        yieldPerPortion: yieldPerPortion,
-        yieldUnit: yieldUnit,
-        cookingTime: cookingTime,
-        difficulty: difficulty,
-        servings: servings,
+        yieldPerPortion: yieldPerPortion ?? null,
+        yieldUnit: yieldUnit ?? null,
+        cookingTime: cookingTime ?? null,
       };
 
       await addProduct(newRecipeData);
@@ -534,33 +530,6 @@ export default function NewRecipePage() {
               </div>
           </div>
         </div>
-
-        <div className="space-y-2">
-          <Label>Difficulty</Label>
-          <Select value={difficulty} onValueChange={(value) => setDifficulty(value as 'Easy' | 'Medium' | 'Hard')}>
-            <SelectTrigger className="bg-white">
-              <SelectValue placeholder="Select difficulty" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Easy">Easy</SelectItem>
-              <SelectItem value="Medium">Medium</SelectItem>
-              <SelectItem value="Hard">Hard</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="space-y-2">
-          <Label>Servings</Label>
-          <Input
-            type="number"
-            placeholder="e.g. 4"
-            value={servings || ''}
-            onFocus={(e) => e.target.value === '0' && setServings(undefined)}
-            onChange={(e) => setServings(parseInt(e.target.value) || undefined)}
-            className="bg-white"
-          />
-        </div>
-
 
         <div className="space-y-2">
           <Label>Ingredients</Label>

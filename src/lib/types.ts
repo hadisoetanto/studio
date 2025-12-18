@@ -21,8 +21,6 @@ export type Product = {
   yieldPerPortion?: number | null;
   yieldUnit?: string | null;
   cookingTime?: number | null;
-  difficulty?: 'Easy' | 'Medium' | 'Hard' | null;
-  servings?: number | null;
   cost?: number;
 };
 

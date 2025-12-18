@@ -60,8 +60,6 @@ export default function RecipeDetailPage() {
     imageUrl,
     description,
     cookingTime,
-    difficulty,
-    servings,
     ingredients,
     instructions,
     featured,

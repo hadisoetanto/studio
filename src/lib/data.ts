@@ -21,8 +21,6 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     featured: false,
     category: 'Dessert',
     cookingTime: 15,
-    difficulty: 'Medium',
-    servings: 2,
     ingredients: [],
     instructions: [
         'Preheat oven to 200°C (400°F).',
@@ -40,8 +38,6 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     featured: false,
     category: 'Dessert',
     cookingTime: 60,
-    difficulty: 'Medium',
-    servings: 8,
     ingredients: [],
     instructions: [
         'Mix graham cracker crumbs and melted butter. Press into a springform pan.',
@@ -60,8 +56,6 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     featured: true,
     category: 'Main Course',
     cookingTime: 10,
-    difficulty: 'Easy',
-    servings: 2,
     ingredients: [],
     instructions: [
         'Preheat grill to medium-high.',
@@ -79,8 +73,6 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     featured: true,
     category: 'Main Course',
     cookingTime: 20,
-    difficulty: 'Medium',
-    servings: 4,
     ingredients: [],
     instructions: [
         'Cook spaghetti according to package directions.',
@@ -98,8 +90,6 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     featured: false,
     category: 'Dessert',
     cookingTime: 20,
-    difficulty: 'Easy',
-    servings: 6,
     ingredients: [],
     instructions: [
         'Whisk egg yolks and sugar. Fold in mascarpone.',
@@ -118,8 +108,6 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
     featured: false,
     category: 'Dessert',
     cookingTime: 15,
-    difficulty: 'Easy',
-    servings: 4,
     ingredients: [],
     instructions: [
         'In a large bowl, whisk together flour, sugar, baking powder, and salt.',
