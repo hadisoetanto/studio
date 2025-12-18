@@ -23,6 +23,17 @@ export default function RecipeDetailPage() {
   const { products, loading, toggleFavorite } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const [product, setProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    if (typeof recipeId === 'string' && products.length > 0) {
+      const foundProduct = products.find(p => p.id === recipeId);
+      if (foundProduct) {
+        setProduct(foundProduct);
+      } else {
+        router.push('/recipes');
+      }
+    }
+  }, [recipeId, products, router]);
   
   const {
     name,
@@ -91,17 +102,6 @@ export default function RecipeDetailPage() {
     return groups;
   }, [ingredients]);
   
-  useEffect(() => {
-    if (typeof recipeId === 'string' && products.length > 0) {
-      const foundProduct = products.find(p => p.id === recipeId);
-      if (foundProduct) {
-        setProduct(foundProduct);
-      } else {
-        router.push('/recipes');
-      }
-    }
-  }, [recipeId, products, router]);
-
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -147,7 +147,7 @@ export default function RecipeDetailPage() {
       
       <div className="flex-1 bg-background -mt-8 rounded-t-3xl pt-12 px-6 pb-6 space-y-6">
         <div className="space-y-2">
-          <h2 className="text-3xl font-bold">{name}</h2>
+          <h2 className="text-3xl font-bold font-serif">{name}</h2>
           {description && <p className="text-gray-500">{description}</p>}
         </div>
 
@@ -161,25 +161,19 @@ export default function RecipeDetailPage() {
           <div className="space-y-4">
             <h3 className="text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
             <div className="space-y-3">
-              {ingredientGroups.map((group, groupIndex) => {
-                if (group.length > 0) {
-                  return (
-                    <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
-                      {group.map((ing, ingIndex) => (
-                        <React.Fragment key={ing.id}>
-                          <div className="flex items-center justify-between">
-                            <p className="font-semibold">{ing.name}</p>
-                            <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
-                          </div>
-                          {ingIndex < group.length - 1 && <Separator />}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  );
-                }
-                
-                return null;
-              })}
+              {ingredientGroups.map((group, groupIndex) => (
+                <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
+                  {group.map((ing, ingIndex) => (
+                    <React.Fragment key={ing.id}>
+                      <div className="flex items-center justify-between">
+                        <p className="font-semibold">{ing.name}</p>
+                        <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
+                      </div>
+                      {ingIndex < group.length - 1 && <Separator />}
+                    </React.Fragment>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         )}
