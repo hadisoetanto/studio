@@ -12,11 +12,10 @@ import {
   CarouselItem,
 } from '@/components/ui/carousel';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -40,7 +39,6 @@ import { useDataSeeder } from '@/hooks/use-data-seeder';
 import { Separator } from '@/components/ui/separator';
 import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
-import { DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 
 export default function Home() {
   const { products, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
@@ -182,136 +180,64 @@ function ProductCard({
     e.stopPropagation();
     onToggleFavorite(product.id);
   };
-  
-  const handleDeleteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDeleteAlertOpen(true);
-  };
 
   return (
-    <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
-      <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative flex items-center justify-center">
-        {product.imageUrl ? (
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
-            fill
-            className="object-cover rounded-xl"
-            data-ai-hint={product.imageHint}
-          />
-        ) : (
-          <Camera className="h-10 w-10 text-gray-300" />
-        )}
-        <Button
-          variant="ghost"
-          size="icon"
-          className={cn(
-            'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors',
-            product.featured ? 'bg-red-500' : 'bg-white'
+    <>
+      <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
+        <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative flex items-center justify-center">
+          {product.imageUrl ? (
+            <Image
+              src={product.imageUrl}
+              alt={product.name}
+              fill
+              className="object-cover rounded-xl"
+              data-ai-hint={product.imageHint}
+            />
+          ) : (
+            <Camera className="h-10 w-10 text-gray-300" />
           )}
-          onClick={handleFavoriteClick}
-        >
-          <Heart
-            className={cn(
-              'h-4 w-4',
-              product.featured ? 'fill-white text-white' : 'text-gray-400'
-            )}
-          />
-        </Button>
-      </div>
-      <div className="flex-grow flex flex-col h-20">
-        <div className="h-14">
-          <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
-          <p className="text-xs text-gray-500 truncate">{product.category}</p>
-        </div>
-        <div className="flex items-center justify-end mt-auto">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8"
-              >
-                <MoreVertical className="h-5 w-5 text-black" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center p-0">
-              <DropdownMenuItem asChild className="p-0">
-                <Link href={`/recipes/${product.id}/edit`} className="p-3">
-                  <Pencil className="h-4 w-4 text-white" />
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
-              <DropdownMenuItem onSelect={() => setIsDeleteAlertOpen(true)} className="p-3">
-                <Trash2 className="h-4 w-4 text-red-500" />
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  This action cannot be undone. This will permanently delete the recipe.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete: (product: Product) => void; }) {
-  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
-
-  return (
-    <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
-      <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
-        {product.imageUrl ? (
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
-            fill
-            className="object-cover rounded-xl"
-            data-ai-hint={product.imageHint}
-          />
-        ) : (
-          <Camera className="h-10 w-10 text-gray-300" />
-        )}
-      </div>
-      <div className="flex-grow h-[4.5rem]">
-        <h3 className="font-bold text-sm truncate">{product.name}</h3>
-        <p className="text-xs text-gray-500 truncate">{product.category}</p>
-      </div>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 flex-shrink-0"
+            className={cn(
+              'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors',
+              product.featured ? 'bg-red-500' : 'bg-white'
+            )}
+            onClick={handleFavoriteClick}
           >
-            <MoreVertical className="h-5 w-5 text-black" />
+            <Heart
+              className={cn(
+                'h-4 w-4',
+                product.featured ? 'fill-white text-white' : 'text-gray-400'
+              )}
+            />
           </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center p-0">
-          <DropdownMenuItem asChild className="p-0">
-            <Link href={`/recipes/${product.id}/edit`} className="p-3">
-              <Pencil className="h-4 w-4 text-white" />
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
-          <DropdownMenuItem onSelect={() => setIsDeleteAlertOpen(true)} className="p-3">
-             <Trash2 className="h-4 w-4 text-red-500" />
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </div>
+        <div className="flex-grow flex flex-col h-20">
+          <div className="h-14">
+            <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
+            <p className="text-xs text-gray-500 truncate">{product.category}</p>
+          </div>
+          <div className="flex items-center justify-end mt-auto">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-8 w-8">
+                  <MoreVertical className="h-5 w-5 text-black" />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
+                <Link href={`/recipes/${product.id}/edit`} className="p-3">
+                  <Pencil className="h-4 w-4 text-white" />
+                </Link>
+                <Separator orientation="vertical" className="bg-gray-700 h-6" />
+                <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
+                  <Trash2 className="h-4 w-4 text-red-500" />
+                </Button>
+              </PopoverContent>
+            </Popover>
+          </div>
+        </div>
+      </Card>
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -326,6 +252,64 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
+    </>
+  );
+}
+
+function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete: (product: Product) => void; }) {
+  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+
+  return (
+    <>
+      <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
+        <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
+          {product.imageUrl ? (
+            <Image
+              src={product.imageUrl}
+              alt={product.name}
+              fill
+              className="object-cover rounded-xl"
+              data-ai-hint={product.imageHint}
+            />
+          ) : (
+            <Camera className="h-10 w-10 text-gray-300" />
+          )}
+        </div>
+        <div className="flex-grow h-[4.5rem]">
+          <h3 className="font-bold text-sm truncate">{product.name}</h3>
+          <p className="text-xs text-gray-500 truncate">{product.category}</p>
+        </div>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+              <MoreVertical className="h-5 w-5 text-black" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
+            <Link href={`/recipes/${product.id}/edit`} className="p-3">
+              <Pencil className="h-4 w-4 text-white" />
+            </Link>
+            <Separator orientation="vertical" className="bg-gray-700 h-6" />
+            <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
+              <Trash2 className="h-4 w-4 text-red-500" />
+            </Button>
+          </PopoverContent>
+        </Popover>
+      </Card>
+      <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the recipe.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => onDelete(product)}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
