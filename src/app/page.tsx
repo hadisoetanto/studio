@@ -230,17 +230,15 @@ function ProductCard({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
-              <Link href={`/recipes/${product.id}/edit`} passHref>
-                <DropdownMenuItem>
-                  <Pencil className="h-4 w-4 text-white" />
-                </DropdownMenuItem>
+              <Link href={`/recipes/${product.id}/edit`} passHref className="p-3">
+                <Pencil className="h-4 w-4 text-white" />
               </Link>
               <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
+                  <button className="p-3 text-red-500">
                     <Trash2 className="h-4 w-4 text-red-500" />
-                  </DropdownMenuItem>
+                  </button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
@@ -294,17 +292,15 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
-          <Link href={`/recipes/${product.id}/edit`} passHref>
-            <DropdownMenuItem>
-              <Pencil className="h-4 w-4 text-white" />
-            </DropdownMenuItem>
+          <Link href={`/recipes/${product.id}/edit`} passHref className="p-3">
+            <Pencil className="h-4 w-4 text-white" />
           </Link>
           <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-500">
+              <button className="p-3 text-red-500">
                 <Trash2 className="h-4 w-4 text-red-500" />
-              </DropdownMenuItem>
+              </button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
