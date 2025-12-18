@@ -75,7 +75,7 @@ function SortableIngredientItem({ ingredient, index, onIngredientChange, onRemov
 
     return (
         <div ref={setNodeRef} style={style} className="flex items-center space-x-2">
-            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab">
+            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab touch-none">
                 <GripVertical className="h-5 w-5 text-gray-400" />
             </Button>
             {children}
@@ -100,7 +100,7 @@ function SortableInstructionItem({ step, index, onInstructionChange, onRemoveIns
 
     return (
         <div ref={setNodeRef} style={style} className="flex items-start space-x-2">
-            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab mt-1">
+            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab mt-1 touch-none">
                 <GripVertical className="h-5 w-5 text-gray-400" />
             </Button>
             {children}
@@ -132,8 +132,20 @@ export default function NewRecipePage() {
   const [errors, setErrors] = useState<{ name?: boolean }>({});
   
   const sensors = useSensors(
-    useSensor(PointerSensor),
-    useSensor(TouchSensor),
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        // Drag is activated after a 100ms delay and 5px of movement
+        delay: 100,
+        tolerance: 5,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        // Drag is activated after a 100ms delay and 5px of movement
+        delay: 100,
+        tolerance: 5,
+      },
+    }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     })
