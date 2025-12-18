@@ -23,6 +23,7 @@ export default function RecipeDetailPage() {
   const { products, loading, toggleFavorite } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const [product, setProduct] = useState<Product | null>(null);
+  const [multiplier, setMultiplier] = useState(1);
 
   useEffect(() => {
     if (typeof recipeId === 'string' && products.length > 0) {
@@ -75,8 +76,9 @@ export default function RecipeDetailPage() {
     if (!nettWeight || !yieldPerPortion || yieldPerPortion <= 0) {
       return 0;
     }
-    return Math.ceil(nettWeight / yieldPerPortion);
-  }, [nettWeight, yieldPerPortion]);
+    const calculatedPcs = Math.ceil(nettWeight / yieldPerPortion);
+    return calculatedPcs * multiplier;
+  }, [nettWeight, yieldPerPortion, multiplier]);
 
   const ingredientGroups = useMemo(() => {
     if (!ingredients) return [];
@@ -109,6 +111,17 @@ export default function RecipeDetailPage() {
       toggleFavorite(product.id);
     }
   };
+
+  const multipliedYield = useMemo(() => {
+    return (yieldPerPortion || 0) * multiplier;
+  }, [yieldPerPortion, multiplier]);
+
+  const multipliedIngredients = (quantity: string) => {
+    const numericQuantity = parseFloat(quantity);
+    if (isNaN(numericQuantity)) return quantity;
+    return (numericQuantity * multiplier).toString();
+  };
+
 
   if (loading || !product || ingredientsLoading) {
     return (
@@ -153,13 +166,32 @@ export default function RecipeDetailPage() {
 
         <div className="grid grid-cols-3 gap-4">
             <InfoCard icon={Clock} value={`${cookingTime || 'N/A'} mins`} />
-            <InfoCard icon={Package} value={`${yieldPerPortion || 'N/A'} g`} />
+            <InfoCard icon={Package} value={`${multipliedYield || 'N/A'} g`} />
             <InfoCard icon={Cookie} value={`${totalPcs || 'N/A'} pcs`} />
         </div>
 
         {ingredientGroups && ingredientGroups.length > 0 && (
           <div className="space-y-4">
-            <h3 className="text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
+            <div className="flex justify-between items-center">
+              <h3 className="text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
+              <div className="flex items-center border border-gray-200 rounded-md p-0.5 bg-gray-100">
+                {[1, 2, 3, 4].map((m) => (
+                  <Button
+                    key={m}
+                    size="sm"
+                    className={cn(
+                      "h-7 w-10 text-xs",
+                      multiplier === m
+                        ? "bg-white text-black shadow-sm"
+                        : "bg-transparent text-gray-500"
+                    )}
+                    onClick={() => setMultiplier(m)}
+                  >
+                    {m}x
+                  </Button>
+                ))}
+              </div>
+            </div>
             <div className="space-y-3">
               {ingredientGroups.map((group, groupIndex) => (
                 <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
@@ -167,7 +199,7 @@ export default function RecipeDetailPage() {
                     <React.Fragment key={ing.id}>
                       <div className="flex items-center justify-between">
                         <p className="font-semibold">{ing.name}</p>
-                        <p className="text-sm text-gray-400">{ing.quantity} {ing.unit}</p>
+                        <p className="text-sm text-gray-400">{multipliedIngredients(ing.quantity)} {ing.unit}</p>
                       </div>
                       {ingIndex < group.length - 1 && <Separator />}
                     </React.Fragment>
