@@ -345,6 +345,12 @@ export default function NewRecipePage() {
     return categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
   }, [categories]);
 
+  const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+    if (e.target.value === '0') {
+      e.target.value = '';
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
       <header className="flex items-center justify-between">
@@ -485,6 +491,7 @@ export default function NewRecipePage() {
                         type="number"
                         placeholder="0"
                         value={cookingTime || ''}
+                        onFocus={handleFocus}
                         onChange={(e) => setCookingTime(parseInt(e.target.value) || undefined)}
                         className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                     />
@@ -506,6 +513,7 @@ export default function NewRecipePage() {
                       type="number"
                       placeholder="0"
                       value={yieldPerPortion || ''}
+                      onFocus={handleFocus}
                       onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                     />
