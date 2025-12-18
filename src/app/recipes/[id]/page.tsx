@@ -23,18 +23,7 @@ export default function RecipeDetailPage() {
   const { products, loading, toggleFavorite } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const [product, setProduct] = useState<Product | null>(null);
-
-  useEffect(() => {
-    if (typeof recipeId === 'string' && products.length > 0) {
-      const foundProduct = products.find(p => p.id === recipeId);
-      if (foundProduct) {
-        setProduct(foundProduct);
-      } else {
-        router.push('/recipes');
-      }
-    }
-  }, [recipeId, products, router]);
-
+  
   const {
     name,
     imageUrl,
@@ -102,6 +91,17 @@ export default function RecipeDetailPage() {
     return groups;
   }, [ingredients]);
   
+  useEffect(() => {
+    if (typeof recipeId === 'string' && products.length > 0) {
+      const foundProduct = products.find(p => p.id === recipeId);
+      if (foundProduct) {
+        setProduct(foundProduct);
+      } else {
+        router.push('/recipes');
+      }
+    }
+  }, [recipeId, products, router]);
+
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -215,7 +215,7 @@ export default function RecipeDetailPage() {
 function InfoCard({ icon: Icon, value }: { icon: React.ElementType, value: string }) {
     return (
         <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-2">
-            <Icon className="h-6 w-6 text-gray-400" />
+            <Icon className="h-5 w-5 text-gray-400" />
             <p className="font-bold text-sm">{value}</p>
         </div>
     );
