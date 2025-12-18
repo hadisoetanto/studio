@@ -91,7 +91,7 @@ export default function EditRecipePage() {
           // Handle old string format, split by newline
           setInstructions(productToEdit.instructions.split('\n').filter(s => s.trim() !== ''));
         } else {
-          setInstructions(['']);
+          setInstructions([]);
         }
         setImagePreview(productToEdit.imageUrl || null);
       } else {
@@ -250,12 +250,8 @@ export default function EditRecipePage() {
   };
 
   const handleRemoveInstruction = (index: number) => {
-    if (instructions.length > 1) {
-      const newInstructions = instructions.filter((_, i) => i !== index);
-      setInstructions(newInstructions);
-    } else {
-      setInstructions(['']);
-    }
+    const newInstructions = instructions.filter((_, i) => i !== index);
+    setInstructions(newInstructions);
   };
 
   const sortedIngredients = useMemo(() => {
@@ -431,46 +427,48 @@ export default function EditRecipePage() {
 
         <div className="space-y-4">
           <Label>Ingredients</Label>
-          {recipeIngredients.map((ingredient, index) => (
-            <div key={ingredient.id} className="flex items-center space-x-2">
-              <Select
-                value={ingredient.name}
-                onValueChange={(value) => handleIngredientChange(index, 'name', value)}
-              >
-                <SelectTrigger className="bg-white">
-                  <SelectValue placeholder="Select Ingredient" />
-                </SelectTrigger>
-                <SelectContent key={`${ingredient.id}-${index}`}>
-                  {sortedIngredients.map((ing) => (
-                    <SelectItem key={ing.id} value={ing.name}>
-                      {ing.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <div className="relative w-32 flex-shrink-0">
-                <Input
-                  type="text"
-                  placeholder="Qty"
-                  value={ingredient.quantity}
-                  onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
-                  className="bg-white pr-12 no-spinner text-right"
-                />
-                {ingredient.unit && (
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
-                    {ingredient.unit}
-                  </span>
-                )}
+          <div className="space-y-2">
+            {recipeIngredients.map((ingredient, index) => (
+              <div key={ingredient.id} className="flex items-center space-x-2">
+                <Select
+                  value={ingredient.name}
+                  onValueChange={(value) => handleIngredientChange(index, 'name', value)}
+                >
+                  <SelectTrigger className="bg-white">
+                    <SelectValue placeholder="Select Ingredient" />
+                  </SelectTrigger>
+                  <SelectContent key={`${ingredient.id}-${index}`}>
+                    {sortedIngredients.map((ing) => (
+                      <SelectItem key={ing.id} value={ing.name}>
+                        {ing.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <div className="relative w-32 flex-shrink-0">
+                  <Input
+                    type="text"
+                    placeholder="Qty"
+                    value={ingredient.quantity}
+                    onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value.replace(/[^0-9]/g, ''))}
+                    className="bg-white pr-12 no-spinner text-right"
+                  />
+                  {ingredient.unit && (
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none">
+                      {ingredient.unit}
+                    </span>
+                  )}
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => handleRemoveIngredient(index)}
+                >
+                  <Trash2 className="h-4 w-4 text-red-500" />
+                </Button>
               </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => handleRemoveIngredient(index)}
-              >
-                <Trash2 className="h-4 w-4 text-red-500" />
-              </Button>
-            </div>
-          ))}
+            ))}
+          </div>
           <Button variant="outline" onClick={handleAddIngredient} className="w-full">
             <Plus className="h-4 w-4 mr-2" />
             Add Ingredient
@@ -480,24 +478,28 @@ export default function EditRecipePage() {
 
         <div className="space-y-4">
           <Label>Step-by-step Instructions</Label>
-          {instructions.map((step, index) => (
-            <div key={index} className="flex items-center space-x-2">
-              <span className="font-semibold text-gray-500">{index + 1}.</span>
-              <Input
-                placeholder={`Step ${index + 1}`}
-                value={step}
-                onChange={(e) => handleInstructionChange(index, e.target.value)}
-                className="bg-white flex-grow"
-              />
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => handleRemoveInstruction(index)}
-              >
-                <Trash2 className="h-4 w-4 text-red-500" />
-              </Button>
-            </div>
-          ))}
+          <div className="space-y-2">
+            {instructions.map((step, index) => (
+              <div key={index} className="flex items-start space-x-2">
+                <span className="font-semibold text-gray-500 pt-2">{index + 1}.</span>
+                <Textarea
+                  placeholder={`Step ${index + 1}`}
+                  value={step}
+                  onChange={(e) => handleInstructionChange(index, e.target.value)}
+                  className="bg-white flex-grow no-scrollbar"
+                  rows={1}
+                />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => handleRemoveInstruction(index)}
+                  className="mt-1"
+                >
+                  <Trash2 className="h-4 w-4 text-red-500" />
+                </Button>
+              </div>
+            ))}
+          </div>
           <Button variant="outline" onClick={handleAddInstruction} className="w-full">
             <Plus className="h-4 w-4 mr-2" />
             Add Step
