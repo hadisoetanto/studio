@@ -26,7 +26,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
@@ -176,10 +175,18 @@ function ProductCard({
   onToggleFavorite: (id: string) => void;
   onDelete: (product: Product) => void;
 }) {
+  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+  
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     onToggleFavorite(product.id);
+  };
+  
+  const handleDeleteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDeleteAlertOpen(true);
   };
 
   return (
@@ -219,29 +226,29 @@ function ProductCard({
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
         <div className="flex items-center justify-end mt-auto">
-          <AlertDialog>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8"
-                >
-                  <MoreVertical className="h-5 w-5 text-black" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
-                <Link href={`/recipes/${product.id}/edit`} passHref className="p-3">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+              >
+                <MoreVertical className="h-5 w-5 text-black" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center p-0">
+              <DropdownMenuItem asChild className="p-0">
+                <Link href={`/recipes/${product.id}/edit`} className="p-3">
                   <Pencil className="h-4 w-4 text-white" />
                 </Link>
-                <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
-                <AlertDialogTrigger asChild>
-                  <button className="p-3 text-red-500">
-                    <Trash2 className="h-4 w-4 text-red-500" />
-                  </button>
-                </AlertDialogTrigger>
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
+              <DropdownMenuItem onSelect={() => setIsDeleteAlertOpen(true)} className="p-3">
+                <Trash2 className="h-4 w-4 text-red-500" />
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>Are you sure?</AlertDialogTitle>
@@ -262,6 +269,8 @@ function ProductCard({
 }
 
 function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete: (product: Product) => void; }) {
+  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+
   return (
     <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
       <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
@@ -281,29 +290,29 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
         <h3 className="font-bold text-sm truncate">{product.name}</h3>
         <p className="text-xs text-gray-500 truncate">{product.category}</p>
       </div>
-       <AlertDialog>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 flex-shrink-0"
-            >
-              <MoreVertical className="h-5 w-5 text-black" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center">
-            <Link href={`/recipes/${product.id}/edit`} passHref className="p-3">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 flex-shrink-0"
+          >
+            <MoreVertical className="h-5 w-5 text-black" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="bg-black text-white border-black rounded-lg flex items-center p-0">
+          <DropdownMenuItem asChild className="p-0">
+            <Link href={`/recipes/${product.id}/edit`} className="p-3">
               <Pencil className="h-4 w-4 text-white" />
             </Link>
-            <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
-            <AlertDialogTrigger asChild>
-              <button className="p-3 text-red-500">
-                <Trash2 className="h-4 w-4 text-red-500" />
-              </button>
-            </AlertDialogTrigger>
-          </DropdownMenuContent>
-        </DropdownMenu>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator orientation="vertical" className="bg-gray-700 h-6" />
+          <DropdownMenuItem onSelect={() => setIsDeleteAlertOpen(true)} className="p-3">
+             <Trash2 className="h-4 w-4 text-red-500" />
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Are you sure?</AlertDialogTitle>
