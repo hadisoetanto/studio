@@ -137,6 +137,8 @@ export default function EditRecipePage() {
   const [instructions, setInstructions] = useState<string[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [yieldQuantity, setYieldQuantity] = useState<number | undefined>();
+  const [yieldUnit, setYieldUnit] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -180,6 +182,8 @@ export default function EditRecipePage() {
           setInstructions([]);
         }
         setImagePreview(productToEdit.imageUrl || null);
+        setYieldQuantity(productToEdit.yieldQuantity);
+        setYieldUnit(productToEdit.yieldUnit || '');
       } else {
         toast({
           variant: 'destructive',
@@ -278,6 +282,8 @@ export default function EditRecipePage() {
         ingredients: recipeIngredients,
         instructions: instructions.filter(step => step.trim() !== ''),
         imageUrl: imagePreview || '',
+        yieldQuantity: yieldQuantity,
+        yieldUnit: yieldUnit,
       };
 
       await updateProduct(product.id, updatedRecipe);
@@ -548,9 +554,30 @@ export default function EditRecipePage() {
           </Dialog>
         </div>
 
-        <div className="border rounded-md p-2 flex-1 bg-white">
-          <p className="text-xs text-muted-foreground">Nett Weight</p>
-          <p className="font-bold">{nettWeight.toLocaleString('de-DE')}g</p>
+        <div className="flex items-center gap-2">
+            <div className="border rounded-md p-2 flex-1 bg-white">
+              <p className="text-xs text-muted-foreground">Nett Weight</p>
+              <p className="font-bold text-sm">{nettWeight.toLocaleString('de-DE')}g</p>
+            </div>
+            <div className="border rounded-md p-2 flex-1 bg-white">
+                <p className="text-xs text-muted-foreground">Yield</p>
+                <div className="flex items-center gap-2">
+                    <Input 
+                        type="number"
+                        placeholder="Qty"
+                        value={yieldQuantity || ''}
+                        onChange={(e) => setYieldQuantity(parseInt(e.target.value) || undefined)}
+                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-1/2"
+                    />
+                    <Input 
+                        type="text"
+                        placeholder="Unit"
+                        value={yieldUnit}
+                        onChange={(e) => setYieldUnit(e.target.value)}
+                         className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 w-1/2"
+                    />
+                </div>
+            </div>
         </div>
 
         <div className="space-y-2">
