@@ -400,7 +400,7 @@ export default function EditRecipePage() {
               <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
-                className="bg-destructive text-destructive-foreground"
+                variant="destructive"
               >
                 Delete
               </AlertDialogAction>
@@ -595,8 +595,7 @@ export default function EditRecipePage() {
                       onClick={() => handleRemoveIngredient(index)}
                     >
                       <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
-                  </SortableIngredientItem>
+                    </Button>                  </SortableIngredientItem>
                 ))}
               </div>
             </SortableContext>

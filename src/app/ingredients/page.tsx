@@ -378,7 +378,7 @@ export default function IngredientsPage() {
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDelete(ingredient)}>Delete</AlertDialogAction>
+                        <AlertDialogAction onClick={() => handleDelete(ingredient)} variant="destructive">Delete</AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
