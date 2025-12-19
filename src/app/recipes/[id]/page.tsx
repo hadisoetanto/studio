@@ -374,13 +374,15 @@ export default function RecipeDetailPage() {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <div className="flex items-center justify-center space-x-4 mt-4">
-                <CarouselPrevious className="static translate-y-0"/>
-                <div className="py-2 text-center text-sm text-muted-foreground">
-                  Step {current} of {count}
+              {count > 1 && (
+                <div className="flex items-center justify-center space-x-4 mt-4">
+                  <CarouselPrevious className="static translate-y-0"/>
+                  <div className="py-2 text-center text-sm text-muted-foreground">
+                    Step {current} of {count}
+                  </div>
+                  <CarouselNext className="static translate-y-0"/>
                 </div>
-                <CarouselNext className="static translate-y-0"/>
-              </div>
+              )}
             </Carousel>
           </div>
         )}
