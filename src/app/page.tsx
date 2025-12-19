@@ -241,16 +241,16 @@ function ProductCard({
             {isMenuOpen ? (
               <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
                 <Link href={`/recipes/${product.id}/edit`} className="p-2">
-                  <Pencil className="h-5 w-5 text-white" />
+                  <Pencil className="h-4 w-4 text-white" />
                 </Link>
                 <Separator orientation="vertical" className="bg-gray-700 h-5" />
                 <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
-                  <Trash2 className="h-5 w-5 text-red-500" />
+                  <Trash2 className="h-4 w-4 text-red-500" />
                 </Button>
               </div>
             ) : (
               <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsMenuOpen(true)}>
-                <MoreVertical className="h-5 w-5 text-black" />
+                <MoreVertical className="h-4 w-4 text-black" />
               </Button>
             )}
           </div>
@@ -312,7 +312,7 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
             <Camera className="h-10 w-10 text-gray-300" />
           )}
         </div>
-        <div className="flex-grow h-[4.5rem]">
+        <div className="flex-grow h-[4.5rem] flex flex-col justify-center">
           <h3 className="font-bold text-sm truncate">{product.name}</h3>
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
@@ -320,16 +320,16 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
           {isMenuOpen ? (
             <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
               <Link href={`/recipes/${product.id}/edit`} className="p-2">
-                <Pencil className="h-5 w-5 text-white" />
+                <Pencil className="h-4 w-4 text-white" />
               </Link>
               <Separator orientation="vertical" className="bg-gray-700 h-5" />
               <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
-                <Trash2 className="h-5 w-5 text-red-500" />
+                <Trash2 className="h-4 w-4 text-red-500" />
               </Button>
             </div>
           ) : (
             <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
-              <MoreVertical className="h-5 w-5 text-black" />
+              <MoreVertical className="h-4 w-4 text-black" />
             </Button>
           )}
         </div>

@@ -257,7 +257,7 @@ export default function RecipeDetailPage() {
 
   return (
     <div className="flex flex-col h-screen bg-background">
-      <div className="absolute top-0 left-0 w-full h-full">
+      <div className="absolute top-0 left-0 w-full h-2/5">
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -284,7 +284,7 @@ export default function RecipeDetailPage() {
       </div>
       
       <div className="flex-1 flex flex-col pt-10 overflow-y-auto z-10">
-        <div className="flex-shrink-0" style={{ height: 'calc(45vh - 2.5rem)' }}></div>
+        <div className="flex-shrink-0" style={{ height: 'calc(35% - 2.5rem)' }}></div>
         <div className="flex-1 bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-6">
           <div className="space-y-2">
               <div className="flex justify-between items-center">
@@ -293,23 +293,23 @@ export default function RecipeDetailPage() {
                   {isMenuOpen ? (
                     <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
                       <Link href={`/recipes/${product.id}/edit`} className="p-2">
-                        <Pencil className="h-5 w-5 text-white" />
+                        <Pencil className="h-4 w-4 text-white" />
                       </Link>
                       <Separator orientation="vertical" className="bg-gray-700 h-5" />
                       <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
-                        <Trash2 className="h-5 w-5 text-red-500" />
+                        <Trash2 className="h-4 w-4 text-red-500" />
                       </Button>
                     </div>
                   ) : (
                     <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
-                      <MoreVertical className="h-5 w-5 text-black" />
+                      <MoreVertical className="h-4 w-4 text-black" />
                     </Button>
                   )}
                 </div>
               </div>
               
               {totalCost.amount > 0 && (
-                  <div className="flex items-center gap-2 text-gray-800 font-semibold">
+                  <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
                   <Wallet className="h-5 w-5 text-gray-400" />
                   <span>
                       {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
