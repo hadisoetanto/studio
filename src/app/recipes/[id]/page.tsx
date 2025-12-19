@@ -273,7 +273,7 @@ export default function RecipeDetailPage() {
           </Button>
       </div>
       
-      <div className="flex-1 flex flex-col pt-10 overflow-y-auto">
+      <div className="flex-1 flex flex-col pt-10 overflow-y-auto z-10">
         <div className="flex-shrink-0" style={{ height: 'calc(45vh - 2.5rem)' }}></div>
         <div className="flex-1 bg-background rounded-t-3xl pt-12 px-6 pb-6 space-y-6">
           <div className="space-y-2">
