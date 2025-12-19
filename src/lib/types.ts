@@ -21,6 +21,7 @@ export type Product = {
   yieldPerPortion?: number | null;
   yieldUnit?: string | null;
   cookingTime?: number | null;
+  ovenTemperature?: number | null;
   cost?: number;
 };
 

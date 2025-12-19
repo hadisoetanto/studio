@@ -124,6 +124,7 @@ export default function NewRecipePage() {
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
   const [yieldUnit, setYieldUnit] = useState('');
   const [cookingTime, setCookingTime] = useState<number | undefined>();
+  const [ovenTemperature, setOvenTemperature] = useState<number | undefined>();
 
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -249,6 +250,7 @@ export default function NewRecipePage() {
         yieldPerPortion: yieldPerPortion ?? null,
         yieldUnit: yieldUnit ?? null,
         cookingTime: cookingTime ?? null,
+        ovenTemperature: ovenTemperature ?? null,
       };
 
       await addProduct(newRecipeData);
@@ -485,8 +487,8 @@ export default function NewRecipePage() {
         </div>
         
         <div className="flex flex-col space-y-2">
-          <div className="flex gap-2">
-              <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+          <div className="grid grid-cols-2 gap-2">
+              <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                   <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
                   <Input
                       type="number"
@@ -497,7 +499,20 @@ export default function NewRecipePage() {
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
               </div>
-              <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+              <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
+                  <p className="text-xs text-muted-foreground">Oven Temp (°C)</p>
+                   <Input
+                      type="number"
+                      placeholder="0"
+                      value={ovenTemperature || ''}
+                      onFocus={handleFocus}
+                      onChange={(e) => setOvenTemperature(parseInt(e.target.value) || undefined)}
+                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                  />
+              </div>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+              <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                   <p className="text-xs text-muted-foreground">Nett Weight</p>
                   <Input
                       type="text"
@@ -506,9 +521,7 @@ export default function NewRecipePage() {
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
                   />
               </div>
-          </div>
-          <div className="flex gap-2">
-              <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+              <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                   <p className="text-xs text-muted-foreground">Yield (g)</p>
                   <Input
                     type="number"
@@ -519,7 +532,7 @@ export default function NewRecipePage() {
                     className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
               </div>
-               <div className="border rounded-md p-2 flex-1 bg-white text-center flex flex-col justify-center">
+               <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                   <p className="text-xs text-muted-foreground">Servings</p>
                   <Input
                       type="text"

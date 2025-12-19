@@ -96,7 +96,8 @@ export default function RecipeDetailPage() {
     ingredients,
     instructions,
     featured,
-    yieldPerPortion
+    yieldPerPortion,
+    ovenTemperature,
   } = product || {};
 
   const multipliedIngredients = (quantity: string) => {
@@ -225,20 +226,6 @@ export default function RecipeDetailPage() {
     return groups;
   }, [ingredients]);
 
-  const ovenTemp = useMemo(() => {
-    if (!instructions) return null;
-    const regex = /(\d+)\s*°\s*[CF]|\b(\d+)\s*(degrees|celcius|fahrenheit)\b/i;
-    for (const step of instructions) {
-        const match = step.match(regex);
-        if (match) {
-            const temp = match[1] || match[2];
-            const unit = match[0].includes('F') ? 'F' : 'C';
-            return `${temp}°${unit}`;
-        }
-    }
-    return null;
-  }, [instructions]);
-  
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -341,7 +328,7 @@ export default function RecipeDetailPage() {
 
           <div className="grid grid-cols-4 gap-4">
               <InfoCard icon={Clock} value={`${cookingTime || 'N/A'}`} label="mins" />
-              {ovenTemp && <InfoCard icon={Thermometer} value={ovenTemp} />}
+              {ovenTemperature && <InfoCard icon={Thermometer} value={`${ovenTemperature}°C`} />}
               <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'}`} label="g" />
               <InfoCard icon={Package} value={`${totalServings}`} />
           </div>
