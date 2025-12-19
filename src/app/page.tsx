@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { Heart, Pencil, X, MoreVertical, Camera, Trash2 } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
@@ -139,9 +140,7 @@ export default function Home() {
             <CarouselContent className="-ml-4">
               {filteredProducts.map((product) => (
                 <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                  <Link href={`/recipes/${product.id}`}>
-                    <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
-                  </Link>
+                  <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -152,9 +151,7 @@ export default function Home() {
           <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
           <div className="space-y-4">
             {featuredProducts.map((product) => (
-              <Link key={product.id} href={`/recipes/${product.id}`}>
-                <FeaturedProductCard product={product} onDelete={handleDelete} />
-              </Link>
+              <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
             ))}
           </div>
         </section>
@@ -172,6 +169,7 @@ function ProductCard({
   onToggleFavorite: (id: string) => void;
   onDelete: (product: Product) => void;
 }) {
+  const router = useRouter();
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -182,10 +180,15 @@ function ProductCard({
     onToggleFavorite(product.id);
   };
   
-  const stopPropagation = (e: React.MouseEvent) => {
+  const stopPropagation = (e: React.MouseEvent | React.TouchEvent) => {
     e.preventDefault();
     e.stopPropagation();
   };
+  
+  const handleCardClick = () => {
+    router.push(`/recipes/${product.id}`);
+  };
+
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -202,60 +205,62 @@ function ProductCard({
 
   return (
     <>
-      <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
-        <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative flex items-center justify-center">
-          {product.imageUrl ? (
-            <Image
-              src={product.imageUrl}
-              alt={product.name}
-              fill
-              className="object-cover rounded-xl"
-              data-ai-hint={product.imageHint}
-            />
-          ) : (
-            <Camera className="h-10 w-10 text-gray-300" />
-          )}
-          <Button
-            variant="ghost"
-            size="icon"
-            className={cn(
-              'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors',
-              product.featured ? 'bg-red-500' : 'bg-white'
-            )}
-            onClick={handleFavoriteClick}
-          >
-            <Heart
-              className={cn(
-                'h-4 w-4',
-                product.featured ? 'fill-white text-white' : 'text-gray-400'
-              )}
-            />
-          </Button>
-        </div>
-        <div className="flex-grow flex flex-col h-20">
-          <div className="h-14">
-            <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
-            <p className="text-xs text-gray-500 truncate">{product.category}</p>
-          </div>
-          <div className="flex items-center justify-end mt-auto" onClick={stopPropagation} ref={menuRef}>
-            {isMenuOpen ? (
-              <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                <Link href={`/recipes/${product.id}/edit`} className="p-2">
-                  <Pencil className="h-4 w-4 text-white" />
-                </Link>
-                <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
-                  <Trash2 className="h-4 w-4 text-red-500" />
-                </Button>
-              </div>
+      <div onClick={handleCardClick} className="cursor-pointer">
+        <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
+          <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative flex items-center justify-center">
+            {product.imageUrl ? (
+              <Image
+                src={product.imageUrl}
+                alt={product.name}
+                fill
+                className="object-cover rounded-xl"
+                data-ai-hint={product.imageHint}
+              />
             ) : (
-              <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsMenuOpen(true)}>
-                <MoreVertical className="h-4 w-4 text-black" />
-              </Button>
+              <Camera className="h-10 w-10 text-gray-300" />
             )}
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn(
+                'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors',
+                product.featured ? 'bg-red-500' : 'bg-white'
+              )}
+              onClick={handleFavoriteClick}
+            >
+              <Heart
+                className={cn(
+                  'h-4 w-4',
+                  product.featured ? 'fill-white text-white' : 'text-gray-400'
+                )}
+              />
+            </Button>
           </div>
-        </div>
-      </Card>
+          <div className="flex-grow flex flex-col h-20">
+            <div className="h-14">
+              <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
+              <p className="text-xs text-gray-500 truncate">{product.category}</p>
+            </div>
+            <div className="flex items-center justify-end mt-auto" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
+              {isMenuOpen ? (
+                <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
+                  <Link href={`/recipes/${product.id}/edit`} className="p-2">
+                    <Pencil className="h-4 w-4 text-white" />
+                  </Link>
+                  <Separator orientation="vertical" className="bg-gray-700 h-5" />
+                  <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
+                    <Trash2 className="h-4 w-4 text-red-500" />
+                  </Button>
+                </div>
+              ) : (
+                <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsMenuOpen(true)}>
+                  <MoreVertical className="h-5 w-5 text-black" />
+                </Button>
+              )}
+            </div>
+          </div>
+        </Card>
+      </div>
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
         <AlertDialogContent variant="destructive">
           <AlertDialogHeader>
@@ -275,13 +280,18 @@ function ProductCard({
 }
 
 function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete: (product: Product) => void; }) {
+  const router = useRouter();
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const stopPropagation = (e: React.MouseEvent) => {
+  const stopPropagation = (e: React.MouseEvent | React.TouchEvent) => {
     e.preventDefault();
     e.stopPropagation();
+  };
+
+  const handleCardClick = () => {
+    router.push(`/recipes/${product.id}`);
   };
 
   useEffect(() => {
@@ -298,42 +308,44 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
   
   return (
     <>
-      <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
-        <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
-          {product.imageUrl ? (
-            <Image
-              src={product.imageUrl}
-              alt={product.name}
-              fill
-              className="object-cover rounded-xl"
-              data-ai-hint={product.imageHint}
-            />
-          ) : (
-            <Camera className="h-10 w-10 text-gray-300" />
-          )}
-        </div>
-        <div className="flex-grow h-[4.5rem] flex flex-col justify-center">
-          <h3 className="font-bold text-sm truncate">{product.name}</h3>
-          <p className="text-xs text-gray-500 truncate">{product.category}</p>
-        </div>
-        <div onClick={stopPropagation} ref={menuRef}>
-          {isMenuOpen ? (
-            <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-              <Link href={`/recipes/${product.id}/edit`} className="p-2">
-                <Pencil className="h-4 w-4 text-white" />
-              </Link>
-              <Separator orientation="vertical" className="bg-gray-700 h-5" />
-              <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
-                <Trash2 className="h-4 w-4 text-red-500" />
+      <div onClick={handleCardClick} className="cursor-pointer">
+        <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
+          <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
+            {product.imageUrl ? (
+              <Image
+                src={product.imageUrl}
+                alt={product.name}
+                fill
+                className="object-cover rounded-xl"
+                data-ai-hint={product.imageHint}
+              />
+            ) : (
+              <Camera className="h-10 w-10 text-gray-300" />
+            )}
+          </div>
+          <div className="flex-grow h-[4.5rem] flex flex-col justify-center">
+            <h3 className="font-bold text-sm truncate">{product.name}</h3>
+            <p className="text-xs text-gray-500 truncate">{product.category}</p>
+          </div>
+          <div onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
+            {isMenuOpen ? (
+              <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
+                <Link href={`/recipes/${product.id}/edit`} className="p-2">
+                  <Pencil className="h-4 w-4 text-white" />
+                </Link>
+                <Separator orientation="vertical" className="bg-gray-700 h-5" />
+                <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
+                  <Trash2 className="h-4 w-4 text-red-500" />
+                </Button>
+              </div>
+            ) : (
+              <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
+                <MoreVertical className="h-5 w-5 text-black" />
               </Button>
-            </div>
-          ) : (
-            <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
-              <MoreVertical className="h-4 w-4 text-black" />
-            </Button>
-          )}
-        </div>
-      </Card>
+            )}
+          </div>
+        </Card>
+      </div>
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
         <AlertDialogContent variant="destructive">
           <AlertDialogHeader>
