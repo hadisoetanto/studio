@@ -275,7 +275,7 @@ export default function RecipeDetailPage() {
       
       <div className="flex-1 flex flex-col pt-10 overflow-y-auto z-10">
         <div className="flex-shrink-0" style={{ height: 'calc(45vh - 2.5rem)' }}></div>
-        <div className="flex-1 bg-background rounded-t-3xl pt-12 px-6 pb-6 space-y-6">
+        <div className="flex-1 bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-4">
           <div className="space-y-2">
               <div className="flex justify-between items-start">
                 <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
@@ -298,7 +298,7 @@ export default function RecipeDetailPage() {
               </div>
               
               {totalCost.amount > 0 && (
-                  <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
+                  <div className="flex items-center gap-2 text-gray-800 font-semibold">
                   <Wallet className="h-5 w-5 text-gray-400" />
                   <span>
                       {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
