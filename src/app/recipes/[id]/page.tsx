@@ -246,8 +246,8 @@ export default function RecipeDetailPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
-      <div className="w-full h-[45vh] relative">
+    <div className="flex flex-col h-screen bg-background">
+      <div className="absolute top-0 left-0 w-full h-full">
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -260,132 +260,137 @@ export default function RecipeDetailPage() {
                 <Camera className="h-12 w-12 text-gray-400" />
             </div>
         )}
-        <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center">
-            <Link href="/recipes" passHref>
-                <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
-                    <ChevronLeft className="h-6 w-6" />
-                </Button>
-            </Link>
-            <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
-                <Heart className={cn('h-5 w-5', featured ? 'text-red-500 fill-red-500' : 'text-gray-600')} />
-            </Button>
-        </div>
+      </div>
+
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
+          <Link href="/recipes" passHref>
+              <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
+                  <ChevronLeft className="h-6 w-6" />
+              </Button>
+          </Link>
+          <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
+              <Heart className={cn('h-5 w-5', featured ? 'text-red-500 fill-red-500' : 'text-gray-600')} />
+          </Button>
       </div>
       
-      <div className="flex-1 bg-background -mt-8 rounded-t-3xl pt-12 px-6 pb-6 space-y-6">
-        <div className="space-y-2">
-            <div className="flex justify-between items-start">
-              <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
-                    <MoreVertical className="h-5 w-5 text-black" />
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
-                  <Link href={`/recipes/${product.id}/edit`} className="p-3">
-                    <Pencil className="h-4 w-4 text-white" />
-                  </Link>
-                  <Separator orientation="vertical" className="bg-gray-700 h-6" />
-                  <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
-                    <Trash2 className="h-4 w-4 text-red-500" />
-                  </Button>
-                </PopoverContent>
-              </Popover>
-            </div>
-            {totalCost.amount > 0 && (
-                <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
-                <Wallet className="h-5 w-5 text-gray-400" />
-                <span>
-                    {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
-                </span>
-                {costPerServing > 0 && (
-                    <span className="text-gray-500 font-normal">
-                        ({totalCost.currency} {costPerServing.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / serving)
-                    </span>
-                )}
+      <div className="flex-1 flex flex-col pt-10 overflow-y-auto">
+        <div className="flex-shrink-0" style={{ height: 'calc(45vh - 2.5rem)' }}></div>
+        <div className="flex-1 bg-background rounded-t-3xl pt-12 px-6 pb-6 space-y-6">
+          <div className="space-y-2">
+              <div className="flex justify-between items-start">
+                <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                      <MoreVertical className="h-5 w-5 text-black" />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
+                    <Link href={`/recipes/${product.id}/edit`} className="p-3">
+                      <Pencil className="h-4 w-4 text-white" />
+                    </Link>
+                    <Separator orientation="vertical" className="bg-gray-700 h-6" />
+                    <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
+                      <Trash2 className="h-4 w-4 text-red-500" />
+                    </Button>
+                  </PopoverContent>
+                </Popover>
+              </div>
+              
+              {totalCost.amount > 0 && (
+                  <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
+                  <Wallet className="h-5 w-5 text-gray-400" />
+                  <span>
+                      {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
+                  </span>
+                  {costPerServing > 0 && (
+                      <span className="text-gray-500 font-normal">
+                          ({totalCost.currency} {costPerServing.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / serving)
+                      </span>
+                  )}
+                  </div>
+              )}
+              {description && <p className="text-gray-500">{description}</p>}
+          </div>
+
+
+          <div className="grid grid-cols-3 gap-4">
+              <InfoCard icon={Clock} value={`${cookingTime || 'N/A'}`} label="mins" />
+              <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'}`} label="g" />
+              <InfoCard icon={Package} value={`${totalServings}`} />
+          </div>
+
+          {ingredientGroups && ingredientGroups.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <h3 className="text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
+                <div className="flex items-center border border-gray-200 rounded-md p-0.5 bg-gray-100">
+                  {[1, 2, 3, 4].map((m) => (
+                    <Button
+                      key={m}
+                      size="sm"
+                      className={cn(
+                        "h-7 w-10 text-xs",
+                        multiplier === m
+                          ? "bg-white text-black shadow-sm"
+                          : "bg-transparent text-gray-500"
+                      )}
+                      onClick={() => setMultiplier(m)}
+                    >
+                      {m}x
+                    </Button>
+                  ))}
                 </div>
-            )}
-            {description && <p className="text-gray-500">{description}</p>}
-        </div>
-
-
-        <div className="grid grid-cols-3 gap-4">
-            <InfoCard icon={Clock} value={`${cookingTime || 'N/A'}`} label="mins" />
-            <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'}`} label="g" />
-            <InfoCard icon={Package} value={`${totalServings}`} />
-        </div>
-
-        {ingredientGroups && ingredientGroups.length > 0 && (
-          <div className="space-y-4">
-            <div className="flex justify-between items-center">
-              <h3 className="text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
-              <div className="flex items-center border border-gray-200 rounded-md p-0.5 bg-gray-100">
-                {[1, 2, 3, 4].map((m) => (
-                  <Button
-                    key={m}
-                    size="sm"
-                    className={cn(
-                      "h-7 w-10 text-xs",
-                      multiplier === m
-                        ? "bg-white text-black shadow-sm"
-                        : "bg-transparent text-gray-500"
-                    )}
-                    onClick={() => setMultiplier(m)}
-                  >
-                    {m}x
-                  </Button>
+              </div>
+              <div className="space-y-3">
+                {ingredientGroups.map((group, groupIndex) => (
+                  <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
+                    {group.map((ing, ingIndex) => (
+                      <React.Fragment key={ing.id}>
+                        <div className="flex items-center justify-between">
+                          <p className="font-semibold">{ing.name}</p>
+                          <p className="text-sm text-gray-400">{multipliedIngredients(ing.quantity)} {ing.unit}</p>
+                        </div>
+                        {ingIndex < group.length - 1 && <Separator />}
+                      </React.Fragment>
+                    ))}
+                  </div>
                 ))}
               </div>
             </div>
-            <div className="space-y-3">
-              {ingredientGroups.map((group, groupIndex) => (
-                <div key={`group-${groupIndex}`} className="bg-white p-4 rounded-xl shadow-sm space-y-3">
-                  {group.map((ing, ingIndex) => (
-                    <React.Fragment key={ing.id}>
-                      <div className="flex items-center justify-between">
-                        <p className="font-semibold">{ing.name}</p>
-                        <p className="text-sm text-gray-400">{multipliedIngredients(ing.quantity)} {ing.unit}</p>
-                      </div>
-                      {ingIndex < group.length - 1 && <Separator />}
-                    </React.Fragment>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+          )}
 
-        {cleanInstructions.length > 0 && (
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold font-serif">Instructions</h3>
-            <Carousel setApi={setCarouselApi} className="w-full">
-              <CarouselContent>
-                {cleanInstructions.map((step, index) => (
-                  <CarouselItem key={index}>
-                    <div className="p-1">
-                      <div className="bg-white p-6 rounded-xl shadow-sm flex flex-col items-center text-center space-y-4 aspect-[4/3] justify-center">
-                        <span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 text-primary font-bold text-sm flex-shrink-0">
-                          {index + 1}
-                        </span>
-                        <p className="text-gray-700">{step}</p>
+          {cleanInstructions.length > 0 && (
+            <div className="space-y-4">
+              <h3 className="text-xl font-bold font-serif">Instructions</h3>
+              <Carousel setApi={setCarouselApi} className="w-full">
+                <CarouselContent>
+                  {cleanInstructions.map((step, index) => (
+                    <CarouselItem key={index}>
+                      <div className="p-1">
+                        <div className="bg-white p-6 rounded-xl shadow-sm flex flex-col items-center text-center space-y-4 aspect-[4/3] justify-center">
+                          <span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 text-primary font-bold text-sm flex-shrink-0">
+                            {index + 1}
+                          </span>
+                          <p className="text-gray-700">{step}</p>
+                        </div>
                       </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                {count > 1 && (
+                  <div className="flex items-center justify-center space-x-4 mt-4">
+                    <CarouselPrevious className="static translate-y-0"/>
+                    <div className="py-2 text-center text-sm text-muted-foreground">
+                      Step {current} of {count}
                     </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              {count > 1 && (
-                <div className="flex items-center justify-center space-x-4 mt-4">
-                  <CarouselPrevious className="static translate-y-0"/>
-                  <div className="py-2 text-center text-sm text-muted-foreground">
-                    Step {current} of {count}
+                    <CarouselNext className="static translate-y-0"/>
                   </div>
-                  <CarouselNext className="static translate-y-0"/>
-                </div>
-              )}
-            </Carousel>
-          </div>
-        )}
+                )}
+              </Carousel>
+            </div>
+          )}
+        </div>
       </div>
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
         <AlertDialogContent variant="destructive">
