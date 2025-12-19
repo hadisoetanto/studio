@@ -128,11 +128,11 @@ function ProductCard({
             <div className="flex items-center justify-end mt-auto" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
               {isMenuOpen ? (
                 <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                  <Link href={`/recipes/${product.id}/edit`} className="p-2">
+                  <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
                     <Pencil className="h-4 w-4 text-white" />
                   </Link>
                   <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                  <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
+                  <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
                     <Trash2 className="h-4 w-4 text-red-500" />
                   </Button>
                 </div>
@@ -244,11 +244,11 @@ function ProductListCard({
           <div onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
             {isMenuOpen ? (
               <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                <Link href={`/recipes/${product.id}/edit`} className="p-2">
+                <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
                   <Pencil className="h-4 w-4 text-white" />
                 </Link>
                 <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
+                <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
                   <Trash2 className="h-4 w-4 text-red-500" />
                 </Button>
               </div>
