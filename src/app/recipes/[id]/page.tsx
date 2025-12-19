@@ -4,7 +4,7 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, Clock, Camera, Heart, Cookie, Package, Wallet, MoreVertical, Pencil, Trash2, ArrowLeft, ArrowRight } from 'lucide-react';
+import { ChevronLeft, Clock, Camera, Heart, Cookie, Package, Wallet, MoreVertical, Pencil, Trash2, ArrowLeft, ArrowRight, Thermometer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type RecipeIngredientItem } from '@/lib/types';
@@ -224,6 +224,20 @@ export default function RecipeDetailPage() {
 
     return groups;
   }, [ingredients]);
+
+  const ovenTemp = useMemo(() => {
+    if (!instructions) return null;
+    const regex = /(\d+)\s*°\s*[CF]|\b(\d+)\s*(degrees|celcius|fahrenheit)\b/i;
+    for (const step of instructions) {
+        const match = step.match(regex);
+        if (match) {
+            const temp = match[1] || match[2];
+            const unit = match[0].includes('F') ? 'F' : 'C';
+            return `${temp}°${unit}`;
+        }
+    }
+    return null;
+  }, [instructions]);
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -285,8 +299,8 @@ export default function RecipeDetailPage() {
       
       <div className="flex-1 flex flex-col pt-10 overflow-y-auto z-10">
         <div className="flex-shrink-0" style={{ height: 'calc(35% - 2.5rem)' }}></div>
-        <div className="flex-1 bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-6">
-          <div className="space-y-2">
+        <div className="flex-1 bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-4">
+          <div className="space-y-1">
               <div className="flex justify-between items-center">
                 <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
                 <div ref={menuRef}>
@@ -302,14 +316,14 @@ export default function RecipeDetailPage() {
                     </div>
                   ) : (
                     <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
-                      <MoreVertical className="h-4 w-4 text-black" />
+                      <MoreVertical className="h-5 w-5 text-black" />
                     </Button>
                   )}
                 </div>
               </div>
               
               {totalCost.amount > 0 && (
-                  <div className="flex items-center gap-2 text-gray-800 font-semibold pt-2">
+                  <div className="flex items-center gap-2 text-gray-800 font-semibold">
                   <Wallet className="h-5 w-5 text-gray-400" />
                   <span>
                       {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
@@ -321,12 +335,13 @@ export default function RecipeDetailPage() {
                   )}
                   </div>
               )}
-              {description && <p className="text-gray-500">{description}</p>}
+              {description && <p className="text-gray-500 pt-2">{description}</p>}
           </div>
 
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-4 gap-4">
               <InfoCard icon={Clock} value={`${cookingTime || 'N/A'}`} label="mins" />
+              {ovenTemp && <InfoCard icon={Thermometer} value={ovenTemp} />}
               <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'}`} label="g" />
               <InfoCard icon={Package} value={`${totalServings}`} />
           </div>
