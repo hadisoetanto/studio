@@ -388,7 +388,7 @@ export default function RecipesPage() {
         {viewMode === 'card' ? (
           <div className="grid grid-cols-2 gap-4">
             {filteredProducts.map((product) => (
-              <Link key={product.id} href={`/recipes/${product.id}`} passHref>
+              <Link key={product.id} href={`/recipes/${product.id}`}>
                 <ProductCard
                   product={product}
                   onToggleFavorite={toggleFavorite}
@@ -400,7 +400,7 @@ export default function RecipesPage() {
         ) : (
           <div className="space-y-4">
             {filteredProducts.map((product) => (
-              <Link key={product.id} href={`/recipes/${product.id}`} passHref>
+              <Link key={product.id} href={`/recipes/${product.id}`}>
                 <ProductListCard
                   product={product}
                   onToggleFavorite={toggleFavorite}

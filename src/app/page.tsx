@@ -139,7 +139,7 @@ export default function Home() {
             <CarouselContent className="-ml-4">
               {filteredProducts.map((product) => (
                 <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                  <Link href={`/recipes/${product.id}`} passHref>
+                  <Link href={`/recipes/${product.id}`}>
                     <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
                   </Link>
                 </CarouselItem>
@@ -152,7 +152,7 @@ export default function Home() {
           <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
           <div className="space-y-4">
             {featuredProducts.map((product) => (
-              <Link key={product.id} href={`/recipes/${product.id}`} passHref>
+              <Link key={product.id} href={`/recipes/${product.id}`}>
                 <FeaturedProductCard product={product} onDelete={handleDelete} />
               </Link>
             ))}
