@@ -287,21 +287,21 @@ export default function RecipeDetailPage() {
         <div className="flex-shrink-0" style={{ height: 'calc(45vh - 2.5rem)' }}></div>
         <div className="flex-1 bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-6">
           <div className="space-y-2">
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-center">
                 <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
                 <div ref={menuRef}>
                   {isMenuOpen ? (
-                    <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-8">
+                    <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
                       <Link href={`/recipes/${product.id}/edit`} className="p-2">
-                        <Pencil className="h-4 w-4 text-white" />
+                        <Pencil className="h-5 w-5 text-white" />
                       </Link>
                       <Separator orientation="vertical" className="bg-gray-700 h-5" />
                       <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
+                        <Trash2 className="h-5 w-5 text-red-500" />
                       </Button>
                     </div>
                   ) : (
-                    <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
+                    <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
                       <MoreVertical className="h-5 w-5 text-black" />
                     </Button>
                   )}
