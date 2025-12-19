@@ -19,7 +19,7 @@ import { type Product, type DisplayCategory } from '@/lib/types';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Loader } from '@/components/ui/loader';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Header } from '@/components/layout/Header';
 import {
@@ -27,11 +27,6 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -57,6 +52,9 @@ function ProductCard({
   onDelete: (product: Product) => void;
 }) {
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -68,6 +66,19 @@ function ProductCard({
     e.preventDefault();
     e.stopPropagation();
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [menuRef]);
+
 
   return (
     <>
@@ -106,23 +117,22 @@ function ProductCard({
             <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
             <p className="text-xs text-gray-500 truncate">{product.category}</p>
           </div>
-          <div className="flex items-center justify-end mt-auto" onClick={stopPropagation}>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-8 w-8">
-                  <MoreVertical className="h-5 w-5 text-black" />
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
-                <Link href={`/recipes/${product.id}/edit`} className="p-3">
+          <div className="flex items-center justify-end mt-auto" onClick={stopPropagation} ref={menuRef}>
+            {isMenuOpen ? (
+              <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-8">
+                <Link href={`/recipes/${product.id}/edit`} className="p-2">
                   <Pencil className="h-4 w-4 text-white" />
                 </Link>
-                <Separator orientation="vertical" className="bg-gray-700 h-6" />
-                <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
+                <Separator orientation="vertical" className="bg-gray-700 h-5" />
+                <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
                   <Trash2 className="h-4 w-4 text-red-500" />
                 </Button>
-              </PopoverContent>
-            </Popover>
+              </div>
+            ) : (
+              <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setIsMenuOpen(true)}>
+                <MoreVertical className="h-5 w-5 text-black" />
+              </Button>
+            )}
           </div>
         </div>
       </Card>
@@ -154,6 +164,8 @@ function ProductListCard({
   onDelete: (product: Product) => void;
 }) {
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -165,6 +177,18 @@ function ProductListCard({
     e.preventDefault();
     e.stopPropagation();
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [menuRef]);
 
   return (
     <>
@@ -202,23 +226,22 @@ function ProductListCard({
           <h3 className="font-bold text-sm truncate">{product.name}</h3>
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
-        <div onClick={stopPropagation}>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
-                <MoreVertical className="h-5 w-5 text-black" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
-              <Link href={`/recipes/${product.id}/edit`} className="p-3">
+        <div onClick={stopPropagation} ref={menuRef}>
+          {isMenuOpen ? (
+            <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-8">
+              <Link href={`/recipes/${product.id}/edit`} className="p-2">
                 <Pencil className="h-4 w-4 text-white" />
               </Link>
-              <Separator orientation="vertical" className="bg-gray-700 h-6" />
-              <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
+              <Separator orientation="vertical" className="bg-gray-700 h-5" />
+              <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
                 <Trash2 className="h-4 w-4 text-red-500" />
               </Button>
-            </PopoverContent>
-          </Popover>
+            </div>
+          ) : (
+            <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
+              <MoreVertical className="h-5 w-5 text-black" />
+            </Button>
+          )}
         </div>
       </Card>
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>

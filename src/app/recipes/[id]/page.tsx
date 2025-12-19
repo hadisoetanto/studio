@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -12,11 +12,6 @@ import { Loader } from '@/components/ui/loader';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { useIngredients } from '@/hooks/use-ingredients';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -53,6 +48,9 @@ export default function RecipeDetailPage() {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     if (!carouselApi) {
@@ -77,6 +75,18 @@ export default function RecipeDetailPage() {
       }
     }
   }, [recipeId, products, router]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [menuRef]);
   
   const {
     name,
@@ -275,26 +285,27 @@ export default function RecipeDetailPage() {
       
       <div className="flex-1 flex flex-col pt-10 overflow-y-auto z-10">
         <div className="flex-shrink-0" style={{ height: 'calc(45vh - 2.5rem)' }}></div>
-        <div className="flex-1 bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-4">
+        <div className="flex-1 bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-6">
           <div className="space-y-2">
               <div className="flex justify-between items-start">
                 <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                <div ref={menuRef}>
+                  {isMenuOpen ? (
+                    <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-8">
+                      <Link href={`/recipes/${product.id}/edit`} className="p-2">
+                        <Pencil className="h-4 w-4 text-white" />
+                      </Link>
+                      <Separator orientation="vertical" className="bg-gray-700 h-5" />
+                      <Button variant="ghost" className="p-2" onClick={() => setIsDeleteAlertOpen(true)}>
+                        <Trash2 className="h-4 w-4 text-red-500" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
                       <MoreVertical className="h-5 w-5 text-black" />
                     </Button>
-                  </PopoverTrigger>
-                  <PopoverContent align="end" className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center">
-                    <Link href={`/recipes/${product.id}/edit`} className="p-3">
-                      <Pencil className="h-4 w-4 text-white" />
-                    </Link>
-                    <Separator orientation="vertical" className="bg-gray-700 h-6" />
-                    <Button variant="ghost" className="p-3" onClick={() => setIsDeleteAlertOpen(true)}>
-                      <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
-                  </PopoverContent>
-                </Popover>
+                  )}
+                </div>
               </div>
               
               {totalCost.amount > 0 && (
