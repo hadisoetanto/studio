@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Heart,
+  Bookmark,
   ArrowUpDown,
   Search,
   Pencil,
@@ -107,15 +107,14 @@ function ProductCard({
               variant="ghost"
               size="icon"
               className={cn(
-                'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors',
-                product.featured ? 'bg-red-500' : 'bg-white'
+                'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors bg-white'
               )}
               onClick={handleFavoriteClick}
             >
-              <Heart
+              <Bookmark
                 className={cn(
                   'h-4 w-4',
-                  product.featured ? 'fill-white text-white' : 'text-gray-400'
+                  product.featured ? 'fill-black text-black' : 'text-gray-400'
                 )}
               />
             </Button>
@@ -224,15 +223,14 @@ function ProductListCard({
               variant="ghost"
               size="icon"
               className={cn(
-                'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors',
-                product.featured ? 'bg-red-500' : 'bg-white'
+                'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors bg-white'
               )}
               onClick={handleFavoriteClick}
             >
-              <Heart
+              <Bookmark
                 className={cn(
                   'h-4 w-4',
-                  product.featured ? 'fill-white text-white' : 'text-gray-400'
+                  product.featured ? 'fill-black text-black' : 'text-gray-400'
                 )}
               />
             </Button>

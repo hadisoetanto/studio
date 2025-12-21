@@ -26,7 +26,7 @@ import {
   Store,
   Gift,
   PartyPopper,
-  Heart,
+  Bookmark,
   Star,
   Sun,
   Moon,
@@ -57,6 +57,7 @@ import {
   Pentagon,
   Wine,
   Wallet,
+  Thermometer,
 } from 'lucide-react';
 
 export const iconMap: { [key: string]: LucideIcon } = {
@@ -86,7 +87,7 @@ export const iconMap: { [key: string]: LucideIcon } = {
   Store,
   Gift,
   PartyPopper,
-  Heart,
+  Bookmark,
   Star,
   Sun,
   Moon,
@@ -117,6 +118,7 @@ export const iconMap: { [key: string]: LucideIcon } = {
   Pentagon,
   Wine,
   Wallet,
+  Thermometer,
 };
 
 export const iconList = Object.keys(iconMap).sort();

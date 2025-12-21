@@ -4,7 +4,7 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, Clock, Camera, Heart, Cookie, Package, Wallet, MoreVertical, Pencil, Trash2, ArrowLeft, ArrowRight, Thermometer } from 'lucide-react';
+import { ChevronLeft, Clock, Camera, Bookmark, Cookie, Package, Wallet, MoreVertical, Pencil, Trash2, ArrowLeft, ArrowRight, Thermometer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type RecipeIngredientItem } from '@/lib/types';
@@ -280,7 +280,7 @@ export default function RecipeDetailPage() {
               </Button>
           </Link>
           <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
-              <Heart className={cn('h-5 w-5', featured ? 'text-red-500 fill-red-500' : 'text-gray-600')} />
+              <Bookmark className={cn('h-5 w-5', featured ? 'fill-black text-black' : 'text-gray-600')} />
           </Button>
       </div>
       
