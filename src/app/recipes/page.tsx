@@ -114,7 +114,7 @@ function ProductCard({
               <Bookmark
                 className={cn(
                   'h-4 w-4',
-                  product.featured ? 'fill-black text-black' : 'text-gray-400'
+                  product.featured ? 'fill-destructive text-destructive' : 'text-gray-400'
                 )}
               />
             </Button>
@@ -230,7 +230,7 @@ function ProductListCard({
               <Bookmark
                 className={cn(
                   'h-4 w-4',
-                  product.featured ? 'fill-black text-black' : 'text-gray-400'
+                  product.featured ? 'fill-destructive text-destructive' : 'text-gray-400'
                 )}
               />
             </Button>

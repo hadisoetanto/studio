@@ -280,7 +280,7 @@ export default function RecipeDetailPage() {
               </Button>
           </Link>
           <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
-              <Bookmark className={cn('h-5 w-5', featured ? 'fill-black text-black' : 'text-gray-600')} />
+              <Bookmark className={cn('h-5 w-5', featured ? 'fill-destructive text-destructive' : 'text-gray-600')} />
           </Button>
       </div>
       
