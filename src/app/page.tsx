@@ -53,6 +53,7 @@ export default function Home() {
   }, [isUserLoading, user, auth]);
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
+    if (!categories) return [];
     return categories
       .map((c) => ({
         ...c,

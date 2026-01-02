@@ -14,7 +14,7 @@ import {
   Settings,
   LogOut,
 } from 'lucide-react';
-import { SheetClose } from '../ui/sheet';
+import { DropdownMenuItem, DropdownMenuLabel } from '../ui/dropdown-menu';
 
 export function MainMenu() {
   const auth = useAuth();
@@ -32,43 +32,41 @@ export function MainMenu() {
     { href: '/categories', icon: LayoutGrid, label: 'Categories' },
     { href: '/recipes', icon: ChefHat, label: 'Recipes' },
     { href: '/ingredients', icon: Carrot, label: 'Ingredients' },
-    { href: '#', icon: Settings, label: 'Settings' },
+    { href: '#', icon: Settings, label: 'Account settings' },
   ];
 
   return (
-    <div className="p-4 pt-6 bg-background">
-      <div className="flex justify-center mb-4">
-        <div className="w-10 h-1.5 bg-gray-300 rounded-full" />
-      </div>
+    <div className="p-1">
+      <DropdownMenuLabel className="px-3">My Account</DropdownMenuLabel>
       <nav>
         <ul className="space-y-1">
           {menuItems.map((item, index) => (
             <li key={index}>
-                <SheetClose asChild>
-                    <Link href={item.href} passHref>
-                        <Button
-                            variant="ghost"
-                            className="w-full justify-start text-base h-12 px-3"
-                        >
-                            <item.icon className="h-5 w-5 mr-3 text-gray-500" />
-                            {item.label}
-                        </Button>
-                    </Link>
-                </SheetClose>
+              <Link href={item.href} passHref>
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-base h-11 px-3"
+                  >
+                    <item.icon className="h-5 w-5 mr-3 text-gray-500" />
+                    {item.label}
+                  </Button>
+                </DropdownMenuItem>
+              </Link>
             </li>
           ))}
         </ul>
         <Separator className="my-2" />
-        <SheetClose asChild>
+        <DropdownMenuItem asChild>
             <Button
                 variant="ghost"
-                className="w-full justify-start text-base h-12 px-3"
+                className="w-full justify-start text-base h-11 px-3"
                 onClick={handleLogout}
             >
                 <LogOut className="h-5 w-5 mr-3 text-gray-500" />
                 Log Out
             </Button>
-        </SheetClose>
+        </DropdownMenuItem>
       </nav>
     </div>
   );
