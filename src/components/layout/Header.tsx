@@ -66,7 +66,6 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
                   <circle cx="50" cy="50" r="50" fill="#e0e0e0" />
                   <path d="M50 45a15 15 0 100-30 15 15 0 000 30zm0 5c-19.33 0-35 15.67-35 35v5h70v-5c0-19.33-15.67-35-35-35z" fill="#bdbdbd"/>
                 </svg>
-                <AvatarFallback>U</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
