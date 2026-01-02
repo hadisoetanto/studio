@@ -111,7 +111,7 @@ function SortableInstructionItem({ step, index, onInstructionChange, onRemoveIns
 
     return (
         <div ref={setNodeRef} style={style} className="flex items-start space-x-2">
-            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab mt-1 touch-none">
+            <Button variant="ghost" size-="icon" {...attributes} {...listeners} className="cursor-grab mt-1 touch-none">
                 <GripVertical className="h-5 w-5 text-gray-400" />
             </Button>
             {children}
