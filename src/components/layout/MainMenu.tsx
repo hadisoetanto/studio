@@ -14,7 +14,7 @@ import {
   Settings,
   LogOut,
 } from 'lucide-react';
-import { DropdownMenuItem, DropdownMenuLabel } from '../ui/dropdown-menu';
+import { DropdownMenuItem } from '../ui/dropdown-menu';
 
 export function MainMenu() {
   const auth = useAuth();
@@ -27,20 +27,25 @@ export function MainMenu() {
     }
   };
 
-  const menuItems = [
+  const primaryMenuItems = [
     { href: '#', icon: User, label: 'My Profile' },
+  ];
+
+  const mainMenuItems = [
     { href: '/categories', icon: LayoutGrid, label: 'Categories' },
     { href: '/recipes', icon: ChefHat, label: 'Recipes' },
     { href: '/ingredients', icon: Carrot, label: 'Ingredients' },
-    { href: '#', icon: Settings, label: 'Account settings' },
+  ];
+  
+  const secondaryMenuItems = [
+    { href: '#', icon: Settings, label: 'Settings' },
   ];
 
   return (
     <div className="p-1">
-      <DropdownMenuLabel className="px-3">My Account</DropdownMenuLabel>
       <nav>
         <ul className="space-y-1">
-          {menuItems.map((item, index) => (
+          {primaryMenuItems.map((item, index) => (
             <li key={index}>
               <Link href={item.href} passHref>
                 <DropdownMenuItem asChild>
@@ -57,6 +62,41 @@ export function MainMenu() {
           ))}
         </ul>
         <Separator className="my-2" />
+        <ul className="space-y-1">
+          {mainMenuItems.map((item, index) => (
+            <li key={index}>
+              <Link href={item.href} passHref>
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-base h-11 px-3"
+                  >
+                    <item.icon className="h-5 w-5 mr-3 text-gray-500" />
+                    {item.label}
+                  </Button>
+                </DropdownMenuItem>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Separator className="my-2" />
+        <ul className="space-y-1">
+          {secondaryMenuItems.map((item, index) => (
+            <li key={index}>
+              <Link href={item.href} passHref>
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-base h-11 px-3"
+                  >
+                    <item.icon className="h-5 w-5 mr-3 text-gray-500" />
+                    {item.label}
+                  </Button>
+                </DropdownMenuItem>
+              </Link>
+            </li>
+          ))}
+        </ul>
         <DropdownMenuItem asChild>
             <Button
                 variant="ghost"
