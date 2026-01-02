@@ -77,7 +77,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
       <div className="flex items-center space-x-4">
         {showSearch && (
           <div className={cn("flex items-center transition-all duration-300", isSearchOpen ? 'w-48' : 'w-10')}>
-             <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full" onClick={() => setIsSearchOpen(true)}>
+             <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsSearchOpen(true)}>
                 <Search className="h-5 w-5" />
              </Button>
             <div className={cn("absolute right-0 top-0 flex items-center transition-all duration-300", isSearchOpen ? 'w-full' : 'w-0')}>
@@ -131,22 +131,24 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   return (
     <header className="flex items-center justify-between min-h-[40px]">
       <div className="flex items-center flex-1">
-        {showBackButton && (
-          <div className="relative h-10 w-10">
-              <Link href="/" passHref>
-              <Button
-                  variant="ghost"
-                  size="icon"
-                  className={cn(
-                  'absolute inset-0',
-                  isAnimating ? 'animate-fade-out' : 'animate-fade-in-rotate'
-                  )}
-              >
-                  <ChevronLeft className="h-6 w-6" />
-              </Button>
-              </Link>
-          </div>
-        )}
+        <div className='relative flex items-center'>
+            {showBackButton && (
+                <div className="relative h-10 w-10">
+                    <Link href="/" passHref>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className={cn(
+                        'absolute inset-0',
+                        isAnimating ? 'animate-fade-out' : 'animate-fade-in-rotate'
+                        )}
+                    >
+                        <ChevronLeft className="h-6 w-6" />
+                    </Button>
+                    </Link>
+                </div>
+            )}
+        </div>
         <div className="flex-1">
             {title && (
                 <h1 className={cn("font-serif text-2xl font-bold transition-opacity duration-300", showSearch && isSearchOpen ? 'opacity-0' : 'opacity-100')}>{title}</h1>
