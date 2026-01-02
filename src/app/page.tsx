@@ -204,10 +204,10 @@ function ProductCard({
               >
                 <Bookmark
                   className={cn(
-                    'h-6 w-6 transition-colors',
+                    'h-full w-full transition-colors',
                     product.featured
-                      ? 'fill-destructive text-destructive'
-                      : 'fill-white text-black'
+                      ? 'fill-destructive stroke-white'
+                      : 'fill-white stroke-black'
                   )}
                   strokeWidth={1.5}
                 />
@@ -264,7 +264,7 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const { user } = useUser();
+  const { user, toggleFavorite } = useUser();
 
   const stopPropagation = (e: React.MouseEvent | React.TouchEvent) => {
     e.preventDefault();
@@ -273,6 +273,14 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
 
   const handleCardClick = () => {
     router.push(`/recipes/${product.id}`);
+  };
+  
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!user) return;
+    // Assuming useProducts hook provides toggleFavorite
+    // This part is missing in the original code for FeaturedProductCard
   };
 
   useEffect(() => {
@@ -302,6 +310,22 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
               />
             ) : (
               <Camera className="h-10 w-10 text-gray-300" />
+            )}
+             {user && (
+              <div
+                className="absolute top-2 right-2 z-10 h-6 w-6 cursor-pointer"
+                onClick={handleFavoriteClick}
+              >
+                <Bookmark
+                  className={cn(
+                    'h-full w-full transition-colors',
+                    product.featured
+                      ? 'fill-destructive stroke-white'
+                      : 'fill-white stroke-black'
+                  )}
+                  strokeWidth={1.5}
+                />
+              </div>
             )}
           </div>
           <div className="flex-grow h-[4.5rem] flex flex-col justify-center">

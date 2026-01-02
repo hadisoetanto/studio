@@ -113,10 +113,10 @@ function ProductCard({
               >
                 <Bookmark
                   className={cn(
-                    'h-6 w-6 transition-colors',
+                    'h-full w-full transition-colors',
                     product.featured
-                      ? 'fill-destructive text-destructive'
-                      : 'fill-white text-black'
+                      ? 'fill-destructive stroke-white'
+                      : 'fill-white stroke-black'
                   )}
                   strokeWidth={1.5}
                 />
@@ -234,10 +234,10 @@ function ProductListCard({
               >
                 <Bookmark
                   className={cn(
-                    'h-6 w-6 transition-colors',
+                    'h-full w-full transition-colors',
                     product.featured
-                      ? 'fill-destructive text-destructive'
-                      : 'fill-white text-black'
+                      ? 'fill-destructive stroke-white'
+                      : 'fill-white stroke-black'
                   )}
                   strokeWidth={1.5}
                 />
