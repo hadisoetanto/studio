@@ -3,18 +3,18 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronLeft, Plus, X } from 'lucide-react';
+import { ChevronLeft, Plus, X, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
-import { Separator } from '@/components/ui/separator';
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useUser } from '@/firebase';
+import { MainMenu } from './MainMenu';
 
 const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
 
@@ -27,7 +27,6 @@ interface HeaderProps {
 export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
   const pathname = usePathname();
   const { user } = useUser();
-  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showBackButton, setShowBackButton] = useState(pathname !== '/');
 
@@ -35,13 +34,11 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
     if (pathname !== '/') {
       setShowBackButton(true);
     } else {
-      // This logic helps in cleaning up the back button before showing the avatar again
-      // Although animations are removed from avatar, this state management is still useful.
       setIsAnimating(true);
       setTimeout(() => {
         setShowBackButton(false);
         setIsAnimating(false);
-      }, 300); // Duration of the back button animation
+      }, 300);
     }
   }, [pathname]);
 
@@ -58,58 +55,21 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
         </Link>
       );
     }
-    // Default right action for home page
     return (
-      <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="bg-white rounded-full shadow-sm relative h-9 w-9"
-          >
-            <Plus
-              className={cn(
-                'h-5 w-5 transition-all duration-300',
-                isPopoverOpen
-                  ? 'text-black [transform:rotate(133deg)]'
-                  : 'text-gray-500'
-              )}
-              strokeWidth={isPopoverOpen ? 3 : 2}
-            />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent
-          align="end"
-          className="w-32 p-0 bg-black text-white border-black flex flex-col rounded-lg"
-        >
-          <Link href="/categories" passHref>
-            <Button
-              variant="ghost"
-              className="justify-start text-white w-full rounded-none px-4 py-3 text-sm my-0"
-            >
-              Categories
-            </Button>
-          </Link>
-          <Separator className="bg-gray-700 my-0" />
-          <Link href="/recipes" passHref>
-            <Button
-              variant="ghost"
-              className="justify-start text-white w-full rounded-none px-4 py-3 text-sm my-0"
-            >
-              Recipes
-            </Button>
-          </Link>
-          <Separator className="bg-gray-700 my-0" />
-          <Link href="/ingredients" passHref>
-            <Button
-              variant="ghost"
-              className="justify-start text-white w-full rounded-none px-4 py-3 text-sm my-0"
-            >
-              Ingredients
-            </Button>
-          </Link>
-        </PopoverContent>
-      </Popover>
+        <Sheet>
+            <SheetTrigger asChild>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="bg-white rounded-full shadow-sm relative h-9 w-9"
+                >
+                    <Menu className='h-5 w-5 text-gray-500' />
+                </Button>
+            </SheetTrigger>
+            <SheetContent side="bottom" className="rounded-t-2xl p-0 border-t-0 h-auto">
+                <MainMenu />
+            </SheetContent>
+        </Sheet>
     );
   };
 
