@@ -67,7 +67,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-64">
+          <DropdownMenuContent align="end" className="w-52">
             <MainMenu />
           </DropdownMenuContent>
         </DropdownMenu>
