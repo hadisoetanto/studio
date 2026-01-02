@@ -55,13 +55,13 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
     }
     return (
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 bg-white shadow-sm ring-4 ring-white">
-          <Search className="h-5 w-5 text-gray-500" />
+        <Button variant="ghost" size="icon" className="rounded-full h-8 w-8 bg-white shadow-sm ring-4 ring-white">
+          <Search className="h-4 w-4 text-gray-500" />
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
-              <Avatar className="ring-4 ring-white">
+            <Button variant="ghost" size="icon" className="rounded-full h-8 w-8">
+              <Avatar className="h-8 w-8 ring-4 ring-white">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
                   <circle cx="50" cy="50" r="50" fill="#e0e0e0" />
                   <path d="M50 45a15 15 0 100-30 15 15 0 000 30zm0 5c-19.33 0-35 15.67-35 35v5h70v-5c0-19.33-15.67-35-35-35z" fill="#bdbdbd"/>
