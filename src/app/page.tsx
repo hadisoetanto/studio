@@ -97,100 +97,95 @@ export default function Home() {
     );
   }
 
-  const showSearchResults = searchQuery.length > 0;
+  const showSearchResults = searchQuery.length > 0 && isSearchFocused;
 
   return (
     <div data-page="home">
       <div className="flex flex-col min-h-screen p-6 space-y-8">
         <Header onSearch={setSearchQuery} />
 
-        {!showSearchResults && (
-          <>
-            <section>
-              <h1 className="font-serif text-4xl text-foreground/90">
-                Find the
-                <br />
-                <span className="font-bold">Best Recipes.</span>
-              </h1>
-            </section>
-
-            <section>
-              <Carousel
-                opts={{ align: 'start', loop: false, dragFree: true }}
-                className="w-full no-scrollbar"
-              >
-                <CarouselContent className="-ml-2">
-                  {displayCategories.map(({ name, icon: Icon }) => (
-                    <CarouselItem key={name} className="basis-1/4 pl-2">
-                      <div
-                        onClick={() => setSelectedCategory(name)}
-                        className={cn(
-                          'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
-                          selectedCategory === name
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-white text-gray-400'
-                        )}
-                      >
-                        <Icon
-                          className="h-6 w-6"
-                        />
-                      </div>
-                    </CarouselItem>
-                  ))}
-                  <CarouselItem className="basis-1/4 pl-2">
-                    <Link href="/categories" className="w-full">
-                      <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
-                        <Pencil className="h-6 w-6" />
-                      </div>
-                    </Link>
-                  </CarouselItem>
-                </CarouselContent>
-              </Carousel>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
-              <Carousel
-                opts={{ align: 'start', loop: false }}
-                className="w-full"
-              >
-                <CarouselContent className="-ml-4">
-                  {filteredProducts.map((product) => (
-                    <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                      <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-              </Carousel>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
-              <div className="space-y-4">
-                {featuredProducts.map((product) => (
-                  <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
-                ))}
-              </div>
-            </section>
-          </>
-        )}
-
         {showSearchResults && (
-            <section className="flex-1">
-                 <h2 className="text-2xl font-bold font-serif mb-4">Search Results</h2>
-                 <div className="space-y-4">
-                    {filteredProducts.length > 0 ? (
-                        filteredProducts.map(product => (
-                            <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
-                        ))
-                    ) : (
-                        <div className="p-4 text-center text-gray-500">
-                        No recipes found.
-                        </div>
-                    )}
+          <Card className="p-4 space-y-2 -mt-4">
+            {filteredProducts.length > 0 ? (
+              filteredProducts.map(product => (
+                <div key={product.id} onClick={() => router.push(`/recipes/${product.id}`)} className="cursor-pointer p-2 rounded-md hover:bg-gray-100">
+                  <p className="font-semibold">{product.name}</p>
                 </div>
-            </section>
+              ))
+            ) : (
+              <p className="text-gray-500 text-center">No recipes found.</p>
+            )}
+          </Card>
         )}
+
+        <div className={cn(showSearchResults ? 'hidden' : 'block')}>
+          <section>
+            <h1 className="font-serif text-4xl text-foreground/90">
+              Find the
+              <br />
+              <span className="font-bold">Best Recipes.</span>
+            </h1>
+          </section>
+
+          <section className='mt-8'>
+            <Carousel
+              opts={{ align: 'start', loop: false, dragFree: true }}
+              className="w-full no-scrollbar"
+            >
+              <CarouselContent className="-ml-2">
+                {displayCategories.map(({ name, icon: Icon }) => (
+                  <CarouselItem key={name} className="basis-1/4 pl-2">
+                    <div
+                      onClick={() => setSelectedCategory(name)}
+                      className={cn(
+                        'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
+                        selectedCategory === name
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-white text-gray-400'
+                      )}
+                    >
+                      <Icon
+                        className="h-6 w-6"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+                <CarouselItem className="basis-1/4 pl-2">
+                  <Link href="/categories" className="w-full">
+                    <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-gray-100 text-gray-400">
+                      <MoreVertical className="h-6 w-6" />
+                    </div>
+                  </Link>
+                </CarouselItem>
+              </CarouselContent>
+            </Carousel>
+          </section>
+
+          <section className='mt-8'>
+            <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
+            <Carousel
+              opts={{ align: 'start', loop: false }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-4">
+                {filteredProducts.map((product) => (
+                  <CarouselItem key={product.id} className="basis-1/2 pl-4">
+                    <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+          </section>
+
+          <section className='mt-8'>
+            <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
+            <div className="space-y-4">
+              {featuredProducts.map((product) => (
+                <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );
