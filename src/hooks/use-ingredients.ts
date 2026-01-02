@@ -9,15 +9,18 @@ import {
   addDocumentNonBlocking,
   deleteDocumentNonBlocking,
   updateDocumentNonBlocking,
+  useUser,
 } from '@/firebase';
 import { collection, query, where, getDocs, doc, runTransaction } from 'firebase/firestore';
 
 export function useIngredients() {
   const firestore = useFirestore();
+  const { user } = useUser();
 
   const ingredientsCollection = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
     return collection(firestore, 'ingredients');
-  }, [firestore]);
+  }, [firestore, user]);
 
   const {
     data: ingredientsData,

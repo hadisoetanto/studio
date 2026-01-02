@@ -9,15 +9,18 @@ import {
   addDocumentNonBlocking,
   deleteDocumentNonBlocking,
   updateDocumentNonBlocking,
+  useUser,
 } from '@/firebase';
 import { collection, doc, where, query, getDocs } from 'firebase/firestore';
 
 export function useCategories() {
   const firestore = useFirestore();
+  const { user } = useUser();
 
   const categoriesCollection = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
     return collection(firestore, 'categories');
-  }, [firestore]);
+  }, [firestore, user]);
 
   const {
     data: categoriesData,
