@@ -199,7 +199,7 @@ function ProductCard({
             )}
             {user && (
               <div
-                className="absolute top-0 right-2 z-10 h-8 w-8 cursor-pointer"
+                className="absolute top-2 right-2 z-10 h-8 w-8 cursor-pointer"
                 onClick={handleFavoriteClick}
               >
                 <Bookmark
