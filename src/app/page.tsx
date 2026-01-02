@@ -208,7 +208,7 @@ function ProductCard({
                     product.featured
                       ? 'fill-destructive text-destructive'
                       : 'fill-white text-white',
-                    '[--tw-drop-shadow:drop-shadow(0_1px_1px_rgba(0,0,0,0.3))] filter'
+                    '[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.4))]'
                   )}
                   strokeWidth={1.5}
                 />
