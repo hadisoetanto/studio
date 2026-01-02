@@ -97,66 +97,23 @@ export default function Home() {
     );
   }
 
-  const showSearchResults = isSearchFocused && searchQuery;
+  const showSearchResults = searchQuery.length > 0;
 
   return (
     <div data-page="home">
       <div className="flex flex-col min-h-screen p-6 space-y-8">
-        <Header showSearch={false} />
+        <Header onSearch={setSearchQuery} />
 
-        <section>
-          <h1 className="font-serif text-4xl text-foreground/90">
-            Find the
-            <br />
-            <span className="font-bold">Best Recipes.</span>
-          </h1>
-        </section>
-
-        <section className="relative">
-          <div className="relative flex items-center">
-            <Search className="absolute left-4 h-5 w-5 text-gray-400 pointer-events-none" />
-            <Input 
-              placeholder="Search recipes..."
-              className="w-full h-12 pl-12 pr-10 rounded-xl bg-white shadow-sm border-gray-200 text-base"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setIsSearchFocused(true)}
-              onBlur={() => setTimeout(() => setIsSearchFocused(false), 150)}
-            />
-            {searchQuery && (
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="absolute right-2 h-8 w-8 rounded-full"
-                onClick={() => setSearchQuery('')}
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            )}
-          </div>
-
-          {showSearchResults && (
-            <Card className="absolute top-full left-0 right-0 mt-2 z-20 max-h-80 overflow-y-auto p-2">
-              {filteredProducts.length > 0 ? (
-                filteredProducts.map(product => (
-                  <Link href={`/recipes/${product.id}`} key={product.id} className="block">
-                    <div className="p-3 hover:bg-gray-100 rounded-lg cursor-pointer">
-                      <p className="font-semibold">{product.name}</p>
-                      <p className="text-sm text-gray-500">{product.category}</p>
-                    </div>
-                  </Link>
-                ))
-              ) : (
-                <div className="p-4 text-center text-gray-500">
-                  No recipes found.
-                </div>
-              )}
-            </Card>
-          )}
-        </section>
-
-        {!searchQuery && (
+        {!showSearchResults && (
           <>
+            <section>
+              <h1 className="font-serif text-4xl text-foreground/90">
+                Find the
+                <br />
+                <span className="font-bold">Best Recipes.</span>
+              </h1>
+            </section>
+
             <section>
               <Carousel
                 opts={{ align: 'start', loop: false, dragFree: true }}
@@ -216,6 +173,23 @@ export default function Home() {
               </div>
             </section>
           </>
+        )}
+
+        {showSearchResults && (
+            <section className="flex-1">
+                 <h2 className="text-2xl font-bold font-serif mb-4">Search Results</h2>
+                 <div className="space-y-4">
+                    {filteredProducts.length > 0 ? (
+                        filteredProducts.map(product => (
+                            <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
+                        ))
+                    ) : (
+                        <div className="p-4 text-center text-gray-500">
+                        No recipes found.
+                        </div>
+                    )}
+                </div>
+            </section>
         )}
       </div>
     </div>

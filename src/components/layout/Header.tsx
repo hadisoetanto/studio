@@ -74,32 +74,36 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
       );
     }
     return (
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center space-x-2">
         {showSearch && (
           <div className={cn("flex items-center transition-all duration-300", isSearchOpen ? 'w-48' : 'w-10')}>
-             <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsSearchOpen(true)}>
-                <Search className="h-5 w-5" />
-             </Button>
-            <div className={cn("absolute right-0 top-0 flex items-center transition-all duration-300", isSearchOpen ? 'w-full' : 'w-0')}>
-              <Input 
-                ref={searchInputRef}
-                type="text"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={handleSearchChange}
-                className={cn("w-full h-10 bg-white rounded-full pl-4 pr-10 transition-all duration-300", isSearchOpen ? 'opacity-100' : 'opacity-0')}
-              />
-              <Button variant="ghost" size="icon" className="absolute right-1 h-8 w-8 rounded-full" onClick={() => {
-                  setIsSearchOpen(false);
-                  setSearchQuery('');
-                  if (onSearch) onSearch('');
-              }}>
-                  <X className={cn("h-4 w-4", isSearchOpen ? 'opacity-100' : 'opacity-0')} />
+            {!isSearchOpen ? (
+              <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsSearchOpen(true)}>
+                  <Search className="h-5 w-5" />
               </Button>
-            </div>
+            ) : (
+              <div className="relative w-full">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Input 
+                  ref={searchInputRef}
+                  type="text"
+                  placeholder="Search..."
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  className="w-full h-10 bg-white rounded-full pl-9 pr-8"
+                />
+                <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full" onClick={() => {
+                    setIsSearchOpen(false);
+                    setSearchQuery('');
+                    if (onSearch) onSearch('');
+                }}>
+                    <X className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
           </div>
         )}
-        <div className={cn('transition-opacity duration-300', isSearchOpen ? 'opacity-0' : 'opacity-100')}>
+        <div className={cn('transition-opacity duration-300', isSearchOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto')}>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
@@ -120,11 +124,9 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   };
   
   const renderGreeting = () => {
-    if (title || (showSearch && isSearchOpen)) return null;
+    if (title) return null;
     return (
-      <div className="text-left flex-1">
         <p className="text-base text-foreground/80">Hi, {userName}</p>
-      </div>
     );
   }
 
@@ -150,10 +152,9 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
             )}
         </div>
         <div className="flex-1">
-            {title && (
-                <h1 className={cn("font-serif text-2xl font-bold transition-opacity duration-300", showSearch && isSearchOpen ? 'opacity-0' : 'opacity-100')}>{title}</h1>
-            )}
-            {renderGreeting()}
+            {title ? (
+                <h1 className="font-serif text-2xl font-bold">{title}</h1>
+            ): renderGreeting()}
         </div>
       </div>
 
