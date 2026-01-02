@@ -89,14 +89,15 @@ export function useProducts() {
     if (!products) return [];
     return [...products]
       .sort((a, b) => {
-        const dateA = a.createdAt instanceof Timestamp ? a.createdAt.toDate() : (a.createdAt || 0);
-        const dateB = b.createdAt instanceof Timestamp ? b.createdAt.toDate() : (b.createdAt || 0);
-        
-        if (dateA instanceof Date && dateB instanceof Date) {
-            return dateB.getTime() - dateA.getTime();
-        }
-        return 0;
+        const dateA = a.createdAt ? (a.createdAt as Timestamp).toDate() : null;
+        const dateB = b.createdAt ? (b.createdAt as Timestamp).toDate() : null;
 
+        if (dateB && dateA) {
+          return dateB.getTime() - dateA.getTime();
+        }
+        if (dateB) return 1; // b is newer
+        if (dateA) return -1; // a is newer
+        return 0; // both are old
       })
       .slice(0, 5);
   }, [products]);

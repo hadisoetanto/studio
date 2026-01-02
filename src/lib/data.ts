@@ -27,7 +27,8 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
         'Melt chocolate and butter together.',
         'Whisk eggs and sugar, then fold in chocolate mixture and flour.',
         'Pour into greased ramekins and bake for 12-15 minutes.'
-    ]
+    ],
+    createdAt: new Date('2023-01-01T10:00:00Z'),
   },
   {
     name: 'Strawberry Cheesecake',
@@ -45,7 +46,8 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
         'Bake at 160°C (325°F) for 55 minutes.',
         'Let cool, then refrigerate for at least 4 hours.',
         'Top with fresh strawberries before serving.'
-    ]
+    ],
+    createdAt: new Date('2023-01-02T11:00:00Z'),
   },
   {
     name: 'Grilled Salmon',
@@ -62,7 +64,8 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
         'Brush salmon with olive oil and season with salt and pepper.',
         'Grill for 6-8 minutes per side, or until cooked through.',
         'Serve with a squeeze of lemon and fresh dill.'
-    ]
+    ],
+    createdAt: new Date('2023-01-03T12:00:00Z'),
   },
   {
     name: 'Spaghetti Carbonara',
@@ -79,7 +82,8 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
         'Sauté pancetta until crisp.',
         'Whisk egg yolks, cheese, and pepper.',
         'Drain pasta, reserving some pasta water. Combine pasta with pancetta. Off heat, stir in egg mixture, adding pasta water to create a creamy sauce.'
-    ]
+    ],
+    createdAt: new Date('2023-01-04T13:00:00Z'),
   },
   {
     name: 'Tiramisu',
@@ -97,7 +101,8 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
         'Spread half the mascarpone mixture over the ladyfingers.',
         'Repeat layers.',
         'Refrigerate for at least 4 hours. Dust with cocoa powder before serving.'
-    ]
+    ],
+    createdAt: new Date('2023-01-05T14:00:00Z'),
   },
   {
     name: 'Classic Pancake',
@@ -117,6 +122,7 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
         'Pour or scoop the batter onto the griddle, using approximately 1/4 cup for each pancake.',
         'Cook until bubbles form and the edges are dry, about 2-3 minutes. Flip and cook until browned on the other side.',
         'Serve hot with maple syrup, butter, and fresh berries.'
-    ]
+    ],
+    createdAt: new Date('2023-01-06T15:00:00Z'),
   }
 ];
