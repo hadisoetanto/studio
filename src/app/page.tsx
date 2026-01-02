@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Pencil, X, MoreVertical, Camera, Trash2 } from 'lucide-react';
+import { Bookmark, Pencil, X, MoreVertical, Camera, Trash2, Search } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -24,17 +24,16 @@ import {
 } from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { useCategories } from '@/hooks/use-categories';
 import { iconMap } from '@/lib/icons';
 import { useAuth, useUser } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { Loader } from '@/components/ui/loader';
-import { useDataSeeder } from '@/hooks/use-data-seeder';
 import { Separator } from '@/components/ui/separator';
 import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
+import { Input } from '@/components/ui/input';
 
 export default function Home() {
   const { products, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
@@ -42,6 +41,7 @@ export default function Home() {
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const { toast } = useToast();
   
   const { user, isUserLoading } = useUser();
@@ -72,16 +72,19 @@ export default function Home() {
   };
 
   const filteredProducts = useMemo(() => {
-    const categoryFiltered =
-      selectedCategory === 'All'
-        ? products
-        : products.filter(
-            (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
-          );
-    
-    if (!searchQuery) return categoryFiltered;
+    let results = products;
 
-    return categoryFiltered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+    if (selectedCategory !== 'All' && !searchQuery) {
+        results = products.filter(
+            (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
+        );
+    }
+    
+    if (searchQuery) {
+      results = results.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+    }
+    
+    return results;
 
   }, [products, selectedCategory, searchQuery]);
 
@@ -94,11 +97,12 @@ export default function Home() {
     );
   }
 
+  const showSearchResults = isSearchFocused && searchQuery;
 
   return (
     <div data-page="home">
       <div className="flex flex-col min-h-screen p-6 space-y-8">
-        <Header onSearch={setSearchQuery} />
+        <Header showSearch={false} />
 
         <section>
           <h1 className="font-serif text-4xl text-foreground/90">
@@ -108,64 +112,111 @@ export default function Home() {
           </h1>
         </section>
 
-        <section>
-          <Carousel
-            opts={{ align: 'start', loop: false, dragFree: true }}
-            className="w-full no-scrollbar"
-          >
-            <CarouselContent className="-ml-2">
-              {displayCategories.map(({ name, icon: Icon }) => (
-                <CarouselItem key={name} className="basis-1/4 pl-2">
-                  <div
-                    onClick={() => setSelectedCategory(name)}
-                    className={cn(
-                      'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
-                      selectedCategory === name
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-white text-gray-400'
-                    )}
-                  >
-                    <Icon
-                      className="h-6 w-6"
-                    />
-                  </div>
-                </CarouselItem>
-              ))}
-              <CarouselItem className="basis-1/4 pl-2">
-                <Link href="/categories" className="w-full">
-                  <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
-                    <Pencil className="h-6 w-6" />
-                  </div>
-                </Link>
-              </CarouselItem>
-            </CarouselContent>
-          </Carousel>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
-          <Carousel
-            opts={{ align: 'start', loop: false }}
-            className="w-full"
-          >
-            <CarouselContent className="-ml-4">
-              {filteredProducts.map((product) => (
-                <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                  <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
-          <div className="space-y-4">
-            {featuredProducts.map((product) => (
-              <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
-            ))}
+        <section className="relative">
+          <div className="relative flex items-center">
+            <Search className="absolute left-4 h-5 w-5 text-gray-400 pointer-events-none" />
+            <Input 
+              placeholder="Search recipes..."
+              className="w-full h-12 pl-12 pr-10 rounded-xl bg-white shadow-sm border-gray-200 text-base"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setTimeout(() => setIsSearchFocused(false), 150)}
+            />
+            {searchQuery && (
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="absolute right-2 h-8 w-8 rounded-full"
+                onClick={() => setSearchQuery('')}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            )}
           </div>
+
+          {showSearchResults && (
+            <Card className="absolute top-full left-0 right-0 mt-2 z-20 max-h-80 overflow-y-auto p-2">
+              {filteredProducts.length > 0 ? (
+                filteredProducts.map(product => (
+                  <Link href={`/recipes/${product.id}`} key={product.id} className="block">
+                    <div className="p-3 hover:bg-gray-100 rounded-lg cursor-pointer">
+                      <p className="font-semibold">{product.name}</p>
+                      <p className="text-sm text-gray-500">{product.category}</p>
+                    </div>
+                  </Link>
+                ))
+              ) : (
+                <div className="p-4 text-center text-gray-500">
+                  No recipes found.
+                </div>
+              )}
+            </Card>
+          )}
         </section>
+
+        {!searchQuery && (
+          <>
+            <section>
+              <Carousel
+                opts={{ align: 'start', loop: false, dragFree: true }}
+                className="w-full no-scrollbar"
+              >
+                <CarouselContent className="-ml-2">
+                  {displayCategories.map(({ name, icon: Icon }) => (
+                    <CarouselItem key={name} className="basis-1/4 pl-2">
+                      <div
+                        onClick={() => setSelectedCategory(name)}
+                        className={cn(
+                          'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
+                          selectedCategory === name
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-white text-gray-400'
+                        )}
+                      >
+                        <Icon
+                          className="h-6 w-6"
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                  <CarouselItem className="basis-1/4 pl-2">
+                    <Link href="/categories" className="w-full">
+                      <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-white text-gray-400">
+                        <Pencil className="h-6 w-6" />
+                      </div>
+                    </Link>
+                  </CarouselItem>
+                </CarouselContent>
+              </Carousel>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
+              <Carousel
+                opts={{ align: 'start', loop: false }}
+                className="w-full"
+              >
+                <CarouselContent className="-ml-4">
+                  {filteredProducts.map((product) => (
+                    <CarouselItem key={product.id} className="basis-1/2 pl-4">
+                      <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </Carousel>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
+              <div className="space-y-4">
+                {featuredProducts.map((product) => (
+                  <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
+                ))}
+              </div>
+            </section>
+          </>
+        )}
       </div>
     </div>
   );
