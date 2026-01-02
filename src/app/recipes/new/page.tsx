@@ -52,6 +52,7 @@ import {
 } from '@dnd-kit/sortable';
 import { useUser } from '@/firebase';
 import { Loader } from '@/components/ui/loader';
+import { serverTimestamp } from 'firebase/firestore';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -265,6 +266,7 @@ export default function NewRecipePage() {
         yieldUnit: yieldUnit ?? null,
         cookingTime: cookingTime ?? null,
         ovenTemperature: ovenTemperature ?? null,
+        createdAt: serverTimestamp(),
       };
 
       await addProduct(newRecipeData);
@@ -509,7 +511,7 @@ export default function NewRecipePage() {
                   <Input
                       type="number"
                       placeholder="..."
-                      value={cookingTime ?? ''}
+                      value={cookingTime === undefined ? '' : cookingTime}
                       onChange={(e) => setCookingTime(e.target.value === '' ? undefined : parseInt(e.target.value))}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
@@ -519,7 +521,7 @@ export default function NewRecipePage() {
                    <Input
                       type="number"
                       placeholder="..."
-                      value={ovenTemperature ?? ''}
+                      value={ovenTemperature === undefined ? '' : ovenTemperature}
                       onChange={(e) => setOvenTemperature(e.target.value === '' ? undefined : parseInt(e.target.value))}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
@@ -540,7 +542,7 @@ export default function NewRecipePage() {
                   <Input
                     type="number"
                     placeholder="..."
-                    value={yieldPerPortion ?? ''}
+                    value={yieldPerPortion === undefined ? '' : yieldPerPortion}
                     onChange={(e) => setYieldPerPortion(e.target.value === '' ? undefined : parseInt(e.target.value))}
                     className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />

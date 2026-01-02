@@ -46,6 +46,11 @@
         "instructions": {
           "type": "string",
           "description": "Step-by-step instructions for preparing the recipe."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the recipe was created."
         }
       },
       "required": [

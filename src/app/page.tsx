@@ -35,7 +35,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
 
 export default function Home() {
-  const { products, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
+  const { products, newestProducts, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
     useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -164,7 +164,7 @@ export default function Home() {
               className="w-full"
             >
               <CarouselContent className="-ml-4">
-                {filteredProducts.map((product) => (
+                {newestProducts.map((product) => (
                   <CarouselItem key={product.id} className="basis-1/2 pl-4">
                     <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
                   </CarouselItem>

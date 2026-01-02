@@ -12,7 +12,7 @@ import {
   deleteDocumentNonBlocking,
   setDocumentNonBlocking,
 } from '@/firebase';
-import { collection, doc, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
+import { collection, doc, query, where, getDocs, addDoc, updateDoc, Timestamp } from 'firebase/firestore';
 
 
 const capitalizeWords = (str: string) => {
@@ -85,9 +85,26 @@ export function useProducts() {
     return products?.filter((p) => p.featured) || [];
   }, [products]);
 
+  const newestProducts = useMemo(() => {
+    if (!products) return [];
+    return [...products]
+      .sort((a, b) => {
+        const dateA = a.createdAt instanceof Timestamp ? a.createdAt.toDate() : (a.createdAt || 0);
+        const dateB = b.createdAt instanceof Timestamp ? b.createdAt.toDate() : (b.createdAt || 0);
+        
+        if (dateA instanceof Date && dateB instanceof Date) {
+            return dateB.getTime() - dateA.getTime();
+        }
+        return 0;
+
+      })
+      .slice(0, 5);
+  }, [products]);
+
   return {
     products: products || [],
     featuredProducts,
+    newestProducts,
     loading,
     error,
     toggleFavorite,

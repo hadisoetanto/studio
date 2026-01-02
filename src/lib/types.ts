@@ -1,4 +1,5 @@
 import { type LucideIcon } from 'lucide-react';
+import { FieldValue } from 'firebase/firestore';
 
 export type RecipeIngredientItem = {
   id: string;
@@ -23,6 +24,7 @@ export type Product = {
   cookingTime?: number | null;
   ovenTemperature?: number | null;
   cost?: number;
+  createdAt?: FieldValue | Date;
 };
 
 export type Category = {
