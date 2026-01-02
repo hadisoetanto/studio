@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { type Ingredient, type DisplayIngredient } from '@/lib/types';
 import {
   Dialog,
@@ -47,6 +47,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Header } from '@/components/layout/Header';
 import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
 
 const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
 const currencies = ['Rp', '$'];
@@ -62,7 +63,8 @@ type SortDirection = 'asc' | 'desc';
 export default function IngredientsPage() {
   const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient, updateStock } = useIngredients();
   const { toast } = useToast();
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
   const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
@@ -79,6 +81,16 @@ export default function IngredientsPage() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [ingredientToDelete, setIngredientToDelete] = useState<Ingredient | null>(null);
 
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      toast({
+        variant: "destructive",
+        title: "Access Denied",
+        description: "You must be logged in to view this page.",
+      });
+      router.push('/');
+    }
+  }, [user, isUserLoading, router, toast]);
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -247,7 +259,7 @@ export default function IngredientsPage() {
   }, [displayIngredients, sortKey, sortDirection, searchQuery]);
 
 
-  if (loading) {
+  if (loading || isUserLoading || !user) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />

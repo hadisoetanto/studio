@@ -35,9 +35,9 @@ export function MainMenu() {
   };
 
   const mainMenuItems = [
-    { href: '/categories', icon: LayoutGrid, label: 'Categories' },
-    { href: '/recipes', icon: ChefHat, label: 'Recipes' },
-    { href: '/ingredients', icon: Carrot, label: 'Ingredients' },
+    { href: '/categories', icon: LayoutGrid, label: 'Categories', requiresAuth: true },
+    { href: '/recipes', icon: ChefHat, label: 'Recipes', requiresAuth: false },
+    { href: '/ingredients', icon: Carrot, label: 'Ingredients', requiresAuth: true },
   ];
   
   const secondaryMenuItems = [
@@ -56,7 +56,7 @@ export function MainMenu() {
                   <Button
                     variant="ghost"
                     className="w-full justify-start text-base h-11 px-3"
-                    disabled={!user}
+                    disabled={item.requiresAuth && !user}
                   >
                     <item.icon className="h-5 w-5 mr-3 text-gray-500" />
                     {item.label}

@@ -15,7 +15,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useCategories } from '@/hooks/use-categories';
 import { type Category, type DisplayCategory } from '@/lib/types';
 import {
@@ -40,6 +40,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
 import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
 
 const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
@@ -49,7 +50,8 @@ export default function CategoriesPage() {
   const { products, loading: productsLoading, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
   const { categories, loading: categoriesLoading, addCategory, deleteCategory, updateCategory } = useCategories();
   const { toast } = useToast();
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
   
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [editCategoryName, setEditCategoryName] = useState('');
@@ -58,6 +60,17 @@ export default function CategoriesPage() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      toast({
+        variant: "destructive",
+        title: "Access Denied",
+        description: "You must be logged in to view this page.",
+      });
+      router.push('/');
+    }
+  }, [user, isUserLoading, router, toast]);
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories.map(c => ({
@@ -137,7 +150,7 @@ export default function CategoriesPage() {
     return result;
   }, [displayCategories]);
 
-  if (productsLoading || categoriesLoading) {
+  if (productsLoading || categoriesLoading || isUserLoading || !user) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
