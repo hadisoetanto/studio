@@ -40,7 +40,7 @@ export function useProducts() {
     if (!product || !firestore || !user) return;
 
     const recipeRef = doc(firestore, 'recipes', id);
-    updateDocumentNonBlocking(recipeRef, { featured: !product.featured, updatedAt: serverTimestamp() });
+    updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
