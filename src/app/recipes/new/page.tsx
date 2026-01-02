@@ -76,7 +76,7 @@ function SortableIngredientItem({ ingredient, index, onIngredientChange, onRemov
 
     return (
         <div ref={setNodeRef} style={style} className="flex items-center space-x-2">
-            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab touch-none">
+            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab touch-none bg-gray-100 rounded-md">
                 <GripVertical className="h-5 w-5 text-gray-400" />
             </Button>
             {children}
@@ -101,7 +101,7 @@ function SortableInstructionItem({ step, index, onInstructionChange, onRemoveIns
 
     return (
         <div ref={setNodeRef} style={style} className="flex items-start space-x-2">
-            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab mt-1 touch-none">
+            <Button variant="ghost" size="icon" {...attributes} {...listeners} className="cursor-grab mt-1 touch-none bg-gray-100 rounded-md">
                 <GripVertical className="h-5 w-5 text-gray-400" />
             </Button>
             {children}
@@ -406,7 +406,7 @@ export default function NewRecipePage() {
               <Button 
                 variant="destructive" 
                 size="icon" 
-                className="absolute top-2 right-2 h-8 w-8 rounded-full z-10"
+                className="absolute top-2 right-2 h-8 w-8 rounded-full z-10 border-2 border-white"
                 onClick={handleRemoveImage}
               >
                 <X className="h-4 w-4" />
