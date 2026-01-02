@@ -55,13 +55,13 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
     }
     return (
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
+        <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 bg-white shadow-sm">
           <Search className="h-5 w-5 text-gray-500" />
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
-              <Avatar>
+              <Avatar className="ring-2 ring-white">
                 <AvatarImage src={userAvatar?.imageUrl} alt="User" />
                 <AvatarFallback>U</AvatarFallback>
               </Avatar>
