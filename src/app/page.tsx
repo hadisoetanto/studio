@@ -38,23 +38,12 @@ export default function Home() {
   const { products, newestProducts, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
     useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
-  const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
   
   const { user, isUserLoading } = useUser();
-
-  const displayCategories: DisplayCategory[] = useMemo(() => {
-    if (!categories) return [];
-    return categories
-      .map((c) => ({
-        ...c,
-        icon: iconMap[c.icon] || iconMap.Archive,
-      }))
-      .filter((c) => c.name !== 'Uncategorized');
-  }, [categories]);
 
   const handleDelete = (product: Product) => {
     deleteProduct(product.id);
@@ -66,12 +55,6 @@ export default function Home() {
 
   const filteredProducts = useMemo(() => {
     let results = products;
-
-    if (selectedCategory !== 'All' && !searchQuery) {
-        results = products.filter(
-            (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
-        );
-    }
     
     if (searchQuery) {
       results = results.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -79,7 +62,7 @@ export default function Home() {
     
     return results;
 
-  }, [products, selectedCategory, searchQuery]);
+  }, [products, searchQuery]);
 
 
   if (productsLoading || categoriesLoading || isUserLoading) {
@@ -121,40 +104,6 @@ export default function Home() {
               <br />
               <span className="font-bold">Best Recipes.</span>
             </h1>
-          </section>
-
-          <section className='mt-8'>
-            <Carousel
-              opts={{ align: 'start', loop: false, dragFree: true }}
-              className="w-full no-scrollbar"
-            >
-              <CarouselContent className="-ml-2">
-                {displayCategories.map(({ name, icon: Icon }) => (
-                  <CarouselItem key={name} className="basis-1/4 pl-2">
-                    <div
-                      onClick={() => setSelectedCategory(name)}
-                      className={cn(
-                        'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
-                        selectedCategory === name
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-white text-gray-400'
-                      )}
-                    >
-                      <Icon
-                        className="h-6 w-6"
-                      />
-                    </div>
-                  </CarouselItem>
-                ))}
-                <CarouselItem className="basis-1/4 pl-2">
-                  <Link href="/categories" className="w-full">
-                    <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-gray-100 text-gray-400">
-                      <MoreVertical className="h-6 w-6" />
-                    </div>
-                  </Link>
-                </CarouselItem>
-              </CarouselContent>
-            </Carousel>
           </section>
 
           <section className='mt-8'>
