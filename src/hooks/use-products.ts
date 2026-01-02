@@ -12,7 +12,7 @@ import {
   deleteDocumentNonBlocking,
   setDocumentNonBlocking,
 } from '@/firebase';
-import { collection, doc, query, where, getDocs, addDoc, updateDoc, Timestamp } from 'firebase/firestore';
+import { collection, doc, query, where, getDocs, addDoc, updateDoc, Timestamp, serverTimestamp } from 'firebase/firestore';
 
 
 const capitalizeWords = (str: string) => {
@@ -40,19 +40,21 @@ export function useProducts() {
     if (!product || !firestore || !user) return;
 
     const recipeRef = doc(firestore, 'recipes', id);
-    updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
+    updateDocumentNonBlocking(recipeRef, { featured: !product.featured, updatedAt: serverTimestamp() });
   };
   
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
     if (!recipesCollection || !user) throw new Error("Recipes collection not available or user not logged in");
-    const docRef = await addDoc(recipesCollection, newProductData);
+    const dataWithTimestamp = { ...newProductData, updatedAt: serverTimestamp() };
+    const docRef = await addDoc(recipesCollection, dataWithTimestamp);
     return docRef.id;
   };
   
   const updateProduct = async (id: string, updatedData: Partial<Product>) => {
     if (!firestore || !user) return;
     const recipeRef = doc(firestore, 'recipes', id);
-    await updateDoc(recipeRef, updatedData);
+    const dataWithTimestamp = { ...updatedData, updatedAt: serverTimestamp() };
+    await updateDoc(recipeRef, dataWithTimestamp);
   };
   
   const deleteProduct = (id: string) => {
@@ -67,7 +69,7 @@ export function useProducts() {
     products.forEach((p) => {
       if (p.category === categoryName) {
         const recipeRef = doc(firestore, 'recipes', p.id);
-        updateDocumentNonBlocking(recipeRef, { category: 'Uncategorized' });
+        updateDocumentNonBlocking(recipeRef, { category: 'Uncategorized', updatedAt: serverTimestamp() });
       }
     });
   };
@@ -77,7 +79,7 @@ export function useProducts() {
     const q = query(recipesCollection, where('category', '==', oldCategoryName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {
-      updateDocumentNonBlocking(document.ref, { category: newCategoryName });
+      updateDocumentNonBlocking(document.ref, { category: newCategoryName, updatedAt: serverTimestamp() });
     });
   };
 
@@ -95,9 +97,9 @@ export function useProducts() {
         if (dateB && dateA) {
           return dateB.getTime() - dateA.getTime();
         }
-        if (dateB) return 1; // b is newer
-        if (dateA) return -1; // a is newer
-        return 0; // both are old
+        if (dateB) return 1;
+        if (dateA) return -1;
+        return 0;
       })
       .slice(0, 5);
   }, [products]);

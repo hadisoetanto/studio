@@ -25,6 +25,7 @@ export type Product = {
   ovenTemperature?: number | null;
   cost?: number;
   createdAt?: FieldValue | Date;
+  updatedAt?: FieldValue | Date;
 };
 
 export type Category = {
