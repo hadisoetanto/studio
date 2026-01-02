@@ -99,6 +99,7 @@ export default function RecipeDetailPage() {
     instructions,
     featured,
     yieldPerPortion,
+    yieldUnit,
     ovenTemperature,
   } = product || {};
 
@@ -335,7 +336,7 @@ export default function RecipeDetailPage() {
           <div className="grid grid-cols-4 gap-4">
               <InfoCard icon={Clock} value={`${cookingTime || 'N/A'}`} label="mins" />
               {ovenTemperature && <InfoCard icon={Thermometer} value={`${ovenTemperature}`} label="°C" />}
-              <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'}`} label="g" />
+              <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'}`} label={yieldUnit || undefined} />
               <InfoCard icon={Package} value={`${totalServings}`} />
           </div>
 

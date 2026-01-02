@@ -607,23 +607,32 @@ export default function EditRecipePage() {
             </div>
             <div className="grid grid-cols-3 gap-2">
                 <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
-                    <p className="text-xs text-muted-foreground">Nett Weight</p>
+                    <p className="text-xs text-muted-foreground">Nett Weight (g)</p>
                     <Input
                         type="text"
-                        value={`${nettWeight.toLocaleString('de-DE')}g`}
+                        value={`${nettWeight.toLocaleString('de-DE')}`}
                         disabled
                         className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
                     />
                 </div>
                 <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
-                    <p className="text-xs text-muted-foreground">Yield (g)</p>
-                    <Input
-                      type="number"
-                      placeholder="..."
-                      value={yieldPerPortion ?? ''}
-                      onChange={(e) => setYieldPerPortion(e.target.value === '' ? undefined : parseInt(e.target.value))}
-                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                    />
+                    <p className="text-xs text-muted-foreground">Yield</p>
+                    <div className='flex items-center justify-center'>
+                      <Input
+                        type="number"
+                        placeholder="..."
+                        value={yieldPerPortion ?? ''}
+                        onChange={(e) => setYieldPerPortion(e.target.value === '' ? undefined : parseInt(e.target.value))}
+                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                      />
+                      <Input
+                        type="text"
+                        placeholder="Unit"
+                        value={yieldUnit}
+                        onChange={(e) => setYieldUnit(e.target.value)}
+                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 w-full text-center"
+                      />
+                    </div>
                 </div>
                  <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                     <p className="text-xs text-muted-foreground">Servings</p>
