@@ -61,7 +61,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
-              <Avatar className="ring-2 ring-white">
+              <Avatar className="ring-4 ring-white">
                 <AvatarImage src={userAvatar?.imageUrl} alt="User" />
                 <AvatarFallback>U</AvatarFallback>
               </Avatar>
