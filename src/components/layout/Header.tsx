@@ -63,7 +63,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
               <Avatar className="h-10 w-10 ring-4 ring-white bg-gray-200 flex items-center justify-center">
-                <User className="h-6 w-6 text-gray-500" />
+                  <User className="h-6 w-6 text-gray-500" />
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
@@ -86,7 +86,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
 
   return (
     <header className="flex items-start justify-between">
-      <div className="flex items-center space-x-4 flex-1">
+      <div className="flex items-center flex-1">
         {showBackButton ? (
            <div className="relative h-10 w-10">
             <Link href="/" passHref>
@@ -105,10 +105,12 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
         ) : (
             !title && <div className="h-10"></div>
         )}
-        {title && (
-            <h1 className="font-serif text-2xl font-bold">{title}</h1>
-        )}
-        {renderGreeting()}
+        <div className="flex-1">
+            {title && (
+                <h1 className="font-serif text-2xl font-bold">{title}</h1>
+            )}
+            {renderGreeting()}
+        </div>
       </div>
 
       {renderRightAction()}
