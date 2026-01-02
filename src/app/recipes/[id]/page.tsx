@@ -291,8 +291,7 @@ export default function RecipeDetailPage() {
                   'h-6 w-6 transition-colors',
                   featured
                     ? 'fill-destructive text-destructive'
-                    : 'fill-white text-white',
-                  '[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.4))]'
+                    : 'fill-white text-black'
                 )}
                 strokeWidth={1.5}
               />
@@ -444,7 +443,7 @@ export default function RecipeDetailPage() {
 
 function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType, title: string, value: string, unit?: string }) {
     return (
-        <div className="bg-white p-3 rounded-xl shadow-sm flex flex-col items-start justify-between text-left h-full">
+        <div className="bg-white p-3 rounded-xl shadow-sm flex flex-col justify-between text-left h-full">
             <Icon className="h-5 w-5 text-gray-600 mb-4" />
             <div>
               <p className="text-xs text-gray-500">{title}</p>

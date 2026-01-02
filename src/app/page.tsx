@@ -207,8 +207,7 @@ function ProductCard({
                     'h-6 w-6 transition-colors',
                     product.featured
                       ? 'fill-destructive text-destructive'
-                      : 'fill-white text-white',
-                    '[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.4))]'
+                      : 'fill-white text-black'
                   )}
                   strokeWidth={1.5}
                 />
