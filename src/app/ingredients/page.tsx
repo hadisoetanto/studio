@@ -46,6 +46,7 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { Header } from '@/components/layout/Header';
+import { useUser } from '@/firebase';
 
 const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
 const currencies = ['Rp', '$'];
@@ -61,6 +62,7 @@ type SortDirection = 'asc' | 'desc';
 export default function IngredientsPage() {
   const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient, updateStock } = useIngredients();
   const { toast } = useToast();
+  const { user } = useUser();
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
   const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
@@ -270,75 +272,77 @@ export default function IngredientsPage() {
         <Header 
           title="Ingredients"
           rightAction={
-            <div className="flex items-center space-x-2">
-              <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-                <DialogTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    <Plus className="h-6 w-6" />
-                  </Button>
-                </DialogTrigger>
-                <DialogContent hideCloseButton>
-                  <DialogHeader>
-                    <DialogTitle>Add New Ingredient</DialogTitle>
-                  </DialogHeader>
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="add-name" className="text-right">Name</Label>
-                      <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
-                    </div>
-                    <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="add-weight" className="text-right">Weight</Label>
-                      <div className="grid grid-cols-5 col-span-3 gap-2">
-                        <Input id="add-weight" type="text" value={formatNumber(newIngredientData.weight)} onChange={handleNumericChange(setNewIngredientData, 'weight')} className="col-span-3 no-spinner" placeholder="e.g. 100" />
-                        <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
-                          <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
-                          <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
-                        </Select>
+            user ? (
+              <div className="flex items-center space-x-2">
+                <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                      <Plus className="h-6 w-6" />
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent hideCloseButton>
+                    <DialogHeader>
+                      <DialogTitle>Add New Ingredient</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="add-name" className="text-right">Name</Label>
+                        <Input id="add-name" value={newIngredientData.name || ''} onChange={handleNameChange(setNewIngredientData)} className="col-span-3" placeholder="Ingredient name" />
                       </div>
-                    </div>
-                    <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="add-price" className="text-right">Price</Label>
-                      <div className="grid grid-cols-5 col-span-3 gap-2">
-                         <Input id="add-price" type="text" value={formatNumber(newIngredientData.price)} onChange={handleNumericChange(setNewIngredientData, 'price')} className="col-span-3 no-spinner" placeholder="e.g. 10.99" />
-                        <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
-                          <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
-                          <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="add-stock" className="text-right">Stock</Label>
-                      <div className="col-span-3 flex items-center justify-between gap-2">
-                        <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, -1)}>
-                            <Minus className="h-4 w-4" />
-                        </Button>
-                        <div className="relative flex-grow-0 w-20">
-                          <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" />
-                          {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
+                      <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="add-weight" className="text-right">Weight</Label>
+                        <div className="grid grid-cols-5 col-span-3 gap-2">
+                          <Input id="add-weight" type="text" value={formatNumber(newIngredientData.weight)} onChange={handleNumericChange(setNewIngredientData, 'weight')} className="col-span-3 no-spinner" placeholder="e.g. 100" />
+                          <Select value={newIngredientData.unit} onValueChange={(v) => setNewIngredientData(d => ({ ...d, unit: v as any}))}>
+                            <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
+                            <SelectContent position="popper">{units.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
+                          </Select>
                         </div>
-                        <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, 1)}>
-                            <Plus className="h-4 w-4" />
-                        </Button>
+                      </div>
+                      <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="add-price" className="text-right">Price</Label>
+                        <div className="grid grid-cols-5 col-span-3 gap-2">
+                           <Input id="add-price" type="text" value={formatNumber(newIngredientData.price)} onChange={handleNumericChange(setNewIngredientData, 'price')} className="col-span-3 no-spinner" placeholder="e.g. 10.99" />
+                          <Select value={newIngredientData.currency} onValueChange={(v) => setNewIngredientData(d => ({ ...d, currency: v as any}))}>
+                            <SelectTrigger className="col-span-2"><SelectValue /></SelectTrigger>
+                            <SelectContent position="popper">{currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="add-stock" className="text-right">Stock</Label>
+                        <div className="col-span-3 flex items-center justify-between gap-2">
+                          <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, -1)}>
+                              <Minus className="h-4 w-4" />
+                          </Button>
+                          <div className="relative flex-grow-0 w-20">
+                            <Input id="add-stock" type="text" value={formatNumber(newIngredientData.stock)} onChange={handleNumericChange(setNewIngredientData, 'stock')} className="no-spinner text-center w-full" />
+                            {newIngredientData.unit && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{newIngredientData.unit}</span>}
+                          </div>
+                          <Button variant="ghost" size="icon" className="h-10 w-10 bg-gray-300 text-gray-800 flex-shrink-0" onClick={() => handleStockButton(setNewIngredientData, 1)}>
+                              <Plus className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-start gap-2">
+                        <div className="border rounded-md p-2 flex-1">
+                            <p className="text-xs text-muted-foreground">Price per unit</p>
+                            <p className="font-bold">{newPricePerUnit || '-'}</p>
+                        </div>
+                        <div className="border rounded-md p-2 flex-1">
+                            <p className="text-xs text-muted-foreground">Net Value</p>
+                            <p className="font-bold">{newNetValue || '-'}</p>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex justify-between items-start gap-2">
-                      <div className="border rounded-md p-2 flex-1">
-                          <p className="text-xs text-muted-foreground">Price per unit</p>
-                          <p className="font-bold">{newPricePerUnit || '-'}</p>
-                      </div>
-                      <div className="border rounded-md p-2 flex-1">
-                          <p className="text-xs text-muted-foreground">Net Value</p>
-                          <p className="font-bold">{newNetValue || '-'}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <DialogFooter>
-                    <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
-                    <Button type="submit" onClick={handleAddIngredient}>Save</Button>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
-            </div>
+                    <DialogFooter>
+                      <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
+                      <Button type="submit" onClick={handleAddIngredient}>Save</Button>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
+              </div>
+            ) : <div></div>
           }
         />
 
@@ -398,14 +402,16 @@ export default function IngredientsPage() {
                   )}
                 </div>
               </div>
-              <div className="flex items-center space-x-0.5">
-                  <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
-                    <Pencil className="h-4 w-4 text-gray-400" />
-                  </Button>
-                  <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
-                    <Trash2 className="h-4 w-4 text-red-500" />
-                  </Button>
-              </div>
+              {user && (
+                <div className="flex items-center space-x-0.5">
+                    <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
+                      <Pencil className="h-4 w-4 text-gray-400" />
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
+                      <Trash2 className="h-4 w-4 text-red-500" />
+                    </Button>
+                </div>
+              )}
             </Card>
           ))}
         </div>

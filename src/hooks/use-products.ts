@@ -25,9 +25,9 @@ export function useProducts() {
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {
-    if (!firestore || !user) return null;
+    if (!firestore) return null;
     return collection(firestore, 'recipes');
-  }, [firestore, user]);
+  }, [firestore]);
 
   const {
     data: products,
@@ -37,33 +37,33 @@ export function useProducts() {
 
   const toggleFavorite = (id: string) => {
     const product = products?.find((p) => p.id === id);
-    if (!product || !firestore) return;
+    if (!product || !firestore || !user) return;
 
     const recipeRef = doc(firestore, 'recipes', id);
     updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
   };
   
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
-    if (!recipesCollection) throw new Error("Recipes collection not available");
+    if (!recipesCollection || !user) throw new Error("Recipes collection not available or user not logged in");
     const docRef = await addDoc(recipesCollection, newProductData);
     return docRef.id;
   };
   
   const updateProduct = async (id: string, updatedData: Partial<Product>) => {
-    if (!firestore) return;
+    if (!firestore || !user) return;
     const recipeRef = doc(firestore, 'recipes', id);
     await updateDoc(recipeRef, updatedData);
   };
   
   const deleteProduct = (id: string) => {
-    if (!firestore) return;
+    if (!firestore || !user) return;
     const recipeRef = doc(firestore, 'recipes', id);
     deleteDocumentNonBlocking(recipeRef);
   };
 
 
   const deleteCategory = (categoryName: string) => {
-    if (!products || !firestore) return;
+    if (!products || !firestore || !user) return;
     products.forEach((p) => {
       if (p.category === categoryName) {
         const recipeRef = doc(firestore, 'recipes', p.id);
@@ -73,7 +73,7 @@ export function useProducts() {
   };
 
   const updateCategory = async (oldCategoryName: string, newCategoryName: string) => {
-    if (!recipesCollection) return;
+    if (!recipesCollection || !user) return;
     const q = query(recipesCollection, where('category', '==', oldCategoryName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {

@@ -18,9 +18,9 @@ export function useCategories() {
   const { user } = useUser();
 
   const categoriesCollection = useMemoFirebase(() => {
-    if (!firestore || !user) return null;
+    if (!firestore) return null;
     return collection(firestore, 'categories');
-  }, [firestore, user]);
+  }, [firestore]);
 
   const {
     data: categoriesData,
@@ -38,7 +38,7 @@ export function useCategories() {
   }, [categoriesData]);
 
   const addCategory = (name: string, icon: string) => {
-    if (!categoriesCollection) return;
+    if (!categoriesCollection || !user) return;
     // Don't add if it already exists
     if (categories.find((c) => c.name.toLowerCase() === name.toLowerCase())) {
       return;
@@ -47,7 +47,7 @@ export function useCategories() {
   };
 
   const deleteCategory = async (name: string) => {
-    if (!categoriesCollection) return;
+    if (!categoriesCollection || !user) return;
     const q = query(categoriesCollection, where('name', '==', name));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((doc) => {
@@ -60,7 +60,7 @@ export function useCategories() {
     newName: string,
     newIcon?: string
   ) => {
-    if (!categoriesCollection) return;
+    if (!categoriesCollection || !user) return;
     const q = query(categoriesCollection, where('name', '==', oldName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {

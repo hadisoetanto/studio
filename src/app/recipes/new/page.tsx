@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, ChangeEvent, useMemo } from 'react';
+import React, { useState, useRef, ChangeEvent, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Camera, Plus, X, Trash2, GripVertical } from 'lucide-react';
@@ -50,6 +50,8 @@ import {
   verticalListSortingStrategy,
   useSortable,
 } from '@dnd-kit/sortable';
+import { useUser } from '@/firebase';
+import { Loader } from '@/components/ui/loader';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -113,6 +115,7 @@ export default function NewRecipePage() {
   const { ingredients: allIngredients } = useIngredients();
   const { addProduct } = useProducts();
   const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -151,6 +154,17 @@ export default function NewRecipePage() {
       coordinateGetter: sortableKeyboardCoordinates,
     })
   );
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Required',
+        description: 'You must be logged in to create a new recipe.',
+      });
+      router.push('/recipes');
+    }
+  }, [user, isUserLoading, router, toast]);
 
   const nettWeight = useMemo(() => {
     const convertToGrams = (quantity: string, unit: string): number => {
@@ -353,6 +367,14 @@ export default function NewRecipePage() {
       e.target.value = '';
     }
   };
+
+  if (isUserLoading || !user) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">

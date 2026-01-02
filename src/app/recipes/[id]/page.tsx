@@ -31,6 +31,7 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from '@/components/ui/carousel';
+import { useUser } from '@/firebase';
 
 const SEPARATOR_VALUE = '--- Separator ---';
 
@@ -50,6 +51,7 @@ export default function RecipeDetailPage() {
   const [count, setCount] = useState(0)
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { user } = useUser();
 
 
   useEffect(() => {
@@ -229,7 +231,7 @@ export default function RecipeDetailPage() {
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if(product) {
+    if(product && user) {
       toggleFavorite(product.id);
     }
   };
@@ -279,9 +281,11 @@ export default function RecipeDetailPage() {
                   <ChevronLeft className="h-6 w-6" />
               </Button>
           </Link>
-          <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
-              <Bookmark className={cn('h-5 w-5', featured ? 'fill-destructive text-destructive' : 'text-gray-600')} />
-          </Button>
+          {user && (
+            <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
+                <Bookmark className={cn('h-5 w-5', featured ? 'fill-destructive text-destructive' : 'text-gray-600')} />
+            </Button>
+          )}
       </div>
       
       <div className="flex-1 flex flex-col pt-10 overflow-y-auto z-10">
@@ -290,23 +294,25 @@ export default function RecipeDetailPage() {
           <div className="space-y-1">
               <div className="flex justify-between items-center">
                 <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
-                <div ref={menuRef}>
-                  {isMenuOpen ? (
-                    <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                      <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
-                        <Pencil className="h-4 w-4 text-white" />
-                      </Link>
-                      <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                      <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
+                {user && (
+                  <div ref={menuRef}>
+                    {isMenuOpen ? (
+                      <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
+                        <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
+                          <Pencil className="h-4 w-4 text-white" />
+                        </Link>
+                        <Separator orientation="vertical" className="bg-gray-700 h-5" />
+                        <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
+                        <MoreVertical className="h-5 w-5 text-black" />
                       </Button>
-                    </div>
-                  ) : (
-                    <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
-                      <MoreVertical className="h-5 w-5 text-black" />
-                    </Button>
-                  )}
-                </div>
+                    )}
+                  </div>
+                )}
               </div>
               
               {totalCost.amount > 0 && (

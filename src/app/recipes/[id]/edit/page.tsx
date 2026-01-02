@@ -61,6 +61,7 @@ import {
   verticalListSortingStrategy,
   useSortable,
 } from '@dnd-kit/sortable';
+import { useUser } from '@/firebase';
 
 
 const capitalizeWords = (str: string) => {
@@ -128,6 +129,7 @@ export default function EditRecipePage() {
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -167,6 +169,17 @@ export default function EditRecipePage() {
       coordinateGetter: sortableKeyboardCoordinates,
     })
   );
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Required',
+        description: 'You must be logged in to edit a recipe.',
+      });
+      router.push(`/recipes/${recipeId}`);
+    }
+  }, [user, isUserLoading, router, toast, recipeId]);
   
   useEffect(() => {
     if (typeof recipeId === 'string' && allProducts.length > 0) {
@@ -412,7 +425,7 @@ export default function EditRecipePage() {
     }
   };
 
-  if (!product || ingredientsLoading) {
+  if (isUserLoading || !user || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />

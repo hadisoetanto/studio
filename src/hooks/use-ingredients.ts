@@ -18,9 +18,9 @@ export function useIngredients() {
   const { user } = useUser();
 
   const ingredientsCollection = useMemoFirebase(() => {
-    if (!firestore || !user) return null;
+    if (!firestore) return null;
     return collection(firestore, 'ingredients');
-  }, [firestore, user]);
+  }, [firestore]);
 
   const {
     data: ingredientsData,
@@ -33,7 +33,7 @@ export function useIngredients() {
   }, [ingredientsData]);
 
   const addIngredient = (ingredientData: Omit<Ingredient, 'id'>) => {
-    if (!ingredientsCollection) return;
+    if (!ingredientsCollection || !user) return;
     // Don't add if it already exists
     if (ingredients.find((i) => i.name.toLowerCase() === ingredientData.name.toLowerCase())) {
       return;
@@ -42,7 +42,7 @@ export function useIngredients() {
   };
 
   const deleteIngredient = async (name: string) => {
-    if (!ingredientsCollection) return;
+    if (!ingredientsCollection || !user) return;
     const q = query(ingredientsCollection, where('name', '==', name));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((doc) => {
@@ -54,7 +54,7 @@ export function useIngredients() {
     oldName: string,
     ingredientData: Partial<Omit<Ingredient, 'id'>>
   ) => {
-    if (!ingredientsCollection) return;
+    if (!ingredientsCollection || !user) return;
     const q = query(ingredientsCollection, where('name', '==', oldName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {
@@ -63,7 +63,7 @@ export function useIngredients() {
   };
 
   const updateStock = async (ingredientId: string, amount: number) => {
-    if (!firestore) return;
+    if (!firestore || !user) return;
     const ingredientRef = doc(firestore, 'ingredients', ingredientId);
 
     try {

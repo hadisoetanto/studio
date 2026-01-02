@@ -27,8 +27,7 @@ import { Card } from '@/components/ui/card';
 import Link from 'next/link';
 import { useCategories } from '@/hooks/use-categories';
 import { iconMap } from '@/lib/icons';
-import { useAuth, useUser } from '@/firebase';
-import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
+import { useUser } from '@/firebase';
 import { Loader } from '@/components/ui/loader';
 import { Separator } from '@/components/ui/separator';
 import { Header } from '@/components/layout/Header';
@@ -46,7 +45,6 @@ export default function Home() {
   const router = useRouter();
   
   const { user, isUserLoading } = useUser();
-  const auth = useAuth();
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     if (!categories) return [];
@@ -202,10 +200,12 @@ function ProductCard({
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { user } = useUser();
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!user) return;
     onToggleFavorite(product.id);
   };
   
@@ -248,44 +248,48 @@ function ProductCard({
             ) : (
               <Camera className="h-10 w-10 text-gray-300" />
             )}
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn(
-                'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors bg-white'
-              )}
-              onClick={handleFavoriteClick}
-            >
-              <Bookmark
+            {user && (
+              <Button
+                variant="ghost"
+                size="icon"
                 className={cn(
-                  'h-4 w-4',
-                  product.featured ? 'fill-destructive text-destructive' : 'text-gray-400'
+                  'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors bg-white'
                 )}
-              />
-            </Button>
+                onClick={handleFavoriteClick}
+              >
+                <Bookmark
+                  className={cn(
+                    'h-4 w-4',
+                    product.featured ? 'fill-destructive text-destructive' : 'text-gray-400'
+                  )}
+                />
+              </Button>
+            )}
           </div>
           <div className="flex-grow flex flex-col h-20">
             <div className="h-14">
               <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
               <p className="text-xs text-gray-500 truncate">{product.category}</p>
             </div>
-            <div className="flex items-center justify-end mt-auto" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
-              {isMenuOpen ? (
-                <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                  <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
-                    <Pencil className="h-4 w-4 text-white" />
-                  </Link>
-                  <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                  <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
-                    <Trash2 className="h-4 w-4 text-red-500" />
+            {user && (
+              <div className="flex items-center justify-end mt-auto" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
+                {isMenuOpen ? (
+                  <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
+                    <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
+                      <Pencil className="h-4 w-4 text-white" />
+                    </Link>
+                    <Separator orientation="vertical" className="bg-gray-700 h-5" />
+                    <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
+                      <Trash2 className="h-4 w-4 text-red-500" />
+                    </Button>
+                  </div>
+                ) : (
+                  <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsMenuOpen(true)}>
+                    <MoreVertical className="h-5 w-5 text-black" />
                   </Button>
-                </div>
-              ) : (
-                <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsMenuOpen(true)}>
-                  <MoreVertical className="h-5 w-5 text-black" />
-                </Button>
-              )}
-            </div>
+                )}
+              </div>
+            )}
           </div>
         </Card>
       </div>
@@ -312,6 +316,7 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { user } = useUser();
 
   const stopPropagation = (e: React.MouseEvent | React.TouchEvent) => {
     e.preventDefault();
@@ -355,23 +360,25 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
             <h3 className="font-bold text-sm truncate">{product.name}</h3>
             <p className="text-xs text-gray-500 truncate">{product.category}</p>
           </div>
-          <div onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
-            {isMenuOpen ? (
-              <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
-                  <Pencil className="h-4 w-4 text-white" />
-                </Link>
-                <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
-                  <Trash2 className="h-4 w-4 text-red-500" />
+          {user && (
+            <div onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
+              {isMenuOpen ? (
+                <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
+                  <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
+                    <Pencil className="h-4 w-4 text-white" />
+                  </Link>
+                  <Separator orientation="vertical" className="bg-gray-700 h-5" />
+                  <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
+                    <Trash2 className="h-4 w-4 text-red-500" />
+                  </Button>
+                </div>
+              ) : (
+                <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
+                  <MoreVertical className="h-5 w-5 text-black" />
                 </Button>
-              </div>
-            ) : (
-              <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
-                <MoreVertical className="h-5 w-5 text-black" />
-              </Button>
-            )}
-          </div>
+              )}
+            </div>
+          )}
         </Card>
       </div>
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>

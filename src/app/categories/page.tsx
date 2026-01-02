@@ -39,6 +39,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
+import { useUser } from '@/firebase';
 
 const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
@@ -48,6 +49,7 @@ export default function CategoriesPage() {
   const { products, loading: productsLoading, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
   const { categories, loading: categoriesLoading, addCategory, deleteCategory, updateCategory } = useCategories();
   const { toast } = useToast();
+  const { user } = useUser();
   
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [editCategoryName, setEditCategoryName] = useState('');
@@ -149,58 +151,60 @@ export default function CategoriesPage() {
         <Header
             title="Categories"
             rightAction={
-            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-                <DialogTrigger asChild>
-                <Button variant="ghost" size="icon">
-                    <Plus className="h-6 w-6" />
-                </Button>
-                </DialogTrigger>
-                <DialogContent hideCloseButton>
-                <DialogHeader>
-                    <DialogTitle>Add New Category</DialogTitle>
-                </DialogHeader>
-                <div className="grid gap-4 py-4">
-                    <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="add-name" className="text-right">
-                        Name
-                    </Label>
-                    <Input
-                        id="add-name"
-                        value={newCategoryName}
-                        onChange={(e) => setNewCategoryName(capitalizeWords(e.target.value))}
-                        className="col-span-3"
-                        placeholder="Category name"
-                    />
-                    </div>
-                    <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="add-icon" className="text-right">
-                        Icon
-                    </Label>
-                    <Select value={newCategoryIcon} onValueChange={setNewCategoryIcon}>
-                        <SelectTrigger className="col-span-3">
-                        <SelectValue placeholder="Select an icon" />
-                        </SelectTrigger>
-                        <SelectContent>
-                        <div className="grid grid-cols-4 gap-2 p-2">
-                            {iconList.map((iconName) => {
-                            const IconComponent = iconMap[iconName];
-                            return (
-                                <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
-                                <IconComponent className="h-5 w-5" />
-                                </SelectItem>
-                            );
-                            })}
-                        </div>
-                        </SelectContent>
-                    </Select>
-                    </div>
-                </div>
-                <DialogFooter>
-                    <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
-                    <Button type="submit" onClick={handleAddCategory}>Save</Button>
-                </DialogFooter>
-                </DialogContent>
-            </Dialog>
+              user ? (
+                <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+                  <DialogTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                      <Plus className="h-6 w-6" />
+                  </Button>
+                  </DialogTrigger>
+                  <DialogContent hideCloseButton>
+                  <DialogHeader>
+                      <DialogTitle>Add New Category</DialogTitle>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                      <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="add-name" className="text-right">
+                          Name
+                      </Label>
+                      <Input
+                          id="add-name"
+                          value={newCategoryName}
+                          onChange={(e) => setNewCategoryName(capitalizeWords(e.target.value))}
+                          className="col-span-3"
+                          placeholder="Category name"
+                      />
+                      </div>
+                      <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="add-icon" className="text-right">
+                          Icon
+                      </Label>
+                      <Select value={newCategoryIcon} onValueChange={setNewCategoryIcon}>
+                          <SelectTrigger className="col-span-3">
+                          <SelectValue placeholder="Select an icon" />
+                          </SelectTrigger>
+                          <SelectContent>
+                          <div className="grid grid-cols-4 gap-2 p-2">
+                              {iconList.map((iconName) => {
+                              const IconComponent = iconMap[iconName];
+                              return (
+                                  <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
+                                  <IconComponent className="h-5 w-5" />
+                                  </SelectItem>
+                              );
+                              })}
+                          </div>
+                          </SelectContent>
+                      </Select>
+                      </div>
+                  </div>
+                  <DialogFooter>
+                      <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
+                      <Button type="submit" onClick={handleAddCategory}>Save</Button>
+                  </DialogFooter>
+                  </DialogContent>
+                </Dialog>
+              ) : <div></div>
             }
         />
 
@@ -214,7 +218,7 @@ export default function CategoriesPage() {
                     <p className="text-sm text-gray-500">{getProductCountForCategory(category.name)} items</p>
                 </div>
                 </div>
-                {category.name !== 'All' && category.name !== 'Uncategorized' && (
+                {user && category.name !== 'All' && category.name !== 'Uncategorized' && (
                 <div className="flex items-center space-x-2">
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(categories.find(c => c.name === category.name)!)}>
                     <Pencil className="h-5 w-5 text-gray-400" />
