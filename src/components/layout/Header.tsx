@@ -79,7 +79,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
     if (pathname !== '/' || title) return null;
     return (
       <div className="text-left flex-1">
-        <p className="text-lg text-foreground/80">Hi, {userName}</p>
+        <p className="text-base text-foreground/80">Hi, {userName}</p>
       </div>
     );
   }
