@@ -313,18 +313,21 @@ export default function RecipesPage() {
   const filteredProducts = useMemo(() => {
     if (!products) return [];
     
-    const categoryFiltered =
-      selectedCategory === 'All'
-        ? products
-        : products.filter(
-            (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
-          );
+    let results = products;
 
-    const searchFiltered = categoryFiltered.filter(product =>
-      product.name.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+    if (selectedCategory !== 'All') {
+      results = results.filter(
+        (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
+      );
+    }
 
-    return [...searchFiltered].sort((a, b) => {
+    if (searchQuery) {
+      results = results.filter(product =>
+        product.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+
+    return [...results].sort((a, b) => {
       const dir = sortDirection === 'asc' ? 1 : -1;
       return a.name.localeCompare(b.name) * dir;
     });
@@ -341,7 +344,12 @@ export default function RecipesPage() {
   return (
     <div data-page="recipes">
       <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
-        <Header title="Recipes" rightActionHref="/recipes/new" />
+        <Header 
+          title="Recipes" 
+          rightActionHref="/recipes/new"
+          onSearch={setSearchQuery} 
+          showSearch={false}
+        />
 
         <div className="space-y-4 -mt-4">
             <div className="flex items-center gap-2">

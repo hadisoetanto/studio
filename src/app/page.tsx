@@ -41,6 +41,7 @@ export default function Home() {
     useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const { toast } = useToast();
   
   const { user, isUserLoading } = useUser();
@@ -70,6 +71,21 @@ export default function Home() {
     });
   };
 
+  const filteredProducts = useMemo(() => {
+    const categoryFiltered =
+      selectedCategory === 'All'
+        ? products
+        : products.filter(
+            (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
+          );
+    
+    if (!searchQuery) return categoryFiltered;
+
+    return categoryFiltered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+
+  }, [products, selectedCategory, searchQuery]);
+
+
   if (productsLoading || categoriesLoading || isUserLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -78,17 +94,11 @@ export default function Home() {
     );
   }
 
-  const filteredProducts =
-    selectedCategory === 'All'
-      ? products
-      : products.filter(
-          (p) => p.category?.toLowerCase() === selectedCategory.toLowerCase()
-        );
 
   return (
     <div data-page="home">
       <div className="flex flex-col min-h-screen p-6 space-y-8">
-        <Header />
+        <Header onSearch={setSearchQuery} />
 
         <section>
           <h1 className="font-serif text-4xl text-foreground/90">
