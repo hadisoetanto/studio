@@ -333,10 +333,10 @@ export default function RecipeDetailPage() {
 
 
           <div className="grid grid-cols-4 gap-4">
-              <InfoCard icon={Clock} value={`${cookingTime || 'N/A'}`} label="mins" />
-              {ovenTemperature && <InfoCard icon={Thermometer} value={`${ovenTemperature}`} label="°C" />}
-              <InfoCard icon={Cookie} value={`${yieldPerPortion || 'N/A'}`} label="g" />
-              <InfoCard icon={Package} value={`${totalServings}`} />
+              <InfoCard icon={Clock} title="Cooking Time" value={`${cookingTime || 'N/A'}`} unit="mins" />
+              {ovenTemperature && <InfoCard icon={Thermometer} title="Oven Temp" value={`${ovenTemperature}`} unit="°C" />}
+              <InfoCard icon={Cookie} title="Yield" value={`${yieldPerPortion || 'N/A'}`} unit="g" />
+              <InfoCard icon={Package} title="Servings" value={`${totalServings}`} />
           </div>
 
           {ingredientGroups && ingredientGroups.length > 0 && (
@@ -430,12 +430,13 @@ export default function RecipeDetailPage() {
 }
 
 
-function InfoCard({ icon: Icon, value, label }: { icon: React.ElementType, value: string, label?: string }) {
+function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType, title: string, value: string, unit?: string }) {
     return (
-        <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-2">
-            <Icon className="h-5 w-5 text-gray-400" />
-            <p className="font-bold text-sm">{value}
-              {label && <span className="font-normal text-gray-500 ml-1">{label}</span>}
+        <div className="bg-white p-3 rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-1.5 aspect-square">
+            <Icon className="h-5 w-5 text-gray-400 mb-1" />
+            <p className="text-xs text-gray-500">{title}</p>
+            <p className="font-bold text-sm -mt-1">{value}
+              {unit && <span className="font-normal text-gray-500 ml-1">{unit}</span>}
             </p>
         </div>
     );
