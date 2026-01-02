@@ -27,7 +27,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
   const [showBackButton, setShowBackButton] = useState(pathname !== '/');
   const { user } = useUser();
 
-  const userName = user?.isAnonymous ? 'Guest' : user?.displayName?.split(' ')[0] || 'User';
+  const userName = user?.isAnonymous ? 'Guest' : user?.displayName?.split(' ')[0] || 'Guest';
 
   useEffect(() => {
     if (pathname !== '/') {
@@ -78,7 +78,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
   const renderGreeting = () => {
     if (pathname !== '/' || title) return null;
     return (
-      <div className="text-left">
+      <div className="text-left flex-1">
         <p className="text-lg text-foreground/80">Hi, {userName}</p>
       </div>
     );
@@ -86,7 +86,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
 
   return (
     <header className="flex items-start justify-between">
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center space-x-4 flex-1">
         {showBackButton ? (
            <div className="relative h-10 w-10">
             <Link href="/" passHref>
