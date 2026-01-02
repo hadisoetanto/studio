@@ -17,6 +17,14 @@ import { MainMenu } from './MainMenu';
 
 const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
 
+const anonymousUserIcon = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <circle cx="50" cy="50" r="50" fill="#555" />
+  <circle cx="50" cy="40" r="20" fill="#ccc" />
+  <circle cx="50" cy="90" r="40" fill="#ccc" />
+</svg>
+`;
+
 interface HeaderProps {
   title?: string;
   rightAction?: React.ReactNode;
@@ -62,7 +70,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
               <Avatar className="ring-4 ring-white">
-                <AvatarImage src={userAvatar?.imageUrl} alt="User" />
+                <AvatarImage src={anonymousUserIcon} alt="User" />
                 <AvatarFallback>U</AvatarFallback>
               </Avatar>
             </Button>
