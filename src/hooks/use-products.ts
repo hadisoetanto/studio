@@ -45,7 +45,7 @@ export function useProducts() {
   
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
     if (!recipesCollection || !user) throw new Error("Recipes collection not available or user not logged in");
-    const dataWithTimestamp = { ...newProductData, updatedAt: serverTimestamp() };
+    const dataWithTimestamp = { ...newProductData, updatedAt: serverTimestamp(), createdAt: serverTimestamp() };
     const docRef = await addDoc(recipesCollection, dataWithTimestamp);
     return docRef.id;
   };
@@ -91,15 +91,18 @@ export function useProducts() {
     if (!products) return [];
     return [...products]
       .sort((a, b) => {
-        const dateA = a.createdAt ? (a.createdAt as Timestamp).toDate() : null;
-        const dateB = b.createdAt ? (b.createdAt as Timestamp).toDate() : null;
+        const timeA = a.updatedAt || a.createdAt;
+        const timeB = b.updatedAt || b.createdAt;
+
+        const dateA = timeA ? (timeA as Timestamp).toDate() : null;
+        const dateB = timeB ? (timeB as Timestamp).toDate() : null;
 
         if (dateB && dateA) {
           return dateB.getTime() - dateA.getTime();
         }
-        if (dateB) return 1;
-        if (dateA) return -1;
-        return 0;
+        if (dateB) return 1; // b is newer
+        if (dateA) return -1; // a is newer
+        return 0; // no dates
       })
       .slice(0, 5);
   }, [products]);
