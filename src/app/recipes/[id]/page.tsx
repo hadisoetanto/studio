@@ -432,12 +432,14 @@ export default function RecipeDetailPage() {
 
 function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType, title: string, value: string, unit?: string }) {
     return (
-        <div className="bg-white p-3 rounded-xl shadow-sm flex flex-col items-center justify-center text-center space-y-1.5 aspect-square">
-            <Icon className="h-5 w-5 text-gray-400 mb-1" />
-            <p className="text-xs text-gray-500">{title}</p>
-            <p className="font-bold text-sm -mt-1">{value}
-              {unit && <span className="font-normal text-gray-500 ml-1">{unit}</span>}
-            </p>
+        <div className="bg-white p-3 rounded-xl shadow-sm flex flex-col items-start justify-between text-left h-full">
+            <Icon className="h-5 w-5 text-gray-400" />
+            <div>
+              <p className="text-xs text-gray-500">{title}</p>
+              <p className="font-bold text-sm">{value}
+                {unit && <span className="font-normal text-gray-500 ml-1">{unit}</span>}
+              </p>
+            </div>
         </div>
     );
 }
