@@ -140,7 +140,6 @@ export default function EditRecipePage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
-  const [yieldUnit, setYieldUnit] = useState('');
   const [cookingTime, setCookingTime] = useState<number | undefined>();
   const [ovenTemperature, setOvenTemperature] = useState<number | undefined>();
 
@@ -199,7 +198,6 @@ export default function EditRecipePage() {
         }
         setImagePreview(productToEdit.imageUrl || null);
         setYieldPerPortion(productToEdit.yieldPerPortion ?? undefined);
-        setYieldUnit(productToEdit.yieldUnit || '');
         setCookingTime(productToEdit.cookingTime ?? undefined);
         setOvenTemperature(productToEdit.ovenTemperature ?? undefined);
       } else {
@@ -308,7 +306,6 @@ export default function EditRecipePage() {
         instructions: instructions.filter(step => step.trim() !== ''),
         imageUrl: imagePreview || '',
         yieldPerPortion: yieldPerPortion ?? null,
-        yieldUnit: yieldUnit ?? null,
         cookingTime: cookingTime ?? null,
         ovenTemperature: ovenTemperature ?? null,
       };
@@ -583,7 +580,7 @@ export default function EditRecipePage() {
         </div>
 
         <div className="flex flex-col space-y-2">
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-2">
                 <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                     <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
                     <Input
@@ -604,8 +601,18 @@ export default function EditRecipePage() {
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
               </div>
+               <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
+                  <p className="text-xs text-muted-foreground">Yield (g)</p>
+                   <Input
+                      type="number"
+                      placeholder="..."
+                      value={yieldPerPortion ?? ''}
+                      onChange={(e) => setYieldPerPortion(e.target.value === '' ? undefined : parseInt(e.target.value))}
+                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                  />
+              </div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
                 <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                     <p className="text-xs text-muted-foreground">Nett Weight (g)</p>
                     <Input
@@ -616,25 +623,6 @@ export default function EditRecipePage() {
                     />
                 </div>
                 <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
-                    <p className="text-xs text-muted-foreground">Yield</p>
-                    <div className='flex items-center justify-center'>
-                      <Input
-                        type="number"
-                        placeholder="..."
-                        value={yieldPerPortion ?? ''}
-                        onChange={(e) => setYieldPerPortion(e.target.value === '' ? undefined : parseInt(e.target.value))}
-                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                      />
-                      <Input
-                        type="text"
-                        placeholder="Unit"
-                        value={yieldUnit}
-                        onChange={(e) => setYieldUnit(e.target.value)}
-                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 w-full text-center"
-                      />
-                    </div>
-                </div>
-                 <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                     <p className="text-xs text-muted-foreground">Servings</p>
                     <Input
                         type="text"

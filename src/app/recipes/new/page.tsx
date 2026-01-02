@@ -126,7 +126,6 @@ export default function NewRecipePage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
-  const [yieldUnit, setYieldUnit] = useState('');
   const [cookingTime, setCookingTime] = useState<number | undefined>();
   const [ovenTemperature, setOvenTemperature] = useState<number | undefined>();
 
@@ -263,7 +262,6 @@ export default function NewRecipePage() {
         imageHint: capitalizeWords(name),
         imageUrl: imagePreview || '',
         yieldPerPortion: yieldPerPortion ?? null,
-        yieldUnit: yieldUnit ?? null,
         cookingTime: cookingTime ?? null,
         ovenTemperature: ovenTemperature ?? null,
         createdAt: serverTimestamp(),
@@ -506,56 +504,47 @@ export default function NewRecipePage() {
         </div>
         
         <div className="flex flex-col space-y-2">
-          <div className="grid grid-cols-2 gap-2">
-              <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
-                  <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
-                  <Input
-                      type="number"
-                      placeholder="..."
-                      value={cookingTime === undefined ? '' : cookingTime}
-                      onChange={(e) => setCookingTime(e.target.value === '' ? undefined : parseInt(e.target.value))}
-                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                  />
-              </div>
-              <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
-                  <p className="text-xs text-muted-foreground">Oven Temp (°C)</p>
-                   <Input
-                      type="number"
-                      placeholder="..."
-                      value={ovenTemperature === undefined ? '' : ovenTemperature}
-                      onChange={(e) => setOvenTemperature(e.target.value === '' ? undefined : parseInt(e.target.value))}
-                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                  />
-              </div>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-              <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
-                  <p className="text-xs text-muted-foreground">Nett Weight (g)</p>
-                  <Input
-                      type="text"
-                      value={`${nettWeight.toLocaleString('de-DE')}`}
-                      disabled
-                      className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
-                  />
-              </div>
-              <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
-                    <p className="text-xs text-muted-foreground">Yield</p>
-                    <div className='flex items-center justify-center'>
-                      <Input
+            <div className="grid grid-cols-3 gap-2">
+                <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
+                    <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
+                    <Input
                         type="number"
                         placeholder="..."
-                        value={yieldPerPortion ?? ''}
+                        value={cookingTime === undefined ? '' : cookingTime}
+                        onChange={(e) => setCookingTime(e.target.value === '' ? undefined : parseInt(e.target.value))}
+                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                    />
+                </div>
+                <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
+                    <p className="text-xs text-muted-foreground">Oven Temp (°C)</p>
+                     <Input
+                        type="number"
+                        placeholder="..."
+                        value={ovenTemperature === undefined ? '' : ovenTemperature}
+                        onChange={(e) => setOvenTemperature(e.target.value === '' ? undefined : parseInt(e.target.value))}
+                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
+                    />
+                </div>
+                 <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
+                    <p className="text-xs text-muted-foreground">Yield (g)</p>
+                     <Input
+                        type="number"
+                        placeholder="..."
+                        value={yieldPerPortion === undefined ? '' : yieldPerPortion}
                         onChange={(e) => setYieldPerPortion(e.target.value === '' ? undefined : parseInt(e.target.value))}
                         className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
-                      />
-                      <Input
+                    />
+                </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+                <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
+                    <p className="text-xs text-muted-foreground">Nett Weight (g)</p>
+                    <Input
                         type="text"
-                        placeholder="Unit"
-                        value={yieldUnit}
-                        onChange={(e) => setYieldUnit(e.target.value)}
-                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 w-full text-center"
-                      />
-                    </div>
+                        value={`${nettWeight.toLocaleString('de-DE')}`}
+                        disabled
+                        className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center disabled:cursor-text disabled:opacity-100"
+                    />
                 </div>
                <div className="border rounded-md p-2 bg-white text-center flex flex-col justify-center">
                   <p className="text-xs text-muted-foreground">Servings</p>

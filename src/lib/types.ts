@@ -20,7 +20,6 @@ export type Product = {
   ingredients?: RecipeIngredientItem[];
   instructions?: string[];
   yieldPerPortion?: number | null;
-  yieldUnit?: string | null;
   cookingTime?: number | null;
   ovenTemperature?: number | null;
   cost?: number;
