@@ -234,8 +234,8 @@ function ProductCard({
 
   return (
     <>
-      <div onClick={handleCardClick} className="cursor-pointer">
-        <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col">
+      <div onClick={handleCardClick} className="cursor-pointer h-full">
+        <Card className="bg-white rounded-2xl p-3 shadow-sm relative overflow-visible flex flex-col h-full">
           <div className="bg-gray-100 rounded-xl mb-3 aspect-square relative flex items-center justify-center">
             {product.imageUrl ? (
               <Image
@@ -266,13 +266,13 @@ function ProductCard({
               </Button>
             )}
           </div>
-          <div className="flex-grow flex flex-col h-20">
-            <div className="h-14">
+          <div className="flex-grow flex flex-col justify-between min-h-[5rem]">
+            <div>
               <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
               <p className="text-xs text-gray-500 truncate">{product.category}</p>
             </div>
             {user && (
-              <div className="flex items-center justify-end mt-auto" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
+              <div className="flex items-center justify-end mt-2" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
                 {isMenuOpen ? (
                   <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
                     <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
