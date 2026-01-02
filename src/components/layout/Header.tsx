@@ -55,7 +55,7 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
     }
     return (
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 bg-white shadow-sm">
+        <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 bg-white shadow-sm ring-4 ring-white">
           <Search className="h-5 w-5 text-gray-500" />
         </Button>
         <DropdownMenu>
