@@ -43,15 +43,10 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
   
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
-
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      initiateAnonymousSignIn(auth);
-    }
-  }, [isUserLoading, user, auth]);
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     if (!categories) return [];
@@ -97,12 +92,15 @@ export default function Home() {
     );
   }
 
-  const showSearchResults = searchQuery.length > 0 && isSearchFocused;
+  const showSearchResults = searchQuery.length > 0;
 
   return (
     <div data-page="home">
       <div className="flex flex-col min-h-screen p-6 space-y-8">
-        <Header onSearch={setSearchQuery} />
+        <Header onSearch={(q) => {
+          setSearchQuery(q);
+          setIsSearchFocused(q.length > 0);
+        }} />
 
         {showSearchResults && (
           <Card className="p-4 space-y-2 -mt-4">

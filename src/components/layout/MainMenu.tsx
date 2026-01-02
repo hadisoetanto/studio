@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { signOut } from 'firebase/auth';
-import { useAuth } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -13,11 +13,14 @@ import {
   Carrot,
   Settings,
   LogOut,
+  LogIn,
 } from 'lucide-react';
 import { DropdownMenuItem } from '../ui/dropdown-menu';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 
 export function MainMenu() {
   const auth = useAuth();
+  const { user } = useUser();
 
   const handleLogout = async () => {
     try {
@@ -25,6 +28,10 @@ export function MainMenu() {
     } catch (error) {
       console.error('Error signing out:', error);
     }
+  };
+
+  const handleLogin = () => {
+    initiateAnonymousSignIn(auth);
   };
 
   const mainMenuItems = [
@@ -49,6 +56,7 @@ export function MainMenu() {
                   <Button
                     variant="ghost"
                     className="w-full justify-start text-base h-11 px-3"
+                    disabled={!user}
                   >
                     <item.icon className="h-5 w-5 mr-3 text-gray-500" />
                     {item.label}
@@ -67,6 +75,7 @@ export function MainMenu() {
                   <Button
                     variant="ghost"
                     className="w-full justify-start text-base h-11 px-3"
+                    disabled={!user}
                   >
                     <item.icon className="h-5 w-5 mr-3 text-gray-500" />
                     {item.label}
@@ -79,14 +88,25 @@ export function MainMenu() {
         <Separator className="my-2" />
         <ul className="space-y-1">
           <DropdownMenuItem asChild>
+            {user ? (
               <Button
-                  variant="ghost"
-                  className="w-full justify-start text-base h-11 px-3"
-                  onClick={handleLogout}
+                variant="ghost"
+                className="w-full justify-start text-base h-11 px-3"
+                onClick={handleLogout}
               >
-                  <LogOut className="h-5 w-5 mr-3 text-gray-500" />
-                  Log Out
+                <LogOut className="h-5 w-5 mr-3 text-gray-500" />
+                Log Out
               </Button>
+            ) : (
+              <Button
+                variant="ghost"
+                className="w-full justify-start text-base h-11 px-3"
+                onClick={handleLogin}
+              >
+                <LogIn className="h-5 w-5 mr-3 text-gray-500" />
+                Log In
+              </Button>
+            )}
           </DropdownMenuItem>
         </ul>
       </nav>
