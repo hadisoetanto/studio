@@ -508,9 +508,8 @@ export default function NewRecipePage() {
                   <p className="text-xs text-muted-foreground">Cooking Time (min)</p>
                   <Input
                       type="number"
-                      placeholder="0"
+                      placeholder="..."
                       value={cookingTime ?? ''}
-                      onFocus={() => { if(cookingTime === 0) setCookingTime(undefined)}}
                       onChange={(e) => setCookingTime(e.target.value === '' ? undefined : parseInt(e.target.value))}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
@@ -519,9 +518,8 @@ export default function NewRecipePage() {
                   <p className="text-xs text-muted-foreground">Oven Temp (°C)</p>
                    <Input
                       type="number"
-                      placeholder="0"
+                      placeholder="..."
                       value={ovenTemperature ?? ''}
-                      onFocus={() => { if(ovenTemperature === 0) setOvenTemperature(undefined)}}
                       onChange={(e) => setOvenTemperature(e.target.value === '' ? undefined : parseInt(e.target.value))}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
@@ -541,9 +539,8 @@ export default function NewRecipePage() {
                   <p className="text-xs text-muted-foreground">Yield (g)</p>
                   <Input
                     type="number"
-                    placeholder="0"
+                    placeholder="..."
                     value={yieldPerPortion ?? ''}
-                    onFocus={() => { if(yieldPerPortion === 0) setYieldPerPortion(undefined)}}
                     onChange={(e) => setYieldPerPortion(e.target.value === '' ? undefined : parseInt(e.target.value))}
                     className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
