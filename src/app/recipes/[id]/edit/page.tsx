@@ -419,12 +419,6 @@ export default function EditRecipePage() {
     return categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
   }, [categories]);
   
-  const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
-    if (e.target.value === '0') {
-      e.target.value = '';
-    }
-  };
-
   if (isUserLoading || !user || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -595,8 +589,8 @@ export default function EditRecipePage() {
                     <Input
                         type="number"
                         placeholder="0"
-                        value={cookingTime || ''}
-                        onFocus={handleFocus}
+                        value={cookingTime ?? ''}
+                        onFocus={() => { if(cookingTime === 0) setCookingTime(undefined)}}
                         onChange={(e) => setCookingTime(parseInt(e.target.value) || undefined)}
                         className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                     />
@@ -606,8 +600,8 @@ export default function EditRecipePage() {
                    <Input
                       type="number"
                       placeholder="0"
-                      value={ovenTemperature || ''}
-                      onFocus={handleFocus}
+                      value={ovenTemperature ?? ''}
+                      onFocus={() => { if(ovenTemperature === 0) setOvenTemperature(undefined)}}
                       onChange={(e) => setOvenTemperature(parseInt(e.target.value) || undefined)}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
@@ -628,8 +622,8 @@ export default function EditRecipePage() {
                     <Input
                       type="number"
                       placeholder="0"
-                      value={yieldPerPortion || ''}
-                      onFocus={handleFocus}
+                      value={yieldPerPortion ?? ''}
+                      onFocus={() => { if(yieldPerPortion === 0) setYieldPerPortion(undefined)}}
                       onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                     />
