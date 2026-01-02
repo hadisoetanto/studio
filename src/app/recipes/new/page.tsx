@@ -511,7 +511,7 @@ export default function NewRecipePage() {
                       placeholder="0"
                       value={cookingTime ?? ''}
                       onFocus={() => { if(cookingTime === 0) setCookingTime(undefined)}}
-                      onChange={(e) => setCookingTime(parseInt(e.target.value) || undefined)}
+                      onChange={(e) => setCookingTime(e.target.value === '' ? undefined : parseInt(e.target.value))}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
               </div>
@@ -522,7 +522,7 @@ export default function NewRecipePage() {
                       placeholder="0"
                       value={ovenTemperature ?? ''}
                       onFocus={() => { if(ovenTemperature === 0) setOvenTemperature(undefined)}}
-                      onChange={(e) => setOvenTemperature(parseInt(e.target.value) || undefined)}
+                      onChange={(e) => setOvenTemperature(e.target.value === '' ? undefined : parseInt(e.target.value))}
                       className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
               </div>
@@ -544,7 +544,7 @@ export default function NewRecipePage() {
                     placeholder="0"
                     value={yieldPerPortion ?? ''}
                     onFocus={() => { if(yieldPerPortion === 0) setYieldPerPortion(undefined)}}
-                    onChange={(e) => setYieldPerPortion(parseInt(e.target.value) || undefined)}
+                    onChange={(e) => setYieldPerPortion(e.target.value === '' ? undefined : parseInt(e.target.value))}
                     className="font-bold text-sm h-auto p-0 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner w-full text-center"
                   />
               </div>
