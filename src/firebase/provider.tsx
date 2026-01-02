@@ -1,11 +1,12 @@
 'use client';
 
-import React, { DependencyList, createContext, useContext, ReactNode, useMemo, useState, useEffect } from 'react';
+import React, { DependencyList, createContext, useContext, ReactNode, useMemo, useState, useEffect, useRef } from 'react';
 import { FirebaseApp } from 'firebase/app';
 import { Firestore } from 'firebase/firestore';
 import { Auth, User, onAuthStateChanged } from 'firebase/auth';
 import { FirebaseStorage } from 'firebase/storage';
 import { FirebaseErrorListener } from '@/components/FirebaseErrorListener'
+import { useToast } from '@/hooks/use-toast';
 
 interface FirebaseProviderProps {
   children: ReactNode;
@@ -66,11 +67,14 @@ export const FirebaseProvider: React.FC<Partial<FirebaseProviderProps>> = ({
   auth,
   storage,
 }) => {
+  const { toast } = useToast();
   const [userAuthState, setUserAuthState] = useState<UserAuthState>({
     user: null,
     isUserLoading: true, // Start loading until first auth event
     userError: null,
   });
+  const isInitialAuthCheck = useRef(true);
+
 
   // Effect to subscribe to Firebase auth state changes
   useEffect(() => {
@@ -84,6 +88,15 @@ export const FirebaseProvider: React.FC<Partial<FirebaseProviderProps>> = ({
     const unsubscribe = onAuthStateChanged(
       auth,
       (firebaseUser) => { // Auth state determined
+        if (isInitialAuthCheck.current) {
+          isInitialAuthCheck.current = false;
+        } else {
+            if (firebaseUser) {
+                toast({ title: 'Login successful' });
+            } else {
+                toast({ title: 'Logout successful' });
+            }
+        }
         setUserAuthState({ user: firebaseUser, isUserLoading: false, userError: null });
       },
       (error) => { // Auth listener error
@@ -92,7 +105,7 @@ export const FirebaseProvider: React.FC<Partial<FirebaseProviderProps>> = ({
       }
     );
     return () => unsubscribe(); // Cleanup
-  }, [auth]); // Depends on the auth instance
+  }, [auth, toast]); // Depends on the auth instance
 
   // Memoize the context value
   const contextValue = useMemo((): FirebaseContextState => {
