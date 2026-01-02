@@ -5,17 +5,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronLeft, Plus, Search, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MainMenu } from './MainMenu';
-
-const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+import { useUser } from '@/firebase';
 
 interface HeaderProps {
   title?: string;
@@ -27,6 +25,9 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
   const pathname = usePathname();
   const [isAnimating, setIsAnimating] = useState(false);
   const [showBackButton, setShowBackButton] = useState(pathname !== '/');
+  const { user } = useUser();
+
+  const userName = user?.isAnonymous ? 'Guest' : user?.displayName?.split(' ')[0] || 'User';
 
   useEffect(() => {
     if (pathname !== '/') {
@@ -73,9 +74,18 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
       </div>
     );
   };
+  
+  const renderGreeting = () => {
+    if (pathname !== '/' || title) return null;
+    return (
+      <div className="text-left">
+        <p className="text-lg text-foreground/80">Hi, {userName}</p>
+      </div>
+    );
+  }
 
   return (
-    <header className="flex items-center justify-between">
+    <header className="flex items-start justify-between">
       <div className="flex items-center space-x-4">
         {showBackButton ? (
            <div className="relative h-10 w-10">
@@ -93,11 +103,12 @@ export function Header({ title, rightAction, rightActionHref }: HeaderProps) {
             </Link>
           </div>
         ) : (
-            <div></div>
+            !title && <div className="h-10"></div>
         )}
         {title && (
             <h1 className="font-serif text-2xl font-bold">{title}</h1>
         )}
+        {renderGreeting()}
       </div>
 
       {renderRightAction()}
