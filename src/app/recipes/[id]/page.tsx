@@ -336,7 +336,7 @@ export default function RecipeDetailPage() {
               <InfoCard icon={Clock} title="Cooking" value={`${cookingTime || 'N/A'}`} unit="mins" />
               {ovenTemperature && <InfoCard icon={Thermometer} title="Oven" value={`${ovenTemperature}`} unit="°C" />}
               <InfoCard icon={Cookie} title="Yield" value={`${yieldPerPortion || 'N/A'}`} unit="g" />
-              <InfoCard icon={Package} title="Servings" value={`${totalServings}`} />
+              <InfoCard icon={Package} title="Servings" value={`${totalServings}`} unit="pcs" />
           </div>
 
           {ingredientGroups && ingredientGroups.length > 0 && (
