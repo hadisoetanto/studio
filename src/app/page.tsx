@@ -199,12 +199,12 @@ function ProductCard({
             )}
             {user && (
               <div
-                className="absolute top-2 right-2 z-10 h-8 w-8 cursor-pointer"
+                className="absolute top-2 right-2 z-10 h-6 w-6 cursor-pointer"
                 onClick={handleFavoriteClick}
               >
                 <Bookmark
                   className={cn(
-                    'h-8 w-8 transition-colors',
+                    'h-6 w-6 transition-colors',
                     product.featured
                       ? 'fill-destructive text-destructive'
                       : 'fill-white text-white',

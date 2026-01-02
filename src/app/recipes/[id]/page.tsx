@@ -283,12 +283,12 @@ export default function RecipeDetailPage() {
           </Link>
           {user && (
             <div
-              className="relative h-8 w-8 cursor-pointer"
+              className="relative h-6 w-6 cursor-pointer"
               onClick={handleFavoriteClick}
             >
               <Bookmark
                 className={cn(
-                  'h-8 w-8 transition-colors',
+                  'h-6 w-6 transition-colors',
                   featured
                     ? 'fill-destructive text-destructive'
                     : 'fill-white text-white',
