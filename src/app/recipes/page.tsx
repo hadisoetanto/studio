@@ -107,21 +107,21 @@ function ProductCard({
               <Camera className="h-10 w-10 text-gray-300" />
             )}
             {user && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className={cn(
-                  'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors bg-white'
-                )}
+              <div
+                className="absolute top-0 right-2 z-10 h-8 w-8 cursor-pointer"
                 onClick={handleFavoriteClick}
               >
                 <Bookmark
                   className={cn(
-                    'h-4 w-4',
-                    product.featured ? 'fill-destructive text-destructive' : 'text-gray-400'
+                    'h-8 w-8 transition-colors',
+                    product.featured
+                      ? 'fill-destructive text-destructive'
+                      : 'fill-white text-white',
+                    '[--tw-drop-shadow:drop-shadow(0_1px_1px_rgba(0,0,0,0.3))] filter'
                   )}
+                  strokeWidth={1.5}
                 />
-              </Button>
+              </div>
             )}
           </div>
           <div className="flex-grow flex flex-col justify-between min-h-[5rem]">
@@ -229,21 +229,21 @@ function ProductListCard({
               <Camera className="h-10 w-10 text-gray-300" />
             )}
             {user && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className={cn(
-                  'absolute top-2 right-2 h-8 w-8 rounded-full z-10 transition-colors bg-white'
-                )}
+              <div
+                className="absolute top-0 right-2 z-10 h-8 w-8 cursor-pointer"
                 onClick={handleFavoriteClick}
               >
                 <Bookmark
                   className={cn(
-                    'h-4 w-4',
-                    product.featured ? 'fill-destructive text-destructive' : 'text-gray-400'
+                    'h-8 w-8 transition-colors',
+                    product.featured
+                      ? 'fill-destructive text-destructive'
+                      : 'fill-white text-white',
+                    '[--tw-drop-shadow:drop-shadow(0_1px_1px_rgba(0,0,0,0.3))] filter'
                   )}
+                  strokeWidth={1.5}
                 />
-              </Button>
+              </div>
             )}
           </div>
           <div className="flex-grow h-[4.5rem] flex flex-col justify-center">

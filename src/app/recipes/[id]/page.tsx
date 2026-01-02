@@ -282,9 +282,21 @@ export default function RecipeDetailPage() {
               </Button>
           </Link>
           {user && (
-            <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
-                <Bookmark className={cn('h-5 w-5', featured ? 'fill-destructive text-destructive' : 'text-gray-600')} />
-            </Button>
+            <div
+              className="relative h-8 w-8 cursor-pointer"
+              onClick={handleFavoriteClick}
+            >
+              <Bookmark
+                className={cn(
+                  'h-8 w-8 transition-colors',
+                  featured
+                    ? 'fill-destructive text-destructive'
+                    : 'fill-white text-white',
+                  '[--tw-drop-shadow:drop-shadow(0_1px_1px_rgba(0,0,0,0.3))] filter'
+                )}
+                strokeWidth={1.5}
+              />
+            </div>
           )}
       </div>
       
