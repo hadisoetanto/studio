@@ -269,6 +269,7 @@ export default function RecipeDetailPage() {
             height={0}
             sizes="100vw"
             className="w-full h-auto object-contain"
+            style={{ objectFit: 'contain' }}
             priority
           />
         ) : (
@@ -327,7 +328,7 @@ export default function RecipeDetailPage() {
               </div>
               
               {totalCost.amount > 0 && (
-                  <div className="flex items-center gap-2 text-gray-800 font-semibold">
+                  <div className="mt-2 flex items-center gap-2 text-gray-800 font-semibold">
                   <Wallet className="h-5 w-5 text-gray-400" />
                   <span>
                       {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
