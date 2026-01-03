@@ -308,7 +308,7 @@ function FeaturedBannerCard({ product, onToggleFavorite, onDelete }: { product: 
   return (
     <>
       <div onClick={handleCardClick} className="cursor-pointer">
-        <Card className="bg-white rounded-2xl shadow-sm flex items-center relative h-32 overflow-hidden">
+        <Card className="bg-white rounded-2xl shadow-sm flex items-center relative h-48 overflow-hidden">
           {product.imageUrl ? (
             <Image
               src={product.imageUrl}
