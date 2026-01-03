@@ -335,10 +335,10 @@ export default function RecipeDetailPage() {
               )}
           </div>
           
-          {description && <p className="text-gray-500 pt-2 pb-4">{description}</p>}
+          {description && <p className="text-gray-500 py-4">{description}</p>}
         </div>
 
-        <div className="grid grid-cols-4 gap-4 my-4">
+        <div className="grid grid-cols-4 gap-4 my-8">
             <InfoCard icon={Clock} title="Cooking" value={`${cookingTime || 'N/A'}`} unit="mins" />
             {ovenTemperature && <InfoCard icon={Thermometer} title="Oven" value={`${ovenTemperature}`} unit="°C" />}
             <InfoCard icon={Cookie} title="Yield" value={`${yieldPerPortion || 'N/A'}`} unit="g" />
