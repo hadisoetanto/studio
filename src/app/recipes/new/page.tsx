@@ -253,9 +253,9 @@ export default function NewRecipePage() {
     try {
       let finalImageUrl = '';
       // Use a temporary ID for image path for new recipes
-      const tempRecipeId = 'new-recipe';
+      const tempRecipeId = 'new-recipe-' + Date.now();
       if (newImageFile) {
-        finalImageUrl = await handleImageUpdate(null, newImageFile, tempRecipeId);
+        finalImageUrl = await handleImageUpdate(newImageFile, tempRecipeId);
       }
 
       const newRecipeData: Omit<Product, 'id'> = {

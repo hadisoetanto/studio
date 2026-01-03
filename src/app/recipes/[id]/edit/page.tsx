@@ -131,7 +131,7 @@ export default function EditRecipePage() {
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
-  const { handleImageUpdate, deleteImageByUrl, isUploading } = useRecipeImageHandler();
+  const { handleImageUpdate, isUploading } = useRecipeImageHandler();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -301,10 +301,8 @@ export default function EditRecipePage() {
       let finalImageUrl = product.imageUrl;
 
       if (newImageFile) {
-        finalImageUrl = await handleImageUpdate(product.imageUrl, newImageFile, product.id);
-      } else if (imagePreview === null && product.imageUrl) {
-        // Image was removed but not replaced
-        await deleteImageByUrl(product.imageUrl);
+        finalImageUrl = await handleImageUpdate(newImageFile, product.id);
+      } else if (imagePreview === null) {
         finalImageUrl = '';
       }
       
@@ -343,7 +341,7 @@ export default function EditRecipePage() {
 
   const handleDelete = () => {
     if (!product) return;
-    deleteProduct(product.id, product.imageUrl);
+    deleteProduct(product.id);
     toast({
       title: 'Recipe Deleted',
       description: `${name} has been successfully deleted.`,

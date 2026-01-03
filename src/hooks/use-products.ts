@@ -23,7 +23,6 @@ const capitalizeWords = (str: string) => {
 export function useProducts() {
   const { user } = useUser();
   const firestore = useFirestore();
-  const { deleteImageByUrl } = useRecipeImageHandler();
 
   const recipesCollection = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -50,7 +49,7 @@ export function useProducts() {
     const docRef = await addDoc(recipesCollection, dataWithTimestamp);
     
     // If there's an image, let's update the recipe with the final correct image URL path
-    if (newProductData.imageUrl.includes(docRef.id)) {
+    if (newProductData.imageUrl && newProductData.imageUrl.includes('new-recipe')) {
         const finalUrl = newProductData.imageUrl.replace('new-recipe', docRef.id);
         const recipeRef = doc(firestore, 'recipes', docRef.id);
         await updateDoc(recipeRef, { imageUrl: finalUrl });
@@ -66,11 +65,8 @@ export function useProducts() {
     await updateDoc(recipeRef, dataWithTimestamp);
   };
   
-  const deleteProduct = async (id: string, imageUrl?: string) => {
+  const deleteProduct = (id: string) => {
     if (!firestore || !user) return;
-    if (imageUrl) {
-      await deleteImageByUrl(imageUrl).catch(console.error); // Log error but don't block deletion
-    }
     const recipeRef = doc(firestore, 'recipes', id);
     deleteDocumentNonBlocking(recipeRef);
   };
