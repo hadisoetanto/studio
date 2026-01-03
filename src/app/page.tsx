@@ -12,6 +12,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
+import Autoplay from "embla-carousel-autoplay";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -122,14 +123,24 @@ export default function Home() {
             </Carousel>
           </section>
 
-          <section className='mt-8'>
-            <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
-            <div className="space-y-4">
-              {featuredProducts.map((product) => (
-                <FeaturedProductCard key={product.id} product={product} onDelete={handleDelete} />
-              ))}
-            </div>
-          </section>
+          {featuredProducts.length > 0 && (
+            <section className='mt-8'>
+              <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
+              <Carousel
+                opts={{ align: 'start', loop: featuredProducts.length > 1 }}
+                plugins={featuredProducts.length > 1 ? [Autoplay({ delay: 3000, stopOnInteraction: true })] : []}
+                className="w-full"
+              >
+                <CarouselContent>
+                  {featuredProducts.map((product) => (
+                    <CarouselItem key={product.id}>
+                      <FeaturedBannerCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </Carousel>
+            </section>
+          )}
         </div>
       </div>
     </div>
@@ -259,12 +270,12 @@ function ProductCard({
   );
 }
 
-function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete: (product: Product) => void; }) {
+function FeaturedBannerCard({ product, onToggleFavorite, onDelete }: { product: Product; onToggleFavorite: (id: string) => void; onDelete: (product: Product) => void; }) {
   const router = useRouter();
+  const { user } = useUser();
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const { user, toggleFavorite } = useUser();
 
   const stopPropagation = (e: React.MouseEvent | React.TouchEvent) => {
     e.preventDefault();
@@ -279,8 +290,7 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
     e.preventDefault();
     e.stopPropagation();
     if (!user) return;
-    // Assuming useProducts hook provides toggleFavorite
-    // This part is missing in the original code for FeaturedProductCard
+    onToggleFavorite(product.id);
   };
 
   useEffect(() => {
@@ -298,55 +308,48 @@ function FeaturedProductCard({ product, onDelete }: { product: Product, onDelete
   return (
     <>
       <div onClick={handleCardClick} className="cursor-pointer">
-        <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center">
-          <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
-            {product.imageUrl ? (
-              <Image
-                src={product.imageUrl}
-                alt={product.name}
-                fill
-                className="object-cover rounded-xl"
-                data-ai-hint={product.imageHint}
-              />
-            ) : (
+        <Card className="bg-white rounded-2xl shadow-sm flex items-center relative h-32 overflow-hidden">
+          {product.imageUrl ? (
+            <Image
+              src={product.imageUrl}
+              alt={product.name}
+              fill
+              className="object-cover"
+              data-ai-hint={product.imageHint}
+            />
+          ) : (
+            <div className="w-full h-full bg-gray-100 flex items-center justify-center">
               <Camera className="h-10 w-10 text-gray-300" />
-            )}
-             {user && (
-              <div
-                className="absolute top-2 right-2 z-10 h-6 w-6 cursor-pointer"
-                onClick={handleFavoriteClick}
-              >
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+          <div className="relative z-10 p-4 w-full self-end">
+             <h3 className="font-bold text-lg text-white truncate">{product.name}</h3>
+          </div>
+           {user && (
+            <div className="absolute top-2 right-2 z-20 flex items-center" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
+              <div className="h-8 w-8 cursor-pointer bg-black/30 backdrop-blur-sm rounded-full flex items-center justify-center mr-2" onClick={handleFavoriteClick}>
                 <Bookmark
                   className={cn(
-                    'h-full w-full transition-colors',
-                    product.featured
-                      ? 'fill-destructive stroke-white'
-                      : 'fill-white stroke-black'
+                    'h-5 w-5 transition-colors',
+                    product.featured ? 'fill-destructive stroke-white' : 'fill-white stroke-black'
                   )}
                   strokeWidth={1.5}
                 />
               </div>
-            )}
-          </div>
-          <div className="flex-grow h-[4.5rem] flex flex-col justify-center">
-            <h3 className="font-bold text-sm truncate">{product.name}</h3>
-            <p className="text-xs text-gray-500 truncate">{product.category}</p>
-          </div>
-          {user && (
-            <div onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
               {isMenuOpen ? (
-                <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                  <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
+                <div className="w-auto p-0 bg-black/50 backdrop-blur-sm text-white border-white/20 rounded-full flex items-center h-8">
+                  <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-8 w-8">
                     <Pencil className="h-4 w-4 text-white" />
                   </Link>
-                  <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                  <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
-                    <Trash2 className="h-4 w-4 text-red-500" />
+                  <Separator orientation="vertical" className="bg-gray-500 h-4" />
+                  <Button variant="ghost" className="h-8 w-8 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
+                    <Trash2 className="h-4 w-4 text-red-400" />
                   </Button>
                 </div>
               ) : (
-                <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
-                  <MoreVertical className="h-5 w-5 text-black" />
+                 <Button variant="ghost" size="icon" className="h-8 w-8 bg-black/30 backdrop-blur-sm rounded-full" onClick={() => setIsMenuOpen(true)}>
+                  <MoreVertical className="h-5 w-5 text-white" />
                 </Button>
               )}
             </div>
