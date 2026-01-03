@@ -298,7 +298,7 @@ export default function RecipeDetailPage() {
         )}
       </header>
 
-      <div className="relative z-10 mt-[50vh] p-6 pb-24 bg-background rounded-t-3xl overflow-y-auto">
+      <div className="relative z-10 mt-[47vh] p-6 pb-24 bg-background rounded-t-3xl overflow-y-auto">
         <div className="space-y-1">
           <div className="flex justify-between items-start">
             <h2 className="text-3xl font-bold font-serif flex-1 pr-4 pb-2">{name}</h2>
@@ -448,8 +448,3 @@ function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType,
         </div>
     );
 }
-
-    
-
-    
-
