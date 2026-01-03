@@ -47,14 +47,6 @@ export function useProducts() {
     if (!recipesCollection || !user) throw new Error("Recipes collection not available or user not logged in");
     const dataWithTimestamp = { ...newProductData, updatedAt: serverTimestamp(), createdAt: serverTimestamp() };
     const docRef = await addDoc(recipesCollection, dataWithTimestamp);
-    
-    // If there's an image, let's update the recipe with the final correct image URL path
-    if (newProductData.imageUrl && newProductData.imageUrl.includes('new-recipe')) {
-        const finalUrl = newProductData.imageUrl.replace('new-recipe', docRef.id);
-        const recipeRef = doc(firestore, 'recipes', docRef.id);
-        await updateDoc(recipeRef, { imageUrl: finalUrl });
-    }
-
     return docRef.id;
   };
   

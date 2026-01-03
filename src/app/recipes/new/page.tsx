@@ -115,7 +115,7 @@ export default function NewRecipePage() {
   const router = useRouter();
   const { categories, addCategory: addNewCategoryHook } = useCategories();
   const { ingredients: allIngredients } = useIngredients();
-  const { addProduct } = useProducts();
+  const { addProduct, updateProduct } = useProducts();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
   const { handleImageUpdate, isUploading } = useRecipeImageHandler();
@@ -251,13 +251,6 @@ export default function NewRecipePage() {
     
     setIsSaving(true);
     try {
-      let finalImageUrl = '';
-      // Use a temporary ID for image path for new recipes
-      const tempRecipeId = 'new-recipe-' + Date.now();
-      if (newImageFile) {
-        finalImageUrl = await handleImageUpdate(newImageFile, tempRecipeId);
-      }
-
       const newRecipeData: Omit<Product, 'id'> = {
         name: capitalizeWords(name),
         description,
@@ -267,7 +260,7 @@ export default function NewRecipePage() {
         featured: false,
         source: 'User',
         imageHint: capitalizeWords(name),
-        imageUrl: finalImageUrl,
+        imageUrl: '',
         yieldPerPortion: yieldPerPortion ?? null,
         cookingTime: cookingTime ?? null,
         ovenTemperature: ovenTemperature ?? null,
@@ -275,7 +268,12 @@ export default function NewRecipePage() {
         updatedAt: serverTimestamp(),
       };
 
-      await addProduct(newRecipeData);
+      const recipeId = await addProduct(newRecipeData);
+
+      if (newImageFile) {
+        const finalImageUrl = await handleImageUpdate(newImageFile, recipeId);
+        await updateProduct(recipeId, { imageUrl: finalImageUrl });
+      }
       
       toast({
         title: 'Recipe Added',
