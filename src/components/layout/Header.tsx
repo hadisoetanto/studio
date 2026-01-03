@@ -33,7 +33,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const userName = user && !user.isAnonymous ? 'Chef' : 'Guest';
+  const userName = user ? 'Chef' : 'Guest';
 
   useEffect(() => {
     if (pathname !== '/') {
