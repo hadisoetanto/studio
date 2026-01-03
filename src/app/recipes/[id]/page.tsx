@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useEffect, useState, useMemo, useRef } from 'react';
@@ -259,8 +260,7 @@ export default function RecipeDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background relative flex flex-col">
-      <div className="absolute inset-0 h-full w-full overflow-y-auto">
+    <div className="min-h-screen bg-background">
         <header className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
           <Link href="/recipes" passHref>
             <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
@@ -282,7 +282,7 @@ export default function RecipeDetailPage() {
           )}
         </header>
 
-        <div className="absolute top-0 left-0 right-0 w-full h-[50vh]">
+        <div className="fixed top-0 left-0 right-0 w-full h-[50vh] z-0">
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -298,7 +298,7 @@ export default function RecipeDetailPage() {
           )}
         </div>
 
-        <div className="p-6 bg-background rounded-t-3xl mt-[50vh] relative flex-grow flex flex-col z-10">
+        <div className="relative z-10 mt-[45vh] min-h-[55vh] p-6 pb-24 bg-background rounded-t-3xl">
           <div className="space-y-1">
             <div className="flex justify-between items-start">
               <h2 className="text-3xl font-bold font-serif flex-1 pr-4 pb-2">{name}</h2>
@@ -430,7 +430,6 @@ export default function RecipeDetailPage() {
             </AlertDialogContent>
           </AlertDialog>
         </div>
-      </div>
     </div>
   );
 }
@@ -449,3 +448,5 @@ function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType,
         </div>
     );
 }
+
+    
