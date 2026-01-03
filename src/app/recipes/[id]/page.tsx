@@ -259,8 +259,8 @@ export default function RecipeDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background relative">
-      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
+    <div className="min-h-screen bg-background relative flex flex-col">
+      <header className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
         <Link href="/recipes" passHref>
           <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
             <ChevronLeft className="h-6 w-6" />
@@ -279,26 +279,28 @@ export default function RecipeDetailPage() {
             />
           </div>
         )}
-      </div>
+      </header>
 
-      <div className="absolute top-0 left-0 w-full h-[60vh] z-0">
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={name!}
-            fill
-            className="object-cover"
-            priority
-          />
-        ) : (
-            <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                <Camera className="h-12 w-12 text-gray-400" />
-            </div>
-        )}
-      </div>
-      
-      <div className="absolute top-0 left-0 w-full h-full overflow-y-auto no-scrollbar">
-        <div className="relative bg-background rounded-t-3xl pt-8 px-6 pb-6 mt-[60vh] z-10 min-h-screen">
+      <div className="flex-grow flex flex-col">
+        <div className="relative w-full p-6 pt-20">
+          <div className="relative aspect-[4/3] w-full">
+            {imageUrl ? (
+              <Image
+                src={imageUrl}
+                alt={name!}
+                fill
+                className="object-cover rounded-2xl"
+                priority
+              />
+            ) : (
+              <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-2xl">
+                  <Camera className="h-12 w-12 text-gray-400" />
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="px-6 pb-6 flex-grow">
           <div className="space-y-1">
             <div className="flex justify-between items-start">
               <h2 className="text-3xl font-bold font-serif flex-1 pr-4 pb-2">{name}</h2>
