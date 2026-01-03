@@ -323,19 +323,19 @@ export default function RecipeDetailPage() {
             )}
           </div>
           
+          <div className="flex items-center gap-2 text-gray-800 font-semibold pb-4">
+              <Wallet className="h-5 w-5 text-gray-400" />
+              <span>
+                  {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
+              </span>
+              {costPerServing > 0 && (
+                  <span className="text-gray-500 font-normal">
+                      ({totalCost.currency} {costPerServing.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / serving)
+                  </span>
+              )}
+          </div>
+          
           {description && <p className="text-gray-500 pt-2 pb-4">{description}</p>}
-        </div>
-
-        <div className="mt-4 flex items-center gap-2 text-gray-800 font-semibold pt-4">
-            <Wallet className="h-5 w-5 text-gray-400" />
-            <span>
-                {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
-            </span>
-            {costPerServing > 0 && (
-                <span className="text-gray-500 font-normal">
-                    ({totalCost.currency} {costPerServing.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / serving)
-                </span>
-            )}
         </div>
 
         <div className="grid grid-cols-4 gap-4 my-4">
@@ -448,5 +448,7 @@ function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType,
         </div>
     );
 }
+
+    
 
     
