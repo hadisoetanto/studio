@@ -260,8 +260,24 @@ export default function RecipeDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background overflow-y-auto">
-      <header className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
+    <div className="min-h-screen bg-background">
+      <div className="fixed top-0 left-0 right-0 w-full h-[50vh] z-0">
+        {imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={name!}
+            fill
+            className="object-cover"
+            priority
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+            <Camera className="h-12 w-12 text-gray-400" />
+          </div>
+        )}
+      </div>
+      
+      <header className="fixed top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
         <Link href="/recipes" passHref>
           <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
             <ChevronLeft className="h-6 w-6" />
@@ -282,23 +298,7 @@ export default function RecipeDetailPage() {
         )}
       </header>
 
-      <div className="absolute top-0 left-0 right-0 w-full h-[50vh]">
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={name!}
-            fill
-            className="object-cover"
-            priority
-          />
-        ) : (
-          <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-              <Camera className="h-12 w-12 text-gray-400" />
-          </div>
-        )}
-      </div>
-
-      <div className="relative mt-[45vh] p-6 pb-24 bg-background rounded-t-3xl">
+      <div className="relative z-10 mt-[45vh] p-6 pb-24 bg-background rounded-t-3xl overflow-y-auto">
         <div className="space-y-1">
           <div className="flex justify-between items-start">
             <h2 className="text-3xl font-bold font-serif flex-1 pr-4 pb-2">{name}</h2>
@@ -448,3 +448,5 @@ function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType,
         </div>
     );
 }
+
+    
