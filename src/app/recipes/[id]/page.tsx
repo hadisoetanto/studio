@@ -335,7 +335,7 @@ export default function RecipeDetailPage() {
               )}
           </div>
           
-          {description && <p className="text-gray-500 py-4">{description}</p>}
+          {description && <p className="text-gray-500 py-2">{description}</p>}
         </div>
 
         <div className="grid grid-cols-4 gap-4 my-8">
