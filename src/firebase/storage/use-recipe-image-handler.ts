@@ -18,6 +18,7 @@ export function useRecipeImageHandler() {
     if (!imageUrl || !storage) return;
 
     try {
+      // Use ref() with the URL to get the correct storage reference
       const imageRef = ref(storage, imageUrl);
       await deleteObject(imageRef);
     } catch (e: any) {
@@ -60,22 +61,20 @@ export function useRecipeImageHandler() {
   };
 
   /**
-   * Handles updating a recipe's image. Deletes the old one if it exists and uploads the new one.
-   * @param oldImageUrl The URL of the image to be replaced. Can be null if there's no previous image.
+   * Handles updating a recipe's image. This version does NOT delete the old one.
+   * @param oldImageUrl The URL of the image to be replaced (currently unused, for simplicity).
    * @param newImageFile The new image file to upload.
    * @param recipeId The ID of the recipe, used to create a predictable storage path.
    * @returns The public URL of the newly uploaded image.
    */
   const handleImageUpdate = async (oldImageUrl: string | null, newImageFile: File, recipeId: string): Promise<string> => {
-    // 1. Delete the old image if it exists
-    if (oldImageUrl) {
-      await deleteImageByUrl(oldImageUrl);
-    }
-
-    // 2. Upload the new image
+    // For simplicity and to fix the bug, we are no longer deleting the old image upon update.
+    // The old image will become an orphan in storage. Deletion now only happens when a recipe is fully deleted.
+    
+    // 1. Upload the new image
     // Using a predictable path helps in managing the files.
     const fileExtension = newImageFile.name.split('.').pop() || 'jpg';
-    const imagePath = `recipes/${recipeId}.${fileExtension}`;
+    const imagePath = `recipes/${recipeId}/${Date.now()}.${fileExtension}`;
     const newImageUrl = await uploadFile(newImageFile, imagePath);
 
     return newImageUrl;

@@ -252,7 +252,8 @@ export default function NewRecipePage() {
     setIsSaving(true);
     try {
       let finalImageUrl = '';
-      const tempRecipeId = Date.now().toString(); // Temporary ID for image path
+      // Use a temporary ID for image path for new recipes
+      const tempRecipeId = 'new-recipe';
       if (newImageFile) {
         finalImageUrl = await handleImageUpdate(null, newImageFile, tempRecipeId);
       }
