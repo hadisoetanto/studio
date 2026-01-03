@@ -14,6 +14,7 @@ import {
   Settings,
   LogOut,
   LogIn,
+  Compass,
 } from 'lucide-react';
 import { DropdownMenuItem } from '../ui/dropdown-menu';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
@@ -38,6 +39,7 @@ export function MainMenu() {
     { href: '/categories', icon: LayoutGrid, label: 'Categories', requiresAuth: true },
     { href: '/recipes', icon: ChefHat, label: 'Recipes', requiresAuth: false },
     { href: '/ingredients', icon: Carrot, label: 'Ingredients', requiresAuth: true },
+    { href: '/explorer', icon: Compass, label: 'Explorer', requiresAuth: true },
   ];
   
   const secondaryMenuItems = [
