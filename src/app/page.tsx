@@ -107,25 +107,8 @@ export default function Home() {
             </h1>
           </section>
 
-          <section className='mt-8'>
-            <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
-            <Carousel
-              opts={{ align: 'start', loop: false }}
-              className="w-full"
-            >
-              <CarouselContent className="-ml-4">
-                {newestProducts.map((product) => (
-                  <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                    <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-            </Carousel>
-          </section>
-
           {featuredProducts.length > 0 && (
             <section className='mt-8'>
-              <h2 className="text-2xl font-bold font-serif mb-4">Featured</h2>
               <Carousel
                 opts={{ align: 'start', loop: featuredProducts.length > 1 }}
                 plugins={featuredProducts.length > 1 ? [Autoplay({ delay: 3000, stopOnInteraction: true })] : []}
@@ -141,6 +124,22 @@ export default function Home() {
               </Carousel>
             </section>
           )}
+
+          <section className='mt-8'>
+            <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
+            <Carousel
+              opts={{ align: 'start', loop: false }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-4">
+                {newestProducts.map((product) => (
+                  <CarouselItem key={product.id} className="basis-1/2 pl-4">
+                    <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+          </section>
         </div>
       </div>
     </div>
