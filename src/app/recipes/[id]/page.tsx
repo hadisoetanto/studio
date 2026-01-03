@@ -260,49 +260,47 @@ export default function RecipeDetailPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <div className="relative w-full">
+      <div className="fixed top-0 left-0 w-full h-[60vh] -z-10">
         {imageUrl ? (
           <Image
             src={imageUrl}
             alt={name!}
-            width={0}
-            height={0}
-            sizes="100vw"
-            className="w-full h-auto object-contain"
-            style={{ objectFit: 'contain' }}
+            fill
+            className="object-cover"
             priority
           />
         ) : (
-            <div className="w-full aspect-video bg-gray-200 flex items-center justify-center">
+            <div className="w-full h-full bg-gray-200 flex items-center justify-center">
                 <Camera className="h-12 w-12 text-gray-400" />
             </div>
         )}
-        <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
-            <Link href="/recipes" passHref>
-                <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
-                    <ChevronLeft className="h-6 w-6" />
-                </Button>
-            </Link>
-            {user && (
-              <div
-                className="relative h-6 w-6 cursor-pointer"
-                onClick={handleFavoriteClick}
-              >
-                <Bookmark
-                  className={cn(
-                    'h-full w-full transition-colors',
-                    featured
-                      ? 'fill-destructive stroke-white'
-                      : 'fill-white stroke-black'
-                  )}
-                  strokeWidth={1.5}
-                />
-              </div>
-            )}
-        </div>
+      </div>
+
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
+          <Link href="/recipes" passHref>
+              <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
+                  <ChevronLeft className="h-6 w-6" />
+              </Button>
+          </Link>
+          {user && (
+            <div
+              className="relative h-6 w-6 cursor-pointer"
+              onClick={handleFavoriteClick}
+            >
+              <Bookmark
+                className={cn(
+                  'h-full w-full transition-colors',
+                  featured
+                    ? 'fill-destructive stroke-white'
+                    : 'fill-white stroke-black'
+                )}
+                strokeWidth={1.5}
+              />
+            </div>
+          )}
       </div>
       
-      <div className="flex-1 flex flex-col bg-background rounded-t-3xl -mt-5 pt-8 px-6 pb-6 space-y-4 z-10">
+      <div className="flex-1 flex flex-col bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-4 z-10 mt-[45vh]">
           <div className="space-y-1">
               <div className="flex justify-between items-center">
                 <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
@@ -328,7 +326,7 @@ export default function RecipeDetailPage() {
               </div>
               
               {totalCost.amount > 0 && (
-                  <div className="mt-2 flex items-center gap-2 text-gray-800 font-semibold">
+                  <div className="mt-4 flex items-center gap-2 text-gray-800 font-semibold">
                   <Wallet className="h-5 w-5 text-gray-400" />
                   <span>
                       {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
