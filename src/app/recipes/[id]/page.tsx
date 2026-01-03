@@ -386,7 +386,7 @@ export default function RecipeDetailPage() {
         )}
 
         {cleanInstructions.length > 0 && (
-          <div className="space-y-4">
+          <div className="space-y-4 mt-8">
             <h3 className="text-xl font-bold font-serif">Instructions</h3>
             <Carousel setApi={setCarouselApi} className="w-full">
               <CarouselContent>
