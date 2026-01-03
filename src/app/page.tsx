@@ -272,104 +272,28 @@ function ProductCard({
 
 function FeaturedBannerCard({ product, onToggleFavorite, onDelete }: { product: Product; onToggleFavorite: (id: string) => void; onDelete: (product: Product) => void; }) {
   const router = useRouter();
-  const { user } = useUser();
-  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  const stopPropagation = (e: React.MouseEvent | React.TouchEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
 
   const handleCardClick = () => {
     router.push(`/recipes/${product.id}`);
   };
   
-  const handleFavoriteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (!user) return;
-    onToggleFavorite(product.id);
-  };
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [menuRef]);
-  
   return (
-    <>
-      <div onClick={handleCardClick} className="cursor-pointer">
-        <Card className="bg-white rounded-2xl shadow-sm flex items-center relative h-48 overflow-hidden">
-          {product.imageUrl ? (
-            <Image
-              src={product.imageUrl}
-              alt={product.name}
-              fill
-              className="object-cover"
-              data-ai-hint={product.imageHint}
-            />
-          ) : (
-            <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-              <Camera className="h-10 w-10 text-gray-300" />
-            </div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-          <div className="relative z-10 p-4 w-full self-end">
-             <h3 className="font-bold text-lg text-white truncate">{product.name}</h3>
+    <div onClick={handleCardClick} className="cursor-pointer">
+      <Card className="bg-white rounded-2xl shadow-sm flex items-center relative h-48 overflow-hidden">
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            className="object-cover"
+            data-ai-hint={product.imageHint}
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-100 flex items-center justify-center">
+            <Camera className="h-10 w-10 text-gray-300" />
           </div>
-           {user && (
-            <div className="absolute top-2 right-2 z-20 flex items-center" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
-              <div className="h-8 w-8 cursor-pointer bg-black/30 backdrop-blur-sm rounded-full flex items-center justify-center mr-2" onClick={handleFavoriteClick}>
-                <Bookmark
-                  className={cn(
-                    'h-5 w-5 transition-colors',
-                    product.featured ? 'fill-destructive stroke-white' : 'fill-white stroke-black'
-                  )}
-                  strokeWidth={1.5}
-                />
-              </div>
-              {isMenuOpen ? (
-                <div className="w-auto p-0 bg-black/50 backdrop-blur-sm text-white border-white/20 rounded-full flex items-center h-8">
-                  <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-8 w-8">
-                    <Pencil className="h-4 w-4 text-white" />
-                  </Link>
-                  <Separator orientation="vertical" className="bg-gray-500 h-4" />
-                  <Button variant="ghost" className="h-8 w-8 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
-                    <Trash2 className="h-4 w-4 text-red-400" />
-                  </Button>
-                </div>
-              ) : (
-                 <Button variant="ghost" size="icon" className="h-8 w-8 bg-black/30 backdrop-blur-sm rounded-full" onClick={() => setIsMenuOpen(true)}>
-                  <MoreVertical className="h-5 w-5 text-white" />
-                </Button>
-              )}
-            </div>
-          )}
-        </Card>
-      </div>
-      <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
-        <AlertDialogContent variant="destructive">
-          <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the recipe.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={(e) => { stopPropagation(e); onDelete(product); }}>Delete</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
+        )}
+      </Card>
+    </div>
   );
 }
