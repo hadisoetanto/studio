@@ -62,7 +62,6 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { useUser } from '@/firebase';
-import { useStorage } from '@/firebase/storage/use-storage';
 
 
 const capitalizeWords = (str: string) => {
@@ -131,7 +130,6 @@ export default function EditRecipePage() {
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
-  const { uploadFile, isUploading } = useStorage();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -140,7 +138,6 @@ export default function EditRecipePage() {
   const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredientItem[]>([]);
   const [instructions, setInstructions] = useState<string[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [newImageFile, setNewImageFile] = useState<File | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
   const [cookingTime, setCookingTime] = useState<number | undefined>();
@@ -277,8 +274,12 @@ export default function EditRecipePage() {
         });
         return;
       }
-      setNewImageFile(file);
-      setImagePreview(URL.createObjectURL(file));
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result as string;
+        setImagePreview(base64String);
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -298,22 +299,13 @@ export default function EditRecipePage() {
     
     setIsSaving(true);
     try {
-      let finalImageUrl = product.imageUrl;
-
-      if (newImageFile) {
-        const imagePath = `recipes/${product.id}/${newImageFile.name}`;
-        finalImageUrl = await uploadFile(newImageFile, imagePath);
-      } else if (imagePreview === null) {
-        finalImageUrl = '';
-      }
-      
       const updatedRecipe: Partial<Product> = {
         name: capitalizeWords(name),
         description,
         category,
         ingredients: recipeIngredients,
         instructions: instructions.filter(step => step.trim() !== ''),
-        imageUrl: finalImageUrl || '',
+        imageUrl: imagePreview || '',
         yieldPerPortion: yieldPerPortion ?? null,
         cookingTime: cookingTime ?? null,
         ovenTemperature: ovenTemperature ?? null,
@@ -367,7 +359,6 @@ export default function EditRecipePage() {
   
   const handleRemoveImage = () => {
     setImagePreview(null);
-    setNewImageFile(null);
     if (fileInputRef.current) {
         fileInputRef.current.value = '';
     }
@@ -426,7 +417,6 @@ export default function EditRecipePage() {
     return categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
   }, [categories]);
   
-  const finalIsSaving = isSaving || isUploading;
 
   if (isUserLoading || !user || !product || ingredientsLoading) {
     return (
@@ -776,12 +766,12 @@ export default function EditRecipePage() {
 
       <div className="mt-auto pt-6 flex items-center gap-4">
         <Link href={`/recipes/${product.id}`} passHref className="flex-1">
-          <Button variant="outline" className="w-full" disabled={finalIsSaving}>
+          <Button variant="outline" className="w-full" disabled={isSaving}>
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={finalIsSaving}>
-          {finalIsSaving ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>

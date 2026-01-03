@@ -11,7 +11,6 @@ import {
   deleteDocumentNonBlocking,
 } from '@/firebase';
 import { collection, doc, query, where, getDocs, addDoc, updateDoc, Timestamp, serverTimestamp } from 'firebase/firestore';
-import { useRecipeImageHandler } from '@/firebase/storage/use-recipe-image-handler';
 
 
 const capitalizeWords = (str: string) => {
@@ -44,8 +43,7 @@ export function useProducts() {
   
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
     if (!recipesCollection || !user) throw new Error("Recipes collection not available or user not logged in");
-    const dataWithTimestamp = { ...newProductData, updatedAt: serverTimestamp(), createdAt: serverTimestamp() };
-    const docRef = await addDoc(recipesCollection, dataWithTimestamp);
+    const docRef = await addDoc(recipesCollection, newProductData);
     return docRef.id;
   };
   
