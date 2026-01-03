@@ -15,25 +15,30 @@ export function useRecipeImageHandler() {
    * @param path The path in storage to upload the file to.
    * @returns A promise that resolves with the public download URL of the uploaded file.
    */
-  const uploadFile = async (file: File, path: string): Promise<string> => {
-    if (!storage) {
-      throw new Error("Firebase Storage is not initialized.");
-    }
-    
-    setError(null);
-    setIsUploading(true);
+  const uploadFile = (file: File, path: string): Promise<string> => {
+    return new Promise(async (resolve, reject) => {
+      if (!storage) {
+        const err = new Error("Firebase Storage is not initialized.");
+        setError(err);
+        reject(err);
+        return;
+      }
+      
+      setError(null);
+      setIsUploading(true);
 
-    try {
-      const storageRef = ref(storage, path);
-      const snapshot = await uploadBytes(storageRef, file);
-      const downloadURL = await getDownloadURL(snapshot.ref);
-      return downloadURL;
-    } catch (e: any) {
-      setError(e);
-      throw e;
-    } finally {
-      setIsUploading(false);
-    }
+      try {
+        const storageRef = ref(storage, path);
+        const snapshot = await uploadBytes(storageRef, file);
+        const downloadURL = await getDownloadURL(snapshot.ref);
+        resolve(downloadURL);
+      } catch (e: any) {
+        setError(e);
+        reject(e);
+      } finally {
+        setIsUploading(false);
+      }
+    });
   };
 
   /**
@@ -42,15 +47,11 @@ export function useRecipeImageHandler() {
    * @param recipeId The ID of the recipe, used to create a predictable storage path.
    * @returns The public URL of the newly uploaded image.
    */
-  const handleImageUpdate = async (newImageFile: File, recipeId: string): Promise<string> => {
-    // 1. Upload the new image
-    // Using a predictable path helps in managing the files.
+  const handleImageUpdate = (newImageFile: File, recipeId: string): Promise<string> => {
     const fileExtension = newImageFile.name.split('.').pop() || 'jpg';
     const imagePath = `recipes/${recipeId}/${Date.now()}.${fileExtension}`;
-    const newImageUrl = await uploadFile(newImageFile, imagePath);
-
-    return newImageUrl;
+    return uploadFile(newImageFile, imagePath);
   };
 
-  return { uploadFile, handleImageUpdate, error, isUploading };
+  return { handleImageUpdate, error, isUploading };
 }
