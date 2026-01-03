@@ -270,9 +270,13 @@ export default function NewRecipePage() {
 
       const recipeId = await addProduct(newRecipeData);
 
+      let finalImageUrl = '';
       if (newImageFile) {
         const imagePath = `recipes/${recipeId}/${newImageFile.name}`;
-        const finalImageUrl = await uploadFile(newImageFile, imagePath);
+        finalImageUrl = await uploadFile(newImageFile, imagePath);
+      }
+      
+      if (finalImageUrl) {
         await updateProduct(recipeId, { imageUrl: finalImageUrl });
       }
       
