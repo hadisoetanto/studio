@@ -260,7 +260,27 @@ export default function RecipeDetailPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <div className="fixed top-0 left-0 w-full h-[60vh] -z-10">
+      <div className="relative h-[60vh] w-full">
+        <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
+          <Link href="/recipes" passHref>
+            <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
+              <ChevronLeft className="h-6 w-6" />
+            </Button>
+          </Link>
+          {user && (
+            <div className="relative h-10 w-10 cursor-pointer flex items-center justify-center bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
+              <Bookmark
+                className={cn(
+                  'h-6 w-6 transition-colors',
+                  featured
+                    ? 'fill-destructive stroke-destructive'
+                    : 'fill-none stroke-black'
+                )}
+                strokeWidth={1.5}
+              />
+            </div>
+          )}
+        </div>
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -275,32 +295,8 @@ export default function RecipeDetailPage() {
             </div>
         )}
       </div>
-
-      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
-          <Link href="/recipes" passHref>
-              <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
-                  <ChevronLeft className="h-6 w-6" />
-              </Button>
-          </Link>
-          {user && (
-            <div
-              className="relative h-6 w-6 cursor-pointer"
-              onClick={handleFavoriteClick}
-            >
-              <Bookmark
-                className={cn(
-                  'h-full w-full transition-colors',
-                  featured
-                    ? 'fill-destructive stroke-white'
-                    : 'fill-white stroke-black'
-                )}
-                strokeWidth={1.5}
-              />
-            </div>
-          )}
-      </div>
       
-      <div className="flex-1 flex flex-col bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-4 z-10 mt-[45vh]">
+      <div className="flex-1 flex flex-col bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-4 z-10 -mt-8">
           <div className="space-y-1">
               <div className="flex justify-between items-center">
                 <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
@@ -325,22 +321,22 @@ export default function RecipeDetailPage() {
                 )}
               </div>
               
-              {totalCost.amount > 0 && (
-                  <div className="mt-4 flex items-center gap-2 text-gray-800 font-semibold">
-                  <Wallet className="h-5 w-5 text-gray-400" />
-                  <span>
-                      {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
-                  </span>
-                  {costPerServing > 0 && (
-                      <span className="text-gray-500 font-normal">
-                          ({totalCost.currency} {costPerServing.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / serving)
-                      </span>
-                  )}
-                  </div>
-              )}
               {description && <p className="text-gray-500 pt-2">{description}</p>}
           </div>
 
+          {totalCost.amount > 0 && (
+              <div className="flex items-center gap-2 text-gray-800 font-semibold">
+              <Wallet className="h-5 w-5 text-gray-400" />
+              <span>
+                  {totalCost.currency} {totalCost.amount.toLocaleString('de-DE', { maximumFractionDigits: 0 })}
+              </span>
+              {costPerServing > 0 && (
+                  <span className="text-gray-500 font-normal">
+                      ({totalCost.currency} {costPerServing.toLocaleString('de-DE', { maximumFractionDigits: 0 })} / serving)
+                  </span>
+              )}
+              </div>
+          )}
 
           <div className="grid grid-cols-4 gap-4 my-4">
               <InfoCard icon={Clock} title="Cooking" value={`${cookingTime || 'N/A'}`} unit="mins" />
