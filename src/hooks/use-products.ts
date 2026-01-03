@@ -7,7 +7,6 @@ import {
   useUser,
   useFirestore,
   useMemoFirebase,
-  updateDocumentNonBlocking,
   addDocumentNonBlocking,
   deleteDocumentNonBlocking,
 } from '@/firebase';
@@ -40,7 +39,7 @@ export function useProducts() {
     if (!product || !firestore || !user) return;
 
     const recipeRef = doc(firestore, 'recipes', id);
-    updateDocumentNonBlocking(recipeRef, { featured: !product.featured });
+    updateDoc(recipeRef, { featured: !product.featured });
   };
   
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
@@ -69,7 +68,7 @@ export function useProducts() {
     products.forEach((p) => {
       if (p.category === categoryName) {
         const recipeRef = doc(firestore, 'recipes', p.id);
-        updateDocumentNonBlocking(recipeRef, { category: 'Uncategorized', updatedAt: serverTimestamp() });
+        updateDoc(recipeRef, { category: 'Uncategorized', updatedAt: serverTimestamp() });
       }
     });
   };
@@ -79,7 +78,7 @@ export function useProducts() {
     const q = query(recipesCollection, where('category', '==', oldCategoryName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {
-      updateDocumentNonBlocking(document.ref, { category: newCategoryName, updatedAt: serverTimestamp() });
+      updateDoc(document.ref, { category: newCategoryName, updatedAt: serverTimestamp() });
     });
   };
 
