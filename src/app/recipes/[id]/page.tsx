@@ -259,49 +259,49 @@ export default function RecipeDetailPage() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-background">
-      <div className="absolute top-0 left-0 w-full h-2/5">
+    <div className="flex flex-col min-h-screen bg-background">
+      <div className="relative w-full">
         {imageUrl ? (
           <Image
             src={imageUrl}
             alt={name!}
-            fill
-            className="object-cover"
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="w-full h-auto object-contain"
+            priority
           />
         ) : (
-            <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+            <div className="w-full aspect-video bg-gray-200 flex items-center justify-center">
                 <Camera className="h-12 w-12 text-gray-400" />
             </div>
         )}
-      </div>
-
-      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
-          <Link href="/recipes" passHref>
-              <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
-                  <ChevronLeft className="h-6 w-6" />
-              </Button>
-          </Link>
-          {user && (
-            <div
-              className="relative h-6 w-6 cursor-pointer"
-              onClick={handleFavoriteClick}
-            >
-              <Bookmark
-                className={cn(
-                  'h-full w-full transition-colors',
-                  featured
-                    ? 'fill-destructive stroke-white'
-                    : 'fill-white stroke-black'
-                )}
-                strokeWidth={1.5}
-              />
-            </div>
-          )}
+        <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
+            <Link href="/recipes" passHref>
+                <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
+                    <ChevronLeft className="h-6 w-6" />
+                </Button>
+            </Link>
+            {user && (
+              <div
+                className="relative h-6 w-6 cursor-pointer"
+                onClick={handleFavoriteClick}
+              >
+                <Bookmark
+                  className={cn(
+                    'h-full w-full transition-colors',
+                    featured
+                      ? 'fill-destructive stroke-white'
+                      : 'fill-white stroke-black'
+                  )}
+                  strokeWidth={1.5}
+                />
+              </div>
+            )}
+        </div>
       </div>
       
-      <div className="flex-1 flex flex-col pt-10 overflow-y-auto z-10">
-        <div className="flex-shrink-0" style={{ height: 'calc(35% - 2.5rem)' }}></div>
-        <div className="flex-1 bg-background rounded-t-3xl pt-8 px-6 pb-6 space-y-4">
+      <div className="flex-1 flex flex-col bg-background rounded-t-3xl -mt-5 pt-8 px-6 pb-6 space-y-4 z-10">
           <div className="space-y-1">
               <div className="flex justify-between items-center">
                 <h2 className="text-3xl font-bold font-serif flex-1 pr-4">{name}</h2>
@@ -420,22 +420,21 @@ export default function RecipeDetailPage() {
               </Carousel>
             </div>
           )}
-        </div>
+        <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
+          <AlertDialogContent variant="destructive">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This action cannot be undone. This will permanently delete the recipe.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
-      <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
-        <AlertDialogContent variant="destructive">
-          <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the recipe.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </div>
   );
 }
