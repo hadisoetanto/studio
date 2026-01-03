@@ -62,7 +62,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { useUser } from '@/firebase';
-import { useRecipeImageHandler } from '@/firebase/storage/use-recipe-image-handler';
+import { useStorage } from '@/firebase/storage/use-storage';
 
 
 const capitalizeWords = (str: string) => {
@@ -131,7 +131,7 @@ export default function EditRecipePage() {
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
-  const { handleImageUpdate, isUploading } = useRecipeImageHandler();
+  const { uploadFile, isUploading } = useStorage();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -301,7 +301,8 @@ export default function EditRecipePage() {
       let finalImageUrl = product.imageUrl;
 
       if (newImageFile) {
-        finalImageUrl = await handleImageUpdate(newImageFile, product.id);
+        const imagePath = `recipes/${product.id}/${newImageFile.name}`;
+        finalImageUrl = await uploadFile(newImageFile, imagePath);
       } else if (imagePreview === null) {
         finalImageUrl = '';
       }

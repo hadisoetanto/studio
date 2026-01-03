@@ -11,7 +11,9 @@ export function useStorage() {
 
   const uploadFile = async (file: File, path: string): Promise<string> => {
     if (!storage) {
-      throw new Error("Firebase Storage is not initialized.");
+      const err = new Error("Firebase Storage is not initialized.");
+      setError(err);
+      throw err;
     }
     
     setError(null);

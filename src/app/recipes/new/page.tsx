@@ -53,7 +53,7 @@ import {
 import { useUser } from '@/firebase';
 import { Loader } from '@/components/ui/loader';
 import { serverTimestamp } from 'firebase/firestore';
-import { useRecipeImageHandler } from '@/firebase/storage/use-recipe-image-handler';
+import { useStorage } from '@/firebase/storage/use-storage';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -118,7 +118,7 @@ export default function NewRecipePage() {
   const { addProduct, updateProduct } = useProducts();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
-  const { handleImageUpdate, isUploading } = useRecipeImageHandler();
+  const { uploadFile, isUploading } = useStorage();
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -271,7 +271,8 @@ export default function NewRecipePage() {
       const recipeId = await addProduct(newRecipeData);
 
       if (newImageFile) {
-        const finalImageUrl = await handleImageUpdate(newImageFile, recipeId);
+        const imagePath = `recipes/${recipeId}/${newImageFile.name}`;
+        const finalImageUrl = await uploadFile(newImageFile, imagePath);
         await updateProduct(recipeId, { imageUrl: finalImageUrl });
       }
       
