@@ -282,7 +282,7 @@ export default function RecipeDetailPage() {
         )}
       </header>
 
-      <div className="absolute top-0 left-0 right-0 w-full h-[50vh] -z-10">
+      <div className="absolute top-0 left-0 right-0 w-full h-[50vh]">
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -448,7 +448,3 @@ function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType,
         </div>
     );
 }
-
-    
-
-    
