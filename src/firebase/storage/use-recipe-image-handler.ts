@@ -18,18 +18,14 @@ export function useRecipeImageHandler() {
     if (!imageUrl || !storage) return;
 
     try {
-      // Firebase Storage URLs for web have a predictable format, but using refFromURL is safer
-      // However, if we only have the download URL, we need to parse it.
-      // A common approach is to store files under a predictable path like `recipes/{recipeId}.jpg`
-      // Here, we'll try to extract the path from the URL.
-      // This is brittle and depends on the URL format not changing.
-      const imagePath = decodeURIComponent(new URL(imageUrl).pathname.split('/o/')[1].split('?')[0]);
-      
-      if (imagePath) {
-        const imageRef = ref(storage, imagePath);
-        await deleteObject(imageRef);
+      const imageRef = ref(storage, imageUrl);
+      await deleteObject(imageRef);
+    } catch (e: any) {
+      if (e.code === 'storage/object-not-found') {
+        // If the object doesn't exist, we can consider it a success.
+        console.log("Image to delete not found in storage, skipping.");
+        return;
       }
-    } catch (e) {
       // We can choose to log this error but not throw, as failing to delete an old image
       // shouldn't block the user's main action (like updating a recipe).
       console.error("Failed to delete old image from storage:", e);
