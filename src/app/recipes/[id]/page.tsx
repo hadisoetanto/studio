@@ -297,7 +297,7 @@ export default function RecipeDetailPage() {
         )}
       </div>
 
-      <div className="p-6 bg-background rounded-t-3xl -mt-8 relative flex-grow flex flex-col">
+      <div className="p-6 bg-background rounded-t-3xl -mt-20 relative flex-grow flex flex-col">
         <div className="space-y-1">
           <div className="flex justify-between items-start">
             <h2 className="text-3xl font-bold font-serif flex-1 pr-4 pb-2">{name}</h2>
