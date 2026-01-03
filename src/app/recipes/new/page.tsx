@@ -53,6 +53,7 @@ import {
 import { useUser } from '@/firebase';
 import { Loader } from '@/components/ui/loader';
 import { serverTimestamp } from 'firebase/firestore';
+import { useRecipeImageHandler } from '@/firebase/storage/use-recipe-image-handler';
 
 const capitalizeWords = (str: string) => {
   if (!str) return '';
@@ -117,6 +118,7 @@ export default function NewRecipePage() {
   const { addProduct } = useProducts();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
+  const { handleImageUpdate, isUploading } = useRecipeImageHandler();
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -124,6 +126,7 @@ export default function NewRecipePage() {
   const [recipeIngredients, setRecipeIngredients] = useState<RecipeIngredientItem[]>([]);
   const [instructions, setInstructions] = useState<string[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [newImageFile, setNewImageFile] = useState<File | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [yieldPerPortion, setYieldPerPortion] = useState<number | undefined>();
   const [cookingTime, setCookingTime] = useState<number | undefined>();
@@ -229,11 +232,8 @@ export default function NewRecipePage() {
         });
         return;
       }
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      setNewImageFile(file);
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 
@@ -251,6 +251,12 @@ export default function NewRecipePage() {
     
     setIsSaving(true);
     try {
+      let finalImageUrl = '';
+      const tempRecipeId = Date.now().toString(); // Temporary ID for image path
+      if (newImageFile) {
+        finalImageUrl = await handleImageUpdate(null, newImageFile, tempRecipeId);
+      }
+
       const newRecipeData: Omit<Product, 'id'> = {
         name: capitalizeWords(name),
         description,
@@ -260,7 +266,7 @@ export default function NewRecipePage() {
         featured: false,
         source: 'User',
         imageHint: capitalizeWords(name),
-        imageUrl: imagePreview || '',
+        imageUrl: finalImageUrl,
         yieldPerPortion: yieldPerPortion ?? null,
         cookingTime: cookingTime ?? null,
         ovenTemperature: ovenTemperature ?? null,
@@ -290,6 +296,7 @@ export default function NewRecipePage() {
 
   const handleRemoveImage = () => {
     setImagePreview(null);
+    setNewImageFile(null);
     if (fileInputRef.current) {
         fileInputRef.current.value = '';
     }
@@ -362,6 +369,8 @@ export default function NewRecipePage() {
   const userCategories = useMemo(() => {
     return categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
   }, [categories]);
+
+  const finalIsSaving = isSaving || isUploading;
 
   if (isUserLoading || !user) {
     return (
@@ -687,12 +696,12 @@ export default function NewRecipePage() {
 
       <div className="mt-auto pt-6 flex items-center gap-4">
         <Link href="/recipes" passHref className="flex-1">
-          <Button variant="outline" className="w-full" disabled={isSaving}>
+          <Button variant="outline" className="w-full" disabled={finalIsSaving}>
             Cancel
           </Button>
         </Link>
-        <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
-          {isSaving ? 'Saving...' : 'Save'}
+        <Button className="flex-1" onClick={handleSave} disabled={finalIsSaving}>
+          {finalIsSaving ? 'Saving...' : 'Save'}
         </Button>
       </div>
     </div>

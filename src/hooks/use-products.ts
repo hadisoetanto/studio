@@ -10,9 +10,9 @@ import {
   updateDocumentNonBlocking,
   addDocumentNonBlocking,
   deleteDocumentNonBlocking,
-  setDocumentNonBlocking,
 } from '@/firebase';
 import { collection, doc, query, where, getDocs, addDoc, updateDoc, Timestamp, serverTimestamp } from 'firebase/firestore';
+import { useRecipeImageHandler } from '@/firebase/storage/use-recipe-image-handler';
 
 
 const capitalizeWords = (str: string) => {
@@ -23,6 +23,7 @@ const capitalizeWords = (str: string) => {
 export function useProducts() {
   const { user } = useUser();
   const firestore = useFirestore();
+  const { deleteImageByUrl } = useRecipeImageHandler();
 
   const recipesCollection = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -57,8 +58,11 @@ export function useProducts() {
     await updateDoc(recipeRef, dataWithTimestamp);
   };
   
-  const deleteProduct = (id: string) => {
+  const deleteProduct = async (id: string, imageUrl?: string) => {
     if (!firestore || !user) return;
+    if (imageUrl) {
+      await deleteImageByUrl(imageUrl).catch(console.error); // Log error but don't block deletion
+    }
     const recipeRef = doc(firestore, 'recipes', id);
     deleteDocumentNonBlocking(recipeRef);
   };
