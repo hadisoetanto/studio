@@ -346,7 +346,7 @@ export default function RecipeDetailPage() {
         </div>
 
         {ingredientGroups && ingredientGroups.length > 0 && (
-          <div className="space-y-4">
+          <div className="space-y-4 mt-8">
             <div className="flex justify-between items-center">
               <h3 className="text-xl font-bold">Ingredients ({ingredients?.filter(ing => ing.name !== SEPARATOR_VALUE).length})</h3>
               <div className="flex items-center border border-gray-200 rounded-md p-0.5 bg-gray-100">
@@ -452,3 +452,4 @@ function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType,
     
 
     
+
