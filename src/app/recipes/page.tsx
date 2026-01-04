@@ -49,6 +49,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
 
 function ProductCard({
   product,
@@ -140,77 +141,82 @@ function ProductListCard({
 
 
 function ActionMenu({ product, onDelete }: { product: Product, onDelete: (id: string) => void }) {
-  const [popoverOpen, setPopoverOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   
-  return (
-    <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
-      <PopoverTrigger asChild>
+  if (menuOpen) {
+    return (
+      <div 
+        className="flex items-center space-x-1 p-1 rounded-full bg-black border-none"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-white hover:bg-gray-700 hover:text-white rounded-full h-7 w-7"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Pencil className="h-4 w-4" />
+          </Button>
+        </Link>
+        <Separator orientation="vertical" className="h-4 bg-gray-500" />
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-destructive/80 hover:text-white rounded-full h-7 w-7"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent variant="destructive">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will permanently delete this recipe.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel onClick={(e) => { e.stopPropagation(); setMenuOpen(false); }}>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onDelete(product.id);
+                  setMenuOpen(false);
+                }}
+              >
+                Delete
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        <Separator orientation="vertical" className="h-4 bg-gray-500" />
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full bg-white/70 hover:bg-white data-[state=open]:bg-black data-[state=open]:text-white"
-          onClick={(e) => {
-            e.stopPropagation();
-            setPopoverOpen((v) => !v);
-          }}
+          className="text-white hover:bg-gray-700 hover:text-white rounded-full h-7 w-7"
+          onClick={() => setMenuOpen(false)}
         >
-          {popoverOpen ? <X className="h-4 w-4" /> : <MoreVertical className="h-4 w-4" />}
+          <X className="h-4 w-4" />
         </Button>
-      </PopoverTrigger>
-      <PopoverContent
-        align="end"
-        side="top"
-        sideOffset={8}
-        className="w-auto p-1 rounded-full bg-black border-none"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center space-x-1">
-          <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
-            <Button
-              variant="ghost"
-              className="text-white hover:bg-gray-700 hover:text-white rounded-full text-xs px-3 h-8"
-              onClick={() => setPopoverOpen(false)}
-            >
-              <Pencil className="mr-1 h-3 w-3" />
-              Edit
-            </Button>
-          </Link>
+      </div>
+    );
+  }
 
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button
-                variant="ghost"
-                className="text-white hover:bg-destructive/80 hover:text-white rounded-full text-xs px-3 h-8"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Trash2 className="mr-1 h-3 w-3" />
-                Delete
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent variant="destructive">
-              <AlertDialogHeader>
-                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  This will permanently delete this recipe.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
-                <AlertDialogAction
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onDelete(product.id);
-                    setPopoverOpen(false);
-                  }}
-                >
-                  Delete
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        </div>
-      </PopoverContent>
-    </Popover>
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="h-8 w-8 rounded-full bg-white/70 hover:bg-white"
+      onClick={(e) => {
+        e.stopPropagation();
+        setMenuOpen(true);
+      }}
+    >
+      <MoreVertical className="h-4 w-4" />
+    </Button>
   );
 }
 
