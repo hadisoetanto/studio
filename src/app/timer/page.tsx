@@ -136,13 +136,15 @@ const TimerTicks = ({ totalSeconds, remainingSeconds }: { totalSeconds: number, 
     const angle = (i / numTicks) * 360 - 90;
     const rad = (angle * Math.PI) / 180;
     
-    const tickLength = i === 0 ? 25 : 15;
+    const isMainTick = i === 0;
+    const tickLength = isMainTick ? 12.5 : 7.5;
+    const outerRadius = radius + (isMainTick ? tickLength : 0);
     const innerRadius = radius - tickLength;
 
     const x1 = center + innerRadius * Math.cos(rad);
     const y1 = center + innerRadius * Math.sin(rad);
-    const x2 = center + radius * Math.cos(rad);
-    const y2 = center + radius * Math.sin(rad);
+    const x2 = center + outerRadius * Math.cos(rad);
+    const y2 = center + outerRadius * Math.sin(rad);
     
     const isActive = i < activeTicks;
     const colorFraction = (numTicks - i) / numTicks;
@@ -257,7 +259,7 @@ export default function TimerPage() {
     if (m > 0) {
         parts.push(`${m} min.`);
     }
-    if (s > 0) {
+    if (s > 0 || m === 0) {
         parts.push(`${s} sec.`);
     }
 
