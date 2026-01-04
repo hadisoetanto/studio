@@ -42,7 +42,8 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
     setIsPopoverOpen(false);
   };
   
-  const handleEditClick = () => {
+  const handleEditClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
     setIsPopoverOpen(false);
   }
 
@@ -52,7 +53,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
         <Button
           variant="ghost"
           size="icon"
-          className="text-white rounded-full h-8 w-8 bg-black/60 hover:bg-black/80 hover:text-white"
+          className="text-white rounded-full h-8 w-8 bg-transparent hover:bg-black/20 hover:text-white"
           onClick={(e) => e.stopPropagation()}
         >
           <MoreVertical className="h-4 w-4" />
@@ -71,10 +72,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                 variant="ghost"
                 size="icon"
                 className="text-white rounded-full h-8 w-8 hover:bg-white/20"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleEditClick();
-                }}
+                onClick={handleEditClick}
                 >
                 <Pencil className="h-4 w-4" />
                 </Button>
