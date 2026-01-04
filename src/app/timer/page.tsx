@@ -271,13 +271,13 @@ export default function TimerPage() {
 
   return (
     <div data-page="timer">
-      <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
+      <div className="flex flex-col min-h-screen p-6 pb-12 space-y-8 bg-gray-50">
         <Header title="Timer" />
         
         <div className="flex-1 flex flex-col items-center justify-center text-center">
-            <div className="flex flex-col items-center justify-center gap-24">
+            <div className="flex flex-col items-center justify-between h-[500px]">
                 {isSettingTime ? (
-                    <div className="w-full flex justify-center items-center gap-4 h-[320px]">
+                    <div className="flex justify-center items-center gap-4 h-[320px]">
                         <TimePicker value={minutes} onChange={setMinutes} max={59} />
                         <TimePicker value={seconds} onChange={setSeconds} max={59} />
                     </div>
@@ -325,37 +325,23 @@ export default function TimerPage() {
                         </Button>
                     </div>
                 ) : (
-                    <div className="relative flex items-center justify-center w-[280px]">
-                        <div
-                            className={cn(
-                                'absolute left-0 transition-all duration-300',
-                                isFinished && 'left-1/2 -translate-x-1/2'
-                            )}
-                        >
-                            <Button
-                                variant="destructive"
-                                size="lg"
-                                className="w-32 h-16 rounded-full shadow-sm"
-                                onClick={handleReset}
-                            >
-                                <Square className="h-8 w-8" />
-                            </Button>
-                        </div>
-                        <div
-                            className={cn(
-                            'absolute right-0 transition-opacity duration-300',
-                            isFinished && 'opacity-0'
-                            )}
-                        >
-                            <Button
-                                size="lg"
-                                className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                                onClick={handlePauseToggle}
-                            >
-                                {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
-                            </Button>
-                        </div>
-                    </div>
+                  <div className="flex items-center justify-center space-x-8">
+                      <Button
+                          variant="destructive"
+                          size="lg"
+                          className="w-32 h-16 rounded-full shadow-sm"
+                          onClick={handleReset}
+                      >
+                          <Square className="h-8 w-8" />
+                      </Button>
+                      <Button
+                          size="lg"
+                          className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                          onClick={handlePauseToggle}
+                      >
+                          {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                      </Button>
+                  </div>
                 )}
             </div>
         </div>
