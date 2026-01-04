@@ -166,7 +166,7 @@ function MasonryProductCard({ product }: { product: Product }) {
                 </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-            <h3 className="absolute bottom-4 left-4 right-4 font-bold text-white text-base line-clamp-2">
+            <h3 className="absolute bottom-4 left-4 right-4 font-bold text-white text-lg line-clamp-2">
                 {product.name}
             </h3>
         </div>
