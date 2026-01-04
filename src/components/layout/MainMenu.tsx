@@ -35,7 +35,6 @@ export function MainMenu() {
                     variant="ghost"
                     className="w-full justify-start text-base h-11 px-3"
                   >
-                    <item.icon className="h-5 w-5 mr-3 text-gray-500" />
                     {item.label}
                   </Button>
                 </Link>
@@ -50,7 +49,6 @@ export function MainMenu() {
                   variant="ghost"
                   className="w-full justify-start text-base h-11 px-3"
                 >
-                  <timerItem.icon className="h-5 w-5 mr-3 text-gray-500" />
                   {timerItem.label}
                 </Button>
               </Link>
