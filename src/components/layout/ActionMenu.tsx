@@ -126,10 +126,10 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel onClick={(e) => { e.stopPropagation(); setIsDeleteDialogOpen(false); }} className="bg-transparent text-white">Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black">
+              <Button onClick={(e) => { e.stopPropagation(); setIsDeleteDialogOpen(false); }} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</Button>
+              <Button onClick={handleDeleteConfirm} className="bg-white text-black hover:bg-white/90">
                 Delete
-              </AlertDialogAction>
+              </Button>
             </AlertDialogFooter>
           </AlertDialogContent>
           )}
