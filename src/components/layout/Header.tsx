@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronLeft, Plus, Search, PersonStanding, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { MainMenu } from './MainMenu';
 import { Input } from '@/components/ui/input';
 import { useHydrated } from '@/hooks/use-hydrated';
+import { format } from 'date-fns';
 
 interface HeaderProps {
   title?: string;
@@ -32,6 +33,12 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [currentDate, setCurrentDate] = useState('');
+
+  useEffect(() => {
+    // Set the date only on the client side to prevent hydration errors
+    setCurrentDate(format(new Date(), 'eeee, d MMMM'));
+  }, []);
 
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
@@ -111,8 +118,9 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   
   const renderGreeting = () => {
     if (title) return null;
+    // Render placeholder on server/pre-hydration, and real date on client
     return (
-        <span className="text-base text-foreground/80">Hi, Guest</span>
+        <span className="text-base text-foreground/80">{currentDate || `\u00A0`}</span>
     );
   }
 
