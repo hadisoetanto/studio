@@ -116,7 +116,7 @@ export default function NewRecipePage() {
   const { ingredients: allIngredients } = useIngredients();
   const { addProduct } = useProducts();
   const { toast } = useToast();
-  const { user, isUserLoading } = useUser();
+  const { isUserLoading } = useUser();
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -154,17 +154,6 @@ export default function NewRecipePage() {
       coordinateGetter: sortableKeyboardCoordinates,
     })
   );
-
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      toast({
-        variant: 'destructive',
-        title: 'Authentication Required',
-        description: 'You must be logged in to create a new recipe.',
-      });
-      router.push('/recipes');
-    }
-  }, [user, isUserLoading, router, toast]);
 
   const nettWeight = useMemo(() => {
     const convertToGrams = (quantity: string, unit: string): number => {
@@ -364,7 +353,7 @@ export default function NewRecipePage() {
     return categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
   }, [categories]);
 
-  if (isUserLoading || !user) {
+  if (isUserLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />

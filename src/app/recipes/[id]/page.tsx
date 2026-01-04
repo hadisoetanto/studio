@@ -14,17 +14,6 @@ import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { useIngredients } from '@/hooks/use-ingredients';
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { useToast } from '@/hooks/use-toast';
-import {
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -40,18 +29,14 @@ export default function RecipeDetailPage() {
   const router = useRouter();
   const params = useParams();
   const { id: recipeId } = params;
-  const { toast } = useToast();
 
-  const { products, loading, toggleFavorite, deleteProduct } = useProducts();
+  const { products, loading, toggleFavorite } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const [product, setProduct] = useState<Product | null>(null);
   const [multiplier, setMultiplier] = useState(1);
-  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
   const { user } = useUser();
 
 
@@ -79,18 +64,6 @@ export default function RecipeDetailPage() {
     }
   }, [recipeId, products, router]);
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [menuRef]);
-  
   const {
     name,
     imageUrl,
@@ -232,19 +205,9 @@ export default function RecipeDetailPage() {
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if(product && user) {
+    if(product) {
       toggleFavorite(product.id);
     }
-  };
-
-  const handleDelete = () => {
-    if (!product) return;
-    deleteProduct(product.id);
-    toast({
-      title: 'Recipe Deleted',
-      description: `${product.name} has been successfully deleted.`,
-    });
-    router.push('/recipes');
   };
 
   const cleanInstructions = useMemo(() => {
@@ -283,7 +246,6 @@ export default function RecipeDetailPage() {
             <ChevronLeft className="h-6 w-6" />
           </Button>
         </Link>
-        {user && (
           <div className="relative h-10 w-10 cursor-pointer flex items-center justify-center bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
             <Bookmark
               className={cn(
@@ -295,32 +257,12 @@ export default function RecipeDetailPage() {
               strokeWidth={1.5}
             />
           </div>
-        )}
       </header>
 
       <div className="relative z-10 mt-[47vh] p-6 pb-24 bg-background rounded-t-3xl overflow-y-auto">
         <div className="space-y-1">
           <div className="flex justify-between items-start">
             <h2 className="text-3xl font-bold font-serif flex-1 pr-4 pb-2">{name}</h2>
-            {user && (
-              <div ref={menuRef} className="relative">
-                {isMenuOpen ? (
-                  <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                    <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
-                      <Pencil className="h-4 w-4 text-white" />
-                    </Link>
-                    <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                    <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
-                      <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
-                  </div>
-                ) : (
-                  <Button variant="ghost" size="icon" className="h-10 w-10 flex-shrink-0" onClick={() => setIsMenuOpen(true)}>
-                    <MoreVertical className="h-5 w-5 text-black" />
-                  </Button>
-                )}
-              </div>
-            )}
           </div>
           
           <div className="flex items-center gap-2 text-gray-800 font-semibold pb-4">
@@ -415,20 +357,6 @@ export default function RecipeDetailPage() {
             </Carousel>
           </div>
         )}
-        <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
-          <AlertDialogContent variant="destructive">
-            <AlertDialogHeader>
-              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-              <AlertDialogDescription>
-                This action cannot be undone. This will permanently delete the recipe.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
       </div>
     </div>
   );

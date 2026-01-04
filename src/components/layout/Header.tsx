@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { MainMenu } from './MainMenu';
-import { useUser } from '@/firebase';
 import { Input } from '@/components/ui/input';
 
 interface HeaderProps {
@@ -28,12 +27,11 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const pathname = usePathname();
   const [isAnimating, setIsAnimating] = useState(false);
   const [showBackButton, setShowBackButton] = useState(pathname !== '/');
-  const { user } = useUser();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const userName = user ? 'Chef' : 'Guest';
+  const userName = 'Guest';
 
   useEffect(() => {
     if (pathname !== '/') {

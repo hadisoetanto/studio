@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { type Ingredient, type DisplayIngredient } from '@/lib/types';
 import {
   Dialog,
@@ -47,7 +47,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Header } from '@/components/layout/Header';
 import { useUser } from '@/firebase';
-import { useRouter } from 'next/navigation';
 
 const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
 const currencies = ['Rp', '$'];
@@ -61,10 +60,9 @@ type SortKey = 'name' | 'price' | 'stock';
 type SortDirection = 'asc' | 'desc';
 
 export default function IngredientsPage() {
-  const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient, updateStock } = useIngredients();
+  const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient } = useIngredients();
   const { toast } = useToast();
-  const { user, isUserLoading } = useUser();
-  const router = useRouter();
+  const { isUserLoading } = useUser();
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
   const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
@@ -80,17 +78,6 @@ export default function IngredientsPage() {
   });
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [ingredientToDelete, setIngredientToDelete] = useState<Ingredient | null>(null);
-
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      toast({
-        variant: "destructive",
-        title: "Access Denied",
-        description: "You must be logged in to view this page.",
-      });
-      router.push('/');
-    }
-  }, [user, isUserLoading, router, toast]);
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -259,7 +246,7 @@ export default function IngredientsPage() {
   }, [displayIngredients, sortKey, sortDirection, searchQuery]);
 
 
-  if (loading || isUserLoading || !user) {
+  if (loading || isUserLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -284,7 +271,6 @@ export default function IngredientsPage() {
         <Header 
           title="Ingredients"
           rightAction={
-            user ? (
               <div className="flex items-center space-x-2">
                 <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
                   <DialogTrigger asChild>
@@ -354,7 +340,6 @@ export default function IngredientsPage() {
                   </DialogContent>
                 </Dialog>
               </div>
-            ) : <div></div>
           }
         />
 
@@ -414,7 +399,6 @@ export default function IngredientsPage() {
                   )}
                 </div>
               </div>
-              {user && (
                 <div className="flex items-center space-x-0.5">
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
                       <Pencil className="h-4 w-4 text-gray-400" />
@@ -423,7 +407,6 @@ export default function IngredientsPage() {
                       <Trash2 className="h-4 w-4 text-red-500" />
                     </Button>
                 </div>
-              )}
             </Card>
           ))}
         </div>

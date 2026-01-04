@@ -15,7 +15,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useCategories } from '@/hooks/use-categories';
 import { type Category, type DisplayCategory } from '@/lib/types';
 import {
@@ -40,7 +40,6 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
 import { useUser } from '@/firebase';
-import { useRouter } from 'next/navigation';
 
 const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
@@ -50,8 +49,7 @@ export default function CategoriesPage() {
   const { products, loading: productsLoading, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
   const { categories, loading: categoriesLoading, addCategory, deleteCategory, updateCategory } = useCategories();
   const { toast } = useToast();
-  const { user, isUserLoading } = useUser();
-  const router = useRouter();
+  const { isUserLoading } = useUser();
   
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [editCategoryName, setEditCategoryName] = useState('');
@@ -60,17 +58,6 @@ export default function CategoriesPage() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
-
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      toast({
-        variant: "destructive",
-        title: "Access Denied",
-        description: "You must be logged in to view this page.",
-      });
-      router.push('/');
-    }
-  }, [user, isUserLoading, router, toast]);
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories.map(c => ({
@@ -150,7 +137,7 @@ export default function CategoriesPage() {
     return result;
   }, [displayCategories]);
 
-  if (productsLoading || categoriesLoading || isUserLoading || !user) {
+  if (productsLoading || categoriesLoading || isUserLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -164,7 +151,6 @@ export default function CategoriesPage() {
         <Header
             title="Categories"
             rightAction={
-              user ? (
                 <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
                   <DialogTrigger asChild>
                   <Button variant="ghost" size="icon">
@@ -217,7 +203,6 @@ export default function CategoriesPage() {
                   </DialogFooter>
                   </DialogContent>
                 </Dialog>
-              ) : <div></div>
             }
         />
 
@@ -231,7 +216,7 @@ export default function CategoriesPage() {
                     <p className="text-sm text-gray-500">{getProductCountForCategory(category.name)} items</p>
                 </div>
                 </div>
-                {user && category.name !== 'All' && category.name !== 'Uncategorized' && (
+                {category.name !== 'All' && category.name !== 'Uncategorized' && (
                 <div className="flex items-center space-x-2">
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(categories.find(c => c.name === category.name)!)}>
                     <Pencil className="h-5 w-5 text-gray-400" />

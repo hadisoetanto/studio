@@ -62,54 +62,11 @@ export const FirebaseProvider: React.FC<Partial<FirebaseProviderProps>> = ({
   firestore,
   auth,
 }) => {
-  const { toast } = useToast();
-  const [userAuthState, setUserAuthState] = useState<UserAuthState>({
+  const [userAuthState] = useState<UserAuthState>({
     user: null,
-    isUserLoading: true, // Start loading until first auth event
+    isUserLoading: false,
     userError: null,
   });
-  const isInitialAuthCheck = useRef(true);
-  const authStateRef = useRef(userAuthState);
-  authStateRef.current = userAuthState;
-
-
-  // Effect to subscribe to Firebase auth state changes
-  useEffect(() => {
-    if (!auth) { // If no Auth service instance, cannot determine user state
-      setUserAuthState({ user: null, isUserLoading: false, userError: new Error("Auth service not provided.") });
-      return;
-    }
-
-    setUserAuthState({ user: null, isUserLoading: true, userError: null }); // Reset on auth instance change
-
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      (firebaseUser) => { // Auth state determined
-        setUserAuthState({ user: firebaseUser, isUserLoading: false, userError: null });
-        if (isInitialAuthCheck.current) {
-          isInitialAuthCheck.current = false;
-        }
-      },
-      (error) => { // Auth listener error
-        console.error("FirebaseProvider: onAuthStateChanged error:", error);
-        setUserAuthState({ user: null, isUserLoading: false, userError: error });
-      }
-    );
-    return () => unsubscribe(); // Cleanup
-  }, [auth]); // Depends on the auth instance
-
-  useEffect(() => {
-    // This effect runs only on the client and after the initial auth state has been determined.
-    // We check `isInitialAuthCheck.current` to avoid showing a toast on the very first load.
-    if (!isInitialAuthCheck.current) {
-      if (authStateRef.current.user) {
-        toast({ title: 'Login successful' });
-      } else {
-        toast({ title: 'Logout successful' });
-      }
-    }
-  }, [authStateRef.current.user, toast]);
-
 
   // Memoize the context value
   const contextValue = useMemo((): FirebaseContextState => {
@@ -186,13 +143,3 @@ export function useMemoFirebase<T>(factory: () => T, deps: DependencyList): T | 
   
   return memoized;
 }
-
-/**
- * Hook specifically for accessing the authenticated user's state.
- * This provides the User object, loading status, and any auth errors.
- * @returns {UserHookResult} Object with user, isUserLoading, userError.
- */
-export const useUser = (): UserHookResult => { // Renamed from useAuthUser
-  const { user, isUserLoading, userError } = useFirebase(); // Leverages the main hook
-  return { user, isUserLoading, userError };
-};

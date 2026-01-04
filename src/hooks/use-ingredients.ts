@@ -9,13 +9,11 @@ import {
   addDocumentNonBlocking,
   deleteDocumentNonBlocking,
   updateDocumentNonBlocking,
-  useUser,
 } from '@/firebase';
 import { collection, query, where, getDocs, doc, runTransaction } from 'firebase/firestore';
 
 export function useIngredients() {
   const firestore = useFirestore();
-  const { user } = useUser();
 
   const ingredientsCollection = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -33,7 +31,7 @@ export function useIngredients() {
   }, [ingredientsData]);
 
   const addIngredient = (ingredientData: Omit<Ingredient, 'id'>) => {
-    if (!ingredientsCollection || !user) return;
+    if (!ingredientsCollection) return;
     // Don't add if it already exists
     if (ingredients.find((i) => i.name.toLowerCase() === ingredientData.name.toLowerCase())) {
       return;
@@ -42,7 +40,7 @@ export function useIngredients() {
   };
 
   const deleteIngredient = async (name: string) => {
-    if (!ingredientsCollection || !user) return;
+    if (!ingredientsCollection) return;
     const q = query(ingredientsCollection, where('name', '==', name));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((doc) => {
@@ -54,7 +52,7 @@ export function useIngredients() {
     oldName: string,
     ingredientData: Partial<Omit<Ingredient, 'id'>>
   ) => {
-    if (!ingredientsCollection || !user) return;
+    if (!ingredientsCollection) return;
     const q = query(ingredientsCollection, where('name', '==', oldName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {
@@ -63,7 +61,7 @@ export function useIngredients() {
   };
 
   const updateStock = async (ingredientId: string, amount: number) => {
-    if (!firestore || !user) return;
+    if (!firestore) return;
     const ingredientRef = doc(firestore, 'ingredients', ingredientId);
 
     try {

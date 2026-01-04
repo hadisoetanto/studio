@@ -170,17 +170,6 @@ export default function EditRecipePage() {
   );
 
   useEffect(() => {
-    if (!isUserLoading && !user) {
-      toast({
-        variant: 'destructive',
-        title: 'Authentication Required',
-        description: 'You must be logged in to edit a recipe.',
-      });
-      router.push(`/recipes/${recipeId}`);
-    }
-  }, [user, isUserLoading, router, toast, recipeId]);
-  
-  useEffect(() => {
     if (typeof recipeId === 'string' && allProducts.length > 0) {
       const productToEdit = allProducts.find(p => p.id === recipeId);
       if (productToEdit) {
@@ -418,7 +407,7 @@ export default function EditRecipePage() {
   }, [categories]);
   
 
-  if (isUserLoading || !user || !product || ingredientsLoading) {
+  if (isUserLoading || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />

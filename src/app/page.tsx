@@ -3,56 +3,29 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Pencil, X, MoreVertical, Camera, Trash2, Search } from 'lucide-react';
+import { Bookmark, Camera, Search } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
-import { type Product, type DisplayCategory } from '@/lib/types';
-import { Button } from '@/components/ui/button';
+import { type Product } from '@/lib/types';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
-import Link from 'next/link';
-import { useCategories } from '@/hooks/use-categories';
-import { iconMap } from '@/lib/icons';
 import { useUser } from '@/firebase';
 import { Loader } from '@/components/ui/loader';
-import { Separator } from '@/components/ui/separator';
 import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
-import { Input } from '@/components/ui/input';
 
 export default function Home() {
-  const { products, newestProducts, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
+  const { products, newestProducts, featuredProducts, toggleFavorite, loading: productsLoading } =
     useProducts();
-  const { categories, loading: categoriesLoading } = useCategories();
   const [searchQuery, setSearchQuery] = useState('');
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const { toast } = useToast();
   const router = useRouter();
   
-  const { user, isUserLoading } = useUser();
-
-  const handleDelete = (product: Product) => {
-    deleteProduct(product.id);
-    toast({
-      title: 'Recipe Deleted',
-      description: `${product.name} has been successfully deleted.`,
-    });
-  };
+  const { isUserLoading } = useUser();
 
   const filteredProducts = useMemo(() => {
     let results = products;
@@ -66,7 +39,7 @@ export default function Home() {
   }, [products, searchQuery]);
 
 
-  if (productsLoading || categoriesLoading || isUserLoading) {
+  if (productsLoading || isUserLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -81,7 +54,6 @@ export default function Home() {
       <div className="flex flex-col min-h-screen p-6 space-y-8">
         <Header onSearch={(q) => {
           setSearchQuery(q);
-          setIsSearchFocused(q.length > 0);
         }} />
 
         {showSearchResults && (
@@ -117,7 +89,7 @@ export default function Home() {
                 <CarouselContent>
                   {featuredProducts.map((product) => (
                     <CarouselItem key={product.id}>
-                      <FeaturedBannerCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
+                      <FeaturedBannerCard product={product} />
                     </CarouselItem>
                   ))}
                 </CarouselContent>
@@ -134,7 +106,7 @@ export default function Home() {
               <CarouselContent className="-ml-4">
                 {newestProducts.map((product) => (
                   <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                    <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
+                    <ProductCard product={product} onToggleFavorite={toggleFavorite} />
                   </CarouselItem>
                 ))}
               </CarouselContent>
@@ -149,16 +121,11 @@ export default function Home() {
 function ProductCard({
   product,
   onToggleFavorite,
-  onDelete
 }: {
   product: Product;
   onToggleFavorite: (id: string) => void;
-  onDelete: (product: Product) => void;
 }) {
   const router = useRouter();
-  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
   const { user } = useUser();
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
@@ -168,28 +135,9 @@ function ProductCard({
     onToggleFavorite(product.id);
   };
   
-  const stopPropagation = (e: React.MouseEvent | React.TouchEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
-  
   const handleCardClick = () => {
     router.push(`/recipes/${product.id}`);
   };
-
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [menuRef]);
-
 
   return (
     <>
@@ -207,7 +155,6 @@ function ProductCard({
             ) : (
               <Camera className="h-10 w-10 text-gray-300" />
             )}
-            {user && (
               <div
                 className="absolute top-2 right-2 z-10 h-6 w-6 cursor-pointer"
                 onClick={handleFavoriteClick}
@@ -222,54 +169,20 @@ function ProductCard({
                   strokeWidth={1.5}
                 />
               </div>
-            )}
           </div>
           <div className="flex-grow flex flex-col justify-between min-h-[5rem]">
             <div>
               <h3 className="font-bold text-sm line-clamp-2">{product.name}</h3>
               <p className="text-xs text-gray-500 truncate">{product.category}</p>
             </div>
-            {user && (
-              <div className="flex items-center justify-end mt-2" onClick={stopPropagation} onTouchStart={stopPropagation} ref={menuRef}>
-                {isMenuOpen ? (
-                  <div className="w-auto p-0 bg-black text-white border-black rounded-lg flex items-center h-10">
-                    <Link href={`/recipes/${product.id}/edit`} className="flex items-center justify-center h-10 w-10">
-                      <Pencil className="h-4 w-4 text-white" />
-                    </Link>
-                    <Separator orientation="vertical" className="bg-gray-700 h-5" />
-                    <Button variant="ghost" className="h-10 w-10 p-0" onClick={() => setIsDeleteAlertOpen(true)}>
-                      <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
-                  </div>
-                ) : (
-                  <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setIsMenuOpen(true)}>
-                    <MoreVertical className="h-5 w-5 text-black" />
-                  </Button>
-                )}
-              </div>
-            )}
           </div>
         </Card>
       </div>
-      <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
-        <AlertDialogContent variant="destructive">
-          <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the recipe.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={(e) => { stopPropagation(e); onDelete(product); }}>Delete</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </>
   );
 }
 
-function FeaturedBannerCard({ product, onToggleFavorite, onDelete }: { product: Product; onToggleFavorite: (id: string) => void; onDelete: (product: Product) => void; }) {
+function FeaturedBannerCard({ product }: { product: Product; }) {
   const router = useRouter();
 
   const handleCardClick = () => {

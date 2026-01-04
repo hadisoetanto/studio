@@ -1,5 +1,4 @@
 'use client';
-import { useFirebase } from '@/firebase/provider';
 import { User } from 'firebase/auth';
 
 export interface UserHookResult {
@@ -9,6 +8,7 @@ export interface UserHookResult {
 }
 
 export const useUser = (): UserHookResult => {
-  const { user, isUserLoading, userError } = useFirebase();
-  return { user, isUserLoading, userError };
+  // Return a static state where the user is always null and loading is false.
+  // This eliminates any difference between server and client rendering for auth state.
+  return { user: null, isUserLoading: false, userError: null };
 };

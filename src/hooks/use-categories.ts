@@ -9,13 +9,11 @@ import {
   addDocumentNonBlocking,
   deleteDocumentNonBlocking,
   updateDocumentNonBlocking,
-  useUser,
 } from '@/firebase';
-import { collection, doc, where, query, getDocs } from 'firebase/firestore';
+import { collection, where, query, getDocs } from 'firebase/firestore';
 
 export function useCategories() {
   const firestore = useFirestore();
-  const { user } = useUser();
 
   const categoriesCollection = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -38,7 +36,7 @@ export function useCategories() {
   }, [categoriesData]);
 
   const addCategory = (name: string, icon: string) => {
-    if (!categoriesCollection || !user) return;
+    if (!categoriesCollection) return;
     // Don't add if it already exists
     if (categories.find((c) => c.name.toLowerCase() === name.toLowerCase())) {
       return;
@@ -47,7 +45,7 @@ export function useCategories() {
   };
 
   const deleteCategory = async (name: string) => {
-    if (!categoriesCollection || !user) return;
+    if (!categoriesCollection) return;
     const q = query(categoriesCollection, where('name', '==', name));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((doc) => {
@@ -60,7 +58,7 @@ export function useCategories() {
     newName: string,
     newIcon?: string
   ) => {
-    if (!categoriesCollection || !user) return;
+    if (!categoriesCollection) return;
     const q = query(categoriesCollection, where('name', '==', oldName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {

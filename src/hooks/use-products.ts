@@ -35,34 +35,34 @@ export function useProducts() {
 
   const toggleFavorite = (id: string) => {
     const product = products?.find((p) => p.id === id);
-    if (!product || !firestore || !user) return;
+    if (!product || !firestore) return;
 
     const recipeRef = doc(firestore, 'recipes', id);
     updateDoc(recipeRef, { featured: !product.featured });
   };
   
   const addProduct = async (newProductData: Omit<Product, 'id'>) => {
-    if (!recipesCollection || !user) throw new Error("Recipes collection not available or user not logged in");
+    if (!recipesCollection) throw new Error("Recipes collection not available");
     const docRef = await addDoc(recipesCollection, newProductData);
     return docRef.id;
   };
   
   const updateProduct = async (id: string, updatedData: Partial<Product>) => {
-    if (!firestore || !user) return;
+    if (!firestore) return;
     const recipeRef = doc(firestore, 'recipes', id);
     const dataWithTimestamp = { ...updatedData, updatedAt: serverTimestamp() };
     await updateDoc(recipeRef, dataWithTimestamp);
   };
   
   const deleteProduct = (id: string) => {
-    if (!firestore || !user) return;
+    if (!firestore) return;
     const recipeRef = doc(firestore, 'recipes', id);
     deleteDocumentNonBlocking(recipeRef);
   };
 
 
   const deleteCategory = (categoryName: string) => {
-    if (!products || !firestore || !user) return;
+    if (!products || !firestore) return;
     products.forEach((p) => {
       if (p.category === categoryName) {
         const recipeRef = doc(firestore, 'recipes', p.id);
@@ -72,7 +72,7 @@ export function useProducts() {
   };
 
   const updateCategory = async (oldCategoryName: string, newCategoryName: string) => {
-    if (!recipesCollection || !user) return;
+    if (!recipesCollection) return;
     const q = query(recipesCollection, where('category', '==', oldCategoryName));
     const querySnapshot = await getDocs(q);
     querySnapshot.forEach((document) => {
