@@ -104,11 +104,8 @@ const TimerTicks = ({ totalSeconds, remainingSeconds }: { totalSeconds: number, 
   const numTicks = 60;
   const radius = 140;
   const center = 150;
-  const tickLength = 15;
-  const innerRadius = radius - tickLength;
 
   const getGradientColor = (fraction: number) => {
-    // Gradient from blue -> purple -> red
     const colors = [
       { r: 79, g: 209, b: 197 }, // teal
       { r: 56, g: 178, b: 172 },
@@ -138,6 +135,10 @@ const TimerTicks = ({ totalSeconds, remainingSeconds }: { totalSeconds: number, 
   for (let i = 0; i < numTicks; i++) {
     const angle = (i / numTicks) * 360 - 90;
     const rad = (angle * Math.PI) / 180;
+    
+    const tickLength = i === 0 ? 25 : 15;
+    const innerRadius = radius - tickLength;
+
     const x1 = center + innerRadius * Math.cos(rad);
     const y1 = center + innerRadius * Math.sin(rad);
     const x2 = center + radius * Math.cos(rad);
@@ -312,7 +313,7 @@ export default function TimerPage() {
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-36">
+            <div className="flex flex-col items-center justify-center gap-24">
               <div className="relative w-80 h-80 flex items-center justify-center">
                 <TimerTicks totalSeconds={totalSeconds} remainingSeconds={remainingSeconds} />
                 <div className="absolute z-10">
