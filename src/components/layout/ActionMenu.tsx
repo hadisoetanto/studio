@@ -50,14 +50,19 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
           <MoreVertical className="h-4 w-4" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent side="left" className="w-auto p-1" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center space-x-1">
+      <PopoverContent 
+        side="left" 
+        sideOffset={-8}
+        className="w-auto p-1 bg-black/80 border-none rounded-full" 
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center">
             <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
                 <Button
                 as="a"
                 variant="ghost"
                 size="icon"
-                className="text-foreground rounded-full h-8 w-8 hover:bg-gray-100"
+                className="text-white rounded-full h-8 w-8 hover:bg-white/20"
                 onClick={(e) => e.stopPropagation()}
                 >
                 <Pencil className="h-4 w-4" />
@@ -70,7 +75,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                     <Button
                     variant="ghost"
                     size="icon"
-                    className="text-foreground rounded-full h-8 w-8 hover:bg-gray-100"
+                    className="text-white rounded-full h-8 w-8 hover:bg-white/20"
                     onClick={(e) => e.stopPropagation()}
                     >
                     <Copy className="h-4 w-4" />
@@ -98,7 +103,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="text-red-500 rounded-full h-8 w-8 hover:bg-red-500/10 hover:text-red-500"
+                    className="text-red-500 rounded-full h-8 w-8 hover:bg-red-500/30 hover:text-white"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <Trash2 className="h-4 w-4" />
