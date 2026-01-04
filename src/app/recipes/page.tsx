@@ -22,7 +22,7 @@ import { type Product, type DisplayCategory } from '@/lib/types';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Loader } from '@/components/ui/loader';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import { Input } from '@/components/ui/input';
 import { Header } from '@/components/layout/Header';
 import {
@@ -142,10 +142,26 @@ function ProductListCard({
 
 function ActionMenu({ product, onDelete }: { product: Product, onDelete: (id: string) => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [menuOpen]);
   
   if (menuOpen) {
     return (
       <div 
+        ref={menuRef}
         className="flex items-center space-x-1 p-1 rounded-full bg-black border-none"
         onClick={(e) => e.stopPropagation()}
       >
@@ -168,7 +184,7 @@ function ActionMenu({ product, onDelete }: { product: Product, onDelete: (id: st
               className="text-white hover:bg-destructive/80 hover:text-white rounded-full h-7 w-7"
               onClick={(e) => e.stopPropagation()}
             >
-              <Trash2 className="h-4 w-4" />
+              <Trash2 className="h-4 w-4 text-red-400" />
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent variant="destructive">
@@ -192,15 +208,6 @@ function ActionMenu({ product, onDelete }: { product: Product, onDelete: (id: st
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-        <Separator orientation="vertical" className="h-4 bg-gray-500" />
-        <Button
-          variant="ghost"
-          size="icon"
-          className="text-white hover:bg-gray-700 hover:text-white rounded-full h-7 w-7"
-          onClick={() => setMenuOpen(false)}
-        >
-          <X className="h-4 w-4" />
-        </Button>
       </div>
     );
   }
