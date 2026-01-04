@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Pencil, Trash2, MoreVertical, Copy } from 'lucide-react';
+import { Pencil, Trash2, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -16,11 +16,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { type Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -28,110 +23,106 @@ interface ActionMenuProps {
   product: Product;
   onDelete: (id: string) => void;
   onDuplicate?: (id: string) => void;
-  menuButtonClass?: string;
   actionMenuClass?: string;
   direction?: 'horizontal' | 'vertical';
 }
 
-export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, actionMenuClass, direction = 'horizontal' }: ActionMenuProps) {
+export function ActionMenu({ product, onDelete, onDuplicate, actionMenuClass, direction = 'horizontal' }: ActionMenuProps) {
+
+  const handleDeleteConfirm = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onDelete(product.id);
+  };
+
+  const handleDuplicateConfirm = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if(onDuplicate) {
+        onDuplicate(product.id);
+    }
+  };
+
+
   return (
-    <Popover>
-      <PopoverTrigger asChild>
+    <div
+      className={cn(
+        "flex items-center p-1 rounded-full bg-black/80 z-20",
+        direction === 'horizontal' ? "flex-row space-x-1" : "flex-col space-y-1",
+        actionMenuClass
+      )}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
         <Button
+          as="a"
           variant="ghost"
           size="icon"
-          className={cn("h-8 w-8 rounded-full bg-white/70", menuButtonClass)}
+          className="text-white rounded-full h-7 w-7 hover:bg-white/20 hover:text-white"
           onClick={(e) => e.stopPropagation()}
         >
-          <MoreVertical className="h-4 w-4" />
+          <Pencil className="h-4 w-4" />
         </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-auto p-1 rounded-full bg-black border-none z-20" onClick={(e) => e.stopPropagation()}>
-        <div
-          className={cn(
-            "flex items-center",
-            direction === 'horizontal' ? "flex-row space-x-1" : "flex-col space-y-1",
-            actionMenuClass
-          )}
-        >
-          <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
-            <Button
-              as="a"
-              variant="ghost"
-              size="icon"
-              className="text-white rounded-full h-7 w-7"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Pencil className="h-4 w-4" />
-            </Button>
-          </Link>
-          
-          {onDuplicate && (
-            <>
-              <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-white rounded-full h-7 w-7"
-                  >
-                    <Copy className="h-4 w-4" />
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This will create a duplicate of this recipe.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onDuplicate(product.id)}>
-                      Duplicate
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </>
-          )}
-
+      </Link>
+      
+      {onDuplicate && (
+        <>
           <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
-          
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-red-500 rounded-full h-7 w-7"
+                className="text-white rounded-full h-7 w-7 hover:bg-white/20 hover:text-white"
+                onClick={(e) => e.stopPropagation()}
               >
-                <Trash2 className="h-4 w-4" />
+                <Copy className="h-4 w-4" />
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent
-              className="bg-destructive text-destructive-foreground"
-            >
+            <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This will permanently delete this recipe.
+                  This will create a duplicate of this recipe.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <Button asChild variant="outline" className="bg-transparent text-white border-0 hover:bg-white/20">
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                </Button>
-                <Button asChild className="bg-white text-black hover:bg-white/90">
-                  <AlertDialogAction onClick={() => onDelete(product.id)}>
-                    Delete
-                  </AlertDialogAction>
-                </Button>
+                <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={handleDuplicateConfirm}>
+                  Duplicate
+                </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-        </div>
-      </PopoverContent>
-    </Popover>
+        </>
+      )}
+
+      <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
+      
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-red-500 rounded-full h-7 w-7 hover:bg-red-500/20 hover:text-red-500"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Trash2 className="h-4 w-4" />
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete this recipe.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteConfirm}>
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
   );
 }
