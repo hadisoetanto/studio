@@ -61,7 +61,7 @@ import {
   verticalListSortingStrategy,
   useSortable,
 } from '@dnd-kit/sortable';
-import { useUser } from '@/firebase';
+import { useUser } from '@/firebase/auth/use-user';
 
 
 const capitalizeWords = (str: string) => {

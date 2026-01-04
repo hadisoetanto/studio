@@ -46,7 +46,7 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { Header } from '@/components/layout/Header';
-import { useUser } from '@/firebase';
+import { useUser } from '@/firebase/auth/use-user';
 
 const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
 const currencies = ['Rp', '$'];

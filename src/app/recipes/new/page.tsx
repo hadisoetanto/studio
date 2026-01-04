@@ -50,7 +50,7 @@ import {
   verticalListSortingStrategy,
   useSortable,
 } from '@dnd-kit/sortable';
-import { useUser } from '@/firebase';
+import { useUser } from '@/firebase/auth/use-user';
 import { Loader } from '@/components/ui/loader';
 import { serverTimestamp } from 'firebase/firestore';
 

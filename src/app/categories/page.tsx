@@ -39,7 +39,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
-import { useUser } from '@/firebase';
+import { useUser } from '@/firebase/auth/use-user';
 
 const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());

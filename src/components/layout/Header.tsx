@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronLeft, Plus, Search, User, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +14,9 @@ import {
 import { cn } from '@/lib/utils';
 import { MainMenu } from './MainMenu';
 import { Input } from '@/components/ui/input';
+import { useUser } from '@/firebase/auth/use-user';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
+import { useAuth } from '@/firebase';
 
 interface HeaderProps {
   title?: string;
@@ -30,8 +33,24 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const { user, isUserLoading } = useUser();
+  const [isClient, setIsClient] = useState(false);
+  const auth = useAuth();
+  const wasUserLoading = useRef(isUserLoading);
 
-  const userName = 'Guest';
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    if (wasUserLoading.current && !isUserLoading && !user && auth) {
+      initiateAnonymousSignIn(auth);
+    }
+    wasUserLoading.current = isUserLoading;
+  }, [isUserLoading, user, auth]);
+
+
+  const userName = user?.displayName || user?.email || 'Guest';
 
   useEffect(() => {
     if (pathname !== '/') {
@@ -102,13 +121,15 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
           </div>
         )}
         <div className={cn('transition-opacity duration-300', isSearchOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto')}>
+          {isClient && (
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
                     <Avatar className="h-10 w-10 ring-4 ring-white">
-                        <div className="bg-gray-200 flex items-center justify-center w-full h-full">
+                        {user?.photoURL ? <AvatarImage src={user.photoURL} alt={userName}/> : null}
+                        <AvatarFallback>
                             <User className="h-6 w-6 text-gray-500" />
-                        </div>
+                        </AvatarFallback>
                     </Avatar>
                 </Button>
                 </DropdownMenuTrigger>
@@ -116,6 +137,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
                 <MainMenu />
                 </DropdownMenuContent>
             </DropdownMenu>
+          )}
         </div>
       </div>
     );

@@ -21,7 +21,26 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from '@/components/ui/carousel';
-import { useUser } from '@/firebase';
+import { useUser } from '@/firebase/auth/use-user';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useToast } from '@/hooks/use-toast';
+
 
 const SEPARATOR_VALUE = '--- Separator ---';
 
@@ -30,15 +49,21 @@ export default function RecipeDetailPage() {
   const params = useParams();
   const { id: recipeId } = params;
 
-  const { products, loading, toggleFavorite } = useProducts();
+  const { products, loading, toggleFavorite, deleteProduct } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const [product, setProduct] = useState<Product | null>(null);
   const [multiplier, setMultiplier] = useState(1);
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
+  const [isClient, setIsClient] = useState(false);
+  const { toast } = useToast();
 
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     if (!carouselApi) {
@@ -63,6 +88,16 @@ export default function RecipeDetailPage() {
       }
     }
   }, [recipeId, products, router]);
+  
+  const handleDelete = () => {
+    if (!product) return;
+    deleteProduct(product.id);
+    toast({
+      title: 'Recipe Deleted',
+      description: `${product.name} has been successfully deleted.`,
+    });
+    router.push('/recipes');
+  };
 
   const {
     name,
@@ -214,7 +249,7 @@ export default function RecipeDetailPage() {
     return instructions?.filter(step => step.trim()) || [];
   }, [instructions]);
 
-  if (loading || !product || ingredientsLoading) {
+  if (loading || isUserLoading || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
         <Loader />
@@ -246,16 +281,57 @@ export default function RecipeDetailPage() {
             <ChevronLeft className="h-6 w-6" />
           </Button>
         </Link>
-          <div className="relative h-10 w-10 cursor-pointer flex items-center justify-center bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
-            <Bookmark
-              className={cn(
-                'h-6 w-6 transition-colors',
-                featured
-                  ? 'fill-destructive stroke-destructive'
-                  : 'fill-none stroke-black'
-              )}
-              strokeWidth={1.5}
-            />
+          <div className="flex items-center space-x-2">
+            {isClient && user && (
+              <>
+                <div className="relative h-10 w-10 cursor-pointer flex items-center justify-center bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
+                  <Bookmark
+                    className={cn(
+                      'h-6 w-6 transition-colors',
+                      featured
+                        ? 'fill-destructive stroke-destructive'
+                        : 'fill-none stroke-black'
+                    )}
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
+                      <MoreVertical className="h-6 w-6" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem asChild>
+                      <Link href={`/recipes/${product.id}/edit`} className="cursor-pointer">
+                        <Pencil className="mr-2 h-4 w-4" />
+                        <span>Edit</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive">
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          <span>Delete</span>
+                        </DropdownMenuItem>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent variant="destructive">
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This will permanently delete this recipe.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </>
+            )}
           </div>
       </header>
 
