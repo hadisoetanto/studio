@@ -47,7 +47,8 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
     };
   }, [menuOpen]);
   
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = (e: React.MouseEvent) => {
+    e.stopPropagation();
     onDelete(product.id);
     setIsDeleteDialogOpen(false);
     setMenuOpen(false);
@@ -124,10 +125,10 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <Button onClick={(e) => { e.stopPropagation(); setIsDeleteDialogOpen(false); }} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</Button>
-              <Button onClick={handleDeleteConfirm} className="bg-white text-black hover:bg-white/90">
+              <AlertDialogCancel onClick={(e) => e.stopPropagation()} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black hover:bg-white/90">
                 Delete
-              </Button>
+              </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
           )}
