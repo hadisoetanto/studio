@@ -255,7 +255,9 @@ export default function TimerPage() {
                   <defs>
                     <linearGradient id="timerGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stopColor="#4fd1c5" />
-                      <stop offset="50%" stopColor="#38b2ac" />
+                      <stop offset="25%" stopColor="#38b2ac" />
+                      <stop offset="50%" stopColor="#805ad5" />
+                      <stop offset="75%" stopColor="#f687b3" />
                       <stop offset="100%" stopColor="#e53e3e" />
                     </linearGradient>
                   </defs>
