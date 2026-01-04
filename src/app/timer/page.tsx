@@ -121,7 +121,7 @@ export default function TimerPage() {
       intervalRef.current = setInterval(() => {
         setRemainingSeconds(prev => prev - 1);
       }, 1000);
-    } else if (remainingSeconds === 0 && isActive) {
+    } else if (remainingSeconds <= 0 && isActive) {
       setIsActive(false);
       setIsFinished(true);
       if (audioRef.current) {
@@ -282,7 +282,7 @@ export default function TimerPage() {
                   />
                 </svg>
                 <div className="z-10">
-                  <p className="text-6xl font-mono tracking-tighter">{formatTime(remainingSeconds)}</p>
+                  <p className="text-8xl tracking-tighter">{formatTime(remainingSeconds)}</p>
                   <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
                 </div>
               </div>
