@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, Bell, Music, Square, Tally4 } from 'lucide-react';
+import { Play, Pause, Bell, Music, Square } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -293,9 +293,7 @@ export default function TimerPage() {
                 )}
                 </div>
                 
-                <div className="my-8">
-                    <Tally4 className="h-8 w-8 text-gray-300" />
-                </div>
+                <div className="my-8"></div>
 
                 {isSettingTime ? (
                      <div className="flex items-center justify-center space-x-8">
