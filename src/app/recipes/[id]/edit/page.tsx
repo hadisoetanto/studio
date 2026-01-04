@@ -32,7 +32,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useCategories } from '@/hooks/use-categories';
 import { useProducts } from '@/hooks/use-products';
@@ -428,11 +427,9 @@ export default function EditRecipePage() {
           <h1 className="font-serif text-2xl font-bold">Edit Recipe</h1>
         </div>
         <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-          <AlertDialogTrigger asChild>
-            <Button variant="ghost" size="icon" className="text-destructive">
+            <Button variant="ghost" size="icon" className="text-destructive" onClick={() => setIsDeleteDialogOpen(true)}>
               <Trash2 className="h-5 w-5" />
             </Button>
-          </AlertDialogTrigger>
           <AlertDialogContent variant="destructive">
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>

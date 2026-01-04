@@ -14,7 +14,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import React, { useState, useMemo } from 'react';
 import { useCategories } from '@/hooks/use-categories';
@@ -235,12 +234,10 @@ export default function CategoriesPage() {
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(categories.find(c => c.name === category.name)!)}>
                     <Pencil className="h-5 w-5 text-gray-400" />
                     </Button>
-                    <AlertDialog open={isDeleteDialogOpen && categoryToDelete?.name === category.name} onOpenChange={(open) => !open && setIsDeleteDialogOpen(false)}>
-                    <AlertDialogTrigger asChild>
+                    <AlertDialog open={isDeleteDialogOpen && categoryToDelete?.name === category.name} onOpenChange={setIsDeleteDialogOpen}>
                         <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(category)}>
                         <Trash2 className="h-5 w-5 text-red-500" />
                         </Button>
-                    </AlertDialogTrigger>
                     <AlertDialogContent variant="destructive">
                         <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>

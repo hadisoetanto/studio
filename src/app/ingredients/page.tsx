@@ -13,7 +13,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import React, { useState, useMemo } from 'react';
 import { type Ingredient, type DisplayIngredient } from '@/lib/types';
@@ -407,12 +406,10 @@ export default function IngredientsPage() {
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
                       <Pencil className="h-4 w-4 text-gray-400" />
                     </Button>
-                    <AlertDialog open={isDeleteDialogOpen && ingredientToDelete?.id === ingredient.id} onOpenChange={(open) => !open && setIsDeleteDialogOpen(false)}>
-                      <AlertDialogTrigger asChild>
+                    <AlertDialog open={isDeleteDialogOpen && ingredientToDelete?.id === ingredient.id} onOpenChange={setIsDeleteDialogOpen}>
                         <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
                           <Trash2 className="h-4 w-4 text-red-500" />
                         </Button>
-                      </AlertDialogTrigger>
                        <AlertDialogContent variant="destructive">
                           <AlertDialogHeader>
                           <AlertDialogTitle>Are you sure?</AlertDialogTitle>

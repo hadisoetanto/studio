@@ -15,7 +15,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
 
@@ -64,14 +63,16 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
             variant="ghost"
             size="icon"
             className="text-white rounded-full h-7 w-7"
-            onClick={() => setMenuOpen(false)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenuOpen(false);
+            }}
           >
             <Pencil className="h-4 w-4" />
           </Button>
         </Link>
         <Separator orientation="vertical" className="h-4 bg-gray-500" />
         <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-          <AlertDialogTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
@@ -83,7 +84,6 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
             >
               <Trash2 className="h-4 w-4" />
             </Button>
-          </AlertDialogTrigger>
           <AlertDialogContent variant="destructive" onClick={(e) => e.stopPropagation()}>
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
