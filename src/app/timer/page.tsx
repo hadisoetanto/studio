@@ -11,12 +11,12 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
   const scrollRef = useRef<HTMLDivElement>(null);
   const numbers = Array.from({ length: max + 1 }, (_, i) => i);
   const itemHeight = 64; // h-16
-  const containerHeight = 256; // h-64, was 192, to show more numbers
+  const containerHeight = 256; // h-64
 
   useEffect(() => {
     if (scrollRef.current) {
       const scrollTop = value * itemHeight;
-      scrollRef.current.scrollTo({ top: scrollTop, behavior: 'smooth' });
+      scrollRef.current.scrollTo({ top: scrollTop });
     }
   }, [value, itemHeight]);
 
@@ -30,11 +30,15 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
           const selectedIndex = Math.round(scrollTop / itemHeight);
           if (value !== selectedIndex && selectedIndex <= max) {
             onChange(selectedIndex);
+          } else {
+            // If the user scrolls to a non-exact position, snap back to the current value
+            scrollRef.current.scrollTo({ top: value * itemHeight, behavior: 'smooth' });
           }
         }
-      }, 150);
+      }, 150); // Adjust timeout as needed
     };
   }, [onChange, value, max, itemHeight]);
+
 
   return (
     <div 
