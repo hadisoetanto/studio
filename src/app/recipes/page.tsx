@@ -388,7 +388,7 @@ export default function RecipesPage() {
             </Button>
             </div>
             <Carousel
-                opts={{ align: 'start', loop: false, dragFree: true }}
+                opts={{ align: 'start', loop: false }}
                 className="w-full no-scrollbar"
             >
                 <CarouselContent className="-ml-2">
