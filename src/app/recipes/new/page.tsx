@@ -61,6 +61,9 @@ const capitalizeWords = (str: string) => {
 
 const SEPARATOR_VALUE = '--- Separator ---';
 
+// Helper function to generate a unique client-side ID
+const generateClientSideId = () => `${Date.now()}-${Math.random()}`;
+
 function SortableIngredientItem({ ingredient, index, onIngredientChange, onRemoveIngredient, allIngredients, children }: { ingredient: RecipeIngredientItem, index: number, onIngredientChange: (index: number, field: keyof RecipeIngredientItem, value: string) => void, onRemoveIngredient: (index: number) => void, allIngredients: any[], children: React.ReactNode}) {
     const {
         attributes,
@@ -300,7 +303,7 @@ export default function NewRecipePage() {
   };
 
   const handleAddIngredient = () => {
-    setRecipeIngredients([...recipeIngredients, { id: Date.now().toString(), name: '', quantity: '', unit: '' }]);
+    setRecipeIngredients([...recipeIngredients, { id: generateClientSideId(), name: '', quantity: '', unit: '' }]);
   };
 
   const handleIngredientChange = (index: number, field: keyof RecipeIngredientItem, value: string) => {
@@ -679,3 +682,5 @@ export default function NewRecipePage() {
     </div>
   );
 }
+
+    

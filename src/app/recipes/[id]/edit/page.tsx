@@ -70,6 +70,9 @@ const capitalizeWords = (str: string) => {
 
 const SEPARATOR_VALUE = '--- Separator ---';
 
+// Helper function to generate a unique client-side ID
+const generateClientSideId = () => `${Date.now()}-${Math.random()}`;
+
 function SortableIngredientItem({ ingredient, index, onIngredientChange, onRemoveIngredient, allIngredients, children }: { ingredient: RecipeIngredientItem, index: number, onIngredientChange: (index: number, field: keyof RecipeIngredientItem, value: string) => void, onRemoveIngredient: (index: number) => void, allIngredients: any[], children: React.ReactNode}) {
     const {
         attributes,
@@ -176,7 +179,13 @@ export default function EditRecipePage() {
         setName(productToEdit.name);
         setDescription(productToEdit.description || '');
         setCategory(productToEdit.category || '');
-        setRecipeIngredients(Array.isArray(productToEdit.ingredients) ? productToEdit.ingredients : []);
+        // Ensure all ingredients have a unique, stable client-side ID
+        const ingredientsWithClientIds = (productToEdit.ingredients || []).map(ing => ({
+          ...ing,
+          id: ing.id || generateClientSideId(),
+        }));
+        setRecipeIngredients(Array.isArray(ingredientsWithClientIds) ? ingredientsWithClientIds : []);
+
         if(Array.isArray(productToEdit.instructions)) {
           setInstructions(productToEdit.instructions);
         } else if (typeof productToEdit.instructions === 'string') {
@@ -354,7 +363,7 @@ export default function EditRecipePage() {
   };
   
   const handleAddIngredient = () => {
-    setRecipeIngredients([...recipeIngredients, { id: Date.now().toString(), name: '', quantity: '', unit: '' }]);
+    setRecipeIngredients([...recipeIngredients, { id: generateClientSideId(), name: '', quantity: '', unit: '' }]);
   };
 
   const handleIngredientChange = (index: number, field: keyof RecipeIngredientItem, value: string) => {
@@ -439,10 +448,10 @@ export default function EditRecipePage() {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel className="bg-transparent text-white">Cancel</AlertDialogCancel>
+              <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDelete}
-                className="bg-white text-black"
+                className="bg-white text-black hover:bg-white/90"
               >
                 Delete
               </AlertDialogAction>
@@ -767,3 +776,5 @@ export default function EditRecipePage() {
     </div>
   );
 }
+
+    
