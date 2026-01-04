@@ -8,13 +8,13 @@ import { Separator } from '@/components/ui/separator';
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
+  AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
 import {
   Popover,
@@ -53,7 +53,6 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
           size="icon"
           className="h-8 w-8 rounded-full data-[state=open]:bg-black/20"
           onClick={(e) => {
-            e.preventDefault();
             e.stopPropagation();
           }}
         >
