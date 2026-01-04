@@ -49,7 +49,6 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
           }
 
           const middleSectionStart = (max + 1) * itemHeight;
-          const middleSectionEnd = 2 * (max + 1) * itemHeight;
 
           if (scrollTop < itemHeight * (max + 1) * 0.5) {
              scrollRef.current.scrollTo({ top: scrollTop + middleSectionStart, behavior: 'instant' as ScrollBehavior });
@@ -202,7 +201,7 @@ export default function TimerPage() {
           {isSettingTime ? (
             <div className="flex flex-col items-center gap-28">
               <div className="w-full flex justify-center items-center gap-4">
-                <TimePicker value={minutes} onChange={setMinutes} max={60} />
+                <TimePicker value={minutes} onChange={setMinutes} max={59} />
                 <TimePicker value={seconds} onChange={setSeconds} max={59} />
               </div>
               <div className="flex items-center justify-center space-x-8">
