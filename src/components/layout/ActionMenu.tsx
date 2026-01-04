@@ -41,11 +41,12 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
           variant="ghost"
           size="icon"
           className={cn("h-8 w-8 rounded-full bg-white/70", menuButtonClass)}
+          onClick={(e) => e.stopPropagation()}
         >
           <MoreVertical className="h-4 w-4" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-1 rounded-full bg-black border-none z-20">
+      <PopoverContent className="w-auto p-1 rounded-full bg-black border-none z-20" onClick={(e) => e.stopPropagation()}>
         <div
           className={cn(
             "flex items-center",
@@ -59,6 +60,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
               variant="ghost"
               size="icon"
               className="text-white rounded-full h-7 w-7"
+              onClick={(e) => e.stopPropagation()}
             >
               <Pencil className="h-4 w-4" />
             </Button>
@@ -117,10 +119,14 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={() => onDelete(product.id)} className="bg-white text-black hover:bg-white/90">
-                  Delete
-                </AlertDialogAction>
+                <Button asChild variant="outline" className="bg-transparent text-white border-0 hover:bg-white/20">
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                </Button>
+                <Button asChild className="bg-white text-black hover:bg-white/90">
+                  <AlertDialogAction onClick={() => onDelete(product.id)}>
+                    Delete
+                  </AlertDialogAction>
+                </Button>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
