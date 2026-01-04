@@ -15,6 +15,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
+  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -30,7 +31,6 @@ interface ActionMenuProps {
 
 export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, actionMenuClass, direction = 'horizontal' }: ActionMenuProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,18 +46,6 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [menuOpen]);
-  
-  const handleDeleteConfirm = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onDelete(product.id);
-    setIsDeleteDialogOpen(false);
-    setMenuOpen(false);
-  }
-  
-  const handleDeleteRequest = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsDeleteDialogOpen(true);
-  }
 
   const handleDuplicateClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -105,16 +93,17 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
           </>
         )}
         <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
-        <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
               className="text-red-500 rounded-full h-7 w-7"
-              onClick={handleDeleteRequest}
+              onClick={(e) => e.stopPropagation()}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
-          {isDeleteDialogOpen && (
+          </AlertDialogTrigger>
           <AlertDialogContent
               className="bg-destructive text-destructive-foreground"
           >
@@ -125,13 +114,12 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel onClick={(e) => e.stopPropagation()} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black hover:bg-white/90">
+              <AlertDialogCancel className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={() => onDelete(product.id)} className="bg-white text-black hover:bg-white/90">
                 Delete
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
-          )}
         </AlertDialog>
       </div>
     );
