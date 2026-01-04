@@ -63,7 +63,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
   }, []);
 
   return (
-    <div ref={menuRef} className="flex items-center space-x-1 bg-black/80 rounded-full p-1 z-20">
+    <div ref={menuRef} className="flex items-center space-x-1 bg-black/80 rounded-full p-1 z-20" onClick={(e) => e.stopPropagation()}>
       <Button
         variant="ghost"
         size="icon"
@@ -72,6 +72,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
       >
         <MoreVertical className="h-4 w-4" />
       </Button>
+
       {isMenuOpen && (
         <>
           <Separator orientation="vertical" className="bg-gray-500 h-4" />
@@ -88,40 +89,35 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
           </Link>
 
           {onDuplicate && (
-            <>
-              <Separator orientation="vertical" className="bg-gray-500 h-4" />
-              <AlertDialog onOpenChange={(open) => !open && isMenuOpen && setIsMenuOpen(false)}>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-white rounded-full h-7 w-7 hover:bg-white/20 hover:text-white"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <Copy className="h-4 w-4" />
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent onClick={(e) => e.stopPropagation()}>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This will create a duplicate of this recipe.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={handleDuplicateConfirm}>
-                      Duplicate
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white rounded-full h-7 w-7 hover:bg-white/20 hover:text-white"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Copy className="h-4 w-4" />
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent onClick={(e) => e.stopPropagation()}>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will create a duplicate of this recipe.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleDuplicateConfirm}>
+                    Duplicate
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           )}
 
-          <Separator orientation="vertical" className="bg-gray-500 h-4" />
-
-          <AlertDialog onOpenChange={(open) => !open && isMenuOpen && setIsMenuOpen(false)}>
+          <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button
                 variant="ghost"
