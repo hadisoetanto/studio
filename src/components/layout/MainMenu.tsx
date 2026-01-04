@@ -11,6 +11,7 @@ import {
   AlarmClock,
 } from 'lucide-react';
 import { DropdownMenuItem, DropdownMenuSeparator } from '../ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 
 export function MainMenu() {
 
@@ -41,7 +42,7 @@ export function MainMenu() {
               </DropdownMenuItem>
             </li>
           ))}
-          <DropdownMenuSeparator />
+          <DropdownMenuSeparator className="bg-gray-200"/>
           <li>
             <DropdownMenuItem asChild>
               <Link href={timerItem.href} passHref>
