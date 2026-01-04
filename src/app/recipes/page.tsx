@@ -281,13 +281,19 @@ export default function RecipesPage() {
         )}
       </div>
 
-      {pageCount > 1 && (
+      {paginatedProducts.length > 0 && (
         <div className="p-6 bg-gray-50">
+          {pageCount > 1 ? (
             <Pagination
-                currentPage={currentPage}
-                pageCount={pageCount}
-                onPageChange={handlePageChange}
+              currentPage={currentPage}
+              pageCount={pageCount}
+              onPageChange={handlePageChange}
             />
+          ) : (
+            <div className="flex justify-center items-center text-sm text-muted-foreground">
+              1 / 1
+            </div>
+          )}
         </div>
       )}
     </div>
