@@ -138,7 +138,7 @@ export default function TimerPage() {
         
         <div className="flex-1 flex flex-col items-center justify-center text-center">
           {isSettingTime ? (
-            <div className="flex flex-col items-center gap-12">
+            <div className="flex flex-col items-center gap-20">
               <div className="w-full flex justify-center items-center gap-4">
                 <div className="flex flex-col items-center">
                   <TimePicker value={minutes} onChange={setMinutes} max={60} />
@@ -168,7 +168,7 @@ export default function TimerPage() {
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-12">
+            <div className="flex flex-col items-center gap-20">
               <div className="relative w-64 h-64 flex items-center justify-center">
                 <svg className="absolute w-full h-full transform -rotate-90">
                   <circle
