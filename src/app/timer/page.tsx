@@ -141,8 +141,9 @@ export default function TimerPage() {
         
         <div className="flex-1 flex flex-col items-center justify-center text-center">
           {isSettingTime ? (
-            <div className="w-full flex justify-center items-start gap-4">
+            <div className="w-full flex justify-center items-center gap-4">
               <TimePicker label="m" value={minutes} onChange={setMinutes} max={60} />
+              <div className="text-6xl font-bold text-gray-300 pb-8">:</div>
               <TimePicker label="s" value={seconds} onChange={setSeconds} max={59} />
             </div>
           ) : (
