@@ -33,12 +33,6 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [currentDate, setCurrentDate] = useState('');
-
-  useEffect(() => {
-    // Set the date only on the client side to prevent hydration errors
-    setCurrentDate(format(new Date(), 'eee, d MMM yyyy'));
-  }, []);
 
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
@@ -116,26 +110,6 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
     );
   };
   
-  const renderGreeting = () => {
-    if (title) return null;
-    
-    const day = currentDate ? currentDate.split(',')[0] : '';
-    const restOfDate = currentDate ? currentDate.substring(currentDate.indexOf(',')) : '';
-
-    return (
-      <span className="text-base text-foreground/80">
-        {currentDate ? (
-          <>
-            <span className="font-bold">{day}</span>
-            <span>{restOfDate}</span>
-          </>
-        ) : (
-          `\u00A0`
-        )}
-      </span>
-    );
-  }
-
   const showBackButton = isHydrated && pathname !== '/';
 
   return (
@@ -159,7 +133,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
         <div className="flex-1">
             {title ? (
                 <h1 className="font-serif text-2xl font-bold">{title}</h1>
-            ): renderGreeting()}
+            ): <span className="text-base text-foreground/80">&nbsp;</span>}
         </div>
       </div>
 
