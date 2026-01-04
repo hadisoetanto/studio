@@ -37,29 +37,27 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
   }, [onChange, value, max]);
 
   return (
-    <div className="flex flex-col items-center">
-      <div 
-        ref={scrollRef} 
-        onScroll={handleScroll}
-        className="h-48 w-24 overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
-        style={{ height: `${containerHeight}px` }}
-      >
-        <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding top */}
-        {numbers.map(num => (
-          <div
-            key={num}
-            className={cn(
-              "snap-center h-12 flex items-center justify-center text-4xl transition-all duration-200",
-              value === num ? 'font-bold text-primary scale-125' : 'text-gray-300'
-            )}
-            style={{ height: `${itemHeight}px` }}
-            onClick={() => onChange(num)}
-          >
-            {String(num).padStart(2, '0')}
-          </div>
-        ))}
-        <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding bottom */}
-      </div>
+    <div 
+      ref={scrollRef} 
+      onScroll={handleScroll}
+      className="h-48 w-24 overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
+      style={{ height: `${containerHeight}px` }}
+    >
+      <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding top */}
+      {numbers.map(num => (
+        <div
+          key={num}
+          className={cn(
+            "snap-center h-12 flex items-center justify-center text-4xl transition-all duration-200",
+            value === num ? 'font-bold text-primary scale-125' : 'text-gray-300'
+          )}
+          style={{ height: `${itemHeight}px` }}
+          onClick={() => onChange(num)}
+        >
+          {String(num).padStart(2, '0')}
+        </div>
+      ))}
+      <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding bottom */}
     </div>
   );
 };
@@ -141,9 +139,13 @@ export default function TimerPage() {
         <div className="flex-1 flex flex-col items-center justify-center text-center">
           {isSettingTime ? (
             <div className="w-full flex justify-center items-center gap-4">
-              <TimePicker value={minutes} onChange={setMinutes} max={60} />
-              <div className="text-6xl font-bold text-gray-300 pb-8">:</div>
-              <TimePicker value={seconds} onChange={setSeconds} max={59} />
+              <div className="flex flex-col items-center">
+                <TimePicker value={minutes} onChange={setMinutes} max={60} />
+              </div>
+              <div className="text-6xl font-bold text-gray-300">:</div>
+              <div className="flex flex-col items-center">
+                <TimePicker value={seconds} onChange={setSeconds} max={59} />
+              </div>
             </div>
           ) : (
             <div className="relative w-64 h-64 flex items-center justify-center">
