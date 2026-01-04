@@ -136,52 +136,19 @@ export default function TimerPage() {
       <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
         <Header title="Timer" />
         
-        <div className="flex-1 flex flex-col items-center justify-around text-center">
+        <div className="flex-1 flex flex-col items-center justify-center text-center">
           {isSettingTime ? (
-            <div className="w-full flex justify-center items-center gap-4">
-              <div className="flex flex-col items-center">
-                <TimePicker value={minutes} onChange={setMinutes} max={60} />
+            <div className="flex flex-col items-center gap-12">
+              <div className="w-full flex justify-center items-center gap-4">
+                <div className="flex flex-col items-center">
+                  <TimePicker value={minutes} onChange={setMinutes} max={60} />
+                </div>
+                <div className="w-px h-24 bg-gray-200"></div>
+                <div className="flex flex-col items-center">
+                  <TimePicker value={seconds} onChange={setSeconds} max={59} />
+                </div>
               </div>
-              <div className="w-px h-24 bg-gray-200"></div>
-              <div className="flex flex-col items-center">
-                <TimePicker value={seconds} onChange={setSeconds} max={59} />
-              </div>
-            </div>
-          ) : (
-            <div className="relative w-64 h-64 flex items-center justify-center">
-              <svg className="absolute w-full h-full transform -rotate-90">
-                <circle
-                  cx="50%"
-                  cy="50%"
-                  r="110"
-                  strokeWidth="12"
-                  stroke="hsl(var(--primary) / 0.1)"
-                  fill="transparent"
-                  className="transform-center"
-                />
-                <circle
-                  cx="50%"
-                  cy="50%"
-                  r="110"
-                  strokeWidth="12"
-                  stroke="hsl(var(--primary))"
-                  fill="transparent"
-                  strokeLinecap="round"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
-                  className="transform-center transition-all duration-1000"
-                />
-              </svg>
-              <div className="z-10">
-                <p className="text-5xl font-mono tracking-tighter">{formatTime(remainingSeconds)}</p>
-                <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
-              </div>
-            </div>
-          )}
-
-          <div className="flex items-center justify-center space-x-8">
-            {isSettingTime ? (
-              <>
+              <div className="flex items-center justify-center space-x-8">
                 <Button
                   variant="outline"
                   size="lg"
@@ -198,27 +165,58 @@ export default function TimerPage() {
                 >
                   <Play className="h-8 w-8" />
                 </Button>
-              </>
-            ) : (
-              <>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
-                  onClick={handleReset}
-                >
-                  <RotateCcw className="h-8 w-8" />
-                </Button>
-                <Button
-                  size="lg"
-                  className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                  onClick={handlePauseToggle}
-                >
-                  {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
-                </Button>
-              </>
-            )}
-          </div>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-12">
+              <div className="relative w-64 h-64 flex items-center justify-center">
+                <svg className="absolute w-full h-full transform -rotate-90">
+                  <circle
+                    cx="50%"
+                    cy="50%"
+                    r="110"
+                    strokeWidth="12"
+                    stroke="hsl(var(--primary) / 0.1)"
+                    fill="transparent"
+                    className="transform-center"
+                  />
+                  <circle
+                    cx="50%"
+                    cy="50%"
+                    r="110"
+                    strokeWidth="12"
+                    stroke="hsl(var(--primary))"
+                    fill="transparent"
+                    strokeLinecap="round"
+                    strokeDasharray={circumference}
+                    strokeDashoffset={strokeDashoffset}
+                    className="transform-center transition-all duration-1000"
+                  />
+                </svg>
+                <div className="z-10">
+                  <p className="text-5xl font-mono tracking-tighter">{formatTime(remainingSeconds)}</p>
+                  <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
+                </div>
+              </div>
+              <div className="flex items-center justify-center space-x-8">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
+                    onClick={handleReset}
+                  >
+                    <RotateCcw className="h-8 w-8" />
+                  </Button>
+                  <Button
+                    size="lg"
+                    className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                    onClick={handlePauseToggle}
+                  >
+                    {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                  </Button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
