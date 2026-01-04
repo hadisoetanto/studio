@@ -50,7 +50,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
           <MoreVertical className="h-4 w-4" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-1" onClick={(e) => e.stopPropagation()}>
+      <PopoverContent side="left" className="w-auto p-1" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center space-x-1">
             <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
                 <Button
