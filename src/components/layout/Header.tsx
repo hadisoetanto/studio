@@ -48,7 +48,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   };
 
   const renderRightAction = () => {
-    if (rightAction) {
+    if (rightAction !== undefined) {
       return rightAction;
     }
     if (rightActionHref) {

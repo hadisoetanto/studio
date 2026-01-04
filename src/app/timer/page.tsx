@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, Bell, Music, Square } from 'lucide-react';
+import { Play, Pause, Bell, Music, Square, Tally4 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -275,98 +275,93 @@ export default function TimerPage() {
         <Header title="Timer" rightAction={null} />
         
         <div className="flex-1 flex flex-col items-center justify-center text-center">
-            <div className="flex flex-col items-center justify-center h-full">
-                <div className="h-[320px] flex items-center justify-center">
-                  {isSettingTime ? (
-                      <div className="flex justify-center items-center gap-4">
-                          <TimePicker value={minutes} onChange={setMinutes} max={59} />
-                          <TimePicker value={seconds} onChange={setSeconds} max={59} />
-                      </div>
-                  ) : (
-                      <div className="relative w-80 h-80 flex items-center justify-center">
-                          <TimerTicks totalSeconds={totalSeconds} remainingSeconds={remainingSeconds} />
-                          <div className="absolute z-10">
-                              <p className="text-7xl tracking-tighter">{isFinished ? "Done!" : formatTime(remainingSeconds)}</p>
-                              <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
-                          </div>
-                      </div>
-                  )}
-                </div>
-                
-                <div className="my-8" />
-
-                {isSettingTime ? (
-                     <div className="flex items-center justify-center space-x-8">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button
-                                variant="outline"
-                                size="lg"
-                                className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
-                                >
-                                <Bell className="h-8 w-8" />
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                                <DropdownMenuRadioGroup value={selectedAlarm} onValueChange={setSelectedAlarm}>
-                                {alarmSounds.map(sound => (
-                                    <DropdownMenuRadioItem key={sound.id} value={sound.id} className="cursor-pointer">
-                                        <Music className="h-4 w-4 mr-2" />
-                                        {sound.name}
-                                    </DropdownMenuRadioItem>
-                                ))}
-                                </DropdownMenuRadioGroup>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-
-                        <Button
-                            size="lg"
-                            className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                            onClick={handleStart}
-                            disabled={minutes === 0 && seconds === 0}
-                        >
-                            <Play className="h-8 w-8" />
-                        </Button>
-                    </div>
-                ) : (
-                  <div className="flex items-center justify-center w-full">
-                      <div
-                          className={cn(
-                              'transition-all duration-300 ease-in-out',
-                              !isFinished && 'mr-8'
-                          )}
-                      >
-                        <Button
-                            variant="destructive"
-                            size="lg"
-                            className="w-32 h-16 rounded-full shadow-sm"
-                            onClick={handleReset}
-                        >
-                            <Square className="h-8 w-8" />
-                        </Button>
-                      </div>
-                      <div
-                          className={cn(
-                              'transition-all duration-300 ease-in-out',
-                              isFinished ? 'w-0 opacity-0' : 'w-32 opacity-100'
-                          )}
-                      >
-                          <Button
-                              size="lg"
-                              className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                              onClick={handlePauseToggle}
-                          >
-                              {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
-                          </Button>
+            <div className="h-[320px] flex items-center justify-center">
+              {isSettingTime ? (
+                  <div className="flex justify-center items-center gap-4">
+                      <TimePicker value={minutes} onChange={setMinutes} max={59} />
+                      <TimePicker value={seconds} onChange={setSeconds} max={59} />
+                  </div>
+              ) : (
+                  <div className="relative w-80 h-80 flex items-center justify-center">
+                      <TimerTicks totalSeconds={totalSeconds} remainingSeconds={remainingSeconds} />
+                      <div className="absolute z-10">
+                          <p className="text-7xl tracking-tighter">{isFinished ? "Done!" : formatTime(remainingSeconds)}</p>
+                          <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
                       </div>
                   </div>
-                )}
+              )}
             </div>
+            
+            <div className="my-8" />
+
+            {isSettingTime ? (
+                 <div className="flex items-center justify-center space-x-8">
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button
+                            variant="outline"
+                            size="lg"
+                            className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
+                            >
+                            <Bell className="h-8 w-8" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                            <DropdownMenuRadioGroup value={selectedAlarm} onValueChange={setSelectedAlarm}>
+                            {alarmSounds.map(sound => (
+                                <DropdownMenuRadioItem key={sound.id} value={sound.id} className="cursor-pointer">
+                                    <Music className="h-4 w-4 mr-2" />
+                                    {sound.name}
+                                </DropdownMenuRadioItem>
+                            ))}
+                            </DropdownMenuRadioGroup>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+
+                    <Button
+                        size="lg"
+                        className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                        onClick={handleStart}
+                        disabled={minutes === 0 && seconds === 0}
+                    >
+                        <Play className="h-8 w-8" />
+                    </Button>
+                </div>
+            ) : (
+              <div className="flex items-center justify-center w-full">
+                  <div
+                      className={cn(
+                          'transition-all duration-300 ease-in-out',
+                          !isFinished && 'mr-8'
+                      )}
+                  >
+                    <Button
+                        variant="destructive"
+                        size="lg"
+                        className="w-32 h-16 rounded-full shadow-sm"
+                        onClick={handleReset}
+                    >
+                        <Square className="h-8 w-8" />
+                    </Button>
+                  </div>
+                  <div
+                      className={cn(
+                          'transition-all duration-300 ease-in-out',
+                          isFinished ? 'w-0 opacity-0' : 'w-32 opacity-100'
+                      )}
+                  >
+                      <Button
+                          size="lg"
+                          className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                          onClick={handlePauseToggle}
+                      >
+                          {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                      </Button>
+                  </div>
+              </div>
+            )}
         </div>
       </div>
     </div>
   );
 }
-
-
-
