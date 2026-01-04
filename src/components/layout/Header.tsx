@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronLeft, Plus, Search, User, X } from 'lucide-react';
+import { ChevronLeft, Plus, Search, PersonStanding, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -95,7 +95,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
                 <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
                     <Avatar className="h-10 w-10 ring-4 ring-white">
                         <AvatarFallback>
-                            <User className="h-6 w-6 text-gray-500" />
+                            <PersonStanding className="h-6 w-6 text-gray-500" />
                         </AvatarFallback>
                     </Avatar>
                 </Button>

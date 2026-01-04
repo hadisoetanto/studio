@@ -6,13 +6,12 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
-  User,
   LayoutGrid,
   ChefHat,
   Carrot,
   Settings,
 } from 'lucide-react';
-import { DropdownMenuItem, DropdownMenuLabel } from '../ui/dropdown-menu';
+import { DropdownMenuItem } from '../ui/dropdown-menu';
 
 export function MainMenu() {
 
@@ -23,15 +22,12 @@ export function MainMenu() {
   ];
   
   const secondaryMenuItems = [
-    { href: '#', icon: User, label: 'My Profile', disabled: true },
     { href: '#', icon: Settings, label: 'Settings', disabled: true },
   ];
   
 
   return (
     <div className="p-1">
-      <DropdownMenuLabel className="font-normal">Guest User</DropdownMenuLabel>
-      <Separator className="my-1" />
       <nav>
         <ul className="space-y-1">
           {mainMenuItems.map((item, index) => (
