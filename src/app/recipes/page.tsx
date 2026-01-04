@@ -134,9 +134,9 @@ function ProductListCard({
             <Camera className="h-10 w-10 text-gray-300" />
           )}
         </div>
-        <div className="min-w-0 flex-1 h-[4.5rem] flex flex-col justify-center pr-8">
-          <h3 className="font-bold text-sm truncate">{product.name}</h3>
-          <p className="text-xs text-gray-500 truncate">{product.category}</p>
+        <div className="min-w-0 flex-1 flex flex-col justify-center pr-8">
+          <h3 className="font-bold text-sm">{product.name}</h3>
+          <p className="text-xs text-gray-500">{product.category}</p>
         </div>
       </Card>
       <div className="absolute top-1/2 right-3 -translate-y-1/2 z-10">
