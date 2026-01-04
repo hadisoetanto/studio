@@ -282,56 +282,17 @@ export default function RecipeDetailPage() {
           </Button>
         </Link>
           <div className="flex items-center space-x-2">
-            {isClient && user && (
-              <>
-                <div className="relative h-10 w-10 cursor-pointer flex items-center justify-center bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
-                  <Bookmark
-                    className={cn(
-                      'h-6 w-6 transition-colors',
-                      featured
-                        ? 'fill-destructive stroke-destructive'
-                        : 'fill-none stroke-black'
-                    )}
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
-                      <MoreVertical className="h-6 w-6" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem asChild>
-                      <Link href={`/recipes/${product.id}/edit`} className="cursor-pointer">
-                        <Pencil className="mr-2 h-4 w-4" />
-                        <span>Edit</span>
-                      </Link>
-                    </DropdownMenuItem>
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive">
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          <span>Delete</span>
-                        </DropdownMenuItem>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent variant="destructive">
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            This will permanently delete this recipe.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </>
-            )}
+            <div className="relative h-10 w-10 cursor-pointer flex items-center justify-center bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
+              <Bookmark
+                className={cn(
+                  'h-6 w-6 transition-colors',
+                  featured
+                    ? 'fill-destructive stroke-destructive'
+                    : 'fill-none stroke-black'
+                )}
+                strokeWidth={1.5}
+              />
+            </div>
           </div>
       </header>
 
@@ -339,6 +300,41 @@ export default function RecipeDetailPage() {
         <div className="space-y-1">
           <div className="flex justify-between items-start">
             <h2 className="text-3xl font-bold font-serif flex-1 pr-4 pb-2">{name}</h2>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <MoreVertical className="h-6 w-6" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                  <Link href={`/recipes/${product.id}/edit`} className="cursor-pointer">
+                    <Pencil className="mr-2 h-4 w-4" />
+                    <span>Edit</span>
+                  </Link>
+                </DropdownMenuItem>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive">
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      <span>Delete</span>
+                    </DropdownMenuItem>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent variant="destructive">
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This will permanently delete this recipe.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
           
           <div className="flex items-center gap-2 text-gray-800 font-semibold pb-4">
