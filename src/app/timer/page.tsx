@@ -170,6 +170,8 @@ export default function TimerPage() {
     setIsFinished(false);
     setRemainingSeconds(0);
     setTotalSeconds(0);
+    setMinutes(0);
+    setSeconds(0);
   };
 
   const formatTime = (timeInSeconds: number) => {
@@ -198,9 +200,9 @@ export default function TimerPage() {
         <Header title="Timer" />
         
         <div className="flex-1 flex flex-col items-center justify-start text-center">
+          <div className='h-8' />
           {isSettingTime ? (
             <div className="flex flex-col items-center gap-36">
-              <div className="h-8" />
               <div className="w-full flex justify-center items-center gap-4">
                 <TimePicker value={minutes} onChange={setMinutes} max={59} />
                 <TimePicker value={seconds} onChange={setSeconds} max={59} />
@@ -239,16 +241,22 @@ export default function TimerPage() {
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-32">
-              <div className="h-8" />
+            <div className="flex flex-col items-center gap-36">
               <div className="relative w-64 h-64 flex items-center justify-center">
                 <svg className="absolute w-full h-full transform -rotate-90">
+                  <defs>
+                    <linearGradient id="timerGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#4fd1c5" />
+                      <stop offset="50%" stopColor="#38b2ac" />
+                      <stop offset="100%" stopColor="#e53e3e" />
+                    </linearGradient>
+                  </defs>
                   <circle
                     cx="50%"
                     cy="50%"
                     r="110"
-                    strokeWidth="12"
-                    stroke="hsl(var(--primary) / 0.1)"
+                    strokeWidth="4"
+                    stroke="hsl(var(--border))"
                     fill="transparent"
                     className="transform-center"
                   />
@@ -256,8 +264,8 @@ export default function TimerPage() {
                     cx="50%"
                     cy="50%"
                     r="110"
-                    strokeWidth="12"
-                    stroke="hsl(var(--primary))"
+                    strokeWidth="4"
+                    stroke="url(#timerGradient)"
                     fill="transparent"
                     strokeLinecap="round"
                     strokeDasharray={circumference}
