@@ -25,9 +25,10 @@ interface ActionMenuProps {
   onDuplicate?: (id: string) => void;
   menuButtonClass?: string;
   actionMenuClass?: string;
+  direction?: 'horizontal' | 'vertical';
 }
 
-export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, actionMenuClass }: ActionMenuProps) {
+export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, actionMenuClass, direction = 'horizontal' }: ActionMenuProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -70,7 +71,11 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
     return (
       <div 
         ref={menuRef}
-        className={cn("flex items-center space-x-1 p-1 rounded-full bg-black border-none", actionMenuClass)}
+        className={cn(
+          "flex p-1 rounded-full bg-black border-none z-20",
+          direction === 'horizontal' ? "flex-row items-center space-x-1" : "flex-col items-center space-y-1",
+          actionMenuClass
+        )}
         onClick={(e) => e.stopPropagation()}
       >
         <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
@@ -88,7 +93,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
         </Link>
         {onDuplicate && (
           <>
-            <Separator orientation="vertical" className="h-4 bg-gray-500" />
+            <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
             <Button
               variant="ghost"
               size="icon"
@@ -99,7 +104,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
             </Button>
           </>
         )}
-        <Separator orientation="vertical" className="h-4 bg-gray-500" />
+        <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
         <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
             <Button
               variant="ghost"

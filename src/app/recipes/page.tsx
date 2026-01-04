@@ -135,8 +135,8 @@ function ProductListCard({
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
       </Card>
-      <div className="absolute top-1/2 right-2 -translate-y-1/2 z-10">
-          <ActionMenu product={product} onDelete={onDelete} onDuplicate={onDuplicate} />
+      <div className="absolute top-1/2 right-3 -translate-y-1/2 z-10">
+          <ActionMenu product={product} onDelete={onDelete} onDuplicate={onDuplicate} direction='vertical'/>
         </div>
     </div>
   );
