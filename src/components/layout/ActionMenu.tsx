@@ -67,7 +67,7 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
             <Button
               variant="ghost"
               size="icon"
-              className="text-red-400 hover:bg-destructive/80 hover:text-red-400 rounded-full h-7 w-7"
+              className="text-red-500 hover:bg-destructive/80 hover:text-red-500 rounded-full h-7 w-7"
               onClick={(e) => e.stopPropagation()}
             >
               <Trash2 className="h-4 w-4" />
