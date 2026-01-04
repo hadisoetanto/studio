@@ -149,6 +149,7 @@ export default function EditRecipePage() {
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
   const [errors, setErrors] = useState<{ name?: boolean }>({});
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -328,6 +329,7 @@ export default function EditRecipePage() {
       description: `${name} has been successfully deleted.`,
     });
     router.push('/recipes');
+    setIsDeleteDialogOpen(false);
   };
 
   const handleAddCategory = () => {
@@ -425,9 +427,9 @@ export default function EditRecipePage() {
           </Link>
           <h1 className="font-serif text-2xl font-bold">Edit Recipe</h1>
         </div>
-        <AlertDialog>
+        <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
           <AlertDialogTrigger asChild>
-            <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+            <Button variant="ghost" size="icon" className="text-destructive">
               <Trash2 className="h-5 w-5" />
             </Button>
           </AlertDialogTrigger>

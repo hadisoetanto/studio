@@ -53,10 +53,14 @@ export default function CategoriesPage() {
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [editCategoryName, setEditCategoryName] = useState('');
   const [editCategoryIcon, setEditCategoryIcon] = useState('');
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryIcon, setNewCategoryIcon] = useState(iconList[0]);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(null);
+
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories.map(c => ({
@@ -75,19 +79,29 @@ export default function CategoriesPage() {
     return products.filter(p => p.category === categoryName).length;
   };
 
-  const handleDelete = (category: Category) => {
-    deleteProductCategory(category.name);
-    deleteCategory(category.name);
-    toast({
-        title: "Category Deleted",
-        description: `The category "${category.name}" has been deleted.`,
-    });
+  const handleDeleteRequest = (category: Category) => {
+    setCategoryToDelete(category);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const handleDeleteConfirm = () => {
+    if (categoryToDelete) {
+        deleteProductCategory(categoryToDelete.name);
+        deleteCategory(categoryToDelete.name);
+        toast({
+            title: "Category Deleted",
+            description: `The category "${categoryToDelete.name}" has been deleted.`,
+        });
+    }
+    setIsDeleteDialogOpen(false);
+    setCategoryToDelete(null);
   };
 
   const handleEditClick = (category: Category) => {
     setEditingCategory(category);
     setEditCategoryName(category.name);
     setEditCategoryIcon(category.icon);
+    setIsEditDialogOpen(true);
   };
 
   const handleEditSaveChanges = () => {
@@ -105,6 +119,7 @@ export default function CategoriesPage() {
     setEditingCategory(null);
     setEditCategoryName('');
     setEditCategoryIcon('');
+    setIsEditDialogOpen(false);
   };
 
   const handleAddCategory = () => {
@@ -220,9 +235,9 @@ export default function CategoriesPage() {
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(categories.find(c => c.name === category.name)!)}>
                     <Pencil className="h-5 w-5 text-gray-400" />
                     </Button>
-                    <AlertDialog>
+                    <AlertDialog open={isDeleteDialogOpen && categoryToDelete?.name === category.name} onOpenChange={(open) => !open && setIsDeleteDialogOpen(false)}>
                     <AlertDialogTrigger asChild>
-                        <Button variant="ghost" size="icon">
+                        <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(category)}>
                         <Trash2 className="h-5 w-5 text-red-500" />
                         </Button>
                     </AlertDialogTrigger>
@@ -234,8 +249,8 @@ export default function CategoriesPage() {
                         </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDelete(category)}>Delete</AlertDialogAction>
+                        <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)}>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={handleDeleteConfirm}>Delete</AlertDialogAction>
                         </AlertDialogFooter>
                     </AlertDialogContent>
                     </AlertDialog>
@@ -245,7 +260,7 @@ export default function CategoriesPage() {
             ))}
         </div>
 
-        <Dialog open={!!editingCategory} onOpenChange={(isOpen) => !isOpen && setEditingCategory(null)}>
+        <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
             <DialogContent hideCloseButton>
             <DialogHeader>
                 <DialogTitle>Edit Category</DialogTitle>
@@ -286,7 +301,7 @@ export default function CategoriesPage() {
                 </div>
             </div>
             <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setEditingCategory(null)}>Cancel</Button>
+                <Button type="button" variant="outline" onClick={() => setIsEditDialogOpen(false)}>Cancel</Button>
                 <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
             </DialogFooter>
             </DialogContent>

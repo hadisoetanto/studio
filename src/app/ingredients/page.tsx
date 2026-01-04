@@ -65,6 +65,7 @@ export default function IngredientsPage() {
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
   const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>('name');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = useState('');
@@ -77,6 +78,7 @@ export default function IngredientsPage() {
   });
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [ingredientToDelete, setIngredientToDelete] = useState<Ingredient | null>(null);
+  const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -85,6 +87,7 @@ export default function IngredientsPage() {
       setSortKey(key);
       setSortDirection('asc');
     }
+    setIsSortMenuOpen(false);
   };
 
   const formatNumber = (num: number | undefined | null) => {
@@ -187,6 +190,7 @@ export default function IngredientsPage() {
   const handleEditClick = (ingredient: Ingredient) => {
     setEditingIngredient(ingredient);
     setEditIngredientData(ingredient);
+    setIsEditDialogOpen(true);
   };
 
   const handleEditSaveChanges = () => {
@@ -200,6 +204,7 @@ export default function IngredientsPage() {
     }
     setEditingIngredient(null);
     setEditIngredientData({});
+    setIsEditDialogOpen(false);
   };
   
   const handleAddIngredient = () => {
@@ -352,7 +357,7 @@ export default function IngredientsPage() {
               className="pl-9 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400 placeholder:text-sm"
             />
           </div>
-          <DropdownMenu>
+          <DropdownMenu open={isSortMenuOpen} onOpenChange={setIsSortMenuOpen}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon">
                 <ArrowUpDown className="h-4 w-4" />
@@ -402,31 +407,31 @@ export default function IngredientsPage() {
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
                       <Pencil className="h-4 w-4 text-gray-400" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
-                      <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
+                    <AlertDialog open={isDeleteDialogOpen && ingredientToDelete?.id === ingredient.id} onOpenChange={(open) => !open && setIsDeleteDialogOpen(false)}>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      </AlertDialogTrigger>
+                       <AlertDialogContent variant="destructive">
+                          <AlertDialogHeader>
+                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                              This will permanently delete this ingredient.
+                          </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                          <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)}>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={handleDeleteConfirm}>Delete</AlertDialogAction>
+                          </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                 </div>
             </Card>
           ))}
         </div>
         
-        <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-            <AlertDialogContent variant="destructive">
-                <AlertDialogHeader>
-                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                <AlertDialogDescription>
-                    This will permanently delete this ingredient.
-                </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)}>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={handleDeleteConfirm}>Delete</AlertDialogAction>
-                </AlertDialogFooter>
-            </AlertDialogContent>
-        </AlertDialog>
-
-
-        <Dialog open={!!editingIngredient} onOpenChange={(isOpen) => !isOpen && setEditingIngredient(null)}>
+        <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
           <DialogContent hideCloseButton>
             <DialogHeader>
               <DialogTitle>Edit Ingredient</DialogTitle>
@@ -483,7 +488,7 @@ export default function IngredientsPage() {
               </div>
             </div>
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setEditingIngredient(null)}>Cancel</Button>
+              <Button type="button" variant="outline" onClick={() => setIsEditDialogOpen(false)}>Cancel</Button>
               <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
             </DialogFooter>
           </DialogContent>

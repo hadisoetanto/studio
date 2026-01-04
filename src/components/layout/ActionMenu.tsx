@@ -28,6 +28,7 @@ interface ActionMenuProps {
 
 export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass }: ActionMenuProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,6 +45,13 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
     };
   }, [menuOpen]);
   
+  const handleDeleteConfirm = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onDelete(product.id);
+    setIsDeleteDialogOpen(false);
+    setMenuOpen(false);
+  }
+
   if (menuOpen) {
     return (
       <div 
@@ -62,18 +70,21 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
           </Button>
         </Link>
         <Separator orientation="vertical" className="h-4 bg-gray-500" />
-        <AlertDialog>
+        <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
           <AlertDialogTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
               className="text-red-500 rounded-full h-7 w-7"
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsDeleteDialogOpen(true);
+              }}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent variant="destructive">
+          <AlertDialogContent variant="destructive" onClick={(e) => e.stopPropagation()}>
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -81,14 +92,8 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel onClick={(e) => { e.stopPropagation(); setMenuOpen(false); }}>Cancel</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDelete(product.id);
-                  setMenuOpen(false);
-                }}
-              >
+              <AlertDialogCancel onClick={(e) => { e.stopPropagation(); setIsDeleteDialogOpen(false); }}>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleDeleteConfirm}>
                 Delete
               </AlertDialogAction>
             </AlertDialogFooter>
