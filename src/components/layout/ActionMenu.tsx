@@ -4,16 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2, Copy, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -53,7 +44,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
         <Button
           variant="ghost"
           size="icon"
-          className="text-black rounded-full h-8 w-8 hover:bg-transparent"
+          className="text-black rounded-full h-8 w-8"
           onClick={(e) => {
             e.stopPropagation();
           }}
@@ -64,7 +55,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
       <PopoverContent
         side={direction === 'vertical' ? 'left' : 'left'}
         align={direction === 'vertical' ? 'center' : 'end'}
-        sideOffset={direction === 'vertical' ? 4 : 4}
+        sideOffset={direction === 'vertical' ? 36 : 4}
         className={cn(
           "w-auto bg-black border-none p-0",
           direction === 'vertical' ? 'rounded-lg' : 'rounded-full'
@@ -80,7 +71,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                   as="a"
                   variant="ghost"
                   size="icon"
-                  className="text-white h-8 w-8 hover:bg-transparent"
+                  className="text-white h-8 w-8"
                   onClick={handleEditClick}
                 >
                   <Pencil className="h-4 w-4" />
@@ -96,7 +87,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                       <Button
                       variant="ghost"
                       size="icon"
-                      className="text-white h-8 w-8 hover:bg-transparent"
+                      className="text-white h-8 w-8"
                       onClick={(e) => e.stopPropagation()}
                       >
                       <Copy className="h-4 w-4" />
@@ -111,9 +102,9 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                       <Button variant="outline" onClick={(e) => { e.stopPropagation(); setIsPopoverOpen(false); const trigger = e.currentTarget.closest('[data-radix-collection-item]')?.parentElement?.previousElementSibling; if(trigger instanceof HTMLElement) trigger.click()  }}>Cancel</Button>
-                      <AlertDialogAction onClick={handleDuplicateConfirm}>
+                      <Button onClick={handleDuplicateConfirm}>
                           Duplicate
-                      </AlertDialogAction>
+                      </Button>
                       </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
@@ -126,7 +117,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="text-red-500 h-8 w-8 hover:bg-transparent"
+                    className="text-red-500 h-8 w-8"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <Trash2 className="h-4 w-4" />
@@ -141,7 +132,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <Button onClick={(e) => { e.stopPropagation(); setIsPopoverOpen(false); const trigger = e.currentTarget.closest('[data-radix-collection-item]')?.parentElement?.previousElementSibling; if(trigger instanceof HTMLElement) trigger.click()  }} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</Button>
-                    <Button onClick={handleDeleteConfirm} className="bg-white text-black hover:bg-white/90">
+                    <Button onClick={handleDeleteConfirm} className="bg-white text-black">
                         Delete
                     </Button>
                 </AlertDialogFooter>
