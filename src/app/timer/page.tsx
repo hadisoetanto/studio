@@ -40,7 +40,7 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
             onChange(selectedIndex);
           } else {
             // If the user scrolls to a non-exact position, snap back to the current value
-            scrollRef.current.scrollTo({ top: value * itemHeight, behavior: 'smooth' });
+            scrollRef.current.scrollTo({ top: value * itemHeight });
           }
         }
       }, 150); // Adjust timeout as needed
@@ -124,7 +124,9 @@ export default function TimerPage() {
     // This effect updates the audio source when the alarm selection changes
     const sound = alarmSounds.find(s => s.id === selectedAlarm);
     if (sound) {
-      audioRef.current = new Audio(sound.src);
+      const audio = new Audio(sound.src);
+      audio.loop = true;
+      audioRef.current = audio;
     }
   }, [selectedAlarm]);
   
