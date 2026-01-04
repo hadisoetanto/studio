@@ -16,33 +16,48 @@ import {
 
 const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value: number) => void, max: number }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const numbers = Array.from({ length: max + 1 }, (_, i) => i);
   const itemHeight = 64; // h-16
   const containerHeight = 256; // h-64
+  const isScrolling = useRef(false);
+
+  const numbers = useMemo(() => {
+    const baseNumbers = Array.from({ length: max + 1 }, (_, i) => i);
+    return [...baseNumbers, ...baseNumbers, ...baseNumbers];
+  }, [max]);
 
   useEffect(() => {
-    if (scrollRef.current) {
-      const scrollTop = value * itemHeight;
-      scrollRef.current.scrollTo({ top: scrollTop });
+    if (scrollRef.current && !isScrolling.current) {
+      const initialScrollTop = (value + max + 1) * itemHeight;
+      scrollRef.current.scrollTo({ top: initialScrollTop, behavior: 'instant' as ScrollBehavior });
     }
-  }, [value, itemHeight]);
+  }, [value, itemHeight, max]);
 
   const handleScroll = useMemo(() => {
     let timeout: NodeJS.Timeout;
     return () => {
+      isScrolling.current = true;
       clearTimeout(timeout);
       timeout = setTimeout(() => {
+        isScrolling.current = false;
         if (scrollRef.current) {
-          const { scrollTop } = scrollRef.current;
+          const { scrollTop, scrollHeight } = scrollRef.current;
           const selectedIndex = Math.round(scrollTop / itemHeight);
-          if (value !== selectedIndex && selectedIndex <= max) {
-            onChange(selectedIndex);
-          } else {
-            // If the user scrolls to a non-exact position, snap back to the current value
-            scrollRef.current.scrollTo({ top: value * itemHeight });
+          const newNumber = selectedIndex % (max + 1);
+          
+          if (value !== newNumber) {
+            onChange(newNumber);
+          }
+
+          const middleSectionStart = (max + 1) * itemHeight;
+          const middleSectionEnd = 2 * (max + 1) * itemHeight;
+
+          if (scrollTop < itemHeight * (max + 1) * 0.5) {
+             scrollRef.current.scrollTo({ top: scrollTop + middleSectionStart, behavior: 'instant' as ScrollBehavior });
+          } else if (scrollTop > scrollHeight - itemHeight * (max + 1) * 1.5) {
+             scrollRef.current.scrollTo({ top: scrollTop - middleSectionStart, behavior: 'instant' as ScrollBehavior });
           }
         }
-      }, 150); // Adjust timeout as needed
+      }, 150);
     };
   }, [onChange, value, max, itemHeight]);
 
@@ -56,9 +71,9 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
         style={{ height: `${containerHeight}px` }}
       >
         <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding top */}
-        {numbers.map(num => (
+        {numbers.map((num, index) => (
           <div
-            key={num}
+            key={index}
             className={cn(
               "snap-center h-16 flex items-center justify-center text-4xl transition-all duration-200",
               value === num ? 'font-bold text-primary scale-125' : 'text-gray-300'
@@ -183,7 +198,7 @@ export default function TimerPage() {
       <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
         <Header title="Timer" />
         
-        <div className="flex-1 flex flex-col items-center justify-center text-center">
+        <div className="flex-1 flex flex-col items-center justify-start pt-8 text-center">
           {isSettingTime ? (
             <div className="flex flex-col items-center gap-28">
               <div className="w-full flex justify-center items-center gap-4">
