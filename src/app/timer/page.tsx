@@ -197,7 +197,7 @@ export default function TimerPage() {
       <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
         <Header title="Timer" />
         
-        <div className="flex-1 flex flex-col items-center justify-start pt-16 text-center">
+        <div className="flex-1 flex flex-col items-center justify-start pt-20 text-center">
           {isSettingTime ? (
             <div className="flex flex-col items-center gap-32">
               <div className="w-full flex justify-center items-center gap-4">
