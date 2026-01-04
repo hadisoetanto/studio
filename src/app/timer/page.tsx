@@ -67,7 +67,6 @@ const TimePicker = ({ label, value, onChange, max }: { label: string, value: num
 
 
 export default function TimerPage() {
-  const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(1);
   const [seconds, setSeconds] = useState(0);
 
@@ -95,7 +94,7 @@ export default function TimerPage() {
   }, [isActive, remainingSeconds]);
   
   const handleStart = () => {
-    const total = hours * 3600 + minutes * 60 + seconds;
+    const total = minutes * 60 + seconds;
     if (total > 0) {
       setTotalSeconds(total);
       setRemainingSeconds(total);
@@ -116,18 +115,15 @@ export default function TimerPage() {
   };
 
   const formatTime = (timeInSeconds: number) => {
-    const h = Math.floor(timeInSeconds / 3600);
-    const m = Math.floor((timeInSeconds % 3600) / 60);
+    const m = Math.floor(timeInSeconds / 60);
     const s = timeInSeconds % 60;
-    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
   
   const totalDurationText = useMemo(() => {
-    const h = Math.floor(totalSeconds / 3600);
-    const m = Math.floor((totalSeconds % 3600) / 60);
+    const m = Math.floor(totalSeconds / 60);
     const s = totalSeconds % 60;
     
-    if (h > 0) return `Total ${h} hour${h > 1 ? 's' : ''}`;
     if (m > 0) return `Total ${m} minute${m > 1 ? 's' : ''}`;
     if (s > 0) return `Total ${s} second${s > 1 ? 's' : ''}`;
     return '';
@@ -146,8 +142,7 @@ export default function TimerPage() {
         <div className="flex-1 flex flex-col items-center justify-center text-center">
           {isSettingTime ? (
             <div className="w-full flex justify-center items-start gap-4">
-              <TimePicker label="h" value={hours} onChange={setHours} max={23} />
-              <TimePicker label="m" value={minutes} onChange={setMinutes} max={59} />
+              <TimePicker label="m" value={minutes} onChange={setMinutes} max={60} />
               <TimePicker label="s" value={seconds} onChange={setSeconds} max={59} />
             </div>
           ) : (
@@ -189,7 +184,7 @@ export default function TimerPage() {
               size="lg"
               className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
               onClick={handleStart}
-              disabled={hours === 0 && minutes === 0 && seconds === 0}
+              disabled={minutes === 0 && seconds === 0}
             >
               <Play className="h-8 w-8" />
             </Button>
