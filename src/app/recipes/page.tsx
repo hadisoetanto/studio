@@ -14,6 +14,7 @@ import {
   MoreVertical,
   Trash2,
   X,
+  Plus,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -226,8 +227,8 @@ export default function RecipesPage() {
       <div className="flex flex-col p-6 space-y-8 bg-gray-50 flex-grow">
         <Header 
           title="Recipes" 
-          onSearch={setSearchQuery} 
-          showSearch={false}
+          onSearch={setSearchQuery}
+          rightActionHref='/recipes/new'
         />
 
         <div className="space-y-4 -mt-4">
