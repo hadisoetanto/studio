@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -10,6 +11,8 @@ import {
   LayoutGrid,
   List,
   Camera,
+  MoreVertical,
+  Trash2,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,13 +31,33 @@ import {
 } from '@/components/ui/carousel';
 import { useCategories } from '@/hooks/use-categories';
 import { iconMap } from '@/lib/icons';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useToast } from '@/hooks/use-toast';
 
 function ProductCard({
   product,
   onToggleFavorite,
+  onDelete,
 }: {
   product: Product;
   onToggleFavorite: (id: string) => void;
+  onDelete: (id: string) => void;
 }) {
   const router = useRouter();
   
@@ -70,6 +93,43 @@ function ProductCard({
             <p className="text-xs text-gray-500 truncate">{product.category}</p>
           </div>
         </div>
+        <div className="absolute top-1 right-1 z-10">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-white/70">
+                <MoreVertical className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem asChild>
+                <Link href={`/recipes/${product.id}/edit`} className="cursor-pointer">
+                  <Pencil className="mr-2 h-4 w-4" />
+                  <span>Edit</span>
+                </Link>
+              </DropdownMenuItem>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive">
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    <span>Delete</span>
+                  </DropdownMenuItem>
+                </AlertDialogTrigger>
+                <AlertDialogContent variant="destructive">
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This will permanently delete this recipe.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => onDelete(product.id)}>Delete</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </Card>
     </div>
   );
@@ -78,9 +138,11 @@ function ProductCard({
 function ProductListCard({
   product,
   onToggleFavorite,
+  onDelete,
 }: {
   product: Product;
   onToggleFavorite: (id: string) => void;
+  onDelete: (id: string) => void;
 }) {
   const router = useRouter();
 
@@ -95,7 +157,7 @@ function ProductListCard({
   };
 
   return (
-    <div onClick={handleCardClick} className="cursor-pointer">
+    <div onClick={handleCardClick} className="cursor-pointer relative">
       <Card className="bg-white p-3 rounded-2xl shadow-sm flex items-center w-full">
         <div className="bg-gray-100 rounded-xl mr-4 w-24 h-24 relative aspect-square flex items-center justify-center">
           {product.imageUrl ? (
@@ -115,6 +177,43 @@ function ProductListCard({
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
       </Card>
+      <div className="absolute top-2 right-2 z-10">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-white/70">
+                <MoreVertical className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem asChild>
+                <Link href={`/recipes/${product.id}/edit`} className="cursor-pointer">
+                  <Pencil className="mr-2 h-4 w-4" />
+                  <span>Edit</span>
+                </Link>
+              </DropdownMenuItem>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive">
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    <span>Delete</span>
+                  </DropdownMenuItem>
+                </AlertDialogTrigger>
+                <AlertDialogContent variant="destructive">
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This will permanently delete this recipe.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => onDelete(product.id)}>Delete</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
     </div>
   );
 }
@@ -125,13 +224,14 @@ type ViewMode = 'card' | 'list';
 const ITEMS_PER_PAGE = 12;
 
 export default function RecipesPage() {
-  const { products, loading: productsLoading, toggleFavorite } = useProducts();
+  const { products, loading: productsLoading, toggleFavorite, deleteProduct } = useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [viewMode, setViewMode] = useState<ViewMode>('card');
   const [currentPage, setCurrentPage] = useState(1);
+  const { toast } = useToast();
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories
@@ -144,6 +244,17 @@ export default function RecipesPage() {
 
   const handleSort = () => {
     setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+  };
+
+  const handleDelete = (id: string) => {
+    const product = products.find(p => p.id === id);
+    if (product) {
+        deleteProduct(id);
+        toast({
+            title: 'Recipe Deleted',
+            description: `${product.name} has been successfully deleted.`,
+        });
+    }
   };
 
   const filteredProducts = useMemo(() => {
@@ -265,6 +376,7 @@ export default function RecipesPage() {
                 key={product.id}
                 product={product}
                 onToggleFavorite={toggleFavorite}
+                onDelete={handleDelete}
               />
             ))}
           </div>
@@ -275,6 +387,7 @@ export default function RecipesPage() {
                 key={product.id}
                 product={product}
                 onToggleFavorite={toggleFavorite}
+                onDelete={handleDelete}
               />
             ))}
           </div>
