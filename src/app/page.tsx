@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useEffect, useRef } from 'react';
@@ -14,7 +15,6 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
-import { useUser } from '@/firebase/auth/use-user';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
@@ -25,8 +25,6 @@ export default function Home() {
     useProducts();
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
-  
-  const { isUserLoading } = useUser();
 
   const filteredProducts = useMemo(() => {
     let results = products;
@@ -40,7 +38,7 @@ export default function Home() {
   }, [products, searchQuery]);
 
 
-  if (productsLoading || isUserLoading) {
+  if (productsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -145,12 +143,6 @@ function ProductCard({
   onToggleFavorite: (id: string) => void;
 }) {
   const router = useRouter();
-  const { user } = useUser();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -178,22 +170,20 @@ function ProductCard({
             ) : (
               <Camera className="h-10 w-10 text-gray-300" />
             )}
-            {isClient && user && (
-              <div
-                className="absolute top-2 right-2 z-10 h-6 w-6 cursor-pointer"
-                onClick={handleFavoriteClick}
-              >
-                <Bookmark
-                  className={cn(
-                    'h-full w-full transition-colors',
-                    product.featured
-                      ? 'fill-destructive stroke-white'
-                      : 'fill-white stroke-black'
-                  )}
-                  strokeWidth={1.5}
-                />
-              </div>
-            )}
+            <div
+              className="absolute top-2 right-2 z-10 h-6 w-6 cursor-pointer"
+              onClick={handleFavoriteClick}
+            >
+              <Bookmark
+                className={cn(
+                  'h-full w-full transition-colors',
+                  product.featured
+                    ? 'fill-destructive stroke-white'
+                    : 'fill-white stroke-black'
+                )}
+                strokeWidth={1.5}
+              />
+            </div>
           </div>
           <div className="flex-grow flex flex-col justify-between min-h-[5rem]">
             <div>

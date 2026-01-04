@@ -1,10 +1,10 @@
+
 'use client';
 
 import { useMemo } from 'react';
 import { type Product } from '@/lib/types';
 import {
   useCollection,
-  useUser,
   useFirestore,
   useMemoFirebase,
   addDocumentNonBlocking,
@@ -19,7 +19,6 @@ const capitalizeWords = (str: string) => {
 };
 
 export function useProducts() {
-  const { user } = useUser();
   const firestore = useFirestore();
 
   const recipesCollection = useMemoFirebase(() => {

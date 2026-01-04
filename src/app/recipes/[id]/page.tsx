@@ -21,13 +21,6 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from '@/components/ui/carousel';
-import { useUser } from '@/firebase/auth/use-user';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -40,6 +33,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
+import { ActionMenu } from '@/components/layout/ActionMenu';
 
 
 const SEPARATOR_VALUE = '--- Separator ---';
@@ -56,14 +50,8 @@ export default function RecipeDetailPage() {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
-  const { user, isUserLoading } = useUser();
-  const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
 
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   useEffect(() => {
     if (!carouselApi) {
@@ -249,7 +237,7 @@ export default function RecipeDetailPage() {
     return instructions?.filter(step => step.trim()) || [];
   }, [instructions]);
 
-  if (loading || isUserLoading || !product || ingredientsLoading) {
+  if (loading || !product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
         <Loader />
@@ -300,41 +288,7 @@ export default function RecipeDetailPage() {
         <div className="space-y-1">
           <div className="flex justify-between items-start">
             <h2 className="text-3xl font-bold font-serif flex-1 pr-4 pb-2">{name}</h2>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <MoreVertical className="h-6 w-6" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem asChild>
-                  <Link href={`/recipes/${product.id}/edit`} className="cursor-pointer">
-                    <Pencil className="mr-2 h-4 w-4" />
-                    <span>Edit</span>
-                  </Link>
-                </DropdownMenuItem>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive">
-                      <Trash2 className="mr-2 h-4 w-4" />
-                      <span>Delete</span>
-                    </DropdownMenuItem>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent variant="destructive">
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        This will permanently delete this recipe.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <ActionMenu product={product} onDelete={handleDelete} />
           </div>
           
           <div className="flex items-center gap-2 text-gray-800 font-semibold pb-4">

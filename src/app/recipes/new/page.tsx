@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useRef, ChangeEvent, useMemo, useEffect } from 'react';
@@ -50,7 +51,6 @@ import {
   verticalListSortingStrategy,
   useSortable,
 } from '@dnd-kit/sortable';
-import { useUser } from '@/firebase/auth/use-user';
 import { Loader } from '@/components/ui/loader';
 import { serverTimestamp } from 'firebase/firestore';
 
@@ -116,7 +116,6 @@ export default function NewRecipePage() {
   const { ingredients: allIngredients } = useIngredients();
   const { addProduct } = useProducts();
   const { toast } = useToast();
-  const { isUserLoading } = useUser();
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -352,14 +351,6 @@ export default function NewRecipePage() {
   const userCategories = useMemo(() => {
     return categories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized').sort((a, b) => a.name.localeCompare(b.name));
   }, [categories]);
-
-  if (isUserLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <Loader />
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useRef, ChangeEvent, useEffect, useMemo } from 'react';
@@ -61,7 +62,6 @@ import {
   verticalListSortingStrategy,
   useSortable,
 } from '@dnd-kit/sortable';
-import { useUser } from '@/firebase/auth/use-user';
 
 
 const capitalizeWords = (str: string) => {
@@ -129,7 +129,6 @@ export default function EditRecipePage() {
   const { products: allProducts, updateProduct, deleteProduct } = useProducts();
   const { ingredients: allIngredients, loading: ingredientsLoading } = useIngredients();
   const { toast } = useToast();
-  const { user, isUserLoading } = useUser();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [name, setName] = useState('');
@@ -407,7 +406,7 @@ export default function EditRecipePage() {
   }, [categories]);
   
 
-  if (isUserLoading || !product || ingredientsLoading) {
+  if (!product || ingredientsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />

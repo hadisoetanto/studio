@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Pencil, Trash2, Plus } from 'lucide-react';
@@ -39,7 +40,6 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
-import { useUser } from '@/firebase/auth/use-user';
 
 const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
@@ -49,7 +49,6 @@ export default function CategoriesPage() {
   const { products, loading: productsLoading, deleteCategory: deleteProductCategory, updateCategory: updateProductCategory } = useProducts();
   const { categories, loading: categoriesLoading, addCategory, deleteCategory, updateCategory } = useCategories();
   const { toast } = useToast();
-  const { isUserLoading } = useUser();
   
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [editCategoryName, setEditCategoryName] = useState('');
@@ -137,7 +136,7 @@ export default function CategoriesPage() {
     return result;
   }, [displayCategories]);
 
-  if (productsLoading || categoriesLoading || isUserLoading) {
+  if (productsLoading || categoriesLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />

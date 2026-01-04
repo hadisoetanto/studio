@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -14,9 +15,6 @@ import {
 import { cn } from '@/lib/utils';
 import { MainMenu } from './MainMenu';
 import { Input } from '@/components/ui/input';
-import { useUser } from '@/firebase/auth/use-user';
-import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
-import { useAuth } from '@/firebase';
 
 interface HeaderProps {
   title?: string;
@@ -33,24 +31,11 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const { user, isUserLoading } = useUser();
   const [isClient, setIsClient] = useState(false);
-  const auth = useAuth();
-  const wasUserLoading = useRef(isUserLoading);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
-
-  useEffect(() => {
-    if (wasUserLoading.current && !isUserLoading && !user && auth) {
-      initiateAnonymousSignIn(auth);
-    }
-    wasUserLoading.current = isUserLoading;
-  }, [isUserLoading, user, auth]);
-
-
-  const userName = user?.displayName || user?.email || 'Guest';
 
   useEffect(() => {
     if (pathname !== '/') {
@@ -126,7 +111,6 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
                 <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
                     <Avatar className="h-10 w-10 ring-4 ring-white">
-                        {user?.photoURL ? <AvatarImage src={user.photoURL} alt={userName}/> : null}
                         <AvatarFallback>
                             <User className="h-6 w-6 text-gray-500" />
                         </AvatarFallback>
@@ -146,7 +130,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const renderGreeting = () => {
     if (title) return null;
     return (
-        <p className="text-base text-foreground/80">Hi, {userName}</p>
+        <p className="text-base text-foreground/80">Hi, Guest</p>
     );
   }
 

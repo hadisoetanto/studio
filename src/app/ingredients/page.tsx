@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Pencil, Trash2, Plus, ArrowUpDown, ArrowUp, ArrowDown, Search, Minus } from 'lucide-react';
@@ -46,7 +47,6 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { Header } from '@/components/layout/Header';
-import { useUser } from '@/firebase/auth/use-user';
 
 const units = ['g', 'kg', 'ml', 'L', 'oz', 'pcs'];
 const currencies = ['Rp', '$'];
@@ -62,7 +62,6 @@ type SortDirection = 'asc' | 'desc';
 export default function IngredientsPage() {
   const { ingredients, loading, addIngredient, deleteIngredient, updateIngredient } = useIngredients();
   const { toast } = useToast();
-  const { isUserLoading } = useUser();
   
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
   const [editIngredientData, setEditIngredientData] = useState<Partial<Ingredient>>({});
@@ -246,7 +245,7 @@ export default function IngredientsPage() {
   }, [displayIngredients, sortKey, sortDirection, searchQuery]);
 
 
-  if (loading || isUserLoading) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
