@@ -59,7 +59,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
         sideOffset={direction === 'vertical' ? 4 : 4}
         className={cn(
           "w-auto bg-black border-none p-0",
-          direction === 'vertical' ? 'rounded-md' : 'rounded-md'
+          direction === 'vertical' ? 'rounded' : 'rounded'
         )}
         onClick={(e) => e.stopPropagation()}
       >
