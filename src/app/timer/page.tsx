@@ -100,6 +100,74 @@ const alarmSounds = [
     { id: 'alarm3', name: 'Alarm 3', src: '/audio/alarm3.mp3' },
 ];
 
+const TimerTicks = ({ totalSeconds, remainingSeconds }: { totalSeconds: number, remainingSeconds: number }) => {
+  const numTicks = 60;
+  const radius = 140;
+  const center = 150;
+  const tickLength = 15;
+  const innerRadius = radius - tickLength;
+
+  const getGradientColor = (fraction: number) => {
+    // Gradient from blue -> purple -> red
+    const colors = [
+      { r: 79, g: 209, b: 197 }, // teal
+      { r: 56, g: 178, b: 172 },
+      { r: 128, g: 90, b: 213 }, // purple
+      { r: 246, g: 135, b: 179 },
+      { r: 229, g: 62, b: 62 },   // red
+    ];
+    
+    const colorIndex = fraction * (colors.length - 1);
+    const lowIndex = Math.floor(colorIndex);
+    const highIndex = Math.ceil(colorIndex);
+    const remainder = colorIndex - lowIndex;
+
+    if (highIndex >= colors.length) return `rgb(${colors[colors.length-1].r}, ${colors[colors.length-1].g}, ${colors[colors.length-1].b})`;
+
+    const r = Math.round(colors[lowIndex].r * (1 - remainder) + colors[highIndex].r * remainder);
+    const g = Math.round(colors[lowIndex].g * (1 - remainder) + colors[highIndex].g * remainder);
+    const b = Math.round(colors[lowIndex].b * (1 - remainder) + colors[highIndex].b * remainder);
+
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  const ticks = [];
+  const progressPercentage = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
+  const activeTicks = Math.ceil(progressPercentage * numTicks);
+
+  for (let i = 0; i < numTicks; i++) {
+    const angle = (i / numTicks) * 360 - 90;
+    const rad = (angle * Math.PI) / 180;
+    const x1 = center + innerRadius * Math.cos(rad);
+    const y1 = center + innerRadius * Math.sin(rad);
+    const x2 = center + radius * Math.cos(rad);
+    const y2 = center + radius * Math.sin(rad);
+    
+    const isActive = i < activeTicks;
+    const colorFraction = (numTicks - i) / numTicks;
+
+    ticks.push(
+      <line
+        key={i}
+        x1={x1}
+        y1={y1}
+        x2={x2}
+        y2={y2}
+        stroke={isActive ? getGradientColor(colorFraction) : 'hsl(var(--border))'}
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    );
+  }
+
+  return (
+    <svg width="300" height="300" viewBox="0 0 300 300">
+      {ticks}
+    </svg>
+  );
+};
+
+
 export default function TimerPage() {
   const [minutes, setMinutes] = useState(0);
   const [seconds, setSeconds] = useState(0);
@@ -198,10 +266,6 @@ export default function TimerPage() {
 
   }, [totalSeconds]);
 
-  const progress = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
-  const circumference = 2 * Math.PI * 140; // 2 * pi * radius
-  const strokeDashoffset = circumference - (progress / 100) * circumference;
-
   return (
     <div data-page="timer">
       <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
@@ -250,39 +314,8 @@ export default function TimerPage() {
           ) : (
             <div className="flex flex-col items-center gap-36">
               <div className="relative w-80 h-80 flex items-center justify-center">
-                <svg className="absolute w-full h-full transform -rotate-90">
-                  <defs>
-                    <linearGradient id="timerGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#4fd1c5" />
-                      <stop offset="25%" stopColor="#38b2ac" />
-                      <stop offset="50%" stopColor="#805ad5" />
-                      <stop offset="75%" stopColor="#f687b3" />
-                      <stop offset="100%" stopColor="#e53e3e" />
-                    </linearGradient>
-                  </defs>
-                  <circle
-                    cx="50%"
-                    cy="50%"
-                    r="140"
-                    strokeWidth="4"
-                    stroke="hsl(var(--border))"
-                    fill="transparent"
-                    className="transform-center"
-                  />
-                  <circle
-                    cx="50%"
-                    cy="50%"
-                    r="140"
-                    strokeWidth="4"
-                    stroke="url(#timerGradient)"
-                    fill="transparent"
-                    strokeLinecap="round"
-                    strokeDasharray={circumference}
-                    strokeDashoffset={strokeDashoffset}
-                    className="transform-center transition-all duration-1000"
-                  />
-                </svg>
-                <div className="z-10">
+                <TimerTicks totalSeconds={totalSeconds} remainingSeconds={remainingSeconds} />
+                <div className="absolute z-10">
                   <p className="text-7xl tracking-tighter">{formatTime(remainingSeconds)}</p>
                   <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
                 </div>
