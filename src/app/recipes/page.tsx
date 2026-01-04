@@ -9,6 +9,7 @@ import {
   Search,
   Pencil,
   LayoutGrid,
+  LayoutDashboard,
   List,
   Camera,
   MoreVertical,
@@ -51,6 +52,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { ActionMenu } from '@/components/layout/ActionMenu';
+import Masonry from 'react-masonry-css';
 
 function ProductCard({
   product,
@@ -136,8 +138,43 @@ function ProductListCard({
   );
 }
 
+function MasonryProductCard({ product }: { product: Product }) {
+    const router = useRouter();
+    
+    const handleCardClick = () => {
+        router.push(`/recipes/${product.id}`);
+    };
+
+    const randomHeight = useMemo(() => {
+        const heights = ['h-56', 'h-72', 'h-80'];
+        return heights[Math.floor(Math.random() * heights.length)];
+    }, []);
+
+    return (
+        <div onClick={handleCardClick} className={`relative cursor-pointer rounded-2xl overflow-hidden ${randomHeight} group`}>
+            {product.imageUrl ? (
+                <Image
+                    src={product.imageUrl}
+                    alt={product.name}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    data-ai-hint={product.imageHint}
+                />
+            ) : (
+                <div className="w-full h-full bg-gray-100 flex items-center justify-center">
+                    <Camera className="h-10 w-10 text-gray-300" />
+                </div>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+            <h3 className="absolute bottom-4 left-4 right-4 font-bold text-white text-base line-clamp-2">
+                {product.name}
+            </h3>
+        </div>
+    );
+}
+
 type SortDirection = 'asc' | 'desc';
-type ViewMode = 'card' | 'list';
+type ViewMode = 'card' | 'list' | 'masonry';
 
 const ITEMS_PER_PAGE = 12;
 
@@ -199,20 +236,27 @@ export default function RecipesPage() {
   }, [products, sortDirection, searchQuery, selectedCategory]);
   
   const pageCount = useMemo(() => {
+    if (viewMode === 'masonry') return 1; // Masonry view shows all items
     return Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
-  }, [filteredProducts]);
+  }, [filteredProducts, viewMode]);
 
   const paginatedProducts = useMemo(() => {
+    if (viewMode === 'masonry') return filteredProducts;
     return filteredProducts.slice(
       (currentPage - 1) * ITEMS_PER_PAGE,
       currentPage * ITEMS_PER_PAGE
     );
-  }, [filteredProducts, currentPage]);
+  }, [filteredProducts, currentPage, viewMode]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
     window.scrollTo(0, 0);
   }
+
+  const masonryBreakpoints = {
+    default: 2,
+    // you can add more breakpoints here for different screen sizes
+  };
 
   if (productsLoading || categoriesLoading) {
     return (
@@ -249,45 +293,46 @@ export default function RecipesPage() {
               <Button variant="ghost" size="icon" className={cn('h-8 w-8', viewMode === 'list' ? 'bg-gray-100' : '')} onClick={() => setViewMode('list')}>
                 <List className="h-4 w-4" />
               </Button>
+              <Button variant="ghost" size="icon" className={cn('h-8 w-8', viewMode === 'masonry' ? 'bg-gray-100' : '')} onClick={() => setViewMode('masonry')}>
+                <LayoutDashboard className="h-4 w-4" />
+              </Button>
             </div>
             <Button variant="ghost" size="icon" onClick={handleSort}>
                 <ArrowUpDown className={cn('h-4 w-4 transition-transform', sortDirection === 'desc' ? 'rotate-180' : '')} />
             </Button>
             </div>
             <Carousel
-                opts={{ align: 'start', loop: false }}
+                opts={{ align: 'start', loop: false, dragFree: true }}
                 className="w-full no-scrollbar"
             >
                 <CarouselContent className="-ml-2">
                 {displayCategories.map(({ name, icon: Icon }) => (
-                    <CarouselItem key={name} className="basis-1/4 pl-2">
-                    <div
+                    <CarouselItem key={name} className="basis-auto pl-2">
+                      <Button
                         onClick={() => setSelectedCategory(name)}
+                        variant={selectedCategory === name ? 'default' : 'outline'}
                         className={cn(
-                        'flex items-center justify-center w-full aspect-square rounded-xl transition-colors duration-300 cursor-pointer',
-                        selectedCategory === name
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-white text-gray-400'
+                          'rounded-full h-10 px-4 flex items-center gap-2',
+                          selectedCategory !== name && 'bg-white text-gray-700'
                         )}
-                    >
-                        <Icon
-                        className="h-6 w-6"
-                        />
-                    </div>
+                      >
+                        <Icon className="h-4 w-4" />
+                        <span className="text-sm font-medium">{name}</span>
+                      </Button>
                     </CarouselItem>
                 ))}
-                <CarouselItem className="basis-1/4 pl-2">
+                <CarouselItem className="basis-auto pl-2">
                   <Link href="/categories" className="w-full">
-                    <div className="flex items-center justify-center w-full aspect-square rounded-xl bg-gray-200 text-gray-500">
-                      <MoreVertical className="h-6 w-6" />
-                    </div>
+                    <Button variant="outline" className="bg-gray-200 text-gray-600 rounded-full h-10 w-10 p-0">
+                      <MoreVertical className="h-5 w-5" />
+                    </Button>
                   </Link>
                 </CarouselItem>
                 </CarouselContent>
             </Carousel>
         </div>
 
-        {viewMode === 'card' ? (
+        {viewMode === 'card' && (
           <div className="grid grid-cols-2 gap-4">
             {paginatedProducts.map((product) => (
               <ProductCard
@@ -297,7 +342,8 @@ export default function RecipesPage() {
               />
             ))}
           </div>
-        ) : (
+        )}
+        {viewMode === 'list' && (
           <div className="space-y-4">
             {paginatedProducts.map((product) => (
               <ProductListCard
@@ -308,9 +354,22 @@ export default function RecipesPage() {
             ))}
           </div>
         )}
+        {viewMode === 'masonry' && (
+          <Masonry
+            breakpointCols={masonryBreakpoints}
+            className="flex w-full -ml-4"
+            columnClassName="pl-4 bg-clip-padding"
+          >
+            {paginatedProducts.map((product) => (
+              <div key={product.id} className="mb-4">
+                <MasonryProductCard product={product} />
+              </div>
+            ))}
+          </Masonry>
+        )}
       </div>
 
-      {paginatedProducts.length > 0 && (
+      {paginatedProducts.length > 0 && viewMode !== 'masonry' && (
         <div className="p-6 bg-gray-50">
           {pageCount > 1 ? (
             <Pagination
