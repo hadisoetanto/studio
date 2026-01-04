@@ -155,7 +155,7 @@ function MasonryProductCard({ product, className }: { product: Product, classNam
 
     return (
         <Card onClick={handleCardClick} className={cn("cursor-pointer break-inside-avoid rounded-xl shadow-sm flex flex-col", className)}>
-            <div className="bg-gray-100 aspect-square relative flex items-center justify-center rounded-t-xl overflow-hidden">
+            <div className="bg-gray-100 aspect-square relative flex items-center justify-center rounded-t-xl overflow-hidden flex-grow">
                 {product.imageUrl ? (
                     <Image
                         src={product.imageUrl}
@@ -170,7 +170,7 @@ function MasonryProductCard({ product, className }: { product: Product, classNam
                     </div>
                 )}
             </div>
-            <CardContent className="p-4 bg-white rounded-b-xl flex-grow flex flex-col justify-center">
+            <CardContent className="p-4 bg-white rounded-b-xl flex flex-col justify-center min-h-[4.5rem]">
                 <h3 className="text-sm font-bold line-clamp-2 mb-1">{product.name}</h3>
                 <p className="text-xs text-gray-400">{product.category}</p>
             </CardContent>
