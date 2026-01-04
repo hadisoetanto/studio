@@ -136,10 +136,10 @@ const TimerTicks = ({ totalSeconds, remainingSeconds }: { totalSeconds: number, 
     const angle = (i / numTicks) * 360 - 90;
     const rad = (angle * Math.PI) / 180;
     
-    const isMainTick = i === 0;
-    const tickLength = isMainTick ? 12.5 : 7.5;
-    const outerRadius = radius + (isMainTick ? tickLength : 0);
-    const innerRadius = radius - tickLength;
+    const isMainTick = i === 0 || i === 30;
+    const tickLength = 7.5;
+    const outerRadius = radius + (isMainTick ? 5 : 0);
+    const innerRadius = radius - tickLength - (isMainTick ? 5 : 0);
 
     const x1 = center + innerRadius * Math.cos(rad);
     const y1 = center + innerRadius * Math.sin(rad);
