@@ -53,7 +53,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
       <PopoverContent 
         side="left" 
         sideOffset={-8}
-        className="w-auto p-1 bg-black/80 border-none rounded-full" 
+        className="w-auto bg-black/80 border-none rounded-full" 
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center">
