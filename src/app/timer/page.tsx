@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value: number) => void, max: number }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const numbers = Array.from({ length: max + 1 }, (_, i) => i);
-  const itemHeight = 48; // h-12
+  const itemHeight = 64; // h-16
   const containerHeight = 192; // h-48
 
   useEffect(() => {
@@ -18,7 +18,7 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
       const scrollTop = value * itemHeight;
       scrollRef.current.scrollTo({ top: scrollTop, behavior: 'smooth' });
     }
-  }, [value]);
+  }, [value, itemHeight]);
 
   const handleScroll = useMemo(() => {
     let timeout: NodeJS.Timeout;
@@ -34,7 +34,7 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
         }
       }, 150);
     };
-  }, [onChange, value, max]);
+  }, [onChange, value, max, itemHeight]);
 
   return (
     <div 
@@ -48,7 +48,7 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
         <div
           key={num}
           className={cn(
-            "snap-center h-12 flex items-center justify-center text-4xl transition-all duration-200",
+            "snap-center h-16 flex items-center justify-center text-4xl transition-all duration-200",
             value === num ? 'font-bold text-primary scale-125' : 'text-gray-300'
           )}
           style={{ height: `${itemHeight}px` }}
