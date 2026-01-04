@@ -1,7 +1,6 @@
-
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2, Copy, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -13,7 +12,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogCancel,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
@@ -24,9 +22,10 @@ interface ActionMenuProps {
   product: Product;
   onDelete: (id: string) => void;
   onDuplicate?: (id: string) => void;
+  direction?: 'horizontal' | 'vertical';
 }
 
-export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) {
+export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizontal' }: ActionMenuProps) {
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   const handleDeleteConfirm = (e: React.MouseEvent) => {
@@ -45,7 +44,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
   
   const handleEditClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    // No need to close popover here as Link will navigate away
+    setIsPopoverOpen(false);
   }
 
   return (
@@ -54,7 +53,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
         <Button
           variant="ghost"
           size="icon"
-          className="text-black rounded-full h-8 w-8 bg-transparent"
+          className="text-black rounded-full h-8 w-8 hover:bg-transparent"
           onClick={(e) => {
             e.stopPropagation();
           }}
@@ -63,66 +62,76 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        side="left"
-        sideOffset={-8}
-        className="w-auto bg-black border-none rounded-full p-0"
+        side={direction === 'vertical' ? 'bottom' : 'left'}
+        align="end"
+        sideOffset={direction === 'vertical' ? 4 : -8}
+        className={cn(
+          "w-auto bg-black border-none p-0",
+          direction === 'vertical' ? 'rounded-lg' : 'rounded-full'
+        )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center">
+        <div className={cn(
+          "flex items-center",
+          direction === 'vertical' && 'flex-col'
+        )}>
             <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
                 <Button
-                as="a"
-                variant="ghost"
-                size="icon"
-                className="text-white rounded-full h-8 w-8 hover:bg-transparent"
-                onClick={(e) => {
-                    handleEditClick(e);
-                    setIsPopoverOpen(false);
-                }}
+                  as="a"
+                  variant="ghost"
+                  size="icon"
+                  className="text-white h-8 w-8 hover:bg-transparent"
+                  onClick={handleEditClick}
                 >
-                <Pencil className="h-4 w-4" />
+                  <Pencil className="h-4 w-4" />
                 </Button>
             </Link>
 
             {onDuplicate && (
                 <>
-                <div className="w-px h-5 bg-white/20" />
+                <div className={cn(
+                  "bg-white/20",
+                  direction === 'vertical' ? 'h-px w-full' : 'w-px h-5'
+                )} />
                 <AlertDialog>
-                <AlertDialogTrigger asChild>
-                    <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-white rounded-full h-8 w-8 hover:bg-transparent"
-                    onClick={(e) => e.stopPropagation()}
-                    >
-                    <Copy className="h-4 w-4" />
-                    </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent onClick={(e) => e.stopPropagation()}>
-                    <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        This will create a duplicate of this recipe.
-                    </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                    <AlertDialogCancel onClick={(e) => { e.stopPropagation(); }}>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={handleDuplicateConfirm}>
-                        Duplicate
-                    </AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
+                  <AlertDialogTrigger asChild>
+                      <Button
+                      variant="ghost"
+                      size="icon"
+                      className="text-white h-8 w-8 hover:bg-transparent"
+                      onClick={(e) => e.stopPropagation()}
+                      >
+                      <Copy className="h-4 w-4" />
+                      </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent onClick={(e) => e.stopPropagation()}>
+                      <AlertDialogHeader>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                          This will create a duplicate of this recipe.
+                      </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                      <Button variant="outline" onClick={(e) => { e.stopPropagation(); setIsPopoverOpen(false); const trigger = e.currentTarget.closest('[data-radix-collection-item]')?.parentElement?.previousElementSibling; if(trigger instanceof HTMLElement) trigger.click()  }}>Cancel</Button>
+                      <AlertDialogAction onClick={handleDuplicateConfirm}>
+                          Duplicate
+                      </AlertDialogAction>
+                      </AlertDialogFooter>
+                  </AlertDialogContent>
                 </AlertDialog>
                 </>
             )}
 
-            <div className="w-px h-5 bg-white/20" />
+            <div className={cn(
+              "bg-white/20",
+              direction === 'vertical' ? 'h-px w-full' : 'w-px h-5'
+            )} />
             <AlertDialog>
                 <AlertDialogTrigger asChild>
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="text-red-500 rounded-full h-8 w-8 hover:bg-transparent"
+                    className="text-red-500 h-8 w-8 hover:bg-transparent"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <Trash2 className="h-4 w-4" />
