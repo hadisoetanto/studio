@@ -56,10 +56,10 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
       <PopoverContent
         side={direction === 'vertical' ? 'left' : 'left'}
         align={direction === 'vertical' ? 'center' : 'end'}
-        sideOffset={0}
+        sideOffset={direction === 'vertical' ? 0 : 4}
         className={cn(
           "w-auto bg-black border-none p-0",
-          direction === 'vertical' ? 'rounded-lg' : 'rounded-full'
+          direction === 'vertical' ? 'rounded-lg' : 'rounded-lg'
         )}
         onClick={(e) => e.stopPropagation()}
       >
