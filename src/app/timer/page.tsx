@@ -41,27 +41,34 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
 
 
   return (
-    <div 
-      ref={scrollRef} 
-      onScroll={handleScroll}
-      className="h-64 w-24 overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
-      style={{ height: `${containerHeight}px` }}
-    >
-      <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding top */}
-      {numbers.map(num => (
-        <div
-          key={num}
-          className={cn(
-            "snap-center h-16 flex items-center justify-center text-4xl transition-all duration-200",
-            value === num ? 'font-bold text-primary scale-125' : 'text-gray-300'
-          )}
-          style={{ height: `${itemHeight}px` }}
-          onClick={() => onChange(num)}
-        >
-          {String(num).padStart(2, '0')}
-        </div>
-      ))}
-      <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding bottom */}
+    <div className="relative h-64 w-24">
+      <div 
+        ref={scrollRef} 
+        onScroll={handleScroll}
+        className="h-full w-full overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
+        style={{ height: `${containerHeight}px` }}
+      >
+        <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding top */}
+        {numbers.map(num => (
+          <div
+            key={num}
+            className={cn(
+              "snap-center h-16 flex items-center justify-center text-4xl transition-all duration-200",
+              value === num ? 'font-bold text-primary scale-125' : 'text-gray-300'
+            )}
+            style={{ height: `${itemHeight}px` }}
+            onClick={() => onChange(num)}
+          >
+            {String(num).padStart(2, '0')}
+          </div>
+        ))}
+        <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding bottom */}
+      </div>
+      <div 
+        className="absolute inset-0 pointer-events-none flex items-center justify-center"
+      >
+        <div className="w-full h-16 border-y-2 border-primary/50"></div>
+      </div>
     </div>
   );
 };
