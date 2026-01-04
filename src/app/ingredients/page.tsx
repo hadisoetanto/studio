@@ -13,6 +13,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
+  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import React, { useState, useMemo } from 'react';
 import { type Ingredient, type DisplayIngredient } from '@/lib/types';
@@ -407,11 +408,12 @@ export default function IngredientsPage() {
                       <Pencil className="h-4 w-4 text-gray-400" />
                     </Button>
                     <AlertDialog open={isDeleteDialogOpen && ingredientToDelete?.id === ingredient.id} onOpenChange={(open) => { if(!open) { setIngredientToDelete(null); } setIsDeleteDialogOpen(open);}}>
-                        <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
-                          <Trash2 className="h-4 w-4 text-red-500" />
-                        </Button>
-                        {isDeleteDialogOpen && ingredientToDelete?.id === ingredient.id && (
-                       <AlertDialogContent className="bg-destructive text-destructive-foreground">
+                        <AlertDialogTrigger asChild>
+                          <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
+                            <Trash2 className="h-4 w-4 text-red-500" />
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent className="bg-destructive text-destructive-foreground">
                           <AlertDialogHeader>
                           <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                           <AlertDialogDescription>
@@ -419,11 +421,10 @@ export default function IngredientsPage() {
                           </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                          <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)} className="bg-transparent text-white">Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black">Delete</AlertDialogAction>
+                            <Button onClick={() => setIsDeleteDialogOpen(false)} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</Button>
+                            <Button onClick={handleDeleteConfirm} className="bg-white text-black hover:bg-white/90">Delete</Button>
                           </AlertDialogFooter>
                       </AlertDialogContent>
-                        )}
                     </AlertDialog>
                 </div>
             </Card>

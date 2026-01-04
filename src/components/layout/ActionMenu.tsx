@@ -115,8 +115,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
               <Trash2 className="h-4 w-4" />
             </Button>
           {isDeleteDialogOpen && (
-          <AlertDialogContent 
-              onClick={(e) => e.stopPropagation()} 
+          <AlertDialogContent
               className="bg-destructive text-destructive-foreground"
           >
             <AlertDialogHeader>
