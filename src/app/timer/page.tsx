@@ -330,7 +330,12 @@ export default function TimerPage() {
                     </div>
                 ) : (
                   <div className="flex items-center justify-center w-full">
-                    <div className="flex items-center justify-center space-x-8">
+                      <div
+                          className={cn(
+                              'transition-all duration-300 ease-in-out',
+                              !isFinished && 'mr-8'
+                          )}
+                      >
                         <Button
                             variant="destructive"
                             size="lg"
@@ -339,21 +344,21 @@ export default function TimerPage() {
                         >
                             <Square className="h-8 w-8" />
                         </Button>
-                        <div
-                            className={cn(
-                                'transition-all duration-300 ease-in-out',
-                                isFinished ? 'w-0 opacity-0' : 'w-32 opacity-100'
-                            )}
-                        >
-                            <Button
-                                size="lg"
-                                className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                                onClick={handlePauseToggle}
-                            >
-                                {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
-                            </Button>
-                        </div>
-                    </div>
+                      </div>
+                      <div
+                          className={cn(
+                              'transition-all duration-300 ease-in-out',
+                              isFinished ? 'w-0 opacity-0' : 'w-32 opacity-100'
+                          )}
+                      >
+                          <Button
+                              size="lg"
+                              className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                              onClick={handlePauseToggle}
+                          >
+                              {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                          </Button>
+                      </div>
                   </div>
                 )}
             </div>
@@ -362,3 +367,4 @@ export default function TimerPage() {
     </div>
   );
 }
+
