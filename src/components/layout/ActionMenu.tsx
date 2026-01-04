@@ -47,8 +47,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
     };
   }, [menuOpen]);
   
-  const handleDeleteConfirm = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleDeleteConfirm = () => {
     onDelete(product.id);
     setIsDeleteDialogOpen(false);
     setMenuOpen(false);
