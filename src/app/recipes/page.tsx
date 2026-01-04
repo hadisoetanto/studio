@@ -146,7 +146,7 @@ function ProductListCard({
   );
 }
 
-function MasonryProductCard({ product }: { product: Product }) {
+function MasonryProductCard({ product, className }: { product: Product, className?: string }) {
     const router = useRouter();
     
     const handleCardClick = () => {
@@ -162,7 +162,7 @@ function MasonryProductCard({ product }: { product: Product }) {
     }, [product.createdAt]);
 
     return (
-        <Card onClick={handleCardClick} className="cursor-pointer break-inside-avoid rounded-xl shadow-sm">
+        <Card onClick={handleCardClick} className={cn("cursor-pointer break-inside-avoid rounded-xl shadow-sm flex flex-col", className)}>
             <div className="bg-gray-100 aspect-square relative flex items-center justify-center rounded-t-xl overflow-hidden">
                 {product.imageUrl ? (
                     <Image
@@ -178,8 +178,8 @@ function MasonryProductCard({ product }: { product: Product }) {
                     </div>
                 )}
             </div>
-            <CardContent className="p-4 bg-white rounded-b-xl">
-                <h3 className="font-semibold text-sm line-clamp-2 mb-2">{product.name}</h3>
+            <CardContent className="p-4 bg-white rounded-b-xl flex-grow flex flex-col justify-center">
+                <h3 className="text-sm font-bold line-clamp-2 mb-2">{product.name}</h3>
                 {formattedDate && (
                     <div className="flex items-center text-xs text-gray-400">
                         <Calendar className="h-3 w-3 mr-1.5" />
@@ -287,7 +287,7 @@ export default function RecipesPage() {
     // you can add more breakpoints here for different screen sizes
   };
   
-  const masonryHeights = ['h-72', 'h-48', 'h-80'];
+  const masonryHeights = ['h-72', 'h-80', 'h-48'];
 
   if (productsLoading || categoriesLoading) {
     return (
@@ -397,6 +397,7 @@ export default function RecipesPage() {
               <div key={product.id} className="mb-4">
                 <MasonryProductCard 
                   product={product} 
+                  className={masonryHeights[index % masonryHeights.length]}
                 />
               </div>
             ))}
