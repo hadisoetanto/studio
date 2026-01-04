@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, RotateCcw, Bell, Music } from 'lucide-react';
+import { Play, Pause, RotateCcw, Bell, Music, Square } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -13,7 +13,6 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Label } from '@/components/ui/label';
 
 const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value: number) => void, max: number }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -184,12 +183,8 @@ export default function TimerPage() {
           {isSettingTime ? (
             <div className="flex flex-col items-center gap-20">
               <div className="w-full flex justify-center items-center gap-4">
-                <div className="flex flex-col items-center">
-                  <TimePicker value={minutes} onChange={setMinutes} max={60} />
-                </div>
-                <div className="flex flex-col items-center">
-                  <TimePicker value={seconds} onChange={setSeconds} max={59} />
-                </div>
+                <TimePicker value={minutes} onChange={setMinutes} max={60} />
+                <TimePicker value={seconds} onChange={setSeconds} max={59} />
               </div>
               <div className="flex items-center justify-center space-x-8">
                 <DropdownMenu>
@@ -262,7 +257,7 @@ export default function TimerPage() {
                     className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
                     onClick={handleReset}
                   >
-                    <RotateCcw className="h-8 w-8" />
+                    <Square className="h-8 w-8" />
                   </Button>
                   <Button
                     size="lg"
