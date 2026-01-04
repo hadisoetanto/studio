@@ -186,11 +186,9 @@ export default function TimerPage() {
               <div className="w-full flex justify-center items-center gap-4">
                 <div className="flex flex-col items-center">
                   <TimePicker value={minutes} onChange={setMinutes} max={60} />
-                  <Label className="mt-2 text-sm text-gray-500">Minutes</Label>
                 </div>
                 <div className="flex flex-col items-center">
                   <TimePicker value={seconds} onChange={setSeconds} max={59} />
-                  <Label className="mt-2 text-sm text-gray-500">Seconds</Label>
                 </div>
               </div>
               <div className="flex items-center justify-center space-x-8">
