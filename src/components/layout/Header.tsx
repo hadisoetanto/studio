@@ -15,6 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 import { MainMenu } from './MainMenu';
 import { Input } from '@/components/ui/input';
+import { useHydrated } from '@/hooks/use-hydrated';
 
 interface HeaderProps {
   title?: string;
@@ -26,14 +27,10 @@ interface HeaderProps {
 
 export function Header({ title, rightAction, rightActionHref, onSearch, showSearch = true }: HeaderProps) {
   const pathname = usePathname();
-  const [isClient, setIsClient] = useState(false);
+  const isHydrated = useHydrated();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
@@ -118,7 +115,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
     );
   }
 
-  const showBackButton = isClient && pathname !== '/';
+  const showBackButton = isHydrated && pathname !== '/';
 
   return (
     <header className="flex items-center justify-between min-h-[40px]">

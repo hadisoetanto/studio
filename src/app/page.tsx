@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Camera, Search, Plus } from 'lucide-react';
+import { Bookmark, Camera, Plus } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import {
@@ -20,6 +20,7 @@ import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ActionMenu } from '@/components/layout/ActionMenu';
+import { useHydrated } from '@/hooks/use-hydrated';
 
 export default function Home() {
   const { products, newestProducts, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
@@ -27,6 +28,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
   const { toast } = useToast();
+  const isHydrated = useHydrated();
 
   const filteredProducts = useMemo(() => {
     let results = products;
@@ -51,7 +53,7 @@ export default function Home() {
   };
 
 
-  if (productsLoading) {
+  if (productsLoading || !isHydrated) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -90,7 +92,7 @@ export default function Home() {
           <Card className="p-4 space-y-2 -mt-4">
             {filteredProducts.length > 0 ? (
               filteredProducts.map(product => (
-                <div key={product.id} onClick={() => router.push(`/recipes/${product.id}`)} className="cursor-pointer p-2 rounded-md hover:bg-gray-100">
+                <div key={product.id} onClick={() => router.push(`/recipes/${product.id}`)} className="cursor-pointer p-2 rounded-md">
                   <p className="font-semibold">{product.name}</p>
                 </div>
               ))
