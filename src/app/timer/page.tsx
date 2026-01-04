@@ -11,7 +11,7 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
   const scrollRef = useRef<HTMLDivElement>(null);
   const numbers = Array.from({ length: max + 1 }, (_, i) => i);
   const itemHeight = 64; // h-16
-  const containerHeight = 192; // h-48
+  const containerHeight = 256; // h-64, was 192, to show more numbers
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -40,7 +40,7 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
     <div 
       ref={scrollRef} 
       onScroll={handleScroll}
-      className="h-48 w-24 overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
+      className="h-64 w-24 overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
       style={{ height: `${containerHeight}px` }}
     >
       <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding top */}
