@@ -272,7 +272,7 @@ export default function TimerPage() {
   return (
     <div data-page="timer">
       <div className="flex flex-col min-h-screen p-6 pb-12 space-y-8 bg-gray-50">
-        <Header title="Timer" />
+        <Header title="Timer" rightAction={null} />
         
         <div className="flex-1 flex flex-col items-center justify-center text-center">
             <div className="flex flex-col items-center justify-center h-full">
@@ -367,4 +367,5 @@ export default function TimerPage() {
     </div>
   );
 }
+
 
