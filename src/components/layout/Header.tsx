@@ -37,7 +37,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
 
   useEffect(() => {
     // Set the date only on the client side to prevent hydration errors
-    setCurrentDate(format(new Date(), 'eeee, d MMMM'));
+    setCurrentDate(format(new Date(), 'eee, d MMM yyyy'));
   }, []);
 
   useEffect(() => {
