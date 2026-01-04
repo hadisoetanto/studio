@@ -4,8 +4,16 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, RotateCcw, Bell } from 'lucide-react';
+import { Play, Pause, RotateCcw, Bell, Music } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Label } from '@/components/ui/label';
 
 const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value: number) => void, max: number }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -73,6 +81,11 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
   );
 };
 
+const alarmSounds = [
+    { id: 'alarm1', name: 'Alarm 1', src: '/audio/alarm1.mp3' },
+    { id: 'alarm2', name: 'Alarm 2', src: '/audio/alarm2.mp3' },
+    { id: 'alarm3', name: 'Alarm 3', src: '/audio/alarm3.mp3' },
+];
 
 export default function TimerPage() {
   const [minutes, setMinutes] = useState(0);
@@ -82,17 +95,23 @@ export default function TimerPage() {
   const [remainingSeconds, setRemainingSeconds] = useState(0);
   const [isActive, setIsActive] = useState(false);
   const [isSettingTime, setIsSettingTime] = useState(true);
+  
+  const [selectedAlarm, setSelectedAlarm] = useState(alarmSounds[0].id);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    // This effect handles the countdown logic
     if (isActive && remainingSeconds > 0) {
       intervalRef.current = setInterval(() => {
         setRemainingSeconds(prev => prev - 1);
       }, 1000);
     } else if (remainingSeconds === 0 && isActive) {
       setIsActive(false);
-      // Optional: play a sound or show an alert
+      if (audioRef.current) {
+        audioRef.current.play();
+      }
     }
     return () => {
       if (intervalRef.current) {
@@ -100,6 +119,14 @@ export default function TimerPage() {
       }
     };
   }, [isActive, remainingSeconds]);
+
+  useEffect(() => {
+    // This effect updates the audio source when the alarm selection changes
+    const sound = alarmSounds.find(s => s.id === selectedAlarm);
+    if (sound) {
+      audioRef.current = new Audio(sound.src);
+    }
+  }, [selectedAlarm]);
   
   const handleStart = () => {
     const total = minutes * 60 + seconds;
@@ -116,6 +143,10 @@ export default function TimerPage() {
   };
 
   const handleReset = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
     setIsActive(false);
     setIsSettingTime(true);
     setRemainingSeconds(0);
@@ -153,20 +184,36 @@ export default function TimerPage() {
               <div className="w-full flex justify-center items-center gap-4">
                 <div className="flex flex-col items-center">
                   <TimePicker value={minutes} onChange={setMinutes} max={60} />
+                  <Label className="mt-2 text-sm text-gray-500">Minutes</Label>
                 </div>
                 <div className="flex flex-col items-center">
                   <TimePicker value={seconds} onChange={setSeconds} max={59} />
+                  <Label className="mt-2 text-sm text-gray-500">Seconds</Label>
                 </div>
               </div>
               <div className="flex items-center justify-center space-x-8">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
-                  disabled
-                >
-                  <Bell className="h-8 w-8" />
-                </Button>
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="outline"
+                          size="lg"
+                          className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
+                        >
+                          <Bell className="h-8 w-8" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuRadioGroup value={selectedAlarm} onValueChange={setSelectedAlarm}>
+                        {alarmSounds.map(sound => (
+                            <DropdownMenuRadioItem key={sound.id} value={sound.id} className="cursor-pointer">
+                                <Music className="h-4 w-4 mr-2" />
+                                {sound.name}
+                            </DropdownMenuRadioItem>
+                        ))}
+                        </DropdownMenuRadioGroup>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+
                 <Button
                   size="lg"
                   className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
