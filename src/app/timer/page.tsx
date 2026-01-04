@@ -137,7 +137,7 @@ const TimerTicks = ({ totalSeconds, remainingSeconds }: { totalSeconds: number, 
     const rad = (angle * Math.PI) / 180;
     
     const isMainTick = i === 0 || i === 30;
-    const tickLength = 7.5;
+    const tickLength = 8.5;
     const outerRadius = radius + (isMainTick ? 5 : 0);
     const innerRadius = radius - tickLength - (isMainTick ? 5 : 0);
 
