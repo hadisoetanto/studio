@@ -69,6 +69,8 @@ export const FirebaseProvider: React.FC<Partial<FirebaseProviderProps>> = ({
     userError: null,
   });
   const isInitialAuthCheck = useRef(true);
+  const authStateRef = useRef(userAuthState);
+  authStateRef.current = userAuthState;
 
 
   // Effect to subscribe to Firebase auth state changes
@@ -83,16 +85,10 @@ export const FirebaseProvider: React.FC<Partial<FirebaseProviderProps>> = ({
     const unsubscribe = onAuthStateChanged(
       auth,
       (firebaseUser) => { // Auth state determined
+        setUserAuthState({ user: firebaseUser, isUserLoading: false, userError: null });
         if (isInitialAuthCheck.current) {
           isInitialAuthCheck.current = false;
-        } else {
-            if (firebaseUser) {
-                toast({ title: 'Login successful' });
-            } else {
-                toast({ title: 'Logout successful' });
-            }
         }
-        setUserAuthState({ user: firebaseUser, isUserLoading: false, userError: null });
       },
       (error) => { // Auth listener error
         console.error("FirebaseProvider: onAuthStateChanged error:", error);
@@ -100,7 +96,20 @@ export const FirebaseProvider: React.FC<Partial<FirebaseProviderProps>> = ({
       }
     );
     return () => unsubscribe(); // Cleanup
-  }, [auth, toast]); // Depends on the auth instance
+  }, [auth]); // Depends on the auth instance
+
+  useEffect(() => {
+    // This effect runs only on the client and after the initial auth state has been determined.
+    // We check `isInitialAuthCheck.current` to avoid showing a toast on the very first load.
+    if (!isInitialAuthCheck.current) {
+      if (authStateRef.current.user) {
+        toast({ title: 'Login successful' });
+      } else {
+        toast({ title: 'Logout successful' });
+      }
+    }
+  }, [authStateRef.current.user, toast]);
+
 
   // Memoize the context value
   const contextValue = useMemo((): FirebaseContextState => {
