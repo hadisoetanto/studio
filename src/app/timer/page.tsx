@@ -10,60 +10,55 @@ import { cn } from '@/lib/utils';
 const TimePicker = ({ label, value, onChange, max }: { label: string, value: number, onChange: (value: number) => void, max: number }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const numbers = Array.from({ length: max + 1 }, (_, i) => i);
+  const itemHeight = 48; // h-12
+  const containerHeight = 192; // h-48
 
   useEffect(() => {
     if (scrollRef.current) {
-      const element = scrollRef.current.children[value] as HTMLElement;
-      if (element) {
-        const scrollTop = element.offsetTop - (scrollRef.current.offsetHeight / 2) + (element.offsetHeight / 2);
-        scrollRef.current.scrollTo({ top: scrollTop, behavior: 'smooth' });
-      }
+      const scrollTop = value * itemHeight;
+      scrollRef.current.scrollTo({ top: scrollTop, behavior: 'smooth' });
     }
   }, [value]);
 
-  const handleScroll = () => {
-    if (scrollRef.current) {
-      const { scrollTop, offsetHeight, children } = scrollRef.current;
-      const center = scrollTop + offsetHeight / 2;
-      let closestIndex = 0;
-      let minDistance = Infinity;
-
-      for (let i = 0; i < children.length; i++) {
-        const child = children[i] as HTMLElement;
-        const childCenter = child.offsetTop + child.offsetHeight / 2;
-        const distance = Math.abs(center - childCenter);
-        if (distance < minDistance) {
-          minDistance = distance;
-          closestIndex = i;
+  const handleScroll = useMemo(() => {
+    let timeout: NodeJS.Timeout;
+    return () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        if (scrollRef.current) {
+          const { scrollTop } = scrollRef.current;
+          const selectedIndex = Math.round(scrollTop / itemHeight);
+          if (value !== selectedIndex && selectedIndex <= max) {
+            onChange(selectedIndex);
+          }
         }
-      }
-      if (value !== closestIndex) {
-        onChange(closestIndex);
-      }
-    }
-  };
+      }, 150);
+    };
+  }, [onChange, value, max]);
 
   return (
     <div className="flex flex-col items-center">
       <div 
         ref={scrollRef} 
         onScroll={handleScroll}
-        className="h-48 w-20 overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
+        className="h-48 w-24 overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
+        style={{ height: `${containerHeight}px` }}
       >
-        <div className="h-[72px]"></div> {/* Padding top */}
+        <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding top */}
         {numbers.map(num => (
           <div
             key={num}
             className={cn(
-              "snap-center h-12 flex items-center justify-center text-3xl transition-all duration-200",
+              "snap-center h-12 flex items-center justify-center text-4xl transition-all duration-200",
               value === num ? 'font-bold text-primary scale-125' : 'text-gray-300'
             )}
+            style={{ height: `${itemHeight}px` }}
             onClick={() => onChange(num)}
           >
             {String(num).padStart(2, '0')}
           </div>
         ))}
-        <div className="h-[72px]"></div> {/* Padding bottom */}
+        <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding bottom */}
       </div>
       <p className="text-xs text-gray-400 mt-2">{label}</p>
     </div>
