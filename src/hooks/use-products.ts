@@ -101,7 +101,7 @@ export function useProducts() {
         if (dateA) return -1; // a is newer
         return 0; // no dates
       })
-      .slice(0, 5);
+      .slice(0, 8);
   }, [products]);
 
   return {

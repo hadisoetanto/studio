@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Camera, Search } from 'lucide-react';
+import { Bookmark, Camera, Search, Plus } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import {
@@ -18,6 +18,7 @@ import { useUser } from '@/firebase';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const { products, newestProducts, featuredProducts, toggleFavorite, loading: productsLoading } =
@@ -48,6 +49,24 @@ export default function Home() {
   }
 
   const showSearchResults = searchQuery.length > 0;
+
+  if (products.length === 0 && !showSearchResults) {
+    return (
+      <div data-page="home-empty" className="flex flex-col min-h-screen">
+        <div className="p-6">
+          <Header onSearch={(q) => {
+            setSearchQuery(q);
+          }} />
+        </div>
+        <div className="flex-1 flex flex-col items-center justify-center -mt-16">
+          <Button onClick={() => router.push('/recipes/new')}>
+            <Plus className="h-4 w-4 mr-2"/>
+            Make new recipe
+          </Button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div data-page="home">
@@ -126,12 +145,10 @@ function ProductCard({
   onToggleFavorite: (id: string) => void;
 }) {
   const router = useRouter();
-  const { user } = useUser();
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!user) return;
     onToggleFavorite(product.id);
   };
   
