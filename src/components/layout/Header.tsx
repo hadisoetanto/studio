@@ -31,11 +31,6 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   useEffect(() => {
     if (pathname !== '/') {
@@ -106,7 +101,6 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
           </div>
         )}
         <div className={cn('transition-opacity duration-300', isSearchOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto')}>
-          {isClient && (
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
@@ -121,7 +115,6 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
                 <MainMenu />
                 </DropdownMenuContent>
             </DropdownMenu>
-          )}
         </div>
       </div>
     );
