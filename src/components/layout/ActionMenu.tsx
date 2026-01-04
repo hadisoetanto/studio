@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2, Copy, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -18,7 +18,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { cn } from '@/lib/utils';
 
 interface ActionMenuProps {
   product: Product;
@@ -63,8 +62,8 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
           <MoreVertical className="h-4 w-4" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent 
-        side="left" 
+      <PopoverContent
+        side="left"
         sideOffset={-8}
         className="w-auto bg-black border-none rounded-full p-0"
         onClick={(e) => e.stopPropagation()}
@@ -83,6 +82,8 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
             </Link>
 
             {onDuplicate && (
+                <>
+                <div className="w-px h-5 bg-white/20" />
                 <AlertDialog>
                 <AlertDialogTrigger asChild>
                     <Button
@@ -109,8 +110,10 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                     </AlertDialogFooter>
                 </AlertDialogContent>
                 </AlertDialog>
+                </>
             )}
 
+            <div className="w-px h-5 bg-white/20" />
             <AlertDialog>
                 <AlertDialogTrigger asChild>
                 <Button
