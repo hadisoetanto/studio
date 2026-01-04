@@ -1,6 +1,7 @@
 
 'use client';
 
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2, Copy, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -16,11 +17,6 @@ import {
   AlertDialogTrigger,
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { type Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -32,10 +28,13 @@ interface ActionMenuProps {
 }
 
 export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizontal' }: ActionMenuProps) {
-  
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
   const handleDeleteConfirm = (e: React.MouseEvent) => {
     e.stopPropagation();
     onDelete(product.id);
+    setIsMenuOpen(false);
   };
 
   const handleDuplicateConfirm = (e: React.MouseEvent) => {
@@ -43,34 +42,39 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
     if (onDuplicate) {
       onDuplicate(product.id);
     }
+    setIsMenuOpen(false);
   };
   
+  const handleTriggerClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsMenuOpen(prev => !prev);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 rounded-full data-[state=open]:bg-black/20"
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
-        >
-          <MoreVertical className="h-4 w-4" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent 
-        className="w-auto p-1 rounded-full bg-black/80 border-none"
-        side="bottom"
-        align="end"
-        onClick={(e) => e.stopPropagation()}
+    <div ref={menuRef} className="flex items-center space-x-1 bg-black/80 rounded-full p-1 z-20">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="text-white rounded-full h-7 w-7 hover:bg-white/20 hover:text-white"
+        onClick={handleTriggerClick}
       >
-        <div
-          className={cn(
-            "flex items-center z-20",
-            direction === 'horizontal' ? "flex-row space-x-1" : "flex-col space-y-1"
-          )}
-        >
+        <MoreVertical className="h-4 w-4" />
+      </Button>
+      {isMenuOpen && (
+        <>
+          <Separator orientation="vertical" className="bg-gray-500 h-4" />
           <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
             <Button
               as="a"
@@ -85,8 +89,8 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
 
           {onDuplicate && (
             <>
-              <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
-              <AlertDialog>
+              <Separator orientation="vertical" className="bg-gray-500 h-4" />
+              <AlertDialog onOpenChange={(open) => !open && isMenuOpen && setIsMenuOpen(false)}>
                 <AlertDialogTrigger asChild>
                   <Button
                     variant="ghost"
@@ -97,7 +101,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                     <Copy className="h-4 w-4" />
                   </Button>
                 </AlertDialogTrigger>
-                <AlertDialogContent>
+                <AlertDialogContent onClick={(e) => e.stopPropagation()}>
                   <AlertDialogHeader>
                     <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                     <AlertDialogDescription>
@@ -115,9 +119,9 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
             </>
           )}
 
-          <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
+          <Separator orientation="vertical" className="bg-gray-500 h-4" />
 
-          <AlertDialog>
+          <AlertDialog onOpenChange={(open) => !open && isMenuOpen && setIsMenuOpen(false)}>
             <AlertDialogTrigger asChild>
               <Button
                 variant="ghost"
@@ -128,7 +132,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                 <Trash2 className="h-4 w-4" />
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent>
+            <AlertDialogContent onClick={(e) => e.stopPropagation()}>
               <AlertDialogHeader>
                 <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -143,8 +147,8 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-        </div>
-      </PopoverContent>
-    </Popover>
+        </>
+      )}
+    </div>
   );
 }
