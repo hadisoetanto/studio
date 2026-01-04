@@ -8,6 +8,7 @@ import {
   LayoutGrid,
   ChefHat,
   Carrot,
+  Clock,
 } from 'lucide-react';
 import { DropdownMenuItem } from '../ui/dropdown-menu';
 
@@ -17,6 +18,7 @@ export function MainMenu() {
     { href: '/categories', icon: LayoutGrid, label: 'Categories' },
     { href: '/recipes', icon: ChefHat, label: 'Recipes' },
     { href: '/ingredients', icon: Carrot, label: 'Ingredients' },
+    { href: '#', icon: Clock, label: 'Timer', disabled: true },
   ];
   
   return (
@@ -25,17 +27,18 @@ export function MainMenu() {
         <ul className="space-y-1">
           {mainMenuItems.map((item, index) => (
             <li key={index}>
-              <Link href={item.href} passHref>
-                <DropdownMenuItem asChild>
+              <DropdownMenuItem asChild disabled={item.disabled}>
+                <Link href={item.href} passHref className={item.disabled ? 'pointer-events-none' : ''}>
                   <Button
                     variant="ghost"
                     className="w-full justify-start text-base h-11 px-3"
+                    disabled={item.disabled}
                   >
                     <item.icon className="h-5 w-5 mr-3 text-gray-500" />
                     {item.label}
                   </Button>
-                </DropdownMenuItem>
-              </Link>
+                </Link>
+              </DropdownMenuItem>
             </li>
           ))}
         </ul>
