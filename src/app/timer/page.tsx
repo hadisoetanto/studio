@@ -252,9 +252,9 @@ export default function TimerPage() {
               </div>
               <div className="flex items-center justify-center space-x-8">
                   <Button
-                    variant="outline"
+                    variant="destructive"
                     size="lg"
-                    className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
+                    className="w-32 h-16 rounded-full shadow-sm"
                     onClick={handleReset}
                   >
                     <Square className="h-8 w-8" />
@@ -274,3 +274,5 @@ export default function TimerPage() {
     </div>
   );
 }
+
+    
