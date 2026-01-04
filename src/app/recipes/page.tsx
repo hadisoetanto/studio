@@ -17,8 +17,9 @@ import {
   X,
   Plus,
   Copy,
+  Calendar,
 } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useProducts } from '@/hooks/use-products';
 import { type Product, type DisplayCategory } from '@/lib/types';
@@ -54,6 +55,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { ActionMenu } from '@/components/layout/ActionMenu';
 import Masonry from 'react-masonry-css';
+import { format } from 'date-fns';
+import { Timestamp } from 'firebase/firestore';
 
 function ProductCard({
   product,
@@ -143,33 +146,48 @@ function ProductListCard({
   );
 }
 
-function MasonryProductCard({ product, heightClass }: { product: Product, heightClass: string }) {
+function MasonryProductCard({ product }: { product: Product }) {
     const router = useRouter();
     
     const handleCardClick = () => {
         router.push(`/recipes/${product.id}`);
     };
 
+    const formattedDate = useMemo(() => {
+        if (product.createdAt) {
+            const date = (product.createdAt as Timestamp).toDate();
+            return format(date, 'yyyy.MM.dd');
+        }
+        return '';
+    }, [product.createdAt]);
+
     return (
-        <div onClick={handleCardClick} className={cn("relative cursor-pointer rounded-2xl overflow-hidden group", heightClass)}>
-            {product.imageUrl ? (
-                <Image
-                    src={product.imageUrl}
-                    alt={product.name}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={product.imageHint}
-                />
-            ) : (
-                <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-                    <Camera className="h-10 w-10 text-gray-300" />
-                </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-            <h3 className="absolute bottom-4 left-4 right-4 text-white text-sm font-bold line-clamp-2">
-                {product.name}
-            </h3>
-        </div>
+        <Card onClick={handleCardClick} className="cursor-pointer break-inside-avoid rounded-xl shadow-sm">
+            <div className="bg-gray-100 aspect-square relative flex items-center justify-center rounded-t-xl overflow-hidden">
+                {product.imageUrl ? (
+                    <Image
+                        src={product.imageUrl}
+                        alt={product.name}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        data-ai-hint={product.imageHint}
+                    />
+                ) : (
+                    <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+                        <Camera className="h-10 w-10 text-gray-400" />
+                    </div>
+                )}
+            </div>
+            <CardContent className="p-4 bg-white rounded-b-xl">
+                <h3 className="font-semibold text-sm line-clamp-2 mb-2">{product.name}</h3>
+                {formattedDate && (
+                    <div className="flex items-center text-xs text-gray-400">
+                        <Calendar className="h-3 w-3 mr-1.5" />
+                        <span>{formattedDate}</span>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
     );
 }
 
@@ -335,7 +353,7 @@ export default function RecipesPage() {
                     </CarouselItem>
                 ))}
                 <CarouselItem className="basis-auto pl-2">
-                  <Link href="/categories" className="w-full">
+                  <Link href="/categories">
                     <Button variant="outline" className="bg-gray-200 text-gray-600 rounded-full h-10 w-10 p-0">
                       <MoreVertical className="h-5 w-5" />
                     </Button>
@@ -379,7 +397,6 @@ export default function RecipesPage() {
               <div key={product.id} className="mb-4">
                 <MasonryProductCard 
                   product={product} 
-                  heightClass={masonryHeights[index % masonryHeights.length]} 
                 />
               </div>
             ))}
@@ -463,5 +480,3 @@ function Pagination({ currentPage, pageCount, onPageChange }: { currentPage: num
     </div>
   );
 }
-
-    
