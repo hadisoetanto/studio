@@ -282,7 +282,7 @@ export default function TimerPage() {
                   />
                 </svg>
                 <div className="z-10">
-                  <p className="text-5xl font-mono tracking-tighter">{formatTime(remainingSeconds)}</p>
+                  <p className="text-6xl font-mono tracking-tighter">{formatTime(remainingSeconds)}</p>
                   <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
                 </div>
               </div>
