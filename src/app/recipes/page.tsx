@@ -177,7 +177,7 @@ function ProductListCard({
           <p className="text-xs text-gray-500 truncate">{product.category}</p>
         </div>
       </Card>
-      <div className="absolute bottom-2 right-2 z-10">
+      <div className="absolute top-1/2 right-2 -translate-y-1/2 z-10">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-white/70">
