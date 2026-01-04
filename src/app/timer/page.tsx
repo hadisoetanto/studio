@@ -94,6 +94,7 @@ export default function TimerPage() {
   const [remainingSeconds, setRemainingSeconds] = useState(0);
   const [isActive, setIsActive] = useState(false);
   const [isSettingTime, setIsSettingTime] = useState(true);
+  const [isFinished, setIsFinished] = useState(false);
   
   const [selectedAlarm, setSelectedAlarm] = useState(alarmSounds[0].id);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -108,6 +109,7 @@ export default function TimerPage() {
       }, 1000);
     } else if (remainingSeconds === 0 && isActive) {
       setIsActive(false);
+      setIsFinished(true);
       if (audioRef.current) {
         audioRef.current.play();
       }
@@ -136,6 +138,7 @@ export default function TimerPage() {
       setRemainingSeconds(total);
       setIsActive(true);
       setIsSettingTime(false);
+      setIsFinished(false);
     }
   };
 
@@ -150,6 +153,7 @@ export default function TimerPage() {
     }
     setIsActive(false);
     setIsSettingTime(true);
+    setIsFinished(false);
     setRemainingSeconds(0);
     setTotalSeconds(0);
   };
@@ -250,22 +254,36 @@ export default function TimerPage() {
                   <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
                 </div>
               </div>
-              <div className="flex items-center justify-center space-x-8">
-                  <Button
-                    variant="destructive"
-                    size="lg"
-                    className="w-32 h-16 rounded-full shadow-sm"
-                    onClick={handleReset}
+              <div className="relative flex items-center justify-center w-[280px]">
+                  <div
+                    className={cn(
+                        'absolute left-0 transition-all duration-300',
+                        isFinished && 'left-1/2 -translate-x-1/2'
+                    )}
                   >
-                    <Square className="h-8 w-8" />
-                  </Button>
-                  <Button
-                    size="lg"
-                    className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                    onClick={handlePauseToggle}
+                    <Button
+                        variant="destructive"
+                        size="lg"
+                        className="w-32 h-16 rounded-full shadow-sm"
+                        onClick={handleReset}
+                    >
+                        <Square className="h-8 w-8" />
+                    </Button>
+                  </div>
+                  <div
+                    className={cn(
+                      'absolute right-0 transition-opacity duration-300',
+                      isFinished && 'opacity-0'
+                    )}
                   >
-                    {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
-                  </Button>
+                    <Button
+                        size="lg"
+                        className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                        onClick={handlePauseToggle}
+                    >
+                        {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                    </Button>
+                  </div>
               </div>
             </div>
           )}
@@ -274,5 +292,3 @@ export default function TimerPage() {
     </div>
   );
 }
-
-    
