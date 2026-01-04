@@ -132,7 +132,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <Button onClick={(e) => { e.stopPropagation(); setIsPopoverOpen(false); const trigger = e.currentTarget.closest('[data-radix-collection-item]')?.parentElement?.previousElementSibling; if(trigger instanceof HTMLElement) trigger.click()  }} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</Button>
-                    <Button onClick={handleDeleteConfirm} className="bg-white text-black">
+                    <Button onClick={handleDeleteConfirm} className="bg-white text-black hover:bg-white/90">
                         Delete
                     </Button>
                 </AlertDialogFooter>
