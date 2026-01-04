@@ -286,7 +286,7 @@ export default function TimerPage() {
                     <div className="relative w-80 h-80 flex items-center justify-center">
                         <TimerTicks totalSeconds={totalSeconds} remainingSeconds={remainingSeconds} />
                         <div className="absolute z-10">
-                            <p className="text-7xl tracking-tighter">{formatTime(remainingSeconds)}</p>
+                            <p className="text-7xl tracking-tighter">{isFinished ? "Done!" : formatTime(remainingSeconds)}</p>
                             <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
                         </div>
                     </div>
@@ -338,13 +338,15 @@ export default function TimerPage() {
                       >
                           <Square className="h-8 w-8" />
                       </Button>
-                      <Button
-                          size="lg"
-                          className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                          onClick={handlePauseToggle}
-                      >
-                          {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
-                      </Button>
+                      {!isFinished && (
+                        <Button
+                            size="lg"
+                            className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                            onClick={handlePauseToggle}
+                        >
+                            {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                        </Button>
+                      )}
                   </div>
                 )}
             </div>
@@ -353,3 +355,4 @@ export default function TimerPage() {
     </div>
   );
 }
+
