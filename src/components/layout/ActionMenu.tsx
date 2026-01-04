@@ -66,7 +66,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
       <PopoverContent 
         side="left" 
         sideOffset={-8}
-        className="w-auto bg-black/80 border-none rounded-full p-0"
+        className="w-auto bg-black border-none rounded-full p-0"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center">
@@ -102,7 +102,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                     </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                    <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
+                    <AlertDialogCancel onClick={(e) => { e.stopPropagation(); }}>Cancel</AlertDialogCancel>
                     <AlertDialogAction onClick={handleDuplicateConfirm}>
                         Duplicate
                     </AlertDialogAction>
@@ -130,7 +130,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
+                    <AlertDialogCancel onClick={(e) => { e.stopPropagation(); }}>Cancel</AlertDialogCancel>
                     <AlertDialogAction
                         onClick={handleDeleteConfirm}
                         className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
