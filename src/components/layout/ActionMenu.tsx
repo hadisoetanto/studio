@@ -62,9 +62,9 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        side={'left'}
+        side={direction === 'vertical' ? 'left' : 'left'}
         align={direction === 'vertical' ? 'center' : 'end'}
-        sideOffset={direction === 'vertical' ? 8 : -8}
+        sideOffset={direction === 'vertical' ? 4 : 4}
         className={cn(
           "w-auto bg-black border-none p-0",
           direction === 'vertical' ? 'rounded-lg' : 'rounded-full'
@@ -86,13 +86,11 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                   <Pencil className="h-4 w-4" />
                 </Button>
             </Link>
+            
+            <div className={cn("bg-white/20", direction === 'vertical' ? 'h-px w-full' : 'w-px h-5')} />
 
             {onDuplicate && (
                 <>
-                <div className={cn(
-                  "bg-white/20",
-                  direction === 'vertical' ? 'h-px w-full' : 'w-px h-5'
-                )} />
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                       <Button
@@ -119,13 +117,10 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                       </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
+                <div className={cn("bg-white/20", direction === 'vertical' ? 'h-px w-full' : 'w-px h-5')} />
                 </>
             )}
 
-            <div className={cn(
-              "bg-white/20",
-              direction === 'vertical' ? 'h-px w-full' : 'w-px h-5'
-            )} />
             <AlertDialog>
                 <AlertDialogTrigger asChild>
                 <Button
