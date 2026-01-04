@@ -410,6 +410,7 @@ export default function IngredientsPage() {
                         <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
                           <Trash2 className="h-4 w-4 text-red-500" />
                         </Button>
+                        {isDeleteDialogOpen && ingredientToDelete?.id === ingredient.id && (
                        <AlertDialogContent className="bg-destructive text-destructive-foreground">
                           <AlertDialogHeader>
                           <AlertDialogTitle>Are you sure?</AlertDialogTitle>
@@ -422,6 +423,7 @@ export default function IngredientsPage() {
                           <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black">Delete</AlertDialogAction>
                           </AlertDialogFooter>
                       </AlertDialogContent>
+                        )}
                     </AlertDialog>
                 </div>
             </Card>

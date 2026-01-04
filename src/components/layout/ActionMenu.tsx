@@ -87,6 +87,7 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
             >
               <Trash2 className="h-4 w-4" />
             </Button>
+          {isDeleteDialogOpen && (
           <AlertDialogContent 
               onClick={(e) => e.stopPropagation()} 
               className="bg-destructive text-destructive-foreground"
@@ -104,6 +105,7 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
+          )}
         </AlertDialog>
       </div>
     );

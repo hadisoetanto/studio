@@ -239,18 +239,20 @@ export default function CategoriesPage() {
                         <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(category)}>
                         <Trash2 className="h-5 w-5 text-red-500" />
                         </Button>
-                    <AlertDialogContent className="bg-destructive text-destructive-foreground">
-                        <AlertDialogHeader>
-                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            This will permanently delete this category.
-                        </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                        <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)} className="bg-transparent text-white">Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black">Delete</AlertDialogAction>
-                        </AlertDialogFooter>
-                    </AlertDialogContent>
+                        {isDeleteDialogOpen && categoryToDelete?.name === category.name && (
+                        <AlertDialogContent className="bg-destructive text-destructive-foreground">
+                            <AlertDialogHeader>
+                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                This will permanently delete this category.
+                            </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                            <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)} className="bg-transparent text-white">Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black">Delete</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                        )}
                     </AlertDialog>
                 </div>
                 )}

@@ -430,6 +430,7 @@ export default function EditRecipePage() {
             <Button variant="ghost" size="icon" className="text-red-500" onClick={() => setIsDeleteDialogOpen(true)}>
               <Trash2 className="h-5 w-5" />
             </Button>
+          {isDeleteDialogOpen && (
           <AlertDialogContent className="bg-destructive text-destructive-foreground">
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
@@ -447,6 +448,7 @@ export default function EditRecipePage() {
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
+          )}
         </AlertDialog>
       </header>
 
