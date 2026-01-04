@@ -153,14 +153,6 @@ function MasonryProductCard({ product, className }: { product: Product, classNam
         router.push(`/recipes/${product.id}`);
     };
 
-    const formattedDate = useMemo(() => {
-        if (product.createdAt) {
-            const date = (product.createdAt as Timestamp).toDate();
-            return format(date, 'yyyy.MM.dd');
-        }
-        return '';
-    }, [product.createdAt]);
-
     return (
         <Card onClick={handleCardClick} className={cn("cursor-pointer break-inside-avoid rounded-xl shadow-sm flex flex-col", className)}>
             <div className="bg-gray-100 aspect-square relative flex items-center justify-center rounded-t-xl overflow-hidden">
@@ -179,13 +171,8 @@ function MasonryProductCard({ product, className }: { product: Product, classNam
                 )}
             </div>
             <CardContent className="p-4 bg-white rounded-b-xl flex-grow flex flex-col justify-center">
-                <h3 className="text-sm font-bold line-clamp-2 mb-2">{product.name}</h3>
-                {formattedDate && (
-                    <div className="flex items-center text-xs text-gray-400">
-                        <Calendar className="h-3 w-3 mr-1.5" />
-                        <span>{formattedDate}</span>
-                    </div>
-                )}
+                <h3 className="text-sm font-bold line-clamp-2 mb-1">{product.name}</h3>
+                <p className="text-xs text-gray-400">{product.category}</p>
             </CardContent>
         </Card>
     );
