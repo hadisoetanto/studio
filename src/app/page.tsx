@@ -19,12 +19,14 @@ import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
+import { ActionMenu } from '@/components/layout/ActionMenu';
 
 export default function Home() {
-  const { products, newestProducts, featuredProducts, toggleFavorite, loading: productsLoading } =
+  const { products, newestProducts, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
     useProducts();
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
+  const { toast } = useToast();
 
   const filteredProducts = useMemo(() => {
     let results = products;
@@ -36,6 +38,17 @@ export default function Home() {
     return results;
 
   }, [products, searchQuery]);
+
+  const handleDelete = (id: string) => {
+    const product = products.find(p => p.id === id);
+    if (product) {
+        deleteProduct(id);
+        toast({
+            title: 'Recipe Deleted',
+            description: `${product.name} has been successfully deleted.`,
+        });
+    }
+  };
 
 
   if (productsLoading) {
@@ -123,7 +136,7 @@ export default function Home() {
               <CarouselContent className="-ml-4">
                 {newestProducts.map((product) => (
                   <CarouselItem key={product.id} className="basis-1/2 pl-4">
-                    <ProductCard product={product} onToggleFavorite={toggleFavorite} />
+                    <ProductCard product={product} onToggleFavorite={toggleFavorite} onDelete={handleDelete} />
                   </CarouselItem>
                 ))}
               </CarouselContent>
@@ -138,9 +151,11 @@ export default function Home() {
 function ProductCard({
   product,
   onToggleFavorite,
+  onDelete,
 }: {
   product: Product;
   onToggleFavorite: (id: string) => void;
+  onDelete: (id: string) => void;
 }) {
   const router = useRouter();
   
@@ -191,6 +206,9 @@ function ProductCard({
               <p className="text-xs text-gray-500 truncate">{product.category}</p>
             </div>
           </div>
+           <div className="absolute bottom-1 right-1 z-10">
+              <ActionMenu product={product} onDelete={onDelete} />
+            </div>
         </Card>
       </div>
     </>
