@@ -62,9 +62,9 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        side={direction === 'vertical' ? 'bottom' : 'left'}
-        align="end"
-        sideOffset={direction === 'vertical' ? 4 : -8}
+        side={'left'}
+        align={direction === 'vertical' ? 'center' : 'end'}
+        sideOffset={direction === 'vertical' ? 8 : -8}
         className={cn(
           "w-auto bg-black border-none p-0",
           direction === 'vertical' ? 'rounded-lg' : 'rounded-full'
