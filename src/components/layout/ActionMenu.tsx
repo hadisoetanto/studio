@@ -70,7 +70,7 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
               className="text-red-400 hover:bg-destructive/80 hover:text-red-400 rounded-full h-7 w-7"
               onClick={(e) => e.stopPropagation()}
             >
-              <Trash2 className="h-4 w-4" fill="currentColor" stroke="black"/>
+              <Trash2 className="h-4 w-4" />
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent variant="destructive">
