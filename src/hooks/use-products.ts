@@ -78,6 +78,45 @@ export function useProducts() {
       updateDoc(document.ref, { category: newCategoryName, updatedAt: serverTimestamp() });
     });
   };
+  
+  const duplicateProduct = async (id: string) => {
+    if (!products || !recipesCollection) return;
+    
+    const productToDuplicate = products.find(p => p.id === id);
+    if (!productToDuplicate) return;
+
+    // Find the base name without the (n) suffix
+    const baseName = productToDuplicate.name.replace(/\s\(\d+\)$/, '');
+
+    // Find all recipes with the same base name to determine the next number
+    const existingDuplicates = products.filter(p => p.name.startsWith(baseName));
+    let nextNumber = 1;
+    const regex = new RegExp(`^${baseName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\s\\((\\d+)\\))?$`);
+
+    existingDuplicates.forEach(p => {
+        const match = p.name.match(regex);
+        if (match) {
+            const num = match[1] ? parseInt(match[1], 10) : 0;
+            if (num >= nextNumber) {
+                nextNumber = num + 1;
+            }
+        }
+    });
+
+    const newName = `${baseName} (${nextNumber})`;
+    
+    const { id: oldId, createdAt, updatedAt, ...restOfProduct } = productToDuplicate;
+
+    const newProductData: Omit<Product, 'id'> = {
+      ...restOfProduct,
+      name: newName,
+      featured: false, // Duplicated recipes are not featured by default
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    
+    await addProduct(newProductData);
+  };
 
   const featuredProducts = useMemo(() => {
     return products?.filter((p) => p.featured) || [];
@@ -115,5 +154,6 @@ export function useProducts() {
     addProduct,
     updateProduct,
     deleteProduct,
+    duplicateProduct,
   };
 }

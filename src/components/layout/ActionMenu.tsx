@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Pencil, Trash2, MoreVertical } from 'lucide-react';
+import { Pencil, Trash2, MoreVertical, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -22,11 +22,12 @@ import { cn } from '@/lib/utils';
 interface ActionMenuProps {
   product: Product;
   onDelete: (id: string) => void;
+  onDuplicate?: (id: string) => void;
   menuButtonClass?: string;
   actionMenuClass?: string;
 }
 
-export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass }: ActionMenuProps) {
+export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, actionMenuClass }: ActionMenuProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -57,6 +58,14 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
     setIsDeleteDialogOpen(true);
   }
 
+  const handleDuplicateClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onDuplicate) {
+      onDuplicate(product.id);
+    }
+    setMenuOpen(false);
+  };
+
   if (menuOpen) {
     return (
       <div 
@@ -77,6 +86,19 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
             <Pencil className="h-4 w-4" />
           </Button>
         </Link>
+        {onDuplicate && (
+          <>
+            <Separator orientation="vertical" className="h-4 bg-gray-500" />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white rounded-full h-7 w-7"
+              onClick={handleDuplicateClick}
+            >
+              <Copy className="h-4 w-4" />
+            </Button>
+          </>
+        )}
         <Separator orientation="vertical" className="h-4 bg-gray-500" />
         <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
             <Button

@@ -57,9 +57,11 @@ import Masonry from 'react-masonry-css';
 function ProductCard({
   product,
   onDelete,
+  onDuplicate,
 }: {
   product: Product;
   onDelete: (id: string) => void;
+  onDuplicate: (id: string) => void;
 }) {
   const router = useRouter();
   
@@ -90,7 +92,7 @@ function ProductCard({
           </div>
         </div>
         <div className="absolute bottom-1 right-1 z-10">
-          <ActionMenu product={product} onDelete={onDelete} />
+          <ActionMenu product={product} onDelete={onDelete} onDuplicate={onDuplicate} />
         </div>
       </Card>
     </div>
@@ -100,9 +102,11 @@ function ProductCard({
 function ProductListCard({
   product,
   onDelete,
+  onDuplicate,
 }: {
   product: Product;
   onDelete: (id: string) => void;
+  onDuplicate: (id: string) => void;
 }) {
   const router = useRouter();
 
@@ -132,7 +136,7 @@ function ProductListCard({
         </div>
       </Card>
       <div className="absolute top-1/2 right-2 -translate-y-1/2 z-10">
-          <ActionMenu product={product} onDelete={onDelete} />
+          <ActionMenu product={product} onDelete={onDelete} onDuplicate={onDuplicate} />
         </div>
     </div>
   );
@@ -174,7 +178,7 @@ type ViewMode = 'card' | 'list' | 'masonry';
 const ITEMS_PER_PAGE = 12;
 
 export default function RecipesPage() {
-  const { products, loading: productsLoading, toggleFavorite, deleteProduct } = useProducts();
+  const { products, loading: productsLoading, toggleFavorite, deleteProduct, duplicateProduct } = useProducts();
   const { categories, loading: categoriesLoading } = useCategories();
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = useState('');
@@ -204,6 +208,17 @@ export default function RecipesPage() {
             title: 'Recipe Deleted',
             description: `${product.name} has been successfully deleted.`,
         });
+    }
+  };
+
+  const handleDuplicate = (id: string) => {
+    const product = products.find(p => p.id === id);
+    if (product) {
+      duplicateProduct(id);
+      toast({
+        title: 'Recipe Duplicated',
+        description: `A copy of "${product.name}" has been created.`,
+      });
     }
   };
 
@@ -336,6 +351,7 @@ export default function RecipesPage() {
                 key={product.id}
                 product={product}
                 onDelete={handleDelete}
+                onDuplicate={handleDuplicate}
               />
             ))}
           </div>
@@ -347,6 +363,7 @@ export default function RecipesPage() {
                 key={product.id}
                 product={product}
                 onDelete={handleDelete}
+                onDuplicate={handleDuplicate}
               />
             ))}
           </div>
