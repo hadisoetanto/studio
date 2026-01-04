@@ -26,11 +26,14 @@ interface HeaderProps {
 
 export function Header({ title, rightAction, rightActionHref, onSearch, showSearch = true }: HeaderProps) {
   const pathname = usePathname();
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [showBackButton, setShowBackButton] = useState(pathname !== '/');
+  const [isClient, setIsClient] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
@@ -115,20 +118,19 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
     );
   }
 
+  const showBackButton = isClient && pathname !== '/';
+
   return (
     <header className="flex items-center justify-between min-h-[40px]">
       <div className="flex items-center flex-1">
         <div className='relative flex items-center'>
-            {pathname !== '/' && (
+            {showBackButton && (
                 <div className="relative h-10 w-10">
                     <Link href="/" passHref>
                     <Button
                         variant="ghost"
                         size="icon"
-                        className={cn(
-                        'absolute inset-0',
-                        isAnimating ? 'animate-fade-out' : 'animate-fade-in-rotate'
-                        )}
+                        className="absolute inset-0"
                     >
                         <ChevronLeft className="h-6 w-6" />
                     </Button>
