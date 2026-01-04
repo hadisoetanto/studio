@@ -8,7 +8,7 @@ import {
   LayoutGrid,
   ChefHat,
   Carrot,
-  Clock,
+  AlarmClock,
 } from 'lucide-react';
 import { DropdownMenuItem, DropdownMenuSeparator } from '../ui/dropdown-menu';
 
@@ -20,7 +20,7 @@ export function MainMenu() {
     { href: '/ingredients', icon: Carrot, label: 'Ingredients' },
   ];
 
-  const timerItem = { href: '/timer', icon: Clock, label: 'Timer' };
+  const timerItem = { href: '/timer', icon: AlarmClock, label: 'Timer' };
   
   return (
     <div className="p-1">

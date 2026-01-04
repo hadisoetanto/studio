@@ -1,13 +1,223 @@
+
 'use client';
 
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Header } from '@/components/layout/Header';
+import { Button } from '@/components/ui/button';
+import { Play, Pause, RotateCcw } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+const TimePicker = ({ label, value, onChange, max }: { label: string, value: number, onChange: (value: number) => void, max: number }) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const numbers = Array.from({ length: max + 1 }, (_, i) => i);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      const element = scrollRef.current.children[value] as HTMLElement;
+      if (element) {
+        const scrollTop = element.offsetTop - (scrollRef.current.offsetHeight / 2) + (element.offsetHeight / 2);
+        scrollRef.current.scrollTo({ top: scrollTop, behavior: 'smooth' });
+      }
+    }
+  }, [value]);
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const { scrollTop, offsetHeight, children } = scrollRef.current;
+      const center = scrollTop + offsetHeight / 2;
+      let closestIndex = 0;
+      let minDistance = Infinity;
+
+      for (let i = 0; i < children.length; i++) {
+        const child = children[i] as HTMLElement;
+        const childCenter = child.offsetTop + child.offsetHeight / 2;
+        const distance = Math.abs(center - childCenter);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIndex = i;
+        }
+      }
+      if (value !== closestIndex) {
+        onChange(closestIndex);
+      }
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-center">
+      <div 
+        ref={scrollRef} 
+        onScroll={handleScroll}
+        className="h-48 w-20 overflow-y-scroll snap-y snap-mandatory no-scrollbar text-center"
+      >
+        <div className="h-[72px]"></div> {/* Padding top */}
+        {numbers.map(num => (
+          <div
+            key={num}
+            className={cn(
+              "snap-center h-12 flex items-center justify-center text-3xl transition-all duration-200",
+              value === num ? 'font-bold text-primary scale-125' : 'text-gray-300'
+            )}
+            onClick={() => onChange(num)}
+          >
+            {String(num).padStart(2, '0')}
+          </div>
+        ))}
+        <div className="h-[72px]"></div> {/* Padding bottom */}
+      </div>
+      <p className="text-xs text-gray-400 mt-2">{label}</p>
+    </div>
+  );
+};
+
 
 export default function TimerPage() {
+  const [hours, setHours] = useState(0);
+  const [minutes, setMinutes] = useState(1);
+  const [seconds, setSeconds] = useState(0);
+
+  const [totalSeconds, setTotalSeconds] = useState(0);
+  const [remainingSeconds, setRemainingSeconds] = useState(0);
+  const [isActive, setIsActive] = useState(false);
+  const [isSettingTime, setIsSettingTime] = useState(true);
+
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    if (isActive && remainingSeconds > 0) {
+      intervalRef.current = setInterval(() => {
+        setRemainingSeconds(prev => prev - 1);
+      }, 1000);
+    } else if (remainingSeconds === 0 && isActive) {
+      setIsActive(false);
+      // Optional: play a sound or show an alert
+    }
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isActive, remainingSeconds]);
+  
+  const handleStart = () => {
+    const total = hours * 3600 + minutes * 60 + seconds;
+    if (total > 0) {
+      setTotalSeconds(total);
+      setRemainingSeconds(total);
+      setIsActive(true);
+      setIsSettingTime(false);
+    }
+  };
+
+  const handlePauseToggle = () => {
+    setIsActive(!isActive);
+  };
+
+  const handleReset = () => {
+    setIsActive(false);
+    setIsSettingTime(true);
+    setRemainingSeconds(0);
+    setTotalSeconds(0);
+  };
+
+  const formatTime = (timeInSeconds: number) => {
+    const h = Math.floor(timeInSeconds / 3600);
+    const m = Math.floor((timeInSeconds % 3600) / 60);
+    const s = timeInSeconds % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+  
+  const totalDurationText = useMemo(() => {
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    
+    if (h > 0) return `Total ${h} hour${h > 1 ? 's' : ''}`;
+    if (m > 0) return `Total ${m} minute${m > 1 ? 's' : ''}`;
+    if (s > 0) return `Total ${s} second${s > 1 ? 's' : ''}`;
+    return '';
+
+  }, [totalSeconds]);
+
+  const progress = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
+  const circumference = 2 * Math.PI * 110; // 2 * pi * radius
+  const strokeDashoffset = circumference - (progress / 100) * circumference;
+
   return (
     <div data-page="timer">
       <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
         <Header title="Timer" />
-        {/* Timer implementation will go here */}
+        
+        <div className="flex-1 flex flex-col items-center justify-center text-center">
+          {isSettingTime ? (
+            <div className="w-full flex justify-center items-start gap-4">
+              <TimePicker label="h" value={hours} onChange={setHours} max={23} />
+              <TimePicker label="m" value={minutes} onChange={setMinutes} max={59} />
+              <TimePicker label="s" value={seconds} onChange={setSeconds} max={59} />
+            </div>
+          ) : (
+            <div className="relative w-64 h-64 flex items-center justify-center">
+              <svg className="absolute w-full h-full transform -rotate-90">
+                <circle
+                  cx="50%"
+                  cy="50%"
+                  r="110"
+                  strokeWidth="12"
+                  stroke="hsl(var(--primary) / 0.1)"
+                  fill="transparent"
+                  className="transform-center"
+                />
+                <circle
+                  cx="50%"
+                  cy="50%"
+                  r="110"
+                  strokeWidth="12"
+                  stroke="hsl(var(--primary))"
+                  fill="transparent"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={strokeDashoffset}
+                  className="transform-center transition-all duration-1000"
+                />
+              </svg>
+              <div className="z-10">
+                <p className="text-5xl font-mono tracking-tighter">{formatTime(remainingSeconds)}</p>
+                <p className="text-sm text-gray-400 mt-2">{totalDurationText}</p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center justify-center space-x-8 pb-8">
+          {isSettingTime ? (
+            <Button
+              size="lg"
+              className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+              onClick={handleStart}
+              disabled={hours === 0 && minutes === 0 && seconds === 0}
+            >
+              <Play className="h-8 w-8" />
+            </Button>
+          ) : (
+            <>
+              <Button
+                variant="outline"
+                size="lg"
+                className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
+                onClick={handleReset}
+              >
+                <RotateCcw className="h-8 w-8" />
+              </Button>
+              <Button
+                size="lg"
+                className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                onClick={handlePauseToggle}
+              >
+                {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+              </Button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
