@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, RotateCcw, Bell, Music, Square } from 'lucide-react';
+import { Play, Pause, RotateCcw, Bell, Music, Square, AlarmClock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -275,9 +275,10 @@ export default function TimerPage() {
         <Header title="Timer" />
         
         <div className="flex-1 flex flex-col items-center justify-center text-center">
-            <div className="flex flex-col items-center justify-between h-[500px]">
+            <div className="flex flex-col items-center justify-center h-full">
+                <div className="h-[320px] flex items-center justify-center">
                 {isSettingTime ? (
-                    <div className="flex justify-center items-center gap-4 h-[320px]">
+                    <div className="flex justify-center items-center gap-4">
                         <TimePicker value={minutes} onChange={setMinutes} max={59} />
                         <TimePicker value={seconds} onChange={setSeconds} max={59} />
                     </div>
@@ -290,7 +291,12 @@ export default function TimerPage() {
                         </div>
                     </div>
                 )}
+                </div>
                 
+                <div className="my-8">
+                    <AlarmClock className="h-8 w-8 text-gray-300" />
+                </div>
+
                 {isSettingTime ? (
                      <div className="flex items-center justify-center space-x-8">
                         <DropdownMenu>
