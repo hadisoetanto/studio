@@ -64,7 +64,7 @@ const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value:
 
 
 export default function TimerPage() {
-  const [minutes, setMinutes] = useState(1);
+  const [minutes, setMinutes] = useState(0);
   const [seconds, setSeconds] = useState(0);
 
   const [totalSeconds, setTotalSeconds] = useState(0);
