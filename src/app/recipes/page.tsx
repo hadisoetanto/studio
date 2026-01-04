@@ -13,6 +13,7 @@ import {
   Camera,
   MoreVertical,
   Trash2,
+  X,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -32,11 +33,10 @@ import {
 import { useCategories } from '@/hooks/use-categories';
 import { iconMap } from '@/lib/icons';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -60,12 +60,6 @@ function ProductCard({
   onDelete: (id: string) => void;
 }) {
   const router = useRouter();
-  
-  const handleFavoriteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    onToggleFavorite(product.id);
-  };
   
   const handleCardClick = () => {
     router.push(`/recipes/${product.id}`);
@@ -94,41 +88,7 @@ function ProductCard({
           </div>
         </div>
         <div className="absolute bottom-1 right-1 z-10">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-white/70">
-                <MoreVertical className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem asChild>
-                <Link href={`/recipes/${product.id}/edit`} className="cursor-pointer">
-                  <Pencil className="mr-2 h-4 w-4" />
-                  <span>Edit</span>
-                </Link>
-              </DropdownMenuItem>
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive">
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    <span>Delete</span>
-                  </DropdownMenuItem>
-                </AlertDialogTrigger>
-                <AlertDialogContent variant="destructive">
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This will permanently delete this recipe.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onDelete(product.id)}>Delete</AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <ActionMenu product={product} onDelete={onDelete} />
         </div>
       </Card>
     </div>
@@ -146,12 +106,6 @@ function ProductListCard({
 }) {
   const router = useRouter();
 
-  const handleFavoriteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    onToggleFavorite(product.id);
-  };
-  
   const handleCardClick = () => {
     router.push(`/recipes/${product.id}`);
   };
@@ -178,45 +132,88 @@ function ProductListCard({
         </div>
       </Card>
       <div className="absolute top-1/2 right-2 -translate-y-1/2 z-10">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-white/70">
-                <MoreVertical className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem asChild>
-                <Link href={`/recipes/${product.id}/edit`} className="cursor-pointer">
-                  <Pencil className="mr-2 h-4 w-4" />
-                  <span>Edit</span>
-                </Link>
-              </DropdownMenuItem>
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive">
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    <span>Delete</span>
-                  </DropdownMenuItem>
-                </AlertDialogTrigger>
-                <AlertDialogContent variant="destructive">
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This will permanently delete this recipe.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onDelete(product.id)}>Delete</AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <ActionMenu product={product} onDelete={onDelete} />
         </div>
     </div>
   );
 }
+
+
+function ActionMenu({ product, onDelete }: { product: Product, onDelete: (id: string) => void }) {
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  
+  return (
+    <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 rounded-full bg-white/70 hover:bg-white data-[state=open]:bg-black data-[state=open]:text-white"
+          onClick={(e) => {
+            e.stopPropagation();
+            setPopoverOpen((v) => !v);
+          }}
+        >
+          {popoverOpen ? <X className="h-4 w-4" /> : <MoreVertical className="h-4 w-4" />}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="end"
+        side="top"
+        sideOffset={8}
+        className="w-auto p-1 rounded-full bg-black border-none"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center space-x-1">
+          <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
+            <Button
+              variant="ghost"
+              className="text-white hover:bg-gray-700 hover:text-white rounded-full text-xs px-3 h-8"
+              onClick={() => setPopoverOpen(false)}
+            >
+              <Pencil className="mr-1 h-3 w-3" />
+              Edit
+            </Button>
+          </Link>
+
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="ghost"
+                className="text-white hover:bg-destructive/80 hover:text-white rounded-full text-xs px-3 h-8"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Trash2 className="mr-1 h-3 w-3" />
+                Delete
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent variant="destructive">
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will permanently delete this recipe.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDelete(product.id);
+                    setPopoverOpen(false);
+                  }}
+                >
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 
 type SortDirection = 'asc' | 'desc';
 type ViewMode = 'card' | 'list';
