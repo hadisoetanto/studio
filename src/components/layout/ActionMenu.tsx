@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2, Copy, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 
 interface ActionMenuProps {
   product: Product;
@@ -53,8 +54,11 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
         <Button
           variant="ghost"
           size="icon"
-          className="text-white rounded-full h-8 w-8 bg-transparent hover:bg-black/20 hover:text-white"
-          onClick={(e) => e.stopPropagation()}
+          className="text-black rounded-full h-8 w-8 bg-transparent hover:bg-black/20 hover:text-white"
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsPopoverOpen(true);
+          }}
         >
           <MoreVertical className="h-4 w-4" />
         </Button>
