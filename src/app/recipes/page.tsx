@@ -63,20 +63,6 @@ function ProductCard({
           ) : (
             <Camera className="h-10 w-10 text-gray-300" />
           )}
-            <div
-              className="absolute top-2 right-2 z-10 h-6 w-6 cursor-pointer"
-              onClick={handleFavoriteClick}
-            >
-              <Bookmark
-                className={cn(
-                  'h-full w-full transition-colors',
-                  product.featured
-                    ? 'fill-destructive stroke-white'
-                    : 'fill-white stroke-black'
-                )}
-                strokeWidth={1.5}
-              />
-            </div>
         </div>
         <div className="flex-grow flex flex-col justify-between min-h-[5rem]">
           <div>
@@ -123,20 +109,6 @@ function ProductListCard({
           ) : (
             <Camera className="h-10 w-10 text-gray-300" />
           )}
-            <div
-              className="absolute top-2 right-2 z-10 h-6 w-6 cursor-pointer"
-              onClick={handleFavoriteClick}
-            >
-              <Bookmark
-                className={cn(
-                  'h-full w-full transition-colors',
-                  product.featured
-                    ? 'fill-destructive stroke-white'
-                    : 'fill-white stroke-black'
-                )}
-                strokeWidth={1.5}
-              />
-            </div>
         </div>
         <div className="flex-grow h-[4.5rem] flex flex-col justify-center">
           <h3 className="font-bold text-sm truncate">{product.name}</h3>
@@ -150,6 +122,7 @@ function ProductListCard({
 type SortDirection = 'asc' | 'desc';
 type ViewMode = 'card' | 'list';
 
+const ITEMS_PER_PAGE = 12;
 
 export default function RecipesPage() {
   const { products, loading: productsLoading, toggleFavorite } = useProducts();
@@ -158,6 +131,7 @@ export default function RecipesPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [viewMode, setViewMode] = useState<ViewMode>('card');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
     return categories
@@ -194,6 +168,22 @@ export default function RecipesPage() {
       return a.name.localeCompare(b.name) * dir;
     });
   }, [products, sortDirection, searchQuery, selectedCategory]);
+  
+  const pageCount = useMemo(() => {
+    return Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+  }, [filteredProducts]);
+
+  const paginatedProducts = useMemo(() => {
+    return filteredProducts.slice(
+      (currentPage - 1) * ITEMS_PER_PAGE,
+      currentPage * ITEMS_PER_PAGE
+    );
+  }, [filteredProducts, currentPage]);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo(0, 0);
+  }
 
   if (productsLoading || categoriesLoading) {
     return (
@@ -204,8 +194,8 @@ export default function RecipesPage() {
   }
 
   return (
-    <div data-page="recipes">
-      <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
+    <div data-page="recipes" className="flex flex-col min-h-screen">
+      <div className="flex flex-col p-6 space-y-8 bg-gray-50 flex-grow">
         <Header 
           title="Recipes" 
           onSearch={setSearchQuery} 
@@ -270,7 +260,7 @@ export default function RecipesPage() {
 
         {viewMode === 'card' ? (
           <div className="grid grid-cols-2 gap-4">
-            {filteredProducts.map((product) => (
+            {paginatedProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -280,7 +270,7 @@ export default function RecipesPage() {
           </div>
         ) : (
           <div className="space-y-4">
-            {filteredProducts.map((product) => (
+            {paginatedProducts.map((product) => (
               <ProductListCard
                 key={product.id}
                 product={product}
@@ -290,6 +280,74 @@ export default function RecipesPage() {
           </div>
         )}
       </div>
+
+      {pageCount > 1 && (
+        <div className="p-6 bg-gray-50">
+            <Pagination
+                currentPage={currentPage}
+                pageCount={pageCount}
+                onPageChange={handlePageChange}
+            />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Pagination({ currentPage, pageCount, onPageChange }: { currentPage: number, pageCount: number, onPageChange: (page: number) => void }) {
+  const getPageNumbers = () => {
+    const pages = [];
+    if (pageCount <= 5) {
+      for (let i = 1; i <= pageCount; i++) {
+        pages.push(i);
+      }
+    } else {
+      if (currentPage <= 3) {
+        pages.push(1, 2, 3, 4, '...', pageCount);
+      } else if (currentPage >= pageCount - 2) {
+        pages.push(1, '...', pageCount - 3, pageCount - 2, pageCount - 1, pageCount);
+      } else {
+        pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', pageCount);
+      }
+    }
+    return pages;
+  };
+
+  return (
+    <div className="flex justify-center items-center space-x-2">
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => onPageChange(currentPage - 1)}
+        disabled={currentPage === 1}
+      >
+        Previous
+      </Button>
+      {getPageNumbers().map((page, index) =>
+        typeof page === 'string' ? (
+          <span key={`ellipsis-${index}`} className="px-1 py-2 text-sm">
+            {page}
+          </span>
+        ) : (
+          <Button
+            key={page}
+            variant={currentPage === page ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => onPageChange(page)}
+            className="w-9"
+          >
+            {page}
+          </Button>
+        )
+      )}
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => onPageChange(currentPage + 1)}
+        disabled={currentPage === pageCount}
+      >
+        Next
+      </Button>
     </div>
   );
 }
