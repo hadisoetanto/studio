@@ -33,18 +33,6 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (pathname !== '/') {
-      setShowBackButton(true);
-    } else {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setShowBackButton(false);
-        setIsAnimating(false);
-      }, 300);
-    }
-  }, [pathname]);
-
-  useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
       searchInputRef.current.focus();
     }
@@ -131,7 +119,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
     <header className="flex items-center justify-between min-h-[40px]">
       <div className="flex items-center flex-1">
         <div className='relative flex items-center'>
-            {showBackButton && (
+            {pathname !== '/' && (
                 <div className="relative h-10 w-10">
                     <Link href="/" passHref>
                     <Button

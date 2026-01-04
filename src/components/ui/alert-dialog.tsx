@@ -119,7 +119,7 @@ const AlertDialogCancel = React.forwardRef<
     ref={ref}
     className={cn(
       buttonVariants({ variant: "outline" }),
-      "mt-2 sm:mt-0 bg-transparent border border-white text-white",
+      "mt-2 sm:mt-0 bg-transparent text-white",
       className
     )}
     {...props}

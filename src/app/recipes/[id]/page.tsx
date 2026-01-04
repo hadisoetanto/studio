@@ -265,12 +265,12 @@ export default function RecipeDetailPage() {
       
       <header className="fixed top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
         <Link href="/recipes" passHref>
-          <Button variant="ghost" size="icon" className="bg-white/80 rounded-full hover:bg-white">
+          <Button variant="ghost" size="icon" className="bg-white/80 rounded-full">
             <ChevronLeft className="h-6 w-6" />
           </Button>
         </Link>
           <div className="flex items-center space-x-2">
-            <div className="relative h-10 w-10 cursor-pointer flex items-center justify-center bg-white/80 rounded-full hover:bg-white" onClick={handleFavoriteClick}>
+            <div className="relative h-10 w-10 cursor-pointer flex items-center justify-center bg-white/80 rounded-full" onClick={handleFavoriteClick}>
               <Bookmark
                 className={cn(
                   'h-6 w-6 transition-colors',
