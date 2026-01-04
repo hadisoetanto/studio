@@ -20,7 +20,7 @@ export function MainMenu() {
     { href: '/ingredients', icon: Carrot, label: 'Ingredients' },
   ];
 
-  const timerItem = { href: '#', icon: Clock, label: 'Timer', disabled: true };
+  const timerItem = { href: '/timer', icon: Clock, label: 'Timer' };
   
   return (
     <div className="p-1">
@@ -28,12 +28,11 @@ export function MainMenu() {
         <ul className="space-y-1">
           {mainMenuItems.map((item, index) => (
             <li key={index}>
-              <DropdownMenuItem asChild disabled={item.disabled}>
-                <Link href={item.href} passHref className={item.disabled ? 'pointer-events-none' : ''}>
+              <DropdownMenuItem asChild>
+                <Link href={item.href} passHref>
                   <Button
                     variant="ghost"
                     className="w-full justify-start text-base h-11 px-3"
-                    disabled={item.disabled}
                   >
                     <item.icon className="h-5 w-5 mr-3 text-gray-500" />
                     {item.label}
@@ -44,12 +43,11 @@ export function MainMenu() {
           ))}
           <DropdownMenuSeparator />
           <li>
-            <DropdownMenuItem asChild disabled={timerItem.disabled}>
-              <Link href={timerItem.href} passHref className={timerItem.disabled ? 'pointer-events-none' : ''}>
+            <DropdownMenuItem asChild>
+              <Link href={timerItem.href} passHref>
                 <Button
                   variant="ghost"
                   className="w-full justify-start text-base h-11 px-3"
-                  disabled={timerItem.disabled}
                 >
                   <timerItem.icon className="h-5 w-5 mr-3 text-gray-500" />
                   {timerItem.label}
