@@ -184,8 +184,8 @@ export default function TimerPage() {
     const m = Math.floor(totalSeconds / 60);
     const s = totalSeconds % 60;
     
-    if (m > 0) return `Total ${m} minute${m > 1 ? 's' : ''}`;
-    if (s > 0) return `Total ${s} second${s > 1 ? 's' : ''}`;
+    if (m > 0) return `Total ${m} min.`;
+    if (s > 0) return `Total ${s} sec.`;
     return '';
 
   }, [totalSeconds]);
@@ -316,4 +316,3 @@ export default function TimerPage() {
     </div>
   );
 }
-
