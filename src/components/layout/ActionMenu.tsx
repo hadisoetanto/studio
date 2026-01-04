@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2, Copy, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 
 interface ActionMenuProps {
   product: Product;
@@ -44,7 +45,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
   
   const handleEditClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsPopoverOpen(false);
+    // No need to close popover here as Link will navigate away
   }
 
   return (
@@ -56,7 +57,6 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
           className="text-black rounded-full h-8 w-8 bg-transparent"
           onClick={(e) => {
             e.stopPropagation();
-            setIsPopoverOpen(true);
           }}
         >
           <MoreVertical className="h-4 w-4" />
@@ -74,8 +74,11 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                 as="a"
                 variant="ghost"
                 size="icon"
-                className="text-white rounded-full h-8 w-8"
-                onClick={handleEditClick}
+                className="text-white rounded-full h-8 w-8 hover:bg-transparent"
+                onClick={(e) => {
+                    handleEditClick(e);
+                    setIsPopoverOpen(false);
+                }}
                 >
                 <Pencil className="h-4 w-4" />
                 </Button>
@@ -89,7 +92,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                     <Button
                     variant="ghost"
                     size="icon"
-                    className="text-white rounded-full h-8 w-8"
+                    className="text-white rounded-full h-8 w-8 hover:bg-transparent"
                     onClick={(e) => e.stopPropagation()}
                     >
                     <Copy className="h-4 w-4" />
@@ -119,13 +122,13 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="text-red-500 rounded-full h-8 w-8"
+                    className="text-red-500 rounded-full h-8 w-8 hover:bg-transparent"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <Trash2 className="h-4 w-4" />
                 </Button>
                 </AlertDialogTrigger>
-                <AlertDialogContent onClick={(e) => e.stopPropagation()}>
+                <AlertDialogContent className="bg-destructive text-destructive-foreground" onClick={(e) => e.stopPropagation()}>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                     <AlertDialogDescription>
@@ -133,13 +136,10 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogCancel onClick={(e) => { e.stopPropagation(); }}>Cancel</AlertDialogCancel>
-                    <AlertDialogAction
-                        onClick={handleDeleteConfirm}
-                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                    >
+                    <Button onClick={(e) => { e.stopPropagation(); setIsPopoverOpen(false); const trigger = e.currentTarget.closest('[data-radix-collection-item]')?.parentElement?.previousElementSibling; if(trigger instanceof HTMLElement) trigger.click()  }} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</Button>
+                    <Button onClick={handleDeleteConfirm} className="bg-white text-black hover:bg-white/90">
                         Delete
-                    </AlertDialogAction>
+                    </Button>
                 </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>

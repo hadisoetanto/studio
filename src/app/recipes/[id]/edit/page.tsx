@@ -448,13 +448,10 @@ export default function EditRecipePage() {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={handleDelete}
-                className="bg-white text-black hover:bg-white/90"
-              >
+              <Button onClick={() => setIsDeleteDialogOpen(false)} className="bg-transparent text-white border-0 hover:bg-white/20">Cancel</Button>
+              <Button onClick={handleDelete} className="bg-white text-black hover:bg-white/90">
                 Delete
-              </AlertDialogAction>
+              </Button>
             </AlertDialogFooter>
           </AlertDialogContent>
           )}
@@ -776,7 +773,3 @@ export default function EditRecipePage() {
     </div>
   );
 }
-
-    
-
-    
