@@ -118,9 +118,21 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   
   const renderGreeting = () => {
     if (title) return null;
-    // Render placeholder on server/pre-hydration, and real date on client
+    
+    const day = currentDate ? currentDate.split(',')[0] : '';
+    const restOfDate = currentDate ? currentDate.substring(currentDate.indexOf(',')) : '';
+
     return (
-        <span className="text-base text-foreground/80">{currentDate || `\u00A0`}</span>
+      <span className="text-base text-foreground/80">
+        {currentDate ? (
+          <>
+            <span className="font-bold">{day}</span>
+            <span>{restOfDate}</span>
+          </>
+        ) : (
+          `\u00A0`
+        )}
+      </span>
     );
   }
 
