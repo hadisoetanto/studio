@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { Manrope, Playfair_Display } from 'next/font/google';
 import { FirebaseClientProvider } from '@/firebase';
+import { ThemeProvider } from '@/hooks/use-theme';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -26,19 +27,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body 
         className={`${manrope.variable} ${playfairDisplay.variable} font-body antialiased`}
-        suppressHydrationWarning
       >
-        <FirebaseClientProvider>
-          <div className="bg-background">
-              <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-hidden bg-transparent">
-                {children}
-              </main>
-          </div>
-          <Toaster />
-        </FirebaseClientProvider>
+        <ThemeProvider>
+          <FirebaseClientProvider>
+            <div className="bg-background">
+                <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-hidden bg-transparent">
+                  {children}
+                </main>
+            </div>
+            <Toaster />
+          </FirebaseClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

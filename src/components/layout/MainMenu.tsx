@@ -41,8 +41,8 @@ export function MainMenu() {
   ];
   
   const secondaryMenuItems = [
-    { href: '#', icon: User, label: 'My Profile' },
-    { href: '#', icon: Settings, label: 'Settings' },
+    { href: '#', icon: User, label: 'My Profile', disabled: true },
+    { href: '/settings', icon: Settings, label: 'Settings', disabled: false },
   ];
 
   return (
@@ -75,7 +75,7 @@ export function MainMenu() {
                   <Button
                     variant="ghost"
                     className="w-full justify-start text-base h-11 px-3"
-                    disabled={!user}
+                    disabled={item.disabled || (!user && item.label !== 'Settings')}
                   >
                     <item.icon className="h-5 w-5 mr-3 text-gray-500" />
                     {item.label}
