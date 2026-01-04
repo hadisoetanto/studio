@@ -142,7 +142,7 @@ export default function TimerPage() {
               <div className="flex flex-col items-center">
                 <TimePicker value={minutes} onChange={setMinutes} max={60} />
               </div>
-              <div className="text-6xl font-bold text-gray-300">:</div>
+              <div className="w-px h-24 bg-gray-200"></div>
               <div className="flex flex-col items-center">
                 <TimePicker value={seconds} onChange={setSeconds} max={59} />
               </div>
