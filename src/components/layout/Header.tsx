@@ -112,7 +112,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
   const renderGreeting = () => {
     if (title) return null;
     return (
-        <p className="text-base text-foreground/80">Hi, Guest</p>
+        <span className="text-base text-foreground/80">Hi, Guest</span>
     );
   }
 
