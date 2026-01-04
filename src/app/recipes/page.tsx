@@ -138,20 +138,15 @@ function ProductListCard({
   );
 }
 
-function MasonryProductCard({ product }: { product: Product }) {
+function MasonryProductCard({ product, heightClass }: { product: Product, heightClass: string }) {
     const router = useRouter();
     
     const handleCardClick = () => {
         router.push(`/recipes/${product.id}`);
     };
 
-    const randomHeight = useMemo(() => {
-        const heights = ['h-56', 'h-72', 'h-80'];
-        return heights[Math.floor(Math.random() * heights.length)];
-    }, []);
-
     return (
-        <div onClick={handleCardClick} className={`relative cursor-pointer rounded-2xl overflow-hidden ${randomHeight} group`}>
+        <div onClick={handleCardClick} className={cn("relative cursor-pointer rounded-2xl overflow-hidden group", heightClass)}>
             {product.imageUrl ? (
                 <Image
                     src={product.imageUrl}
@@ -257,6 +252,8 @@ export default function RecipesPage() {
     default: 2,
     // you can add more breakpoints here for different screen sizes
   };
+  
+  const masonryHeights = ['h-72', 'h-48', 'h-80'];
 
   if (productsLoading || categoriesLoading) {
     return (
@@ -360,9 +357,12 @@ export default function RecipesPage() {
             className="flex w-full -ml-4"
             columnClassName="pl-4 bg-clip-padding"
           >
-            {paginatedProducts.map((product) => (
+            {paginatedProducts.map((product, index) => (
               <div key={product.id} className="mb-4">
-                <MasonryProductCard product={product} />
+                <MasonryProductCard 
+                  product={product} 
+                  heightClass={masonryHeights[index % masonryHeights.length]} 
+                />
               </div>
             ))}
           </Masonry>
