@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Play, Pause, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const TimePicker = ({ label, value, onChange, max }: { label: string, value: number, onChange: (value: number) => void, max: number }) => {
+const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value: number) => void, max: number }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const numbers = Array.from({ length: max + 1 }, (_, i) => i);
   const itemHeight = 48; // h-12
@@ -60,7 +60,6 @@ const TimePicker = ({ label, value, onChange, max }: { label: string, value: num
         ))}
         <div style={{ height: `${(containerHeight - itemHeight) / 2}px` }}></div> {/* Padding bottom */}
       </div>
-      <p className="text-xs text-gray-400 mt-2">{label}</p>
     </div>
   );
 };
@@ -142,9 +141,9 @@ export default function TimerPage() {
         <div className="flex-1 flex flex-col items-center justify-center text-center">
           {isSettingTime ? (
             <div className="w-full flex justify-center items-center gap-4">
-              <TimePicker label="m" value={minutes} onChange={setMinutes} max={60} />
+              <TimePicker value={minutes} onChange={setMinutes} max={60} />
               <div className="text-6xl font-bold text-gray-300 pb-8">:</div>
-              <TimePicker label="s" value={seconds} onChange={setSeconds} max={59} />
+              <TimePicker value={seconds} onChange={setSeconds} max={59} />
             </div>
           ) : (
             <div className="relative w-64 h-64 flex items-center justify-center">
