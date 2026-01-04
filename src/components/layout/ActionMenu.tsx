@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2, Copy, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -26,9 +26,12 @@ interface ActionMenuProps {
 }
 
 export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) {
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
   const handleDeleteConfirm = (e: React.MouseEvent) => {
     e.stopPropagation();
     onDelete(product.id);
+    setIsPopoverOpen(false);
   };
 
   const handleDuplicateConfirm = (e: React.MouseEvent) => {
@@ -36,10 +39,15 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
     if (onDuplicate) {
       onDuplicate(product.id);
     }
+    setIsPopoverOpen(false);
   };
+  
+  const handleEditClick = () => {
+    setIsPopoverOpen(false);
+  }
 
   return (
-    <Popover>
+    <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
@@ -53,7 +61,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
       <PopoverContent 
         side="left" 
         sideOffset={-8}
-        className="w-auto bg-black/80 border-none rounded-full" 
+        className="w-auto bg-black/80 border-none rounded-full p-0"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center">
@@ -63,7 +71,10 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                 variant="ghost"
                 size="icon"
                 className="text-white rounded-full h-8 w-8 hover:bg-white/20"
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEditClick();
+                }}
                 >
                 <Pencil className="h-4 w-4" />
                 </Button>
