@@ -191,7 +191,7 @@ export default function TimerPage() {
   }, [totalSeconds]);
 
   const progress = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
-  const circumference = 2 * Math.PI * 110; // 2 * pi * radius
+  const circumference = 2 * Math.PI * 140; // 2 * pi * radius
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
@@ -242,7 +242,7 @@ export default function TimerPage() {
             </div>
           ) : (
             <div className="flex flex-col items-center gap-36">
-              <div className="relative w-64 h-64 flex items-center justify-center">
+              <div className="relative w-80 h-80 flex items-center justify-center">
                 <svg className="absolute w-full h-full transform -rotate-90">
                   <defs>
                     <linearGradient id="timerGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -254,7 +254,7 @@ export default function TimerPage() {
                   <circle
                     cx="50%"
                     cy="50%"
-                    r="110"
+                    r="140"
                     strokeWidth="4"
                     stroke="hsl(var(--border))"
                     fill="transparent"
@@ -263,7 +263,7 @@ export default function TimerPage() {
                   <circle
                     cx="50%"
                     cy="50%"
-                    r="110"
+                    r="140"
                     strokeWidth="4"
                     stroke="url(#timerGradient)"
                     fill="transparent"
@@ -316,3 +316,4 @@ export default function TimerPage() {
     </div>
   );
 }
+
