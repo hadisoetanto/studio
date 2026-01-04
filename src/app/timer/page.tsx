@@ -136,7 +136,7 @@ export default function TimerPage() {
       <div className="flex flex-col min-h-screen p-6 space-y-8 bg-gray-50">
         <Header title="Timer" />
         
-        <div className="flex-1 flex flex-col items-center justify-center text-center">
+        <div className="flex-1 flex flex-col items-center justify-around text-center">
           {isSettingTime ? (
             <div className="w-full flex justify-center items-center gap-4">
               <div className="flex flex-col items-center">
@@ -178,47 +178,47 @@ export default function TimerPage() {
               </div>
             </div>
           )}
-        </div>
 
-        <div className="flex items-center justify-center space-x-8 pb-8">
-          {isSettingTime ? (
-            <>
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
-                disabled
-              >
-                <Bell className="h-8 w-8" />
-              </Button>
-              <Button
-                size="lg"
-                className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                onClick={handleStart}
-                disabled={minutes === 0 && seconds === 0}
-              >
-                <Play className="h-8 w-8" />
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
-                onClick={handleReset}
-              >
-                <RotateCcw className="h-8 w-8" />
-              </Button>
-              <Button
-                size="lg"
-                className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-                onClick={handlePauseToggle}
-              >
-                {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
-              </Button>
-            </>
-          )}
+          <div className="flex items-center justify-center space-x-8">
+            {isSettingTime ? (
+              <>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
+                  disabled
+                >
+                  <Bell className="h-8 w-8" />
+                </Button>
+                <Button
+                  size="lg"
+                  className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                  onClick={handleStart}
+                  disabled={minutes === 0 && seconds === 0}
+                >
+                  <Play className="h-8 w-8" />
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
+                  onClick={handleReset}
+                >
+                  <RotateCcw className="h-8 w-8" />
+                </Button>
+                <Button
+                  size="lg"
+                  className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                  onClick={handlePauseToggle}
+                >
+                  {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>
