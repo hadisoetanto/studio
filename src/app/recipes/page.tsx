@@ -166,7 +166,7 @@ function MasonryProductCard({ product, heightClass }: { product: Product, height
                 </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-            <h3 className="absolute bottom-4 left-4 right-4 text-white text-base font-medium line-clamp-2">
+            <h3 className="absolute bottom-4 left-4 right-4 text-white text-sm font-bold line-clamp-2">
                 {product.name}
             </h3>
         </div>
@@ -463,3 +463,5 @@ function Pagination({ currentPage, pageCount, onPageChange }: { currentPage: num
     </div>
   );
 }
+
+    
