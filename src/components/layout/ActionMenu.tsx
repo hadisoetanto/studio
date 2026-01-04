@@ -47,11 +47,13 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
     };
   }, [menuOpen]);
 
-  const handleDuplicateClick = (e: React.MouseEvent) => {
+  const handleMenuToggle = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (onDuplicate) {
-      onDuplicate(product.id);
-    }
+    setMenuOpen(prev => !prev);
+  };
+
+  const handleLinkClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
     setMenuOpen(false);
   };
 
@@ -71,10 +73,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
             variant="ghost"
             size="icon"
             className="text-white rounded-full h-7 w-7"
-            onClick={(e) => {
-              e.stopPropagation();
-              setMenuOpen(false);
-            }}
+            onClick={handleLinkClick}
           >
             <Pencil className="h-4 w-4" />
           </Button>
@@ -82,14 +81,32 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
         {onDuplicate && (
           <>
             <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
-            <Button
-              variant="ghost"
-              size="icon"
-              className="text-white rounded-full h-7 w-7"
-              onClick={handleDuplicateClick}
-            >
-              <Copy className="h-4 w-4" />
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white rounded-full h-7 w-7"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Copy className="h-4 w-4" />
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will create a duplicate of this recipe.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={() => onDuplicate(product.id)}>
+                    Duplicate
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </>
         )}
         <Separator orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'} className={cn('bg-gray-500', direction === 'horizontal' ? 'h-4' : 'w-4' )} />
@@ -130,10 +147,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, menuButtonClass, ac
       variant="ghost"
       size="icon"
       className={cn("h-8 w-8 rounded-full bg-white/70", menuButtonClass)}
-      onClick={(e) => {
-        e.stopPropagation();
-        setMenuOpen(true);
-      }}
+      onClick={handleMenuToggle}
     >
       <MoreVertical className="h-4 w-4" />
     </Button>
