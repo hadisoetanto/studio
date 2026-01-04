@@ -13,7 +13,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
@@ -53,7 +52,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
         <Button
           variant="ghost"
           size="icon"
-          className="text-black rounded-full h-8 w-8 bg-transparent hover:bg-black/20 hover:text-white"
+          className="text-black rounded-full h-8 w-8 bg-transparent"
           onClick={(e) => {
             e.stopPropagation();
             setIsPopoverOpen(true);
@@ -74,7 +73,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                 as="a"
                 variant="ghost"
                 size="icon"
-                className="text-white rounded-full h-8 w-8 hover:bg-white/20"
+                className="text-white rounded-full h-8 w-8"
                 onClick={handleEditClick}
                 >
                 <Pencil className="h-4 w-4" />
@@ -89,7 +88,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                     <Button
                     variant="ghost"
                     size="icon"
-                    className="text-white rounded-full h-8 w-8 hover:bg-white/20"
+                    className="text-white rounded-full h-8 w-8"
                     onClick={(e) => e.stopPropagation()}
                     >
                     <Copy className="h-4 w-4" />
@@ -119,7 +118,7 @@ export function ActionMenu({ product, onDelete, onDuplicate }: ActionMenuProps) 
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="text-red-500 rounded-full h-8 w-8 hover:bg-red-500/30 hover:text-white"
+                    className="text-red-500 rounded-full h-8 w-8"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <Trash2 className="h-4 w-4" />
