@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, RotateCcw } from 'lucide-react';
+import { Play, Pause, RotateCcw, Bell } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const TimePicker = ({ value, onChange, max }: { value: number, onChange: (value: number) => void, max: number }) => {
@@ -182,14 +182,24 @@ export default function TimerPage() {
 
         <div className="flex items-center justify-center space-x-8 pb-8">
           {isSettingTime ? (
-            <Button
-              size="lg"
-              className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
-              onClick={handleStart}
-              disabled={minutes === 0 && seconds === 0}
-            >
-              <Play className="h-8 w-8" />
-            </Button>
+            <>
+              <Button
+                variant="outline"
+                size="lg"
+                className="w-32 h-16 rounded-full bg-gray-200 shadow-sm"
+                disabled
+              >
+                <Bell className="h-8 w-8" />
+              </Button>
+              <Button
+                size="lg"
+                className="w-32 h-16 rounded-full bg-primary text-primary-foreground shadow-lg"
+                onClick={handleStart}
+                disabled={minutes === 0 && seconds === 0}
+              >
+                <Play className="h-8 w-8" />
+              </Button>
+            </>
           ) : (
             <>
               <Button
