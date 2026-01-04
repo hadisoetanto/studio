@@ -406,11 +406,11 @@ export default function IngredientsPage() {
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(ingredients.find(i => i.id === ingredient.id)!)}>
                       <Pencil className="h-4 w-4 text-gray-400" />
                     </Button>
-                    <AlertDialog open={isDeleteDialogOpen && ingredientToDelete?.id === ingredient.id} onOpenChange={setIsDeleteDialogOpen}>
+                    <AlertDialog open={isDeleteDialogOpen && ingredientToDelete?.id === ingredient.id} onOpenChange={(open) => { if(!open) { setIngredientToDelete(null); } setIsDeleteDialogOpen(open);}}>
                         <Button variant="ghost" size="icon" onClick={() => handleDeleteRequest(ingredient)}>
                           <Trash2 className="h-4 w-4 text-red-500" />
                         </Button>
-                       <AlertDialogContent variant="destructive">
+                       <AlertDialogContent className="bg-destructive text-destructive-foreground">
                           <AlertDialogHeader>
                           <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                           <AlertDialogDescription>
@@ -418,8 +418,8 @@ export default function IngredientsPage() {
                           </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                          <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)}>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={handleDeleteConfirm}>Delete</AlertDialogAction>
+                          <AlertDialogCancel onClick={() => setIsDeleteDialogOpen(false)} className="bg-transparent text-white">Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black">Delete</AlertDialogAction>
                           </AlertDialogFooter>
                       </AlertDialogContent>
                     </AlertDialog>

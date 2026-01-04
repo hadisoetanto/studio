@@ -17,6 +17,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { type Product } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 interface ActionMenuProps {
   product: Product;
@@ -50,12 +51,17 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
     setIsDeleteDialogOpen(false);
     setMenuOpen(false);
   }
+  
+  const handleDeleteRequest = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsDeleteDialogOpen(true);
+  }
 
   if (menuOpen) {
     return (
       <div 
         ref={menuRef}
-        className={actionMenuClass || "flex items-center space-x-1 p-1 rounded-full bg-black border-none"}
+        className={cn("flex items-center space-x-1 p-1 rounded-full bg-black border-none", actionMenuClass)}
         onClick={(e) => e.stopPropagation()}
       >
         <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
@@ -77,14 +83,14 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
               variant="ghost"
               size="icon"
               className="text-red-500 rounded-full h-7 w-7"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsDeleteDialogOpen(true);
-              }}
+              onClick={handleDeleteRequest}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
-          <AlertDialogContent variant="destructive" onClick={(e) => e.stopPropagation()}>
+          <AlertDialogContent 
+              onClick={(e) => e.stopPropagation()} 
+              className="bg-destructive text-destructive-foreground"
+          >
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -92,8 +98,8 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel onClick={(e) => { e.stopPropagation(); setIsDeleteDialogOpen(false); }}>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={handleDeleteConfirm}>
+              <AlertDialogCancel onClick={(e) => { e.stopPropagation(); setIsDeleteDialogOpen(false); }} className="bg-transparent text-white">Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleDeleteConfirm} className="bg-white text-black">
                 Delete
               </AlertDialogAction>
             </AlertDialogFooter>
@@ -107,7 +113,7 @@ export function ActionMenu({ product, onDelete, menuButtonClass, actionMenuClass
     <Button
       variant="ghost"
       size="icon"
-      className={menuButtonClass || "h-8 w-8 rounded-full bg-white/70"}
+      className={cn("h-8 w-8 rounded-full bg-white/70", menuButtonClass)}
       onClick={(e) => {
         e.stopPropagation();
         setMenuOpen(true);
