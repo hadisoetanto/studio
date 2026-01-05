@@ -351,53 +351,55 @@ export default function RecipesPage() {
                 </CarouselItem>
                 </CarouselContent>
             </Carousel>
-             <div className="text-sm text-gray-500">
-                {filteredProducts.length} recipes in {selectedCategory}
-            </div>
         </div>
 
-        {viewMode === 'card' && (
-          <div className="grid grid-cols-2 gap-4">
-            {paginatedProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onDelete={handleDelete}
-                onDuplicate={handleDuplicate}
-              />
-            ))}
-          </div>
-        )}
-        {viewMode === 'list' && (
-          <div className="space-y-4">
-            {paginatedProducts.map((product) => (
-              <ProductListCard
-                key={product.id}
-                product={product}
-                onDelete={handleDelete}
-                onDuplicate={handleDuplicate}
-              />
-            ))}
-          </div>
-        )}
-        {viewMode === 'masonry' && (
-          <Masonry
-            breakpointCols={masonryBreakpoints}
-            className="flex w-full -ml-4"
-            columnClassName="pl-4 bg-clip-padding"
-          >
-            {paginatedProducts.map((product, index) => (
-              <div key={product.id} className="mb-4">
-                <MasonryProductCard 
-                  product={product} 
-                  className={masonryHeights[index % masonryHeights.length]}
-                  onDelete={handleDelete}
-                  onDuplicate={handleDuplicate}
+        <div className='space-y-4'>
+            <div className="text-sm text-gray-500">
+                {filteredProducts.length} recipes in {selectedCategory}
+            </div>
+            {viewMode === 'card' && (
+            <div className="grid grid-cols-2 gap-4">
+                {paginatedProducts.map((product) => (
+                <ProductCard
+                    key={product.id}
+                    product={product}
+                    onDelete={handleDelete}
+                    onDuplicate={handleDuplicate}
                 />
-              </div>
-            ))}
-          </Masonry>
-        )}
+                ))}
+            </div>
+            )}
+            {viewMode === 'list' && (
+            <div className="space-y-4">
+                {paginatedProducts.map((product) => (
+                <ProductListCard
+                    key={product.id}
+                    product={product}
+                    onDelete={handleDelete}
+                    onDuplicate={handleDuplicate}
+                />
+                ))}
+            </div>
+            )}
+            {viewMode === 'masonry' && (
+            <Masonry
+                breakpointCols={masonryBreakpoints}
+                className="my-masonry-grid"
+                columnClassName="my-masonry-grid_column"
+            >
+                {paginatedProducts.map((product, index) => (
+                <div key={product.id}>
+                    <MasonryProductCard 
+                    product={product} 
+                    className={masonryHeights[index % masonryHeights.length]}
+                    onDelete={handleDelete}
+                    onDuplicate={handleDuplicate}
+                    />
+                </div>
+                ))}
+            </Masonry>
+            )}
+        </div>
       </div>
 
       {paginatedProducts.length > 0 && viewMode !== 'masonry' && (
