@@ -179,6 +179,7 @@ export default function Home() {
               </CarouselContent>
             </Carousel>
           </section>
+          <div className="pb-8"></div>
         </div>
       </div>
     </div>
