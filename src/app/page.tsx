@@ -134,14 +134,14 @@ export default function Home() {
 
           <section className='mt-8'>
             <Card className="w-full p-4 rounded-2xl bg-white shadow-sm">
-                <div className="flex justify-around text-center">
-                    <div className="flex-1">
-                        <p className="font-bold text-4xl">{categories.length}</p>
+                <div className="flex justify-between items-center">
+                    <div className="flex-1 text-left">
+                        <p className="font-normal text-5xl">{categories.length}</p>
                         <p className="text-sm text-gray-500">Categories</p>
                     </div>
-                    <div className="w-px bg-gray-200"></div>
-                    <div className="flex-1">
-                        <p className="font-bold text-4xl">{products.length}</p>
+                    <div className="w-px h-10 bg-gray-200 mx-4"></div>
+                    <div className="flex-1 text-right">
+                        <p className="font-normal text-5xl">{products.length}</p>
                         <p className="text-sm text-gray-500">Recipes</p>
                     </div>
                 </div>
