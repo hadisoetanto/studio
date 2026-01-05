@@ -5,7 +5,7 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Camera, Plus, ArrowRight } from 'lucide-react';
+import { Bookmark, Camera, Plus, ChevronRight } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import {
@@ -135,7 +135,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold font-serif">New In</h2>
               <Link href="/recipes" passHref>
                 <Button variant="ghost" size="icon" className="text-foreground">
-                  <ArrowRight className="h-5 w-5" />
+                  <ChevronRight className="h-6 w-6" />
                 </Button>
               </Link>
             </div>
