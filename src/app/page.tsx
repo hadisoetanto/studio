@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 import { cn } from '@/lib/utils';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
 import { useToast } from '@/hooks/use-toast';
@@ -226,26 +226,27 @@ function FeaturedBannerCard({ product }: { product: Product; }) {
   
   return (
     <div onClick={handleCardClick} className="cursor-pointer">
-      <Card className="bg-white rounded-2xl shadow-sm flex items-center relative h-48 overflow-hidden">
-        {product.imageUrl ? (
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
-            fill
-            className="object-cover"
-            data-ai-hint={product.imageHint}
-          />
-        ) : (
-          <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-            <Camera className="h-10 w-10 text-gray-300" />
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 p-4 text-white animate-fade-in">
-          <h3 className="font-bold text-lg">{product.name}</h3>
-          <p className="text-sm opacity-80">{product.category}</p>
-          <p className="text-xs opacity-70 mt-1 line-clamp-2">{product.description}</p>
+      <Card className="bg-white rounded-2xl shadow-sm overflow-hidden">
+        <div className="relative aspect-video">
+          {product.imageUrl ? (
+            <Image
+              src={product.imageUrl}
+              alt={product.name}
+              fill
+              className="object-cover"
+              data-ai-hint={product.imageHint}
+            />
+          ) : (
+            <div className="w-full h-full bg-gray-100 flex items-center justify-center">
+              <Camera className="h-10 w-10 text-gray-300" />
+            </div>
+          )}
         </div>
+        <CardContent className="p-4 animate-fade-in bg-background">
+          <h3 className="font-bold text-lg">{product.name}</h3>
+          <p className="text-sm text-gray-500">{product.category}</p>
+          <p className="text-xs text-gray-500 mt-1 line-clamp-2">{product.description}</p>
+        </CardContent>
       </Card>
     </div>
   );
