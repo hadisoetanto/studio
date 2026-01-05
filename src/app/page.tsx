@@ -5,7 +5,7 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Camera, Plus, ChevronRight } from 'lucide-react';
+import { Bookmark, Camera, Plus, ChevronRight, Square } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { useCategories } from '@/hooks/use-categories';
 import { type Product } from '@/lib/types';
@@ -136,14 +136,24 @@ export default function Home() {
 
           <section className='mt-4'>
             <Card className="w-full p-4 rounded-2xl bg-white shadow-sm">
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-start">
                     <div className="flex-1 text-left">
-                        <p className="text-sm text-gray-500">Categories</p>
+                        <div className='flex items-center gap-2'>
+                          <div className='p-0.5 border border-gray-400 rounded-sm'>
+                            <Square className='w-2 h-2 fill-gray-400 stroke-gray-400' />
+                          </div>
+                          <p className="text-sm text-gray-500">Categories</p>
+                        </div>
                         <p className="font-normal text-5xl mt-10">{formatTwoDigits(categories.length)}</p>
                     </div>
-                    <div className="w-px h-10 bg-gray-200 mx-4"></div>
+                    <div className="w-px h-20 bg-gray-200 mx-4"></div>
                     <div className="flex-1 text-right">
-                        <p className="text-sm text-gray-500">Recipes</p>
+                        <div className='flex items-center justify-end gap-2'>
+                          <div className='p-0.5 border border-gray-400 rounded-sm'>
+                            <Square className='w-2 h-2 fill-gray-400 stroke-gray-400' />
+                          </div>
+                          <p className="text-sm text-gray-500">Recipes</p>
+                        </div>
                         <p className="font-normal text-5xl mt-10">{formatTwoDigits(products.length)}</p>
                     </div>
                 </div>
@@ -279,3 +289,5 @@ function FeaturedBannerCard({ product }: { product: Product; }) {
     </div>
   );
 }
+
+    
