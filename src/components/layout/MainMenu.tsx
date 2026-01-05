@@ -9,6 +9,7 @@ import {
   ChefHat,
   Carrot,
   AlarmClock,
+  ChevronRight,
 } from 'lucide-react';
 import { DropdownMenuItem, DropdownMenuSeparator } from '../ui/dropdown-menu';
 import { cn } from '@/lib/utils';
@@ -33,9 +34,10 @@ export function MainMenu() {
                 <Link href={item.href} passHref>
                   <Button
                     variant="ghost"
-                    className="w-full justify-start text-base h-11 px-3"
+                    className="w-full justify-between text-base h-11 px-3"
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    <ChevronRight className="h-4 w-4" />
                   </Button>
                 </Link>
               </DropdownMenuItem>
@@ -47,9 +49,10 @@ export function MainMenu() {
               <Link href={timerItem.href} passHref>
                 <Button
                   variant="ghost"
-                  className="w-full justify-start text-base h-11 px-3"
+                  className="w-full justify-between text-base h-11 px-3"
                 >
-                  {timerItem.label}
+                  <span>{timerItem.label}</span>
+                  <ChevronRight className="h-4 w-4" />
                 </Button>
               </Link>
             </DropdownMenuItem>
