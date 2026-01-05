@@ -134,7 +134,7 @@ function ProductListCard({
             <Camera className="h-10 w-10 text-gray-300" />
           )}
         </div>
-        <div className="min-w-0 flex-1 flex flex-col justify-center">
+        <div className="min-w-0 flex-1 flex flex-col justify-center pr-8">
           <h3 className="font-bold text-sm">{product.name}</h3>
           <p className="text-xs text-gray-500">{product.category}</p>
         </div>
@@ -274,7 +274,7 @@ export default function RecipesPage() {
     // you can add more breakpoints here for different screen sizes
   };
   
-  const masonryHeights = ['h-72', 'h-80', 'h-48'];
+  const masonryHeights = ['h-72', 'h-80', 'h-64', 'h-56', 'h-48'];
 
   if (productsLoading || categoriesLoading) {
     return (
@@ -468,3 +468,4 @@ function Pagination({ currentPage, pageCount, onPageChange }: { currentPage: num
     </div>
   );
 }
+
