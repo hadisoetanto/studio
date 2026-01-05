@@ -150,7 +150,7 @@ export default function Home() {
                     <div className="flex-1 text-right">
                         <div>
                           <div className='p-0.5 border border-gray-400 rounded-sm inline-block'>
-                            <Square className='w-2 h-2 fill-gray-400 stroke-gray-400' />
+                            <Bookmark className='w-2 h-2 fill-gray-400 stroke-gray-400' />
                           </div>
                           <p className="text-sm text-gray-500">Recipes</p>
                         </div>
