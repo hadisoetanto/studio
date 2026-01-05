@@ -142,7 +142,7 @@ export default function Home() {
                           <div className='p-0.5 border border-gray-400 rounded-sm inline-block'>
                             <Square className='w-2 h-2 fill-gray-400 stroke-gray-400' />
                           </div>
-                          <p className="text-sm text-gray-500 mt-2">Categories</p>
+                          <p className="text-sm text-gray-500">Categories</p>
                         </div>
                         <p className="font-normal text-5xl mt-10">{formatTwoDigits(categories.length)}</p>
                     </div>
@@ -152,7 +152,7 @@ export default function Home() {
                           <div className='p-0.5 border border-gray-400 rounded-sm inline-block'>
                             <Square className='w-2 h-2 fill-gray-400 stroke-gray-400' />
                           </div>
-                          <p className="text-sm text-gray-500 mt-2">Recipes</p>
+                          <p className="text-sm text-gray-500">Recipes</p>
                         </div>
                         <p className="font-normal text-5xl mt-10">{formatTwoDigits(products.length)}</p>
                     </div>
