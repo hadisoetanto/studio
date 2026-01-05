@@ -59,6 +59,9 @@ export function MainMenu() {
           </li>
         </ul>
       </nav>
+      <div className="mt-4 text-center text-xs text-white/50">
+        v1.01
+      </div>
     </div>
   );
 }
