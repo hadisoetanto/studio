@@ -329,13 +329,13 @@ export default function RecipesPage() {
                       <Button
                         onClick={() => setSelectedCategory(name)}
                         variant={selectedCategory === name ? 'default' : 'outline'}
-                        size="icon"
                         className={cn(
-                          'rounded-md h-[80px] w-[80px]',
+                          'rounded-md h-[80px] w-[80px] p-2 flex flex-col justify-between items-start',
                           selectedCategory !== name && 'bg-white text-gray-700'
                         )}
                       >
-                        <Icon className="h-5 w-5" />
+                        <Icon className="h-4 w-4" />
+                        <span className="text-xs font-semibold">{name}</span>
                       </Button>
                     </CarouselItem>
                 ))}
