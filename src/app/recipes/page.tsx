@@ -146,7 +146,7 @@ function ProductListCard({
   );
 }
 
-function MasonryProductCard({ product, className }: { product: Product, className?: string }) {
+function MasonryProductCard({ product, className, onDelete, onDuplicate }: { product: Product, className?: string, onDelete: (id: string) => void, onDuplicate: (id: string) => void }) {
     const router = useRouter();
     
     const handleCardClick = () => {
@@ -154,7 +154,7 @@ function MasonryProductCard({ product, className }: { product: Product, classNam
     };
 
     return (
-        <Card onClick={handleCardClick} className={cn("cursor-pointer break-inside-avoid rounded-xl shadow-sm flex flex-col", className)}>
+        <Card onClick={handleCardClick} className={cn("cursor-pointer break-inside-avoid rounded-xl shadow-sm flex flex-col relative group", className)}>
             <div className="bg-gray-100 aspect-square relative flex items-center justify-center rounded-t-xl overflow-hidden flex-grow">
                 {product.imageUrl ? (
                     <Image
@@ -169,6 +169,9 @@ function MasonryProductCard({ product, className }: { product: Product, classNam
                         <Camera className="h-10 w-10 text-gray-400" />
                     </div>
                 )}
+            </div>
+            <div className="absolute top-1 right-1 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+              <ActionMenu product={product} onDelete={onDelete} onDuplicate={onDuplicate} />
             </div>
             <CardContent className="p-4 bg-white rounded-b-xl flex flex-col justify-center min-h-[4.5rem]">
                 <h3 className="text-sm font-bold line-clamp-2 mb-1">{product.name}</h3>
@@ -385,6 +388,8 @@ export default function RecipesPage() {
                 <MasonryProductCard 
                   product={product} 
                   className={masonryHeights[index % masonryHeights.length]}
+                  onDelete={handleDelete}
+                  onDuplicate={handleDuplicate}
                 />
               </div>
             ))}
@@ -468,5 +473,6 @@ function Pagination({ currentPage, pageCount, onPageChange }: { currentPage: num
     </div>
   );
 }
+
 
 
