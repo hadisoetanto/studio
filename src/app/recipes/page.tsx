@@ -354,7 +354,7 @@ export default function RecipesPage() {
         </div>
 
         <div className='space-y-4'>
-          <div className="text-sm text-gray-500 italic">
+          <div className="text-sm text-gray-500">
             Total <span className="font-bold">{filteredProducts.length}</span> recipes in <span className="font-bold">{selectedCategory}</span>
           </div>
             {viewMode === 'card' && (
