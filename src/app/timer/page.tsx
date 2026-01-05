@@ -361,6 +361,9 @@ export default function TimerPage() {
               </div>
             )}
         </div>
+        <div className="text-center text-gray-400 text-sm">
+          v1.01
+        </div>
       </div>
     </div>
   );
