@@ -354,9 +354,9 @@ export default function RecipesPage() {
         </div>
 
         <div className='space-y-4'>
-            <div className="text-sm text-gray-500">
-                {filteredProducts.length} recipes in {selectedCategory}
-            </div>
+          <div className="text-sm text-gray-500 italic">
+            Total <span className="font-bold">{filteredProducts.length}</span> recipes in <span className="font-bold">{selectedCategory}</span>
+          </div>
             {viewMode === 'card' && (
             <div className="grid grid-cols-2 gap-4">
                 {paginatedProducts.map((product) => (
