@@ -351,7 +351,7 @@ export default function RecipesPage() {
                 </CarouselItem>
                 </CarouselContent>
             </Carousel>
-             <div className="text-sm text-gray-500 py-2">
+             <div className="text-sm text-gray-500 mb-2">
                 {filteredProducts.length} recipes in {selectedCategory}
             </div>
         </div>
@@ -476,14 +476,3 @@ function Pagination({ currentPage, pageCount, onPageChange }: { currentPage: num
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-    
