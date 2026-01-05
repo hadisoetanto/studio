@@ -134,9 +134,8 @@ export default function Home() {
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-bold font-serif">New In</h2>
               <Link href="/recipes" passHref>
-                <Button variant="ghost" size="sm" className="text-primary">
-                  Lihat Semua
-                  <ArrowRight className="h-4 w-4 ml-2" />
+                <Button variant="ghost" size="icon" className="text-foreground">
+                  <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
             </div>
