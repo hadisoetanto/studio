@@ -274,7 +274,7 @@ export default function RecipesPage() {
     // you can add more breakpoints here for different screen sizes
   };
   
-  const masonryHeights = ['h-72', 'h-80', 'h-64', 'h-56', 'h-48'];
+  const masonryHeights = ['h-48', 'h-60', 'h-72', 'h-80', 'h-96'];
 
   if (productsLoading || categoriesLoading) {
     return (
@@ -468,4 +468,5 @@ function Pagination({ currentPage, pageCount, onPageChange }: { currentPage: num
     </div>
   );
 }
+
 
