@@ -33,7 +33,10 @@ export default function RootLayout({
         <FirebaseClientProvider>
           <div className="bg-background">
               <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-hidden bg-transparent">
-                {children}
+                <div className="flex-grow">{children}</div>
+                <footer className="w-full p-4 text-center text-xs text-muted-foreground">
+                  DishBin v1.01.2026
+                </footer>
               </main>
           </div>
           <Toaster />
