@@ -43,7 +43,7 @@ export function MainMenu() {
         </ul>
       </nav>
       <DropdownMenuSeparator className="bg-white/20 my-2" />
-      <DropdownMenuItem disabled className="px-3 text-xs text-white opacity-100 focus:bg-transparent focus:text-white cursor-default">
+      <DropdownMenuItem disabled className="px-5 text-xs text-white opacity-100 focus:bg-transparent focus:text-white cursor-default">
         v1.01
       </DropdownMenuItem>
     </div>
