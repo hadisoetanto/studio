@@ -5,7 +5,7 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Utensils, Camera, Plus, ChevronRight, BarChart } from 'lucide-react';
+import { Utensils, Camera, Plus, ChevronRight, Blinds } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { useCategories } from '@/hooks/use-categories';
 import { type Product } from '@/lib/types';
@@ -140,7 +140,7 @@ export default function Home() {
                 <div className="flex justify-between items-start">
                     <div className="flex-1 text-left">
                         <div className="flex flex-col items-start">
-                          <BarChart className='w-4 h-4 text-gray-400' />
+                          <Blinds className='w-4 h-4 text-gray-400' />
                           <p className="text-sm text-gray-500">Categories</p>
                         </div>
                         <p className="font-normal text-5xl mt-10">{formatTwoDigits(categories.length)}</p>
