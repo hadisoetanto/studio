@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronLeft, Plus, Search, PersonStanding, X } from 'lucide-react';
+import { ChevronLeft, Plus, Search, PersonStanding, X, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
@@ -101,7 +101,7 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
                     </Avatar>
                 </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-52 bg-black text-white">
+                <DropdownMenuContent align="end" className="w-52 bg-black text-white border-none">
                 <MainMenu />
                 </DropdownMenuContent>
             </DropdownMenu>
