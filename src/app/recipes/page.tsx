@@ -331,7 +331,7 @@ export default function RecipesPage() {
                         variant={selectedCategory === name ? 'default' : 'outline'}
                         size="icon"
                         className={cn(
-                          'rounded-md h-14 w-14',
+                          'rounded-md h-[3.75rem] w-[3.75rem]',
                           selectedCategory !== name && 'bg-white text-gray-700'
                         )}
                       >
@@ -341,7 +341,7 @@ export default function RecipesPage() {
                 ))}
                 <CarouselItem className="basis-auto pl-2">
                   <Link href="/categories">
-                    <Button variant="outline" className="bg-gray-200 text-gray-600 rounded-md h-14 w-14 p-0">
+                    <Button variant="outline" className="bg-gray-200 text-gray-600 rounded-md h-[3.75rem] w-[3.75rem] p-0">
                       <MoreVertical className="h-8 w-8" />
                     </Button>
                   </Link>
