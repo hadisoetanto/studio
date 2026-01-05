@@ -240,6 +240,12 @@ function FeaturedBannerCard({ product }: { product: Product; }) {
             <Camera className="h-10 w-10 text-gray-300" />
           </div>
         )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <div className="absolute bottom-0 left-0 p-4 text-white animate-fade-in">
+          <h3 className="font-bold text-lg">{product.name}</h3>
+          <p className="text-sm opacity-80">{product.category}</p>
+          <p className="text-xs opacity-70 mt-1 line-clamp-2">{product.description}</p>
+        </div>
       </Card>
     </div>
   );
