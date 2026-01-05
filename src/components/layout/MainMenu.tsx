@@ -8,7 +8,6 @@ import {
   LayoutGrid,
   ChefHat,
   Carrot,
-  AlarmClock,
   ChevronRight,
 } from 'lucide-react';
 import { DropdownMenuItem, DropdownMenuSeparator } from '../ui/dropdown-menu';
