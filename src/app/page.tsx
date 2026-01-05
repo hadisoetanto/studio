@@ -139,12 +139,12 @@ export default function Home() {
                 <div className="flex justify-between items-center">
                     <div className="flex-1 text-left">
                         <p className="text-sm text-gray-500">Categories</p>
-                        <p className="font-normal text-5xl mt-3">{formatTwoDigits(categories.length)}</p>
+                        <p className="font-normal text-5xl mt-4">{formatTwoDigits(categories.length)}</p>
                     </div>
                     <div className="w-px h-10 bg-gray-200 mx-4"></div>
                     <div className="flex-1 text-right">
                         <p className="text-sm text-gray-500">Recipes</p>
-                        <p className="font-normal text-5xl mt-3">{formatTwoDigits(products.length)}</p>
+                        <p className="font-normal text-5xl mt-4">{formatTwoDigits(products.length)}</p>
                     </div>
                 </div>
             </Card>
