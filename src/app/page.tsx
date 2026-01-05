@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Bookmark, Camera, Plus, ChevronRight } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
+import { useCategories } from '@/hooks/use-categories';
 import { type Product } from '@/lib/types';
 import {
   Carousel,
@@ -26,6 +27,7 @@ import { useHydrated } from '@/hooks/use-hydrated';
 export default function Home() {
   const { products, newestProducts, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
     useProducts();
+  const { categories, loading: categoriesLoading } = useCategories();
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
   const { toast } = useToast();
@@ -54,7 +56,7 @@ export default function Home() {
   };
 
 
-  if (productsLoading || !isHydrated) {
+  if (productsLoading || categoriesLoading || !isHydrated) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader />
@@ -129,6 +131,22 @@ export default function Home() {
               </Carousel>
             </section>
           )}
+
+          <section className='mt-8'>
+            <Card className="w-full p-4 rounded-2xl bg-white shadow-sm">
+                <div className="flex justify-around text-center">
+                    <div className="flex-1">
+                        <p className="font-bold text-4xl">{categories.length}</p>
+                        <p className="text-sm text-gray-500">Categories</p>
+                    </div>
+                    <div className="w-px bg-gray-200"></div>
+                    <div className="flex-1">
+                        <p className="font-bold text-4xl">{products.length}</p>
+                        <p className="text-sm text-gray-500">Recipes</p>
+                    </div>
+                </div>
+            </Card>
+          </section>
 
           <section className='mt-8'>
             <div className="flex justify-between items-center mb-4">
