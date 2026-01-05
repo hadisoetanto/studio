@@ -138,21 +138,21 @@ export default function Home() {
             <Card className="w-full p-4 rounded-2xl bg-white shadow-sm">
                 <div className="flex justify-between items-start">
                     <div className="flex-1 text-left">
-                        <div className='flex items-center gap-2'>
-                          <div className='p-0.5 border border-gray-400 rounded-sm'>
+                        <div>
+                          <div className='p-0.5 border border-gray-400 rounded-sm inline-block'>
                             <Square className='w-2 h-2 fill-gray-400 stroke-gray-400' />
                           </div>
-                          <p className="text-sm text-gray-500">Categories</p>
+                          <p className="text-sm text-gray-500 mt-2">Categories</p>
                         </div>
                         <p className="font-normal text-5xl mt-10">{formatTwoDigits(categories.length)}</p>
                     </div>
-                    <div className="w-px h-20 bg-gray-200 mx-4"></div>
+                    <div className="w-px h-20 bg-gray-200 mx-4 self-center"></div>
                     <div className="flex-1 text-right">
-                        <div className='flex items-center justify-end gap-2'>
-                          <div className='p-0.5 border border-gray-400 rounded-sm'>
+                        <div>
+                          <div className='p-0.5 border border-gray-400 rounded-sm inline-block'>
                             <Square className='w-2 h-2 fill-gray-400 stroke-gray-400' />
                           </div>
-                          <p className="text-sm text-gray-500">Recipes</p>
+                          <p className="text-sm text-gray-500 mt-2">Recipes</p>
                         </div>
                         <p className="font-normal text-5xl mt-10">{formatTwoDigits(products.length)}</p>
                     </div>
@@ -289,5 +289,3 @@ function FeaturedBannerCard({ product }: { product: Product; }) {
     </div>
   );
 }
-
-    
