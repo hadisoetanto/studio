@@ -171,7 +171,7 @@ function MasonryProductCard({ product, className, onDelete, onDuplicate }: { pro
                 )}
             </div>
             <div className="absolute top-1 right-1 z-10 transition-opacity">
-              <ActionMenu product={product} onDelete={onDelete} onDuplicate={onDuplicate} direction="vertical" />
+              <ActionMenu product={product} onDelete={onDelete} onDuplicate={onDuplicate} direction="vertical-down" />
             </div>
             <CardContent className="p-4 bg-white rounded-b-xl flex flex-col justify-center min-h-[4.5rem]">
                 <h3 className="text-sm font-bold line-clamp-2 mb-1">{product.name}</h3>
@@ -473,6 +473,7 @@ function Pagination({ currentPage, pageCount, onPageChange }: { currentPage: num
     </div>
   );
 }
+
 
 
 

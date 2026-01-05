@@ -14,7 +14,7 @@ interface ActionMenuProps {
   product: Product;
   onDelete: (id: string) => void;
   onDuplicate?: (id: string) => void;
-  direction?: 'horizontal' | 'vertical';
+  direction?: 'horizontal' | 'vertical' | 'vertical-down';
 }
 
 export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizontal' }: ActionMenuProps) {
@@ -39,6 +39,8 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
     setIsPopoverOpen(false);
   }
 
+  const isVertical = direction === 'vertical' || direction === 'vertical-down';
+
   return (
     <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
       <PopoverTrigger asChild>
@@ -54,10 +56,10 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        side={direction === 'vertical' ? 'left' : 'top'}
-        align={direction === 'vertical' ? 'center' : 'end'}
-        sideOffset={direction === 'vertical' ? -28 : -28}
-        alignOffset={direction === 'vertical' ? 0 : 4}
+        side={direction === 'vertical-down' ? 'bottom' : (isVertical ? 'left' : 'top')}
+        align={direction === 'vertical-down' ? 'end' : (isVertical ? 'center' : 'end')}
+        sideOffset={direction === 'vertical-down' ? -28 : -28}
+        alignOffset={direction === 'vertical-down' ? 0 : (isVertical ? 0 : 4)}
         className={cn(
           "w-auto bg-black border-none p-0 rounded-sm",
         )}
@@ -65,7 +67,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
       >
         <div className={cn(
           "flex items-center",
-          direction === 'vertical' && 'flex-col'
+          isVertical && 'flex-col'
         )}>
             <Link href={`/recipes/${product.id}/edit`} passHref legacyBehavior>
                 <Button
@@ -79,7 +81,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                 </Button>
             </Link>
             
-            <div className={cn("bg-white/20", direction === 'vertical' ? 'h-px w-full' : 'w-px h-5')} />
+            <div className={cn("bg-white/20", isVertical ? 'h-px w-full' : 'w-px h-5')} />
 
             {onDuplicate && (
                 <>
@@ -109,7 +111,7 @@ export function ActionMenu({ product, onDelete, onDuplicate, direction = 'horizo
                       </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
-                <div className={cn("bg-white/20", direction === 'vertical' ? 'h-px w-full' : 'w-px h-5')} />
+                <div className={cn("bg-white/20", isVertical ? 'h-px w-full' : 'w-px h-5')} />
                 </>
             )}
 
