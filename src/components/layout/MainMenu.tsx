@@ -30,11 +30,11 @@ export function MainMenu() {
         <ul className="space-y-1">
           {mainMenuItems.map((item, index) => (
             <li key={index}>
-              <DropdownMenuItem asChild>
+              <DropdownMenuItem asChild className="focus:bg-white/10 focus:text-white">
                 <Link href={item.href} passHref>
                   <Button
                     variant="ghost"
-                    className="w-full justify-between text-base h-11 px-3"
+                    className="w-full justify-between text-base h-11 px-3 text-white hover:bg-white/10 hover:text-white"
                   >
                     <span>{item.label}</span>
                     <ChevronRight className="h-4 w-4" />
@@ -43,13 +43,13 @@ export function MainMenu() {
               </DropdownMenuItem>
             </li>
           ))}
-          <DropdownMenuSeparator className="bg-gray-200"/>
+          <DropdownMenuSeparator className="bg-white/20"/>
           <li>
-            <DropdownMenuItem asChild>
+            <DropdownMenuItem asChild className="focus:bg-white/10 focus:text-white">
               <Link href={timerItem.href} passHref>
                 <Button
                   variant="ghost"
-                  className="w-full justify-between text-base h-11 px-3"
+                  className="w-full justify-between text-base h-11 px-3 text-white hover:bg-white/10 hover:text-white"
                 >
                   <span>{timerItem.label}</span>
                   <ChevronRight className="h-4 w-4" />
