@@ -5,7 +5,7 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Camera, Plus, ChevronRight, Square } from 'lucide-react';
+import { Bookmark, Camera, Plus, ChevronRight, Square, BarChart } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { useCategories } from '@/hooks/use-categories';
 import { type Product } from '@/lib/types';
@@ -140,7 +140,7 @@ export default function Home() {
                     <div className="flex-1 text-left">
                         <div>
                           <div className='p-0.5 border border-gray-400 rounded-sm inline-block'>
-                            <Square className='w-2 h-2 fill-gray-400 stroke-gray-400' />
+                            <BarChart className='w-2 h-2 fill-gray-400 stroke-gray-400' />
                           </div>
                           <p className="text-sm text-gray-500">Categories</p>
                         </div>
