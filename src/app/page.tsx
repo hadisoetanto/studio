@@ -3,8 +3,9 @@
 
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Camera, Plus } from 'lucide-react';
+import { Bookmark, Camera, Plus, ArrowRight } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { type Product } from '@/lib/types';
 import {
@@ -130,7 +131,15 @@ export default function Home() {
           )}
 
           <section className='mt-8'>
-            <h2 className="text-2xl font-bold font-serif mb-4">New In</h2>
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-2xl font-bold font-serif">New In</h2>
+              <Link href="/recipes" passHref>
+                <Button variant="ghost" size="sm" className="text-primary">
+                  Lihat Semua
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Button>
+              </Link>
+            </div>
             <Carousel
               opts={{ align: 'start', loop: false }}
               className="w-full"
