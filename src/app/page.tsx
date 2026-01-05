@@ -5,7 +5,7 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bookmark, Camera, Plus, ChevronRight, Square, BarChart } from 'lucide-react';
+import { Utensils, Camera, Plus, ChevronRight, BarChart } from 'lucide-react';
 import { useProducts } from '@/hooks/use-products';
 import { useCategories } from '@/hooks/use-categories';
 import { type Product } from '@/lib/types';
@@ -23,6 +23,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ActionMenu } from '@/components/layout/ActionMenu';
 import { useHydrated } from '@/hooks/use-hydrated';
+import { Bookmark } from 'lucide-react';
 
 export default function Home() {
   const { products, newestProducts, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
@@ -138,7 +139,7 @@ export default function Home() {
             <Card className="w-full p-4 rounded-2xl bg-white shadow-sm">
                 <div className="flex justify-between items-start">
                     <div className="flex-1 text-left">
-                        <div>
+                        <div className="flex flex-col items-start">
                           <BarChart className='w-4 h-4 text-gray-400' />
                           <p className="text-sm text-gray-500">Categories</p>
                         </div>
@@ -146,8 +147,8 @@ export default function Home() {
                     </div>
                     <div className="w-px h-20 bg-gray-200 mx-4 self-center"></div>
                     <div className="flex-1 text-right">
-                        <div>
-                          <Bookmark className='w-4 h-4 text-gray-400 ml-auto' />
+                        <div className="flex flex-col items-end">
+                          <Utensils className='w-4 h-4 text-gray-400' />
                           <p className="text-sm text-gray-500">Recipes</p>
                         </div>
                         <p className="font-normal text-5xl mt-10">{formatTwoDigits(products.length)}</p>
