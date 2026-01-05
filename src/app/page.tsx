@@ -143,7 +143,7 @@ export default function Home() {
                           <Blinds className='w-4 h-4 text-gray-400' />
                           <p className="text-sm text-gray-500">Categories</p>
                         </div>
-                        <p className="font-normal text-7xl mt-10">{formatTwoDigits(categories.length)}</p>
+                        <p className="font-normal text-6xl mt-10">{formatTwoDigits(categories.length)}</p>
                     </div>
                     <div className="w-px h-20 bg-gray-200 mx-4 self-center"></div>
                     <div className="flex-1 text-right">
@@ -151,7 +151,7 @@ export default function Home() {
                           <Utensils className='w-4 h-4 text-gray-400' />
                           <p className="text-sm text-gray-500">Recipes</p>
                         </div>
-                        <p className="font-normal text-7xl mt-10">{formatTwoDigits(products.length)}</p>
+                        <p className="font-normal text-6xl mt-10">{formatTwoDigits(products.length)}</p>
                     </div>
                 </div>
             </Card>
