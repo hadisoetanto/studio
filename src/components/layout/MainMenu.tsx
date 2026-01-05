@@ -22,8 +22,6 @@ export function MainMenu() {
     { href: '/ingredients', icon: Carrot, label: 'Ingredients' },
   ];
 
-  const timerItem = { href: '/timer', icon: AlarmClock, label: 'Timer' };
-  
   return (
     <div className="p-1">
       <nav>
@@ -43,25 +41,8 @@ export function MainMenu() {
               </DropdownMenuItem>
             </li>
           ))}
-          <DropdownMenuSeparator className="bg-white/20"/>
-          <li>
-            <DropdownMenuItem asChild className="focus:bg-white/10 focus:text-white">
-              <Link href={timerItem.href} passHref>
-                <Button
-                  variant="ghost"
-                  className="w-full justify-between text-base h-11 px-3 text-white hover:bg-white/10 hover:text-white"
-                >
-                  <span>{timerItem.label}</span>
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </DropdownMenuItem>
-          </li>
         </ul>
       </nav>
-      <div className="mt-4 px-3 text-left text-xs text-white/50">
-        v1.01
-      </div>
     </div>
   );
 }
