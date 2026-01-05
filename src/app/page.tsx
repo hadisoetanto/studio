@@ -243,9 +243,9 @@ function FeaturedBannerCard({ product }: { product: Product; }) {
           )}
         </div>
         <div className="py-4 animate-fade-in bg-background">
-          <h3 className="font-bold text-lg">{product.name}</h3>
+          <h3 className="font-serif font-bold text-lg">{product.name}</h3>
           <p className="text-sm text-gray-500">{product.category}</p>
-          <p className="text-xs text-gray-500 mt-1 line-clamp-2">{product.description}</p>
+          <p className="text-sm text-gray-500 mt-1 line-clamp-2">{product.description}</p>
         </div>
       </div>
     </div>
