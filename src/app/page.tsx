@@ -102,6 +102,7 @@ export default function Home() {
                 <Fragment key={product.id}>
                   <div onClick={() => router.push(`/recipes/${product.id}`)} className="cursor-pointer p-2 rounded-md">
                     <p className="font-semibold">{product.name}</p>
+                    <p className="text-xs text-gray-500">{product.category}</p>
                   </div>
                   {index < filteredProducts.length - 1 && <Separator />}
                 </Fragment>
