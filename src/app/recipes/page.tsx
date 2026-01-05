@@ -351,7 +351,7 @@ export default function RecipesPage() {
                 </CarouselItem>
                 </CarouselContent>
             </Carousel>
-             <div className="text-sm text-gray-500 mb-2">
+             <div className="text-sm text-gray-500">
                 {filteredProducts.length} recipes in {selectedCategory}
             </div>
         </div>
