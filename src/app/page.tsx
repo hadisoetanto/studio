@@ -134,7 +134,7 @@ export default function Home() {
             </section>
           )}
 
-          <section className='mt-8'>
+          <section className='mt-4'>
             <Card className="w-full p-4 rounded-2xl bg-white shadow-sm">
                 <div className="flex justify-between items-center">
                     <div className="flex-1 text-left">
