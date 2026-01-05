@@ -226,7 +226,7 @@ function FeaturedBannerCard({ product }: { product: Product; }) {
   
   return (
     <div onClick={handleCardClick} className="cursor-pointer">
-      <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl overflow-hidden">
         <div className="relative aspect-video">
           {product.imageUrl ? (
             <Image
@@ -242,7 +242,7 @@ function FeaturedBannerCard({ product }: { product: Product; }) {
             </div>
           )}
         </div>
-        <div className="py-4 animate-fade-in bg-background">
+        <div className="py-4 bg-background">
           <h3 className="font-serif font-bold text-lg">{product.name}</h3>
           <p className="text-sm text-gray-500">{product.category}</p>
           <p className="text-sm text-gray-500 mt-1 line-clamp-4">{product.description}</p>
