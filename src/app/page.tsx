@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -24,6 +24,7 @@ import { Button } from '@/components/ui/button';
 import { ActionMenu } from '@/components/layout/ActionMenu';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { Bookmark } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   const { products, newestProducts, featuredProducts, toggleFavorite, deleteProduct, loading: productsLoading } =
@@ -97,10 +98,13 @@ export default function Home() {
         {showSearchResults && (
           <Card className="p-4 space-y-2 -mt-4">
             {filteredProducts.length > 0 ? (
-              filteredProducts.map(product => (
-                <div key={product.id} onClick={() => router.push(`/recipes/${product.id}`)} className="cursor-pointer p-2 rounded-md">
-                  <p className="font-semibold">{product.name}</p>
-                </div>
+              filteredProducts.map((product, index) => (
+                <Fragment key={product.id}>
+                  <div onClick={() => router.push(`/recipes/${product.id}`)} className="cursor-pointer p-2 rounded-md">
+                    <p className="font-semibold">{product.name}</p>
+                  </div>
+                  {index < filteredProducts.length - 1 && <Separator />}
+                </Fragment>
               ))
             ) : (
               <p className="text-gray-500 text-center">No recipes found.</p>
