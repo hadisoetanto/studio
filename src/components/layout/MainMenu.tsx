@@ -44,7 +44,7 @@ export function MainMenu() {
         </ul>
       </nav>
       <DropdownMenuSeparator className="bg-white/20 my-2" />
-      <div className="px-3 py-1 text-xs text-left text-white/50">
+      <div className="px-3 py-1 text-xs text-left text-white">
         v1.01
       </div>
     </div>
