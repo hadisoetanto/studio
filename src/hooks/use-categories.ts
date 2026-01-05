@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useMemo } from 'react';
@@ -29,11 +30,20 @@ export function useCategories() {
   const categories = useMemo(() => {
     const userCategories = categoriesData || [];
     const specialCategories: Category[] = [
-      { id: 'all', name: 'All', icon: 'List' },
       { id: 'uncategorized', name: 'Uncategorized', icon: 'Archive' },
     ];
-    return [...specialCategories, ...userCategories];
+    // Add "All" category for filtering purposes in other pages, but not for display here
+    const allCategoriesForFiltering = [{ id: 'all', name: 'All', icon: 'List' }, ...specialCategories, ...userCategories];
+    
+    // The component using this hook can decide to filter out 'All' if not needed for display
+    return allCategoriesForFiltering;
+
   }, [categoriesData]);
+  
+  const displayableCategories = useMemo(() => {
+    return categories.filter(c => c.name !== 'All');
+  }, [categories]);
+
 
   const addCategory = (name: string, icon: string) => {
     if (!categoriesCollection) return;
@@ -71,7 +81,8 @@ export function useCategories() {
   };
 
   return {
-    categories,
+    categories: displayableCategories, // Expose only displayable categories by default
+    allCategories: categories, // Expose all categories for filtering purposes
     loading,
     error,
     addCategory,

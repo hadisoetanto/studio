@@ -188,7 +188,7 @@ const ITEMS_PER_PAGE = 12;
 
 export default function RecipesPage() {
   const { products, loading: productsLoading, toggleFavorite, deleteProduct, duplicateProduct } = useProducts();
-  const { categories, loading: categoriesLoading } = useCategories();
+  const { allCategories, loading: categoriesLoading } = useCategories();
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -197,13 +197,13 @@ export default function RecipesPage() {
   const { toast } = useToast();
 
   const displayCategories: DisplayCategory[] = useMemo(() => {
-    return categories
+    return allCategories
       .map((c) => ({
         ...c,
         icon: iconMap[c.icon] || iconMap.Archive,
       }))
       .filter((c) => c.name !== 'Uncategorized');
-  }, [categories]);
+  }, [allCategories]);
 
   const handleSort = () => {
     setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');

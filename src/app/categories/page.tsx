@@ -71,9 +71,6 @@ export default function CategoriesPage() {
   }, [categories]);
 
   const getProductCountForCategory = (categoryName: string) => {
-    if (categoryName === 'All') {
-      return products.length;
-    }
     if (categoryName === 'Uncategorized') {
         return products.filter(p => p.category === 'Uncategorized' || !p.category).length;
     }
@@ -138,19 +135,22 @@ export default function CategoriesPage() {
   }
 
   const sortedCategories = React.useMemo(() => {
-    const allCategory = displayCategories.find(c => c.name === 'All');
     const uncategorizedCategory = displayCategories.find(c => c.name === 'Uncategorized');
-    const otherCategories = displayCategories.filter(c => c.name !== 'All' && c.name !== 'Uncategorized');
+    const otherCategories = displayCategories.filter(c => c.name !== 'Uncategorized');
     
     otherCategories.sort((a, b) => a.name.localeCompare(b.name));
     
     const result: DisplayCategory[] = [];
-    if (allCategory) result.push(allCategory);
     result.push(...otherCategories);
     if (uncategorizedCategory) result.push(uncategorizedCategory);
 
     return result;
   }, [displayCategories]);
+  
+  const userCategoryCount = useMemo(() => {
+    return categories.filter(c => c.name !== 'Uncategorized').length;
+  }, [categories]);
+
 
   if (productsLoading || categoriesLoading) {
     return (
@@ -222,6 +222,9 @@ export default function CategoriesPage() {
         />
 
         <div className="space-y-4">
+            <div className="text-sm text-gray-500">
+                Total <span className="font-bold">{userCategoryCount}</span> categories
+            </div>
             {sortedCategories.map((category) => (
             <Card key={category.name} className="p-4 flex items-center justify-between rounded-xl shadow-sm">
                 <div className="flex items-center">
@@ -231,7 +234,7 @@ export default function CategoriesPage() {
                     <p className="text-sm text-gray-500">{getProductCountForCategory(category.name)} items</p>
                 </div>
                 </div>
-                {category.name !== 'All' && category.name !== 'Uncategorized' && (
+                {category.name !== 'Uncategorized' && (
                 <div className="flex items-center space-x-2">
                     <Button variant="ghost" size="icon" onClick={() => handleEditClick(categories.find(c => c.name === category.name)!)}>
                     <Pencil className="h-5 w-5 text-gray-400" />
