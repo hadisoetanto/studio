@@ -134,7 +134,7 @@ function ProductListCard({
             <Camera className="h-10 w-10 text-gray-300" />
           )}
         </div>
-        <div className="min-w-0 flex-1 flex flex-col justify-center pr-8">
+        <div className="min-w-0 flex-1 flex flex-col justify-center">
           <h3 className="font-bold text-sm">{product.name}</h3>
           <p className="text-xs text-gray-500">{product.category}</p>
         </div>
@@ -331,18 +331,18 @@ export default function RecipesPage() {
                         variant={selectedCategory === name ? 'default' : 'outline'}
                         size="icon"
                         className={cn(
-                          'rounded-md h-10 w-10',
+                          'rounded-md h-14 w-14',
                           selectedCategory !== name && 'bg-white text-gray-700'
                         )}
                       >
-                        <Icon className="h-5 w-5" />
+                        <Icon className="h-8 w-8" />
                       </Button>
                     </CarouselItem>
                 ))}
                 <CarouselItem className="basis-auto pl-2">
                   <Link href="/categories">
-                    <Button variant="outline" className="bg-gray-200 text-gray-600 rounded-md h-10 w-10 p-0">
-                      <MoreVertical className="h-5 w-5" />
+                    <Button variant="outline" className="bg-gray-200 text-gray-600 rounded-md h-14 w-14 p-0">
+                      <MoreVertical className="h-8 w-8" />
                     </Button>
                   </Link>
                 </CarouselItem>
