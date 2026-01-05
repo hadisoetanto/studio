@@ -93,10 +93,10 @@ export function Header({ title, rightAction, rightActionHref, onSearch, showSear
         <div className={cn('transition-opacity duration-300', isSearchOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto')}>
             <DropdownMenu open={isMenuOpen} onOpenChange={setIsMenuOpen}>
                 <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
+                <Button variant="ghost" size="icon" className={cn("rounded-full h-10 w-10", isMenuOpen && "bg-black")}>
                     <Avatar className="h-10 w-10 ring-4 ring-white">
                         <AvatarFallback>
-                            <PersonStanding className="h-6 w-6 text-gray-500" />
+                            <PersonStanding className={cn("h-6 w-6 text-gray-500", isMenuOpen && "text-white")} />
                         </AvatarFallback>
                     </Avatar>
                 </Button>
