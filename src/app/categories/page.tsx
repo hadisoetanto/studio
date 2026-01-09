@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Pencil, Trash2, Plus } from 'lucide-react';
@@ -41,6 +40,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader } from '@/components/ui/loader';
 import { Header } from '@/components/layout/Header';
 import { cn } from '@/lib/utils';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const capitalizeWords = (str: string) => {
   return str.replace(/\b\w/g, char => char.toUpperCase());
@@ -176,42 +176,44 @@ export default function CategoriesPage() {
                   <DialogHeader>
                       <DialogTitle>Add New Category</DialogTitle>
                   </DialogHeader>
-                  <div className="grid gap-4 py-4">
-                      <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="add-name" className="text-right">
-                          Name
-                      </Label>
-                      <Input
-                          id="add-name"
-                          value={newCategoryName}
-                          onChange={(e) => setNewCategoryName(capitalizeWords(e.target.value))}
-                          className="col-span-3"
-                          placeholder="Category name"
-                      />
-                      </div>
-                      <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="add-icon" className="text-right">
-                          Icon
-                      </Label>
-                      <Select value={newCategoryIcon} onValueChange={setNewCategoryIcon}>
-                          <SelectTrigger className="col-span-3">
-                          <SelectValue placeholder="Select an icon" />
-                          </SelectTrigger>
-                          <SelectContent>
-                          <div className="grid grid-cols-4 gap-2 p-2">
-                              {iconList.map((iconName) => {
-                              const IconComponent = iconMap[iconName];
-                              return (
-                                  <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
-                                  <IconComponent className="h-5 w-5" />
-                                  </SelectItem>
-                              );
-                              })}
-                          </div>
-                          </SelectContent>
-                      </Select>
-                      </div>
-                  </div>
+                  <ScrollArea className="max-h-[60vh] -mx-6 px-6">
+                    <div className="grid gap-4 py-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="add-name" className="text-right">
+                            Name
+                        </Label>
+                        <Input
+                            id="add-name"
+                            value={newCategoryName}
+                            onChange={(e) => setNewCategoryName(capitalizeWords(e.target.value))}
+                            className="col-span-3"
+                            placeholder="Category name"
+                        />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="add-icon" className="text-right">
+                            Icon
+                        </Label>
+                        <Select value={newCategoryIcon} onValueChange={setNewCategoryIcon}>
+                            <SelectTrigger className="col-span-3">
+                            <SelectValue placeholder="Select an icon" />
+                            </SelectTrigger>
+                            <SelectContent>
+                            <div className="grid grid-cols-4 gap-2 p-2">
+                                {iconList.map((iconName) => {
+                                const IconComponent = iconMap[iconName];
+                                return (
+                                    <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
+                                    <IconComponent className="h-5 w-5" />
+                                    </SelectItem>
+                                );
+                                })}
+                            </div>
+                            </SelectContent>
+                        </Select>
+                        </div>
+                    </div>
+                  </ScrollArea>
                   <DialogFooter>
                       <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
                       <Button type="submit" onClick={handleAddCategory}>Save</Button>
@@ -269,41 +271,43 @@ export default function CategoriesPage() {
             <DialogHeader>
                 <DialogTitle>Edit Category</DialogTitle>
             </DialogHeader>
-            <div className="grid gap-4 py-4">
-                <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="name" className="text-right">
-                    Name
-                </Label>
-                <Input
-                    id="name"
-                    value={editCategoryName}
-                    onChange={(e) => setEditCategoryName(capitalizeWords(e.target.value))}
-                    className="col-span-3"
-                />
-                </div>
-                <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="icon" className="text-right">
-                    Icon
-                </Label>
-                <Select value={editCategoryIcon} onValueChange={setEditCategoryIcon}>
-                    <SelectTrigger className="col-span-3">
-                    <SelectValue placeholder="Select an icon" />
-                    </SelectTrigger>
-                    <SelectContent>
-                    <div className="grid grid-cols-4 gap-2 p-2">
-                        {iconList.map((iconName) => {
-                        const IconComponent = iconMap[iconName];
-                        return (
-                            <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
-                            <IconComponent className="h-5 w-5" />
-                            </SelectItem>
-                        );
-                        })}
+            <ScrollArea className="max-h-[60vh] -mx-6 px-6">
+                <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="name" className="text-right">
+                        Name
+                    </Label>
+                    <Input
+                        id="name"
+                        value={editCategoryName}
+                        onChange={(e) => setEditCategoryName(capitalizeWords(e.target.value))}
+                        className="col-span-3"
+                    />
                     </div>
-                    </SelectContent>
-                </Select>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="icon" className="text-right">
+                        Icon
+                    </Label>
+                    <Select value={editCategoryIcon} onValueChange={setEditCategoryIcon}>
+                        <SelectTrigger className="col-span-3">
+                        <SelectValue placeholder="Select an icon" />
+                        </SelectTrigger>
+                        <SelectContent>
+                        <div className="grid grid-cols-4 gap-2 p-2">
+                            {iconList.map((iconName) => {
+                            const IconComponent = iconMap[iconName];
+                            return (
+                                <SelectItem key={iconName} value={iconName} className="p-2 justify-center data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
+                                <IconComponent className="h-5 w-5" />
+                                </SelectItem>
+                            );
+                            })}
+                        </div>
+                        </SelectContent>
+                    </Select>
+                    </div>
                 </div>
-            </div>
+            </ScrollArea>
             <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setIsEditDialogOpen(false)}>Cancel</Button>
                 <Button type="submit" onClick={handleEditSaveChanges}>Save changes</Button>
