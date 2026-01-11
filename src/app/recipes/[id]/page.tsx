@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useEffect, useState, useMemo, useRef } from 'react';
@@ -402,7 +401,3 @@ function InfoCard({ icon: Icon, title, value, unit }: { icon: React.ElementType,
         </div>
     );
 }
-
-    
-
-    
