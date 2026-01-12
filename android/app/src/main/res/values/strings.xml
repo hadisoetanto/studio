@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dishbin</string>
+    <string name="title_activity_main">Dishbin</string>
+    <string name="package_name">com.dishbin.app</string>
+    <string name="custom_url_scheme">com.dishbin.app</string>
+</resources>

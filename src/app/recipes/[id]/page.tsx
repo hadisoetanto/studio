@@ -1,4 +1,10 @@
-'use client';
+// src/app/recipes/[id]/page.tsx
+
+'use client'; // Add this line at the top
+
+import React, { useEffect, useState, useMemo, useRef } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+// ... rest of your code ...
 
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -33,6 +39,29 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { ActionMenu } from '@/components/layout/ActionMenu';
+// app/recipes/[id]/edit/page.tsx
+
+// 1. Fetch all possible IDs
+export async function generateStaticParams() {
+  // Replace this with real logic to get all recipe IDs from your database/API
+  const recipes = await fetch('api.yourwebsite.com').then((res) => res.json());
+
+  // Return an array of objects where the key matches the dynamic segment name '[id]'
+  return recipes.map((recipe) => ({
+    id: recipe.id.toString(),
+  }));
+}
+
+// 2. The actual page component (which receives the 'id' as a prop)
+export default function EditRecipePage({ params }: { params: { id: string } }) {
+  // Use params.id to fetch the specific recipe data
+  return (
+    <main>
+      <h1>Editing Recipe {params.id}</h1>
+      {/* Your form goes here */}
+    </main>
+  );
+}
 
 
 const SEPARATOR_VALUE = '--- Separator ---';
